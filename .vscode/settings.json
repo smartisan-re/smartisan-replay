@@ -10,5 +10,8 @@
   "[typescript]": {
     "editor.defaultFormatter": "vscode.css-language-features"
   },
-  "editor.formatOnSave": true
+  "editor.formatOnSave": true,
+  "[css]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  }
 }

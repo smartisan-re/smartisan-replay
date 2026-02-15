@@ -1,5 +1,7 @@
+import { Shell } from "./system/Shell";
+
 function Home() {
-	return null;
+	return <Shell />;
 }
 
 export default Home;

@@ -1,0 +1,38 @@
+@use "@/styles/base.scss";
+
+$desk_view_height: base.$desktop_navigation_bar_height;
+$dock_bg: 0 0 / auto 100% repeat-x image-set(url("../../assets/res/drawable-xxhdpi/dock_bg.png") 3x);
+
+$drawable_xxhdpi__dock_separation_line: url("../../assets/res/drawable-xxhdpi/dock_separation_line.png"); // 6x123
+$drawable_mdpi__dock_separation_line: url("../../assets/res/drawable-mdpi/dock_separation_line.png"); // 4x62
+
+.root {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    width: 100%;
+    height: $desk_view_height;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: 1fr;
+    background: $dock_bg;
+    backdrop-filter: blur(12px);
+} 
+
+hr.dock_separation_line {
+    border: none;
+}
+
+.dock_separation_line {
+    flex-shrink: 0;
+  
+    width: 2px;
+    height: 41px;
+    background: 0 0 / 2px 41px $drawable_xxhdpi__dock_separation_line;
+
+    @media (resolution < 480dpi) {
+        width: 2px;
+        height: 31px;
+        background: 0 0 / 2px 31px $drawable_mdpi__dock_separation_line;
+    }
+}
