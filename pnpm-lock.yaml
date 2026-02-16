@@ -102,12 +102,12 @@ importers:
 
   apps/web:
     dependencies:
-      '@apps/note':
-        specifier: workspace:*
-        version: link:../note
       '@solidjs/router':
         specifier: 'catalog:'
         version: 0.15.4(solid-js@1.9.10)
+      '@workspace/app-note':
+        specifier: workspace:*
+        version: link:../note
       solid-js:
         specifier: 'catalog:'
         version: 1.9.10

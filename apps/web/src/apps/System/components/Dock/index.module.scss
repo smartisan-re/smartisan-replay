@@ -1,0 +1,57 @@
+@use "@/styles/android-drawable" as function;
+@use "@/styles/base.scss";
+
+$dock_bg: 0 0 / auto 100% repeat-x image-set(url("../../assets/dock_bg@xxhdpi.png") 3x);
+
+// 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/priv-app/LauncherOrigSmartisan/LauncherOrigSmartisan/res/drawable-xxhdpi/dock_bg_black.png
+$dock_bg_light: 0 0 / auto 100% repeat-x image-set(url("../../assets/dock_bg_light@xxhdpi.png") 3x); // 1080x334
+// 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/priv-app/LauncherOrigSmartisan/LauncherOrigSmartisan/res/drawable-xxhdpi/dock_bg_light.png
+$dock_bg_black: 0 0 / auto 100% repeat-x image-set(url("../../assets/dock_bg_black@xxhdpi.png") 3x); // 1080x334
+
+$drawable_xxhdpi__dock_separation_line: url("../../assets/dock_separation_line@xxhdpi.png"); // 6x123
+$drawable_mdpi__dock_separation_line: url("../../assets/dock_separation_line@mdpi.png"); // 4x62
+
+.root {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	width: 100%;
+	height: var(--desktop_dock_height);
+	background: $dock_bg_light;
+}
+
+.function_layout_left_new {
+}
+
+.function_layout_right_new {
+}
+
+.icons_container {
+}
+
+.search_view {
+	margin-inline: 2px;
+
+	$search_bg_n: (
+		("../../assets/search_bg_n.9@xxhdpi.png", xxhdpi, 90, 44),
+		("../../assets/search_bg_n.9@mdpi.png", mdpi, 92, 46)
+	);
+	@include function.android-drawable($search_bg_n);
+
+	font-size: 15px; // 15sp TODO
+	color: #ffffff26;
+
+	&::placeholder {
+		font-size: 15px; // 15sp TODO
+		color: #ffffff26;
+	}
+}
+
+.function_tasks_btn {
+	$dock_quick_bg_n: (
+		("../../assets/dock_quick_bg_n.9@xxhdpi.png", xxhdpi, 44, 44),
+		("../../assets/dock_quick_bg_n.9@mdpi.png", mdpi, 46, 46)
+	);
+
+	@include function.android-drawable($dock_quick_bg_n);
+}

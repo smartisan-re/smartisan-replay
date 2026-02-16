@@ -1,10 +1,10 @@
-import Desktop from "../Desktop";
 import { WindowManager } from "../WindowManager/WindowManager";
-import DesktopStatusBar from "./components/DesktopStatusBar";
+import Desktop from "./components/Desktop";
 import Dock from "./components/Dock";
+import DesktopStatusBar from "./components/StatusBar";
 import styles from "./index.module.scss";
 
-export function DesktopSystemUI() {
+export function System() {
 	return (
 		<div
 			class={styles.root}

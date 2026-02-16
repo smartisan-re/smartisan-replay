@@ -1,6 +1,6 @@
 import { For } from "solid-js";
-import { APP_REGISTRY, type AppDefinition } from "../../apps/registry";
-import { appActions } from "../../core/stores/appStore";
+import { appActions } from "../../../appStore.ts";
+import { APP_REGISTRY, type AppDefinition } from "../../../registry.ts";
 import styles from "./index.module.scss";
 
 function DesktopIcon(props: { app: AppDefinition }) {

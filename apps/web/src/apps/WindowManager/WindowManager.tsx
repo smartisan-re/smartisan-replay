@@ -1,5 +1,5 @@
 import { For, Show } from "solid-js";
-import { windowStore } from "../../core/stores/windowStore";
+import { windowStore } from "../windowStore";
 import { Window } from "./Window";
 
 export function WindowManager() {

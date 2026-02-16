@@ -1,7 +1,7 @@
-import App from "@apps/note";
+import App from "@workspace/app-note";
 import { type JSX } from "solid-js";
-import { appActions } from "../../core/stores/appStore";
-import { windowActions, windowStore } from "../../core/stores/windowStore";
+import { appActions } from "../appStore";
+import { windowActions, windowStore } from "../windowStore";
 
 interface WindowProps {
 	id: string;
@@ -14,7 +14,7 @@ interface WindowProps {
 	focused: boolean;
 	maximized: boolean;
 	children?: JSX.Element;
-}
+} 
 
 export function Window(props: WindowProps) {
 	const handleMouseDown = () => {

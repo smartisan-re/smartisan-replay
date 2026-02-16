@@ -8,11 +8,11 @@
 			"outputs": ["dist/**", "!.turbo/**"]
 		},
 		"web#dev": {
-			"dependsOn": ["@apps/note#build"],
+			"dependsOn": ["@workspace/app-note#build"],
 			"cache": false,
 			"persistent": true
 		},
-		"@apps/note#dev": {
+		"@workspace/app-note#dev": {
 			"cache": false,
 			"persistent": true
 		}

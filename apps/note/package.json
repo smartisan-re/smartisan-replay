@@ -1,5 +1,5 @@
 {
-	"name": "@apps/note",
+	"name": "@workspace/app-note",
 	"version": "0.0.0",
 	"private": true,
 	"files": [

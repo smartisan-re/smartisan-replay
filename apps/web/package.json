@@ -9,8 +9,8 @@
 		"preview": "vite preview"
 	},
 	"dependencies": {
-		"@apps/note": "workspace:*",
 		"@solidjs/router": "catalog:",
+		"@workspace/app-note": "workspace:*",
 		"solid-js": "catalog:"
 	},
 	"devDependencies": {

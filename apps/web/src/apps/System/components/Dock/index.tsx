@@ -1,7 +1,7 @@
 import { For, createMemo } from "solid-js";
-import { getAppDefinition } from "../../../../apps/registry";
-import { appStore, appActions } from "../../../../core/stores/appStore";
-import { windowStore, windowActions } from "../../../../core/stores/windowStore";
+import { appStore, appActions } from "../../../appStore";
+import { getAppDefinition } from "../../../registry";
+import { windowStore, windowActions } from "../../../windowStore";
 import styles from "./index.module.scss";
 
 const PINNED_APPS = ["calculator", "notepad", "filemanager"];
@@ -80,25 +80,12 @@ export default function Dock() {
 
 	return (
 		<div class={styles.root}>
-			<div class="dock_function_layout_left">{/* 左侧功能区 (desktop_item_left_layout) */}</div>
-
-			<div
-				class="icons_container"
-				style={{ display: "flex", gap: "10px", padding: "5px", color: "white" }}
-			>
-				<div class="quick_use_layout">💥🎙</div>
-
-				<hr class={styles.dock_separation_line} />
-
-				<For each={PINNED_APPS}>{(appDefId) => <TaskbarItem appDefId={appDefId} />}</For>
-
-				<hr class={styles.dock_separation_line} />
-				<div class="quick_use_layout">🗑</div>
+			<div class={styles.function_layout_left_new}>
+				<input type="search" class={styles.search_view} placeholder={"Search"} />
+				<button type="button" class={styles.function_tasks_btn} />
 			</div>
-
-			<div class="dock_function_layout_right">{/* 右侧功能区 (desktop_item_right_layout) */}</div>
-
-			<div class="hover-overlay" aria-hidden="true"></div>
+			<div class={styles.icons_container}></div>
+			<div class={styles.function_layout_right_new}></div>
 		</div>
 	);
 }
