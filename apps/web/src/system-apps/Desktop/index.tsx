@@ -27,16 +27,20 @@ export default function Desktop() {
 	const apps = Object.values(APP_REGISTRY);
 
 	return (
-		<div
-			class={styles.background}
-			style={{
-				height: "100%",
-				display: "grid",
-				"grid-template-columns": "repeat(auto-fill, 100px)",
-				padding: "20px",
-			}}
-		>
-			<For each={apps}>{(app) => <DesktopIcon app={app} />}</For>
-		</div>
+		<>
+			<div
+				class={styles.background}
+			/>
+			<div
+				class={styles.content}
+				style={{
+					display: "grid",
+					"grid-template-columns": "repeat(auto-fill, 100px)",
+					padding: "20px",
+				}}
+			>
+				<For each={apps}>{(app) => <DesktopIcon app={app} />}</For>
+			</div>
+		</>
 	);
 }

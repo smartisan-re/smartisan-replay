@@ -1,0 +1,11 @@
+
+.root {
+    z-index: var(--desktop_status_bar_z_index);
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    width: 100%;
+    height: var(--desktop_status_bar_height);
+    
+    backdrop-filter: blur(12px);
+}

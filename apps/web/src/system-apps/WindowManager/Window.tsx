@@ -106,8 +106,9 @@ export function Window(props: WindowProps) {
 						</button>
 					</div>
 					{props.children}
+
 				</div>
 			</div>
-		</div>
+		</div >
 	);
 }

@@ -1,0 +1,11 @@
+@use "@/styles/base.scss";
+
+.root {
+    --desktop_status_bar_height: #{base.$desktop_status_bar_height};
+    @media (min-width: 600px) {
+        --desktop_status_bar_height: #{base.$desktop_status_bar_height__sw600dp};
+    }
+    --desktop_status_bar_z_index: 99;
+    --desktop_navigation_bar_height: #{base.$desktop_navigation_bar_height};
+    --desktop_navigation_bar_z_index: 99;
+} 
