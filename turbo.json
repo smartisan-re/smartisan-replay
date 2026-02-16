@@ -7,7 +7,12 @@
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**", "!.turbo/**"]
 		},
-		"dev": {
+		"web#dev": {
+			"dependsOn": ["@apps/note#build"],
+			"cache": false,
+			"persistent": true
+		},
+		"@apps/note#dev": {
 			"cache": false,
 			"persistent": true
 		}

@@ -1,3 +1,4 @@
+import App from "@apps/note";
 import { type JSX } from "solid-js";
 import { appActions } from "../../core/stores/appStore";
 import { windowActions, windowStore } from "../../core/stores/windowStore";
@@ -106,6 +107,7 @@ export function Window(props: WindowProps) {
 						</button>
 					</div>
 					{props.children}
+					<App />
 				</div>
 			</div>
 		</div>

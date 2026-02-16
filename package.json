@@ -13,10 +13,10 @@
 		"oxlint": "^1.47.0",
 		"oxlint-tsgolint": "^0.13.0",
 		"turbo": "^2.7.0",
-		"typescript": "5.9.2"
+		"typescript": "catalog:"
 	},
 	"engines": {
-		"node": ">=18"
+		"node": ">=24"
 	},
-	"packageManager": "pnpm@9.0.0"
+	"packageManager": "pnpm@9.15.0"
 }
