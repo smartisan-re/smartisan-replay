@@ -28,9 +28,7 @@ export default function Desktop() {
 
 	return (
 		<>
-			<div
-				class={styles.background}
-			/>
+			<div class={styles.background} />
 			<div
 				class={styles.content}
 				style={{

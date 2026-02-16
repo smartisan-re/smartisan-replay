@@ -1,12 +1,10 @@
-
 .background {
-    position: absolute;
-    inset: 0;
-    background: center / cover no-repeat url("./assets/wallpaper.jpg");
+	position: absolute;
+	inset: 0;
+	background: center / cover no-repeat url("./assets/wallpaper.jpg");
 }
 
-
 .content {
-    position: absolute;
-    inset:  var(--desktop_status_bar_height) 0 var(--desktop_navigation_bar_height) 0;
+	position: absolute;
+	inset: var(--desktop_status_bar_height) 0 var(--desktop_navigation_bar_height) 0;
 }

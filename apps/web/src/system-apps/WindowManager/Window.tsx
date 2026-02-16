@@ -1,6 +1,6 @@
 import { type JSX } from "solid-js";
-import { windowActions, windowStore } from "../../core/stores/windowStore";
 import { appActions } from "../../core/stores/appStore";
+import { windowActions, windowStore } from "../../core/stores/windowStore";
 
 interface WindowProps {
 	id: string;
@@ -106,9 +106,8 @@ export function Window(props: WindowProps) {
 						</button>
 					</div>
 					{props.children}
-
 				</div>
 			</div>
-		</div >
+		</div>
 	);
 }

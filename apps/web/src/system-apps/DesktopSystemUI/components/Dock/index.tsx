@@ -1,8 +1,7 @@
 import { For, createMemo } from "solid-js";
+import { getAppDefinition } from "../../../../apps/registry";
 import { appStore, appActions } from "../../../../core/stores/appStore";
 import { windowStore, windowActions } from "../../../../core/stores/windowStore";
-import { getAppDefinition } from "../../../../apps/registry";
-
 import styles from "./index.module.scss";
 
 const PINNED_APPS = ["calculator", "notepad", "filemanager"];
@@ -67,7 +66,7 @@ function TaskbarItem(props: { appDefId: string }) {
 				{/* {appDef?.name} {isRunning() ? "" : "(未运行)"} */}
 			</div>
 			{/* <For each={allWindows()}>{(winId) => <WindowItem windowId={winId} />}</For> */}
-		</div >
+		</div>
 	);
 }
 
@@ -83,8 +82,10 @@ export default function Dock() {
 		<div class={styles.root}>
 			<div class="dock_function_layout_left">{/* 左侧功能区 (desktop_item_left_layout) */}</div>
 
-
-			<div class="icons_container" style={{ display: "flex", gap: "10px", padding: "5px", color: "white" }}>
+			<div
+				class="icons_container"
+				style={{ display: "flex", gap: "10px", padding: "5px", color: "white" }}
+			>
 				<div class="quick_use_layout">💥🎙</div>
 
 				<hr class={styles.dock_separation_line} />
@@ -93,13 +94,9 @@ export default function Dock() {
 
 				<hr class={styles.dock_separation_line} />
 				<div class="quick_use_layout">🗑</div>
-
-
 			</div>
 
 			<div class="dock_function_layout_right">{/* 右侧功能区 (desktop_item_right_layout) */}</div>
-
-
 
 			<div class="hover-overlay" aria-hidden="true"></div>
 		</div>
