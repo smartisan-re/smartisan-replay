@@ -1,12 +1,12 @@
 import { exampleSetup } from "prosemirror-example-setup";
 import styleStringExampleSetup from "prosemirror-example-setup/style/style.css?raw";
 import { Schema, DOMParser } from "prosemirror-model";
-import { schema } from "prosemirror-schema-basic";
 import { addListNodes } from "prosemirror-schema-list";
 import { EditorState } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import styleStringProsemirror from "prosemirror-view/style/prosemirror.css?inline";
 import { onCleanup, onMount, type JSX } from "solid-js";
+import { schema } from "@/schema";
 import styleStringEditor from "./index.css?inline";
 
 const mySchema = new Schema({

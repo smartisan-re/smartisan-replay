@@ -1,4 +1,5 @@
 import path, { resolve } from "path";
+import ninePatch from "@workspace-clis/nine-patch/vite";
 import dts from "unplugin-dts/vite";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
@@ -7,7 +8,11 @@ export default defineConfig(({ command, mode }) => {
 	const isDev = command === "serve" || mode === "development" || process.env.DEV === "true";
 
 	return {
-		plugins: [solid(), dts({ tsconfigPath: "./tsconfig.app.json" })],
+		plugins: [
+			solid(),
+			dts({ tsconfigPath: "./tsconfig.app.json" }),
+			ninePatch(resolve(__dirname, "src")),
+		],
 		resolve: {
 			alias: {
 				"@": path.resolve(__dirname, "src"),

@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "packages/*"
+  - "clis/*"
 
 catalog:
   "@solidjs/router": "^0.15.4"

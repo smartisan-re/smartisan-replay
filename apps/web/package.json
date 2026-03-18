@@ -1,5 +1,5 @@
 {
-	"name": "web",
+	"name": "@workspace-app/web",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -10,12 +10,13 @@
 	},
 	"dependencies": {
 		"@solidjs/router": "catalog:",
-		"@workspace/app-note": "workspace:*",
+		"@workspace-app/note": "workspace:*",
 		"solid-js": "catalog:"
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
-		"@workspace/typescript-config": "workspace:*",
+		"@workspace-packages/typescript-config": "workspace:*",
+		"@workspace-packages/utils": "workspace:*",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",

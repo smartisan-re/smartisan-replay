@@ -1,5 +1,5 @@
 {
-	"name": "@workspace/app-note",
+	"name": "@workspace-app/note",
 	"version": "0.0.0",
 	"private": true,
 	"files": [
@@ -13,20 +13,21 @@
 		}
 	},
 	"scripts": {
-		"dev": "DEV=true tsc -b && vite build --watch",
-		"build": "tsc -b && vite build"
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"build:watch": "DEV=true tsc -b && vite build --watch"
 	},
 	"dependencies": {
 		"prosemirror-example-setup": "^1.2.3",
 		"prosemirror-model": "^1.25.4",
-		"prosemirror-schema-basic": "^1.2.4",
 		"prosemirror-schema-list": "^1.5.1",
 		"prosemirror-state": "^1.4.4",
 		"prosemirror-view": "^1.41.6"
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
-		"@workspace/typescript-config": "workspace:*",
+		"@workspace-clis/nine-patch": "workspace:*",
+		"@workspace-packages/typescript-config": "workspace:*",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
 		"unplugin-dts": "catalog:",

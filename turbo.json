@@ -7,12 +7,17 @@
 			"inputs": ["$TURBO_DEFAULT$", ".env*"],
 			"outputs": ["dist/**", "!.turbo/**"]
 		},
-		"web#dev": {
-			"dependsOn": ["@workspace/app-note#build"],
+		"dev": {
+			"with": ["@workspace-app/web#dev"],
 			"cache": false,
 			"persistent": true
 		},
-		"@workspace/app-note#dev": {
+		"@workspace-app/web#dev": {
+			"with": ["@workspace-app/note#build:watch", "@workspace-app/note#dev"],
+			"cache": false,
+			"persistent": true
+		},
+		"@workspace-app/note#build:watch": {
 			"cache": false,
 			"persistent": true
 		}
