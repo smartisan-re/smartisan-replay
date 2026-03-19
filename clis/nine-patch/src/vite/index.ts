@@ -1,6 +1,7 @@
+import fs from "fs/promises";
 import path from "path";
 import type { Plugin } from "vite";
-import { parseNinePatchImage } from "../libs/index.ts";
+import { parseNinePatchImage } from "../libs/parser.ts";
 
 export default function ninePatch(dir: string): Plugin {
 	return {
@@ -12,9 +13,15 @@ export default function ninePatch(dir: string): Plugin {
 				const rel = path.relative(dir, filePath);
 				if (event === "add" || event === "change") {
 					try {
-						const { width, height } = await parseNinePatchImage(filePath);
-						console.log(`[nine-patch] ${event}: ${rel} (${width}x${height})`);
-					} catch {
+						const buffer = await fs.readFile(filePath);
+						const { width, height, stretchableX, stretchableY } = await parseNinePatchImage(buffer);
+						console.log(
+							`[nine-patch] ${event}: ${rel} (${width}x${height})`,
+							stretchableX,
+							stretchableY,
+						);
+					} catch (error) {
+						console.error(error);
 						console.log(`[nine-patch] ${event}: ${rel}`);
 					}
 				} else {
