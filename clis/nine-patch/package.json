@@ -6,11 +6,19 @@
 	"exports": {
 		"./vite": "./src/vite/index.ts"
 	},
+	"scripts": {
+		"test": "vitest"
+	},
 	"dependencies": {
 		"@types/node": "catalog:",
 		"@workspace-packages/typescript-config": "workspace:*",
+		"lodash-es": "^4.17.21",
 		"sharp": "^0.34.5",
 		"vite": "catalog:"
+	},
+	"devDependencies": {
+		"@types/lodash-es": "^4.17.12",
+		"vitest": "catalog:"
 	},
 	"peerDependencies": {
 		"vite": "^7.0.0 || ^8.0.0"
