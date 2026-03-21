@@ -1,6 +1,6 @@
 import { cloneDeep, first, last, range } from "lodash-es";
 import sharp from "sharp";
-import type { NinePatchConfig } from "./types";
+import type { NinePatchConfig } from "./types.ts";
 
 export const AreaMarkLinePixelType = Object.freeze({
 	MARKED: "MARKED" as const,

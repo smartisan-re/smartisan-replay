@@ -11,7 +11,7 @@ export default defineConfig(({ command, mode }) => {
 		plugins: [
 			solid(),
 			dts({ tsconfigPath: "./tsconfig.app.json" }),
-			ninePatch(resolve(__dirname, "src")),
+			ninePatch(resolve(__dirname, "src/assets")),
 		],
 		resolve: {
 			alias: {

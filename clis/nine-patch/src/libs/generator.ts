@@ -1,6 +1,6 @@
-import { parseNinePatchImage, type StretchableSegment } from "./parser";
-import { sliceNinePatchImage } from "./slicer";
-import type { NinePatchConfig } from "./types";
+import { parseNinePatchImage, type StretchableSegment } from "./parser.ts";
+import { sliceNinePatchImage } from "./slicer.ts";
+import type { NinePatchConfig } from "./types.ts";
 
 export async function generateNinePatchComponent(
 	buffer: Buffer<ArrayBufferLike>,

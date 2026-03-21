@@ -1,28 +1,51 @@
 import fs from "fs/promises";
 import path from "path";
 import type { Plugin } from "vite";
-import { parseNinePatchImage } from "../libs/parser.ts";
+import { generateNinePatchComponent } from "../libs/generator.ts";
+import type { NinePatchConfig } from "../libs/types.ts";
 
 export default function ninePatch(dir: string): Plugin {
 	return {
-		name: "nine-patch-watch",
+		name: "nine-patch",
 		configureServer(server) {
 			server.watcher.add(dir);
 			server.watcher.on("all", async (event, filePath) => {
 				if (!filePath.startsWith(dir)) return;
+				if (!filePath.endsWith(".9.png")) return;
+
 				const rel = path.relative(dir, filePath);
+
 				if (event === "add" || event === "change") {
 					try {
 						const buffer = await fs.readFile(filePath);
-						const { width, height, stretchableX, stretchableY } = await parseNinePatchImage(buffer);
-						console.log(
-							`[nine-patch] ${event}: ${rel} (${width}x${height})`,
-							stretchableX,
-							stretchableY,
-						);
+						const name = path.basename(filePath, ".9.png").replace(/[^a-zA-Z0-9]/g, "_");
+
+						const configPath = filePath.replace(/\.9\.png$/, ".9.config.ts");
+						let options: NinePatchConfig | undefined;
+						try {
+							const configModule = await import(configPath);
+							options = configModule.default;
+						} catch {}
+
+						const { css, tsx, slices } = await generateNinePatchComponent(buffer, name, options);
+
+						const outDir = filePath.replace(/\.png$/, "");
+						await fs.mkdir(outDir, { recursive: true });
+
+						await Promise.all([
+							fs.writeFile(path.join(outDir, "index.module.css"), css),
+							fs.writeFile(path.join(outDir, "index.tsx"), tsx),
+							...slices.map((slice) =>
+								fs.writeFile(
+									path.join(outDir, `row${slice.yIndex + 1}_col${slice.xIndex + 1}.png`),
+									slice.buffer,
+								),
+							),
+						]);
+
+						console.log(`[nine-patch] ${event}: ${rel} → ${path.relative(dir, outDir)}/`);
 					} catch (error) {
-						console.error(error);
-						console.log(`[nine-patch] ${event}: ${rel}`);
+						console.error(`[nine-patch] ${rel}:`, error);
 					}
 				} else {
 					console.log(`[nine-patch] ${event}: ${rel}`);

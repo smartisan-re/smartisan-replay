@@ -1,6 +1,6 @@
 import sharp from "sharp";
-import { parseNinePatchImage, type StretchableSegment } from "./parser";
-import type { NinePatchConfig } from "./types";
+import { parseNinePatchImage, type StretchableSegment } from "./parser.ts";
+import type { NinePatchConfig } from "./types.ts";
 
 export interface NinePatchSlice {
 	buffer: Buffer;
