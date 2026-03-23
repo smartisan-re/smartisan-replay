@@ -6,14 +6,20 @@
 		"dev": "turbo run dev",
 		"lint": "oxlint --type-aware",
 		"format": "oxfmt",
-		"format:check": "oxfmt --check"
+		"format:check": "oxfmt --check",
+		"prepare": "husky"
 	},
 	"devDependencies": {
+		"husky": "^9.1.7",
+		"lint-staged": "^16.4.0",
 		"oxfmt": "^0.32.0",
 		"oxlint": "^1.47.0",
 		"oxlint-tsgolint": "^0.13.0",
 		"turbo": "^2.7.0",
 		"typescript": "catalog:"
+	},
+	"lint-staged": {
+		"*": "oxfmt --no-error-on-unmatched-pattern"
 	},
 	"engines": {
 		"node": ">=24"
