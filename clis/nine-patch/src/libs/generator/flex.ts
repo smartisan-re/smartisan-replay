@@ -1,13 +1,15 @@
-import type { StretchableSegment } from "../parser.ts";
+import type { ParseNinePatchImageResult, StretchableSegment } from "../parser.ts";
 import { sliceNinePatchImage } from "../slicer.ts";
-import getSliceFileName from "./utils.ts";
+import generateDrawableStyle from "./drawable.ts";
+import { getSliceFileName } from "./utils.ts";
 
 export default async function generateFlexComponent(
-	stretchableX: StretchableSegment[],
-	stretchableY: StretchableSegment[],
+	ninePatchInfo: ParseNinePatchImageResult,
 	name: string,
 	buffer: Buffer<ArrayBufferLike>,
 ) {
+	const { stretchableX, stretchableY } = ninePatchInfo;
+
 	let flexibleStretchableAxis: StretchableSegment[] | undefined;
 	let flexibleAxis: "row" | "col" | undefined;
 	if (stretchableX.length > 1 && stretchableY.length === 1) {
@@ -20,20 +22,32 @@ export default async function generateFlexComponent(
 		throw Error("");
 	}
 
+	const drawableStyle = generateDrawableStyle(ninePatchInfo);
+
 	const cellsCount = flexibleStretchableAxis.length;
 
 	const css = [
 		`.root {`,
-		`  display: flex;`,
-		`  flex-direction: flex-${flexibleAxis}`,
+		`  position: relative;`,
+		``,
+		`  .background {`,
+		`    position: absolute;`,
+		`    inset: 0;`,
+		`    display: flex;`,
+		`    flex-direction: flex-${flexibleAxis}`,
 		``,
 		...flexibleStretchableAxis.flatMap((segment, index) => [
-			`  & > div:nth-child(${index + 1}) {`,
-			`    flex: ${segment.stretchable ? `${segment.end - segment.start} 1` : "0 0"} ${segment.end - segment.start}px;`,
-			`    background-image: center / 100% 100% no-repeat url("./${getSliceFileName(index, 0)}");`,
-			`  }`,
+			`    & > div:nth-child(${index + 1}) {`,
+			`      flex: ${segment.stretchable ? `${segment.end - segment.start} 1` : "0 0"} ${segment.end - segment.start}px;`,
+			`      background-image: center / 100% 100% no-repeat url("./${getSliceFileName(index, 0)}");`,
+			`    }`,
 		]),
-		`}`,
+		`  }`,
+		``,
+		`  .inner {`,
+		`    position: relative;`,
+		`    ${drawableStyle}`,
+		`  }`,
 		``,
 	].join("\n");
 
@@ -43,9 +57,12 @@ export default async function generateFlexComponent(
 		`export default function ${name}() {`,
 		`  return (`,
 		`    <div class={classes.root}>`,
-		`      {Array.from({ length: ${cellsCount} }).map((_, i) => (`,
-		`        <div />`,
-		`      ))}`,
+		`      <div class={classes.background}>`,
+		`        {Array.from({ length: ${cellsCount} }).map((_, i) => (`,
+		`          <div />`,
+		`        ))}`,
+		`      </div>`,
+		`      <div class={classes.inner} />`,
 		`    </div>`,
 		`  );`,
 		`}`,

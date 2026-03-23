@@ -16,8 +16,8 @@ describe("generate nine patch component", () => {
 			imageHeight,
 			[[stretchableXStart, stretchableXEnd]],
 			[[stretchableYStart, stretchableYEnd]],
-			[],
-			[],
+			[[stretchableXStart, stretchableXEnd]],
+			[[stretchableYStart, stretchableYEnd]],
 		);
 
 		const result = await generateNinePatchComponent(image, "NpTest");
@@ -30,14 +30,15 @@ describe("generate nine patch component", () => {
 			].join(""),
 		);
 
-		expect(result).toEqual({
-			css: expect.stringMatching(expectCssRegExp),
-			tsx: expect.any(String),
-			slices: expect.any(Array),
-		});
+		const expectLayoutCssRegExp = new RegExp(
+			`padding: ${stretchableYStart}px ${imageWidth - stretchableXEnd}px ${imageHeight - stretchableYEnd}px ${stretchableXStart}px;`,
+		);
+
+		expect(result.css).toMatch(expectCssRegExp);
+		expect(result.css).toMatch(expectLayoutCssRegExp);
 	});
 
-	it("border-image component: 2 segment in x axis, 2 segment in y axis, stretchable in trailing edge", async () => {
+	it("border-image component: 2 segment in x axis, 2 segment in y axis, stretchable in trailing edge, drawable is inherit from stretchable", async () => {
 		const imageWidth = 100;
 		const imageHeight = 100;
 		const stretchableXStart = Math.floor(random(imageWidth - 2));
@@ -82,8 +83,8 @@ describe("generate nine patch component", () => {
 			imageHeight,
 			[[stretchableXStart, stretchableXEnd]],
 			[[stretchableYStart, stretchableYEnd]],
-			[],
-			[],
+			[[stretchableXStart, stretchableXEnd]],
+			[[stretchableYStart, stretchableYEnd]],
 		);
 
 		const result = await generateNinePatchComponent(image, "NpTest");
@@ -96,11 +97,12 @@ describe("generate nine patch component", () => {
 			].join(""),
 		);
 
-		expect(result).toEqual({
-			css: expect.stringMatching(expectCssRegExp),
-			tsx: expect.any(String),
-			slices: expect.any(Array),
-		});
+		const expectLayoutCssRegExp = new RegExp(
+			`padding: ${stretchableYStart}px ${imageWidth - stretchableXEnd}px ${imageHeight - stretchableYEnd}px ${stretchableXStart}px;`,
+		);
+
+		expect(result.css).toMatch(expectCssRegExp);
+		expect(result.css).toMatch(expectLayoutCssRegExp);
 	});
 
 	it("flex component: 1 segment in x axis, 4 segment in y axis", async () => {
@@ -113,7 +115,10 @@ describe("generate nine patch component", () => {
 				[50, 75],
 			],
 			[],
-			[],
+			[
+				[0, 25],
+				[50, 75],
+			],
 		);
 
 		const result = await generateNinePatchComponent(image, "NpTest");
@@ -131,11 +136,10 @@ describe("generate nine patch component", () => {
 			"s",
 		);
 
-		expect(result).toEqual({
-			css: expect.stringMatching(expectCssRegExp),
-			tsx: expect.any(String),
-			slices: expect.any(Array),
-		});
+		const expectLayoutCssRegExp = new RegExp(`padding: 0px 0px 25px 0px;`);
+
+		expect(result.css).toMatch(expectCssRegExp);
+		expect(result.css).toMatch(expectLayoutCssRegExp);
 	});
 
 	it("flex component: 4 segment in x axis, 1 segment in y axis", async () => {
@@ -147,7 +151,10 @@ describe("generate nine patch component", () => {
 				[50, 75],
 			],
 			[],
-			[],
+			[
+				[0, 25],
+				[50, 75],
+			],
 			[],
 		);
 
@@ -166,11 +173,10 @@ describe("generate nine patch component", () => {
 			"s",
 		);
 
-		expect(result).toEqual({
-			css: expect.stringMatching(expectCssRegExp),
-			tsx: expect.any(String),
-			slices: expect.any(Array),
-		});
+		const expectLayoutCssRegExp = new RegExp(`padding: 0px 25px 0px 0px;`);
+
+		expect(result.css).toMatch(expectCssRegExp);
+		expect(result.css).toMatch(expectLayoutCssRegExp);
 	});
 
 	it("grid component: 4 segment in x axis, 4 segment in y axis", async () => {
@@ -185,8 +191,14 @@ describe("generate nine patch component", () => {
 				[25, 50],
 				[75, 100],
 			],
-			[],
-			[],
+			[
+				[0, 25],
+				[50, 75],
+			],
+			[
+				[25, 50],
+				[75, 100],
+			],
 		);
 
 		const result = await generateNinePatchComponent(image, "NpTest");
@@ -200,10 +212,9 @@ describe("generate nine patch component", () => {
 			"s",
 		);
 
-		expect(result).toEqual({
-			css: expect.stringMatching(expectCssRegExp),
-			tsx: expect.any(String),
-			slices: expect.any(Array),
-		});
+		const expectLayoutCssRegExp = new RegExp(`padding: 25px 25px 0px 0px;`);
+
+		expect(result.css).toMatch(expectCssRegExp);
+		expect(result.css).toMatch(expectLayoutCssRegExp);
 	});
 });

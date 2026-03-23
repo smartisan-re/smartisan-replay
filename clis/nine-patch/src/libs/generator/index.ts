@@ -10,20 +10,20 @@ export async function generateNinePatchComponent(
 	name: string,
 	options?: NinePatchConfig,
 ) {
-	const { stretchableX, stretchableY } = await parseNinePatchImage(buffer, options);
+	const ninePatchInfo = await parseNinePatchImage(buffer, options);
 
-	const xLen = stretchableX.length;
-	const yLen = stretchableY.length;
+	const stretchableXSegmentCount = ninePatchInfo.stretchableX.length;
+	const stretchableYSegmentCount = ninePatchInfo.stretchableY.length;
 
-	if (xLen === 1 && yLen === 1) {
-		return generateBackgroundImageComponent(stretchableX, stretchableY, name, buffer);
-	} else if (xLen <= 3 && yLen <= 3) {
-		return generateBorderImageComponent(stretchableX, stretchableY, name, buffer);
-	} else if (xLen === 1 && yLen > 3) {
-		return generateFlexComponent(stretchableX, stretchableY, name, buffer);
-	} else if (xLen > 3 && yLen === 1) {
-		return generateFlexComponent(stretchableX, stretchableY, name, buffer);
+	if (stretchableXSegmentCount === 1 && stretchableYSegmentCount === 1) {
+		return generateBackgroundImageComponent(ninePatchInfo, name, buffer);
+	} else if (stretchableXSegmentCount <= 3 && stretchableYSegmentCount <= 3) {
+		return generateBorderImageComponent(ninePatchInfo, name, buffer);
+	} else if (stretchableXSegmentCount === 1 && stretchableYSegmentCount > 3) {
+		return generateFlexComponent(ninePatchInfo, name, buffer);
+	} else if (stretchableXSegmentCount > 3 && stretchableYSegmentCount === 1) {
+		return generateFlexComponent(ninePatchInfo, name, buffer);
 	} else {
-		return generateGridComponent(stretchableX, stretchableY, name, buffer);
+		return generateGridComponent(ninePatchInfo, name, buffer);
 	}
 }

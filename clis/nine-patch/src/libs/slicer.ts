@@ -1,5 +1,5 @@
 import sharp from "sharp";
-import getSliceFileName from "./generator/utils.ts";
+import { getSliceFileName } from "./generator/utils.ts";
 import { parseNinePatchImage, type StretchableSegment } from "./parser.ts";
 import type { NinePatchConfig } from "./types.ts";
 

@@ -1,13 +1,15 @@
-import type { StretchableSegment } from "../parser.ts";
+import type { ParseNinePatchImageResult } from "../parser.ts";
 import { sliceNinePatchImage } from "../slicer.ts";
-import getSliceFileName from "./utils.ts";
+import generateDrawableStyle from "./drawable.ts";
+import { getSliceFileName } from "./utils.ts";
 
 export default async function generateBorderImageComponent(
-	stretchableX: StretchableSegment[],
-	stretchableY: StretchableSegment[],
+	ninePatchInfo: ParseNinePatchImageResult,
 	name: string,
 	buffer: Buffer<ArrayBufferLike>,
 ) {
+	const { stretchableX, stretchableY } = ninePatchInfo;
+
 	if (stretchableX.length > 3 || stretchableY.length > 3) {
 		throw Error("");
 	} else if (
@@ -16,6 +18,8 @@ export default async function generateBorderImageComponent(
 	) {
 		throw new Error("");
 	}
+
+	const drawableStyle = generateDrawableStyle(ninePatchInfo);
 
 	const inlineStyles: {
 		sliceStart?: string;
@@ -73,6 +77,7 @@ export default async function generateBorderImageComponent(
 
 	const css = [
 		`.root {`,
+		`  ${drawableStyle}`,
 		[
 			`  border-image:`,
 			`url("./${getSliceFileName(0, 0)}")`,
