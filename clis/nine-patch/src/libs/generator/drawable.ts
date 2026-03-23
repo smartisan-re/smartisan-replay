@@ -1,5 +1,5 @@
-import type { ParseNinePatchImageResult } from "../parser";
-import { getMergedDrawableArea } from "./utils";
+import type { ParseNinePatchImageResult } from "../parser.ts";
+import { getMergedDrawableArea } from "./utils.ts";
 
 export default function generateDrawableStyle({
 	width,

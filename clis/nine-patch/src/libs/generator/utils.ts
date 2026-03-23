@@ -1,4 +1,4 @@
-import type { DrawableSegment } from "../parser";
+import type { DrawableSegment } from "../parser.ts";
 
 export function getSliceFileName(xIndex: number, yIndex: number): string {
 	return `x${yIndex + 1}y${xIndex + 1}.png`;
