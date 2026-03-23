@@ -4,8 +4,7 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		"./vite": "./src/vite/index.ts",
-		"./types": "./src/libs/types.ts"
+		".": "./src/index.ts"
 	},
 	"scripts": {
 		"test": "vitest"

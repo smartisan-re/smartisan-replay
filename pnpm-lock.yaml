@@ -87,9 +87,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
-      '@workspace-clis/nine-patch':
+      '@workspace-clis/vite-plugin-android-resource':
         specifier: workspace:*
-        version: link:../../clis/nine-patch
+        version: link:../../clis/vite-plugin-android-resource
       '@workspace-packages/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
@@ -124,6 +124,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
+      '@workspace-clis/vite-plugin-android-resource':
+        specifier: workspace:*
+        version: link:../../clis/vite-plugin-android-resource
       '@workspace-packages/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
@@ -148,6 +151,31 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
+      '@workspace-packages/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      es-toolkit:
+        specifier: ^1.45.1
+        version: 1.45.1
+      sharp:
+        specifier: ^0.34.5
+        version: 0.34.5
+      vite:
+        specifier: 'catalog:'
+        version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
+    devDependencies:
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.0(@types/node@24.10.4)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
+
+  clis/vite-plugin-android-resource:
+    dependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.10.4
+      '@workspace-clis/nine-patch':
+        specifier: workspace:*
+        version: link:../nine-patch
       '@workspace-packages/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config

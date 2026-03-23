@@ -1,17 +1,22 @@
 import fs from "fs/promises";
 import path from "path";
+import { generateNinePatchComponent, type NinePatchConfig } from "@workspace-clis/nine-patch";
 import { startCase } from "es-toolkit";
-import type { Plugin } from "vite";
-import { generateNinePatchComponent } from "../libs/generator/index.ts";
-import type { NinePatchConfig } from "../libs/types.ts";
+import type { Plugin, ResolvedConfig } from "vite";
+import type { AndroidResourceConfig } from "./types";
 
-export default function ninePatch(dir: string): Plugin {
+export default function androidResource(dirs: string[]): Plugin {
+	let resolvedDirs: string[] = [];
 	return {
-		name: "nine-patch",
+		name: "android-resource",
+		configResolved(config: ResolvedConfig) {
+			resolvedDirs = dirs.map((dir) => resolveAlias(dir, config.resolve.alias));
+		},
 		configureServer(server) {
-			server.watcher.add(dir);
+			server.watcher.add(resolvedDirs);
 			server.watcher.on("all", async (event, filePath) => {
-				if (!filePath.startsWith(dir)) return;
+				const dir = resolvedDirs.find((d) => filePath.startsWith(d + path.sep));
+				if (!dir) return;
 				if (!filePath.endsWith(".9.png")) return;
 
 				const rel = path.relative(dir, filePath);
@@ -26,14 +31,18 @@ export default function ninePatch(dir: string): Plugin {
 								"",
 							);
 
-						const configPath = filePath.replace(/\.9\.png$/, ".9.config.ts");
-						let options: NinePatchConfig | undefined;
+						const configPath = filePath.replace(/\.9\.png$/, ".config.ts");
+						let options: AndroidResourceConfig | undefined;
 						try {
 							const configModule = await import(configPath);
 							options = configModule.default;
 						} catch {}
 
-						const { css, tsx, slices } = await generateNinePatchComponent(buffer, name, options);
+						const { css, tsx, slices } = await generateNinePatchComponent(
+							buffer,
+							name,
+							options?.ninePatch,
+						);
 
 						const outDir = filePath.replace(/\.png$/, "");
 						await fs.mkdir(outDir, { recursive: true });
@@ -54,4 +63,17 @@ export default function ninePatch(dir: string): Plugin {
 			});
 		},
 	};
+}
+
+function resolveAlias(dir: string, alias: ResolvedConfig["resolve"]["alias"]): string {
+	for (const { find, replacement } of alias) {
+		if (typeof find === "string") {
+			if (dir === find || dir.startsWith(find + "/")) {
+				return replacement + dir.slice(find.length);
+			}
+		} else if (find.test(dir)) {
+			return dir.replace(find, replacement);
+		}
+	}
+	return dir;
 }

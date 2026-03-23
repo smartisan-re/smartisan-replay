@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseNinePatchImage } from "@/libs/parser";
+import { parseNinePatchImage } from "@/parser";
 import { createNinePatchImage } from "./utils";
 
 describe("parse nine patch image", () => {

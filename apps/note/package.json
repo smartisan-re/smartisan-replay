@@ -27,7 +27,7 @@
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
-		"@workspace-clis/nine-patch": "workspace:*",
+		"@workspace-clis/vite-plugin-android-resource": "workspace:*",
 		"@workspace-packages/typescript-config": "workspace:*",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
