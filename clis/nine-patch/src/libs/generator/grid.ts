@@ -1,15 +1,13 @@
-import { parseNinePatchImage, type StretchableSegment } from "./parser.ts";
-import { sliceNinePatchImage } from "./slicer.ts";
-import type { NinePatchConfig } from "./types.ts";
+import type { StretchableSegment } from "../parser.ts";
+import { sliceNinePatchImage } from "../slicer.ts";
+import getSliceFileName from "./utils.ts";
 
-export async function generateNinePatchComponent(
-	buffer: Buffer<ArrayBufferLike>,
+export default async function generateGridComponent(
+	stretchableX: StretchableSegment[],
+	stretchableY: StretchableSegment[],
 	name: string,
-	options?: NinePatchConfig,
+	buffer: Buffer<ArrayBufferLike>,
 ) {
-	const { stretchableX, stretchableY } = await parseNinePatchImage(buffer, options);
-	const slices = await sliceNinePatchImage(buffer, options);
-
 	const totalCells = stretchableX.length * stretchableY.length;
 
 	const cellCssRules = stretchableY.flatMap((_, yIdx) =>
@@ -17,8 +15,7 @@ export async function generateNinePatchComponent(
 			const nth = yIdx * stretchableX.length + xIdx + 1;
 			return [
 				`  & > div:nth-child(${nth}) {`,
-				`    background-image: url("./${getSliceFileName(xIdx, yIdx)}");`,
-				`    background-size: 100% 100%;`,
+				`    background-image: center / 100% 100% no-repeat url("./${getSliceFileName(xIdx, yIdx)}");`,
 				`  }`,
 			].join("\n");
 		}),
@@ -42,7 +39,7 @@ export async function generateNinePatchComponent(
 		`  return (`,
 		`    <div class={classes.root}>`,
 		`      {Array.from({ length: ${totalCells} }).map((_, i) => (`,
-		`        <div key={i} />`,
+		`        <div />`,
 		`      ))}`,
 		`    </div>`,
 		`  );`,
@@ -50,14 +47,12 @@ export async function generateNinePatchComponent(
 		``,
 	].join("\n");
 
+	const slices = await sliceNinePatchImage(buffer);
+
 	return { css, tsx, slices };
 }
 
 function segmentToGridTrack(seg: StretchableSegment): string {
 	const size = seg.end - seg.start;
 	return seg.stretchable ? `${size}fr` : `${size}px`;
-}
-
-function getSliceFileName(xIndex: number, yIndex: number): string {
-	return `row${yIndex + 1}_col${xIndex + 1}.png`;
 }

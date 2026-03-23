@@ -13,6 +13,7 @@
 	"dependencies": {
 		"@types/node": "catalog:",
 		"@workspace-packages/typescript-config": "workspace:*",
+		"es-toolkit": "^1.45.1",
 		"lodash-es": "^4.17.21",
 		"sharp": "^0.34.5",
 		"vite": "catalog:"

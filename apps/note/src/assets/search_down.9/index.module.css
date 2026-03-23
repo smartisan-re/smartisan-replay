@@ -1,20 +1,8 @@
 .root {
-  display: grid;
-  grid-template-columns: 93px 10fr 86px;
-  grid-template-rows: 112px;
-
-  & > div:nth-child(1) {
-    background-image: url("./row1_col1.png");
-    background-size: 100% 100%;
-  }
-
-  & > div:nth-child(2) {
-    background-image: url("./row1_col2.png");
-    background-size: 100% 100%;
-  }
-
-  & > div:nth-child(3) {
-    background-image: url("./row1_col3.png");
-    background-size: 100% 100%;
-  }
+  border-image:
+   url("./x1y1.png")
+   100% 86 0 93 fill /
+   112px 86px 0 93px /
+   0
+   stretch;
 }

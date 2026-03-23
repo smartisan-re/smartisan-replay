@@ -1,4 +1,5 @@
 import sharp from "sharp";
+import getSliceFileName from "./generator/utils.ts";
 import { parseNinePatchImage, type StretchableSegment } from "./parser.ts";
 import type { NinePatchConfig } from "./types.ts";
 
@@ -6,17 +7,35 @@ export interface NinePatchSlice {
 	buffer: Buffer;
 	xIndex: number;
 	yIndex: number;
-	x: StretchableSegment;
-	y: StretchableSegment;
+	x?: StretchableSegment;
+	y?: StretchableSegment;
+	name: string;
 }
 
 export async function sliceNinePatchImage(
 	buffer: Buffer<ArrayBufferLike>,
-	options?: NinePatchConfig,
+	sliceOptions?: {
+		cropOnly?: boolean;
+	},
+	parseOptions?: NinePatchConfig,
 ): Promise<NinePatchSlice[]> {
-	const { width, height, stretchableX, stretchableY } = await parseNinePatchImage(buffer, options);
+	const { width, height, stretchableX, stretchableY } = await parseNinePatchImage(
+		buffer,
+		parseOptions,
+	);
 
 	const croppedBuffer = await sharp(buffer).extract({ left: 1, top: 1, width, height }).toBuffer();
+
+	if (sliceOptions?.cropOnly) {
+		return [
+			{
+				buffer: croppedBuffer,
+				xIndex: 0,
+				yIndex: 0,
+				name: getSliceFileName(0, 0),
+			},
+		];
+	}
 
 	return Promise.all(
 		stretchableY.flatMap((yRange, yIdx) =>
@@ -40,6 +59,7 @@ export async function sliceNinePatchImage(
 					yIndex: yIdx,
 					x: xRange,
 					y: yRange,
+					name: getSliceFileName(xIdx, yIdx),
 				};
 			}),
 		),

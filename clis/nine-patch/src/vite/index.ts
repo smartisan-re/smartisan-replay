@@ -1,7 +1,8 @@
 import fs from "fs/promises";
 import path from "path";
+import { startCase } from "lodash-es";
 import type { Plugin } from "vite";
-import { generateNinePatchComponent } from "../libs/generator.ts";
+import { generateNinePatchComponent } from "../libs/generator/index.ts";
 import type { NinePatchConfig } from "../libs/types.ts";
 
 export default function ninePatch(dir: string): Plugin {
@@ -18,7 +19,12 @@ export default function ninePatch(dir: string): Plugin {
 				if (event === "add" || event === "change") {
 					try {
 						const buffer = await fs.readFile(filePath);
-						const name = path.basename(filePath, ".9.png").replace(/[^a-zA-Z0-9]/g, "_");
+						const name =
+							"Np" +
+							startCase(path.basename(filePath, ".9.png").replace(/[^a-zA-Z0-9]/g, "_")).replaceAll(
+								" ",
+								"",
+							);
 
 						const configPath = filePath.replace(/\.9\.png$/, ".9.config.ts");
 						let options: NinePatchConfig | undefined;
@@ -35,12 +41,7 @@ export default function ninePatch(dir: string): Plugin {
 						await Promise.all([
 							fs.writeFile(path.join(outDir, "index.module.css"), css),
 							fs.writeFile(path.join(outDir, "index.tsx"), tsx),
-							...slices.map((slice) =>
-								fs.writeFile(
-									path.join(outDir, `row${slice.yIndex + 1}_col${slice.xIndex + 1}.png`),
-									slice.buffer,
-								),
-							),
+							...slices.map((slice) => fs.writeFile(path.join(outDir, slice.name), slice.buffer)),
 						]);
 
 						console.log(`[nine-patch] ${event}: ${rel} → ${path.relative(dir, outDir)}/`);
