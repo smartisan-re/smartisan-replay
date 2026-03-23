@@ -1,9 +1,13 @@
-import fs from "fs/promises";
 import path from "path";
-import { generateNinePatchComponent, type NinePatchConfig } from "@workspace-clis/nine-patch";
-import { startCase } from "es-toolkit";
+import { Batcher } from "@tanstack/pacer";
 import type { Plugin, ResolvedConfig } from "vite";
-import type { AndroidResourceConfig } from "./types";
+import { setModuleLoader } from "./utils/loadConfig.ts";
+import { processFolderResource } from "./utils/processFolderResource.ts";
+import { processNinePatch } from "./utils/processNinePatch.ts";
+
+type ResourceTask =
+	| { type: "file"; name: string; dir: string }
+	| { type: "folder"; name: string; dir: string };
 
 export default function androidResource(dirs: string[]): Plugin {
 	let resolvedDirs: string[] = [];
@@ -13,52 +17,63 @@ export default function androidResource(dirs: string[]): Plugin {
 			resolvedDirs = dirs.map((dir) => resolveAlias(dir, config.resolve.alias));
 		},
 		configureServer(server) {
+			// Node.js 原生 import() 无法加载 .ts 文件，需要借助 Vite 的 SSR 转换管线
+			setModuleLoader((p) => server.ssrLoadModule(p));
+
+			const batcher = new Batcher<ResourceTask>(
+				(items) => {
+					const unique = new Map<string, ResourceTask>();
+					for (const item of items) {
+						unique.set(`${item.type}:${item.dir}:${item.name}`, item);
+					}
+					for (const task of unique.values()) {
+						if (task.type === "file") {
+							const ninePatchPath = path.join(task.dir, `${task.name}.9.png`);
+							processNinePatch(ninePatchPath, task.dir).catch((error) => {
+								console.error(`[nine-patch] ${task.name}.9.png:`, error);
+							});
+						} else {
+							processFolderResource(task.name, task.dir).catch((error) => {
+								console.error(`[android-resource] ${task.name}/:`, error);
+							});
+						}
+					}
+				},
+				{ wait: 500 },
+			);
+
 			server.watcher.add(resolvedDirs);
-			server.watcher.on("all", async (event, filePath) => {
+			server.watcher.on("all", (event, filePath) => {
 				const dir = resolvedDirs.find((d) => filePath.startsWith(d + path.sep));
 				if (!dir) return;
-				if (!filePath.endsWith(".9.png")) return;
+				if (event !== "add" && event !== "change") return;
 
 				const rel = path.relative(dir, filePath);
+				const segments = rel.split(path.sep);
 
-				if (event === "add" || event === "change") {
-					try {
-						const buffer = await fs.readFile(filePath);
-						const name =
-							"Np" +
-							startCase(path.basename(filePath, ".9.png").replace(/[^a-zA-Z0-9]/g, "_")).replaceAll(
-								" ",
-								"",
-							);
+				if (segments.length === 1) {
+					const fileName = segments[0]!;
+					let name: string | undefined;
 
-						const configPath = filePath.replace(/\.9\.png$/, ".config.ts");
-						let options: AndroidResourceConfig | undefined;
-						try {
-							const configModule = await import(configPath);
-							options = configModule.default;
-						} catch {}
-
-						const { css, tsx, slices } = await generateNinePatchComponent(
-							buffer,
-							name,
-							options?.ninePatch,
-						);
-
-						const outDir = filePath.replace(/\.png$/, "");
-						await fs.mkdir(outDir, { recursive: true });
-
-						await Promise.all([
-							fs.writeFile(path.join(outDir, "index.module.css"), css),
-							fs.writeFile(path.join(outDir, "index.tsx"), tsx),
-							...slices.map((slice) => fs.writeFile(path.join(outDir, slice.name), slice.buffer)),
-						]);
-
-						console.log(`[nine-patch] ${event}: ${rel} → ${path.relative(dir, outDir)}/`);
-					} catch (error) {
-						console.error(`[nine-patch] ${rel}:`, error);
+					if (fileName.endsWith(".9.png")) {
+						name = fileName.slice(0, -".9.png".length);
+					} else if (fileName.endsWith(".config.ts")) {
+						name = fileName.slice(0, -".config.ts".length);
 					}
-				} else {
-					console.log(`[nine-patch] ${event}: ${rel}`);
+
+					if (name) {
+						batcher.addItem({ type: "file", name, dir });
+					}
+				} else if (segments.length === 2) {
+					const folderName = segments[0]!;
+					if (folderName.endsWith(".9")) return;
+
+					const fileName = segments[1]!;
+					const isRelevant = fileName.endsWith(".png") || fileName === `${folderName}.config.ts`;
+
+					if (isRelevant) {
+						batcher.addItem({ type: "folder", name: folderName, dir });
+					}
 				}
 			});
 		},

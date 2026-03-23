@@ -64,11 +64,7 @@ describe("generate nine patch component", () => {
 			].join(""),
 		);
 
-		expect(result).toEqual({
-			css: expect.stringMatching(expectCssRegExp),
-			tsx: expect.any(String),
-			slices: expect.any(Array),
-		});
+		expect(result.css).toMatch(expectCssRegExp);
 	});
 
 	it("border-image component: 3 segment in x axis, 3 segment in y axis", async () => {

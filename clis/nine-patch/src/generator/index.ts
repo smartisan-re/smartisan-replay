@@ -9,6 +9,7 @@ export async function generateNinePatchComponent(
 	buffer: Buffer<ArrayBufferLike>,
 	name: string,
 	options?: NinePatchConfig,
+	sliceUrlPrefix = "",
 ) {
 	const ninePatchInfo = await parseNinePatchImage(buffer, options);
 
@@ -16,14 +17,14 @@ export async function generateNinePatchComponent(
 	const stretchableYSegmentCount = ninePatchInfo.stretchableY.length;
 
 	if (stretchableXSegmentCount === 1 && stretchableYSegmentCount === 1) {
-		return generateBackgroundImageComponent(ninePatchInfo, name, buffer);
+		return generateBackgroundImageComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
 	} else if (stretchableXSegmentCount <= 3 && stretchableYSegmentCount <= 3) {
-		return generateBorderImageComponent(ninePatchInfo, name, buffer);
+		return generateBorderImageComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
 	} else if (stretchableXSegmentCount === 1 && stretchableYSegmentCount > 3) {
-		return generateFlexComponent(ninePatchInfo, name, buffer);
+		return generateFlexComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
 	} else if (stretchableXSegmentCount > 3 && stretchableYSegmentCount === 1) {
-		return generateFlexComponent(ninePatchInfo, name, buffer);
+		return generateFlexComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
 	} else {
-		return generateGridComponent(ninePatchInfo, name, buffer);
+		return generateGridComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
 	}
 }

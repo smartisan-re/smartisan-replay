@@ -1,5 +1,6 @@
 import type { ParseNinePatchImageResult } from "../parser.ts";
 import { sliceNinePatchImage } from "../slicer.ts";
+import type { NinePatchCssFragments } from "../types.ts";
 import generateDrawableStyle from "./drawable.ts";
 import { getSliceFileName } from "./utils.ts";
 
@@ -7,20 +8,20 @@ export default async function generateBackgroundImageComponent(
 	ninePatchInfo: ParseNinePatchImageResult,
 	name: string,
 	buffer: Buffer<ArrayBufferLike>,
+	sliceUrlPrefix = "",
 ) {
 	const { stretchableX, stretchableY } = ninePatchInfo;
 
 	if (!stretchableX[0] || !stretchableY[0]) throw Error("");
+	const sliceUrl = `./${sliceUrlPrefix}${getSliceFileName(0, 0)}`;
 
-	const drawableStyle = generateDrawableStyle(ninePatchInfo);
+	const layoutStyles = generateDrawableStyle(ninePatchInfo);
 
-	const css = [
-		`.root {`,
-		`  ${drawableStyle}`,
-		`  background: center / 100% 100% no-repeat url("${getSliceFileName(0, 0)}")`,
-		`}`,
-		``,
-	].join("\n");
+	const imageStyles = `background: center / 100% 100% no-repeat url("${sliceUrl}");`;
+
+	const allStyles = `${layoutStyles}\n${imageStyles}`;
+
+	const css = [`.root {`, `  ${allStyles}`, `}`, ``].join("\n");
 
 	const tsx = [
 		`import type { JSX } from "solid-js";`,
@@ -36,5 +37,14 @@ export default async function generateBackgroundImageComponent(
 
 	const slices = await sliceNinePatchImage(buffer, { cropOnly: true });
 
-	return { css, tsx, slices };
+	const cssFragments: NinePatchCssFragments = {
+		type: "single",
+		root: {
+			allStyles,
+			imageStyles,
+			layoutStyles,
+		},
+	};
+
+	return { css, tsx, slices, cssFragments };
 }

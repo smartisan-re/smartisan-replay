@@ -5,3 +5,26 @@ export type NinePatchConfig = {
 		ignoreTrailingOnePixelArea?: boolean;
 	};
 };
+
+export type NinePatchCssFragments =
+	| {
+			type: "single";
+			root: {
+				allStyles: string;
+				imageStyles: string;
+				layoutStyles: string;
+			};
+	  }
+	| {
+			type: "multiple";
+			root: {
+				allStyles: string;
+			};
+			background: {
+				allStyles: string;
+				imageStyles: string;
+			};
+			inner: {
+				layoutStyles: string;
+			};
+	  };

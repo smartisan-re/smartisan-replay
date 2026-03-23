@@ -1,5 +1,6 @@
 import type { ParseNinePatchImageResult } from "../parser.ts";
 import { sliceNinePatchImage } from "../slicer.ts";
+import type { NinePatchCssFragments } from "../types.ts";
 import generateDrawableStyle from "./drawable.ts";
 import { getSliceFileName } from "./utils.ts";
 
@@ -7,6 +8,7 @@ export default async function generateBorderImageComponent(
 	ninePatchInfo: ParseNinePatchImageResult,
 	name: string,
 	buffer: Buffer<ArrayBufferLike>,
+	sliceUrlPrefix = "",
 ) {
 	const { stretchableX, stretchableY } = ninePatchInfo;
 
@@ -19,7 +21,9 @@ export default async function generateBorderImageComponent(
 		throw new Error("");
 	}
 
-	const drawableStyle = generateDrawableStyle(ninePatchInfo);
+	const sliceUrl = `./${sliceUrlPrefix}${getSliceFileName(0, 0)}`;
+
+	const layoutStyles = generateDrawableStyle(ninePatchInfo);
 
 	const inlineStyles: {
 		sliceStart?: string;
@@ -75,20 +79,16 @@ export default async function generateBorderImageComponent(
 		}
 	}
 
-	const css = [
-		`.root {`,
-		`  ${drawableStyle}`,
-		[
-			`  border-image:`,
-			`url("./${getSliceFileName(0, 0)}")`,
-			`${blockStyles.sliceStart} ${inlineStyles.sliceEnd} ${blockStyles.sliceEnd} ${inlineStyles.sliceStart} fill /`,
-			`${blockStyles.widthStart} ${inlineStyles.widthEnd} ${blockStyles.widthEnd} ${inlineStyles.widthStart} /`,
-			`0`,
-			`stretch;`,
-		].join(" "),
-		`}`,
-		``,
-	].join("\n");
+	const imageStyles = [
+		`border-image-source:`,
+		`url("${sliceUrl}")`,
+		`${blockStyles.sliceStart} ${inlineStyles.sliceEnd} ${blockStyles.sliceEnd} ${inlineStyles.sliceStart} fill /`,
+		`${blockStyles.widthStart} ${inlineStyles.widthEnd} ${blockStyles.widthEnd} ${inlineStyles.widthStart} /`,
+		`0`,
+		`stretch`,
+	].join(" ");
+
+	const css = [`.root {`, `  ${layoutStyles}`, `  ${imageStyles}`, `}`, ``].join("\n");
 
 	const tsx = [
 		`import type { JSX } from "solid-js";`,
@@ -104,5 +104,14 @@ export default async function generateBorderImageComponent(
 
 	const slices = await sliceNinePatchImage(buffer, { cropOnly: true });
 
-	return { css, tsx, slices };
+	const cssFragments: NinePatchCssFragments = {
+		type: "single",
+		root: {
+			allStyles: `${layoutStyles}\n${imageStyles}`,
+			imageStyles,
+			layoutStyles,
+		},
+	};
+
+	return { css, tsx, slices, cssFragments };
 }
