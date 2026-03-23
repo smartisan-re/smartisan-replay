@@ -1,0 +1,108 @@
+import type { ParseNinePatchImageResult } from "../parser.ts";
+import { sliceNinePatchImage } from "../slicer.ts";
+import generateDrawableStyle from "./drawable.ts";
+import { getSliceFileName } from "./utils.ts";
+
+export default async function generateBorderImageComponent(
+	ninePatchInfo: ParseNinePatchImageResult,
+	name: string,
+	buffer: Buffer<ArrayBufferLike>,
+) {
+	const { stretchableX, stretchableY } = ninePatchInfo;
+
+	if (stretchableX.length > 3 || stretchableY.length > 3) {
+		throw Error("");
+	} else if (
+		(stretchableX.length === 3 && stretchableX[0]?.stretchable) ||
+		(stretchableY.length === 3 && stretchableY[0]?.stretchable)
+	) {
+		throw new Error("");
+	}
+
+	const drawableStyle = generateDrawableStyle(ninePatchInfo);
+
+	const inlineStyles: {
+		sliceStart?: string;
+		sliceEnd?: string;
+		widthStart?: string;
+		widthEnd?: string;
+	} = {};
+
+	const blockStyles: {
+		sliceStart?: string;
+		sliceEnd?: string;
+		widthStart?: string;
+		widthEnd?: string;
+	} = {};
+
+	for (const direction of ["inline", "block"] as const) {
+		const directionStyles = direction === "inline" ? inlineStyles : blockStyles;
+		const stretchableAxis = direction === "inline" ? stretchableX : stretchableY;
+
+		if (stretchableAxis.length === 1) {
+			if (!stretchableAxis[0]) throw Error("");
+
+			directionStyles.sliceStart = stretchableAxis[0].stretchable
+				? "0"
+				: `${stretchableAxis[0].end - stretchableAxis[0].start}`;
+			directionStyles.widthStart = stretchableAxis[0].stretchable
+				? "0px"
+				: `${stretchableAxis[0].end - stretchableAxis[0].start}px`;
+			directionStyles.sliceEnd = "0";
+			directionStyles.widthEnd = "0px";
+		} else if (stretchableAxis.length === 2) {
+			if (!stretchableAxis[0] || !stretchableAxis[1]) throw Error("");
+
+			directionStyles.sliceStart = stretchableAxis[0].stretchable
+				? "0"
+				: `${stretchableAxis[0].end - stretchableAxis[0].start}`;
+			directionStyles.widthStart = stretchableAxis[0].stretchable
+				? "0px"
+				: `${stretchableAxis[0].end - stretchableAxis[0].start}px`;
+			directionStyles.sliceEnd = stretchableAxis[1].stretchable
+				? "0"
+				: `${stretchableAxis[1].end - stretchableAxis[1].start}`;
+			directionStyles.widthEnd = stretchableAxis[1].stretchable
+				? "0px"
+				: `${stretchableAxis[1].end - stretchableAxis[1].start}px`;
+		} else if (stretchableAxis.length === 3) {
+			if (!stretchableAxis[0] || !stretchableAxis[1] || !stretchableAxis[2]) throw Error("");
+
+			directionStyles.sliceStart = `${stretchableAxis[0].end - stretchableAxis[0].start}`;
+			directionStyles.widthStart = `${stretchableAxis[0].end - stretchableAxis[0].start}px`;
+			directionStyles.sliceEnd = `${stretchableAxis[2].end - stretchableAxis[2].start}`;
+			directionStyles.widthEnd = `${stretchableAxis[2].end - stretchableAxis[2].start}px`;
+		}
+	}
+
+	const css = [
+		`.root {`,
+		`  ${drawableStyle}`,
+		[
+			`  border-image:`,
+			`url("./${getSliceFileName(0, 0)}")`,
+			`${blockStyles.sliceStart} ${inlineStyles.sliceEnd} ${blockStyles.sliceEnd} ${inlineStyles.sliceStart} fill /`,
+			`${blockStyles.widthStart} ${inlineStyles.widthEnd} ${blockStyles.widthEnd} ${inlineStyles.widthStart} /`,
+			`0`,
+			`stretch;`,
+		].join(" "),
+		`}`,
+		``,
+	].join("\n");
+
+	const tsx = [
+		`import type { JSX } from "solid-js";`,
+		`import classes from "./index.module.css";`,
+		``,
+		`export default function ${name}(props: JSX.HTMLAttributes<HTMLDivElement>) {`,
+		`  return (`,
+		`    <div class={classes.root} {...props} />`,
+		`  );`,
+		`}`,
+		``,
+	].join("\n");
+
+	const slices = await sliceNinePatchImage(buffer, { cropOnly: true });
+
+	return { css, tsx, slices };
+}

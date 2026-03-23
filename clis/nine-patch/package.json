@@ -4,13 +4,21 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		"./vite": "./src/vite/index.ts"
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit",
+		"test": "vitest"
 	},
 	"dependencies": {
 		"@types/node": "catalog:",
 		"@workspace-packages/typescript-config": "workspace:*",
+		"es-toolkit": "^1.45.1",
 		"sharp": "^0.34.5",
 		"vite": "catalog:"
+	},
+	"devDependencies": {
+		"vitest": "catalog:"
 	},
 	"peerDependencies": {
 		"vite": "^7.0.0 || ^8.0.0"

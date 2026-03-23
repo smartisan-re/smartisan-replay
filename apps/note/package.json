@@ -10,9 +10,11 @@
 		".": {
 			"types": "./dist/index.d.ts",
 			"import": "./dist/index.js"
-		}
+		},
+		"./index.css": "./dist/index.css"
 	},
 	"scripts": {
+		"typecheck": "tsc -b --noEmit",
 		"dev": "vite",
 		"build": "tsc -b && vite build",
 		"build:watch": "DEV=true tsc -b && vite build --watch"
@@ -26,7 +28,7 @@
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
-		"@workspace-clis/nine-patch": "workspace:*",
+		"@workspace-clis/vite-plugin-android-resource": "workspace:*",
 		"@workspace-packages/typescript-config": "workspace:*",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",

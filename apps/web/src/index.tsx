@@ -12,7 +12,14 @@ render(
 	() => (
 		<Router>
 			<Route path="/" component={System} />
-			<Route path="/app/note" component={NoteApp} />
+			<Route
+				path="/app/note"
+				component={() => (
+					<>
+						<NoteApp />
+					</>
+				)}
+			/>
 		</Router>
 	),
 	root!,
