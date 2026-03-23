@@ -109,4 +109,63 @@ describe("parse nine patch image", () => {
 			],
 		});
 	});
+
+	it("ignore leading and trailing one pixel area", async () => {
+		const image = await createNinePatchImage(
+			100,
+			100,
+			[
+				[0, 1],
+				[40, 60],
+				[99, 100],
+			],
+			[
+				[0, 1],
+				[40, 60],
+				[99, 100],
+			],
+			[],
+			[],
+		);
+
+		const result = await parseNinePatchImage(image, {
+			"stretchable.x": { ignoreLeadingOnePixelArea: true, ignoreTrailingOnePixelArea: true },
+			"stretchable.y": { ignoreLeadingOnePixelArea: true, ignoreTrailingOnePixelArea: true },
+		});
+
+		expect(result).toEqual({
+			width: 100,
+			height: 100,
+			stretchableX: [
+				{ start: 0, end: 40, stretchable: false },
+				{ start: 40, end: 60, stretchable: true },
+				{ start: 60, end: 100, stretchable: false },
+			],
+			stretchableY: [
+				{ start: 0, end: 40, stretchable: false },
+				{ start: 40, end: 60, stretchable: true },
+				{ start: 60, end: 100, stretchable: false },
+			],
+			drawableX: [{ start: 0, end: 100, drawable: false }],
+			drawableY: [{ start: 0, end: 100, drawable: false }],
+		});
+	});
+
+	it("ignore stretchable area", async () => {
+		const image = await createNinePatchImage(100, 100, [[40, 60]], [[40, 60]], [], []);
+
+		const result = await parseNinePatchImage(image, {
+			"stretchable.x": { ignore: true },
+			"stretchable.y": { ignore: true },
+		});
+
+		expect(result).toEqual({
+			width: 100,
+			height: 100,
+			stretchableX: [{ start: 0, end: 100, stretchable: false }],
+			stretchableY: [{ start: 0, end: 100, stretchable: false }],
+			drawableX: [{ start: 0, end: 100, drawable: false }],
+			drawableY: [{ start: 0, end: 100, drawable: false }],
+		});
+	});
 });

@@ -92,17 +92,22 @@ function applyStretchableAreaIgnoreOptions(
 	if (!options || segments.length === 0) return segments;
 	const result = cloneDeep(segments);
 
-	if (options.ignoreLeadingOnePixelArea) {
-		const f = head(result)!;
-		if (f.stretchable && f.start + 1 === f.end) f.stretchable = false;
-	}
+	if (options.ignore) {
+		const lastSegment = last(result)!;
+		return [{ start: 0, end: lastSegment.end, stretchable: false }];
+	} else {
+		if (options.ignoreLeadingOnePixelArea) {
+			const f = head(result)!;
+			if (f.stretchable && f.start + 1 === f.end) f.stretchable = false;
+		}
 
-	if (options.ignoreTrailingOnePixelArea) {
-		const l = last(result)!;
-		if (l.stretchable && l.start + 1 === l.end) l.stretchable = false;
-	}
+		if (options.ignoreTrailingOnePixelArea) {
+			const l = last(result)!;
+			if (l.stretchable && l.start + 1 === l.end) l.stretchable = false;
+		}
 
-	return mergeAdjacentSegments(result);
+		return mergeAdjacentSegments(result);
+	}
 }
 
 type Segment<K extends string> = { start: number; end: number } & Record<K, boolean>;
