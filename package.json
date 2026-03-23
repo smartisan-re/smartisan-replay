@@ -2,12 +2,13 @@
 	"name": "smartisan-replay",
 	"private": true,
 	"scripts": {
-		"build": "turbo run build",
-		"dev": "turbo run dev",
+		"prepare": "husky",
+		"typecheck": "turbo run typecheck",
 		"lint": "oxlint --type-aware",
 		"format": "oxfmt",
 		"format:check": "oxfmt --check",
-		"prepare": "husky"
+		"dev": "turbo run dev",
+		"build": "turbo run build"
 	},
 	"devDependencies": {
 		"husky": "^9.1.7",
