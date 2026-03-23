@@ -19,7 +19,7 @@ export default async function generateGridComponent(
 			const nth = yIdx * stretchableX.length + xIdx + 1;
 			return [
 				`    & > div:nth-child(${nth}) {`,
-				`      background-image: center / 100% 100% no-repeat url("./${getSliceFileName(xIdx, yIdx)}");`,
+				`      background: center / 100% 100% no-repeat url("./${getSliceFileName(xIdx, yIdx)}");`,
 				`    }`,
 			].join("\n");
 		}),
@@ -31,6 +31,7 @@ export default async function generateGridComponent(
 		``,
 		`  .background {`,
 		`    position: absolute;`,
+		`    inset: 0;`,
 		`    display: grid;`,
 		`    grid-template-columns: ${stretchableX.map(segmentToGridTrack).join(" ")};`,
 		`    grid-template-rows: ${stretchableY.map(segmentToGridTrack).join(" ")};`,
@@ -42,13 +43,14 @@ export default async function generateGridComponent(
 		`    position: relative;`,
 		`    ${drawableStyle}`,
 		`  }`,
-		``,
+		`}`,
 	].join("\n");
 
 	const tsx = [
+		`import type { JSX } from "solid-js";`,
 		`import classes from "./index.module.css";`,
 		``,
-		`export default function ${name}() {`,
+		`export default function ${name}(props: JSX.HTMLAttributes<HTMLDivElement>) {`,
 		`  return (`,
 		`    <div class={classes.root}>`,
 		`      <div class={classes.background}>`,
@@ -56,7 +58,7 @@ export default async function generateGridComponent(
 		`          <div />`,
 		`        ))}`,
 		`      </div>`,
-		`      <div class={classes.inner} />`,
+		`      <div class={classes.inner} {...props} />`,
 		`    </div>`,
 		`  );`,
 		`}`,

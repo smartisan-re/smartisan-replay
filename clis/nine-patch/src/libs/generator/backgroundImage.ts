@@ -23,11 +23,12 @@ export default async function generateBackgroundImageComponent(
 	].join("\n");
 
 	const tsx = [
+		`import type { JSX } from "solid-js";`,
 		`import classes from "./index.module.css";`,
 		``,
-		`export default function ${name}() {`,
+		`export default function ${name}(props: JSX.HTMLAttributes<HTMLDivElement>) {`,
 		`  return (`,
-		`    <div class={classes.root} />`,
+		`    <div class={classes.root} {...props} />`,
 		`  );`,
 		`}`,
 		``,

@@ -39,7 +39,7 @@ export default async function generateFlexComponent(
 		...flexibleStretchableAxis.flatMap((segment, index) => [
 			`    & > div:nth-child(${index + 1}) {`,
 			`      flex: ${segment.stretchable ? `${segment.end - segment.start} 1` : "0 0"} ${segment.end - segment.start}px;`,
-			`      background-image: center / 100% 100% no-repeat url("./${getSliceFileName(index, 0)}");`,
+			`      background: center / 100% 100% no-repeat url("./${getSliceFileName(index, 0)}");`,
 			`    }`,
 		]),
 		`  }`,
@@ -52,9 +52,10 @@ export default async function generateFlexComponent(
 	].join("\n");
 
 	const tsx = [
+		`import type { JSX } from "solid-js";`,
 		`import classes from "./index.module.css";`,
 		``,
-		`export default function ${name}() {`,
+		`export default function ${name}(props: JSX.HTMLAttributes<HTMLDivElement>) {`,
 		`  return (`,
 		`    <div class={classes.root}>`,
 		`      <div class={classes.background}>`,
@@ -62,7 +63,7 @@ export default async function generateFlexComponent(
 		`          <div />`,
 		`        ))}`,
 		`      </div>`,
-		`      <div class={classes.inner} />`,
+		`      <div class={classes.inner} {...props} />`,
 		`    </div>`,
 		`  );`,
 		`}`,
