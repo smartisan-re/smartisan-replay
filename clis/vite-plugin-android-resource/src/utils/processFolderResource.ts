@@ -41,7 +41,7 @@ export async function processFolderResource(name: string, dir: string): Promise<
 		);
 	}
 
-	const componentName = startCase(name.replace(/[^a-zA-Z0-9]/g, "_")).replaceAll(" ", "");
+	const componentName = "As" + startCase(name.replace(/[^a-zA-Z0-9]/g, "_")).replaceAll(" ", "");
 
 	if (hasPlainPng) {
 		await processPlainPngFolder(name, folderPath, imageFiles, suffixToState, componentName);

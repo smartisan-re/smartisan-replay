@@ -80,7 +80,7 @@ export default async function generateBorderImageComponent(
 	}
 
 	const imageStyles = [
-		`border-image-source:`,
+		`border-image:`,
 		`url("${sliceUrl}")`,
 		`${blockStyles.sliceStart} ${inlineStyles.sliceEnd} ${blockStyles.sliceEnd} ${inlineStyles.sliceStart} fill /`,
 		`${blockStyles.widthStart} ${inlineStyles.widthEnd} ${blockStyles.widthEnd} ${inlineStyles.widthStart} /`,
