@@ -1,4 +1,4 @@
-import { cloneDeep, first, last, range } from "lodash-es";
+import { cloneDeep, head, last, range } from "es-toolkit";
 import sharp from "sharp";
 import type { NinePatchConfig } from "./types.ts";
 
@@ -93,7 +93,7 @@ function applyStretchableAreaIgnoreOptions(
 	const result = cloneDeep(segments);
 
 	if (options.ignoreLeadingOnePixelArea) {
-		const f = first(result)!;
+		const f = head(result)!;
 		if (f.stretchable && f.start + 1 === f.end) f.stretchable = false;
 	}
 

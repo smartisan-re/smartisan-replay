@@ -1,6 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
-import { startCase } from "lodash-es";
+import { startCase } from "es-toolkit";
 import type { Plugin } from "vite";
 import { generateNinePatchComponent } from "../libs/generator/index.ts";
 import type { NinePatchConfig } from "../libs/types.ts";
