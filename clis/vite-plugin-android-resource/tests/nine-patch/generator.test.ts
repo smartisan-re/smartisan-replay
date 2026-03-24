@@ -1,6 +1,6 @@
 import { random } from "es-toolkit/math";
 import { describe, expect, it } from "vitest";
-import { generateNinePatchComponent } from "@/generator";
+import { generateNinePatchComponent } from "@/libs/nine-patch/generator";
 import { createNinePatchImage } from "./utils";
 
 describe("generate nine patch component", () => {

@@ -1,15 +1,11 @@
 import fs from "fs/promises";
 import path from "path";
-import { generateNinePatchComponent, type NinePatchCssFragments } from "@workspace-clis/nine-patch";
 import { startCase } from "es-toolkit";
+import { ANDROID_DPI, type DensityQualifier } from "../libs/android.ts";
+import { composeNinePatchComponent, type NinePatchVariantInput } from "../libs/composer.ts";
+import { generateDensityComponent, type DensityGroup } from "../libs/density/generator.ts";
+import { generateNinePatchComponent } from "../libs/nine-patch/index.ts";
 import type { AndroidResourceConfig } from "../types.ts";
-import {
-	ANDROID_DPI,
-	generateDensityComponent,
-	STATE_CSS_SELECTORS,
-	type DensityGroup,
-	type DensityQualifier,
-} from "./generateDensityComponent.ts";
 import { loadConfig } from "./loadConfig.ts";
 
 export async function processFolderResource(name: string, dir: string): Promise<void> {
@@ -113,14 +109,6 @@ async function processPlainPngFolder(
 	console.log(`[android-resource] processed: ${name}/`);
 }
 
-type NinePatchVariant = {
-	state: string;
-	qualifier: DensityQualifier | undefined;
-	fileName: string;
-	sliceDir: string;
-	result: Awaited<ReturnType<typeof generateNinePatchComponent>>;
-};
-
 async function processNinePatchFolder(
 	name: string,
 	folderPath: string,
@@ -159,7 +147,7 @@ async function processNinePatchFolder(
 		);
 	}
 
-	const variants: NinePatchVariant[] = await Promise.all(
+	const generated = await Promise.all(
 		parsedFiles.map(async (pf) => {
 			const filePath = path.join(folderPath, pf.fileName);
 			const buffer = await fs.readFile(filePath);
@@ -174,62 +162,27 @@ async function processNinePatchFolder(
 		}),
 	);
 
-	const firstType: "single" | "multiple" = variants[0]!.result.cssFragments.type;
-	for (const v of variants) {
-		if (v.result.cssFragments.type !== firstType) {
-			throw new Error(
-				`Folder "${name}" has inconsistent nine-patch types across variants. ` +
-					`"${variants[0]!.fileName}" is "${firstType}" but "${v.fileName}" is "${v.result.cssFragments.type}".`,
-			);
-		}
-	}
+	const variants: NinePatchVariantInput[] = generated.map((g) => ({
+		qualifier: g.qualifier,
+		state: g.state,
+		fragments: g.result.cssFragments,
+	}));
 
-	const densityMap = new Map<DensityQualifier | undefined, Map<string, NinePatchVariant>>();
-	for (const v of variants) {
-		let stateMap = densityMap.get(v.qualifier);
-		if (!stateMap) {
-			stateMap = new Map();
-			densityMap.set(v.qualifier, stateMap);
-		}
-		stateMap.set(v.state, v);
-	}
-
-	const sortedDensities = [...densityMap.entries()].sort((a, b) => {
-		const dpiA = a[0] ? ANDROID_DPI[a[0]] : ANDROID_DPI.mdpi;
-		const dpiB = b[0] ? ANDROID_DPI[b[0]] : ANDROID_DPI.mdpi;
-		return dpiB - dpiA;
-	});
-
-	const allStates = [...new Set(variants.filter((v) => v.state !== "normal").map((v) => v.state))];
-
-	const cssLines: string[] = [];
-	const [highestDensity, ...restDensities] = sortedDensities;
-
-	appendNinePatchDensityBlock(cssLines, highestDensity![1], allStates, firstType, "");
-
-	for (const [qualifier, stateMap] of restDensities) {
-		const dpi = qualifier ? ANDROID_DPI[qualifier] : ANDROID_DPI.mdpi;
-		cssLines.push(``, `@media (resolution < ${dpi}dpi) {`);
-		appendNinePatchDensityBlock(cssLines, stateMap, allStates, firstType, "  ");
-		cssLines.push(`}`);
-	}
-
-	const firstFragments = variants[0]!.result.cssFragments;
-	const tsx = generateNinePatchTsx(componentName, firstFragments);
+	const { css, tsx } = composeNinePatchComponent(componentName, variants);
 
 	const writePromises: Promise<unknown>[] = [
-		fs.writeFile(path.join(folderPath, "index.module.css"), cssLines.join("\n") + "\n"),
+		fs.writeFile(path.join(folderPath, "index.module.css"), css),
 		fs.writeFile(path.join(folderPath, "index.tsx"), tsx),
 	];
 
-	for (const v of variants) {
-		const sliceDirPath = path.join(folderPath, v.sliceDir);
+	for (const g of generated) {
+		const sliceDirPath = path.join(folderPath, g.sliceDir);
 		writePromises.push(
 			fs
 				.mkdir(sliceDirPath, { recursive: true })
 				.then(() =>
 					Promise.all(
-						v.result.slices.map((slice) =>
+						g.result.slices.map((slice) =>
 							fs.writeFile(path.join(sliceDirPath, slice.name), slice.buffer),
 						),
 					),
@@ -239,129 +192,6 @@ async function processNinePatchFolder(
 
 	await Promise.all(writePromises);
 	console.log(`[android-resource] processed: ${name}/ (nine-patch)`);
-}
-
-function appendNinePatchDensityBlock(
-	lines: string[],
-	stateMap: Map<string, NinePatchVariant>,
-	allStates: string[],
-	type: "single" | "multiple",
-	indent: string,
-): void {
-	const normal = stateMap.get("normal");
-	if (!normal) throw new Error("Missing normal state variant");
-
-	const fragments = normal.result.cssFragments;
-
-	if (type === "single" && fragments.type === "single") {
-		lines.push(
-			`${indent}.root {`,
-			...indentLines(fragments.root.allStyles, `${indent}  `),
-			`${indent}}`,
-		);
-
-		for (const state of allStates) {
-			const cssSelector = STATE_CSS_SELECTORS[state];
-			if (!cssSelector) continue;
-
-			const stateVariant = stateMap.get(state);
-			const stateFragments = (stateVariant ?? normal).result.cssFragments;
-			if (stateFragments.type !== "single") continue;
-
-			if (!stateVariant) {
-				lines.push(
-					``,
-					`${indent}/* ${state}: no asset for this density, falling back to normal */`,
-				);
-			}
-
-			lines.push(
-				`${indent}${cssSelector.replace("&", ".root")} {`,
-				...indentLines(stateFragments.root.imageStyles, `${indent}  `),
-				`${indent}}`,
-			);
-		}
-	} else if (type === "multiple" && fragments.type === "multiple") {
-		lines.push(
-			`${indent}.root {`,
-			...indentLines(fragments.root.allStyles, `${indent}  `),
-			``,
-			`${indent}  .background {`,
-			...indentLines(fragments.background.allStyles, `${indent}    `),
-			`${indent}  }`,
-			``,
-			`${indent}  .inner {`,
-			...indentLines(fragments.inner.layoutStyles, `${indent}    `),
-			`${indent}  }`,
-			`${indent}}`,
-		);
-
-		for (const state of allStates) {
-			const cssSelector = STATE_CSS_SELECTORS[state];
-			if (!cssSelector) continue;
-
-			const stateVariant = stateMap.get(state);
-			const stateFragments = (stateVariant ?? normal).result.cssFragments;
-			if (stateFragments.type !== "multiple") continue;
-
-			if (!stateVariant) {
-				lines.push(
-					``,
-					`${indent}/* ${state}: no asset for this density, falling back to normal */`,
-				);
-			}
-
-			lines.push(
-				``,
-				`${indent}${cssSelector.replace("&", ".root")} {`,
-				`${indent}  .background {`,
-				...indentLines(stateFragments.background.allStyles, `${indent}    `),
-				`${indent}  }`,
-				`${indent}}`,
-			);
-		}
-	}
-}
-
-function generateNinePatchTsx(name: string, fragments: NinePatchCssFragments): string {
-	if (fragments.type === "single") {
-		return [
-			`import type { JSX } from "solid-js";`,
-			`import classes from "./index.module.css";`,
-			``,
-			`export default function ${name}(props: JSX.HTMLAttributes<HTMLDivElement>) {`,
-			`  return (`,
-			`    <div class={classes.root} {...props} />`,
-			`  );`,
-			`}`,
-			``,
-		].join("\n");
-	}
-
-	const cellCount = (fragments.background.allStyles.match(/nth-child/g) ?? []).length;
-
-	return [
-		`import type { JSX } from "solid-js";`,
-		`import classes from "./index.module.css";`,
-		``,
-		`export default function ${name}(props: JSX.HTMLAttributes<HTMLDivElement>) {`,
-		`  return (`,
-		`    <div class={classes.root}>`,
-		`      <div class={classes.background}>`,
-		`        {Array.from({ length: ${cellCount} }).map(() => (`,
-		`          <div />`,
-		`        ))}`,
-		`      </div>`,
-		`      <div class={classes.inner} {...props} />`,
-		`    </div>`,
-		`  );`,
-		`}`,
-		``,
-	].join("\n");
-}
-
-function indentLines(content: string, indent: string): string[] {
-	return content.split("\n").map((line) => (line ? `${indent}${line}` : line));
 }
 
 function buildSuffixToStateMap(

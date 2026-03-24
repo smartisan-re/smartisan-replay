@@ -1,5 +1,5 @@
 import path from "path";
-import { androidResource } from "@workspace-clis/vite-plugin-android-resource";
+import androidResource from "@workspace-clis/android-resource/vite";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 

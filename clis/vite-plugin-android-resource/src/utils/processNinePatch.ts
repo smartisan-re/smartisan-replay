@@ -1,7 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
-import { generateNinePatchComponent } from "@workspace-clis/nine-patch";
 import { startCase } from "es-toolkit";
+import { generateNinePatchComponent } from "../libs/nine-patch/index.ts";
 import type { AndroidResourceConfig } from "../types.ts";
 import { loadConfig } from "./loadConfig.ts";
 

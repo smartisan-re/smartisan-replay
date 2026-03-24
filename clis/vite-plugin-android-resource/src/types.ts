@@ -1,4 +1,4 @@
-import type { NinePatchConfig } from "@workspace-clis/nine-patch";
+import type { NinePatchConfig } from "./libs/nine-patch/types.ts";
 
 export type AndroidResourceConfig = {
 	ninePatch?: NinePatchConfig;

@@ -1,9 +1,9 @@
 import path from "path";
 import { Batcher } from "@tanstack/pacer";
 import type { Plugin, ResolvedConfig } from "vite";
-import { setModuleLoader } from "./utils/loadConfig.ts";
-import { processFolderResource } from "./utils/processFolderResource.ts";
-import { processNinePatch } from "./utils/processNinePatch.ts";
+import { setModuleLoader } from "../utils/loadConfig.ts";
+import { processFolderResource } from "../utils/processFolderResource.ts";
+import { processNinePatch } from "../utils/processNinePatch.ts";
 
 type ResourceTask =
 	| { type: "file"; name: string; dir: string }
