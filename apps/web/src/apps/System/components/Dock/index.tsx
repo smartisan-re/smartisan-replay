@@ -2,6 +2,7 @@ import { For, createMemo } from "solid-js";
 import { appStore, appActions } from "../../../appStore";
 import { getAppDefinition } from "../../../registry";
 import { windowStore, windowActions } from "../../../windowStore";
+import AsSearchBg from "../../resources/search_bg";
 import styles from "./index.module.scss";
 
 const PINNED_APPS = ["calculator", "notepad", "filemanager"];
@@ -81,8 +82,12 @@ export default function Dock() {
 	return (
 		<div class={styles.root}>
 			<div class={styles.function_layout_left_new}>
-				<input type="search" class={styles.search_view} placeholder={"Search"} />
-				<button type="button" class={styles.function_tasks_btn} />
+				<AsSearchBg
+					style={{
+						width: "200px",
+						height: "44px",
+					}}
+				/>
 			</div>
 			<div class={styles.icons_container}></div>
 			<div class={styles.function_layout_right_new}></div>

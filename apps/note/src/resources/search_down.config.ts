@@ -1,4 +1,4 @@
-import type { AndroidResourceConfig } from "@workspace-clis/vite-plugin-android-resource";
+import type { AndroidResourceConfig } from "@workspace-utils/android-resource";
 
 export default {
 	ninePatch: {

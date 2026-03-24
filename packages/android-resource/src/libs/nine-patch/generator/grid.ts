@@ -1,0 +1,102 @@
+import type { ParseNinePatchImageResult, StretchableSegment } from "../parser.ts";
+import { sliceNinePatchImage } from "../slicer.ts";
+import type { NinePatchCssFragments } from "../types.ts";
+import generateDrawableStyle from "./drawable.ts";
+import { getSliceFileName } from "./utils.ts";
+
+export default async function generateGridComponent(
+	ninePatchInfo: ParseNinePatchImageResult,
+	name: string,
+	buffer: Buffer<ArrayBufferLike>,
+	sliceUrlPrefix = "",
+) {
+	const { stretchableX, stretchableY } = ninePatchInfo;
+
+	const drawableStyle = generateDrawableStyle(ninePatchInfo);
+	const totalCells = stretchableX.length * stretchableY.length;
+
+	const cellCssLines = stretchableY.flatMap((_, yIdx) =>
+		stretchableX.flatMap((_, xIdx) => {
+			const nth = yIdx * stretchableX.length + xIdx + 1;
+			const sliceUrl = `./${sliceUrlPrefix}${getSliceFileName(xIdx, yIdx)}`;
+			return [
+				``,
+				`& > div:nth-child(${nth}) {`,
+				`  background: center / 100% 100% no-repeat url("${sliceUrl}");`,
+				`}`,
+			];
+		}),
+	);
+
+	// TODO: refactor this
+	const cellCssImageOnlyLines = stretchableY.flatMap((_, yIdx) =>
+		stretchableX.flatMap((_, xIdx) => {
+			const nth = yIdx * stretchableX.length + xIdx + 1;
+			const sliceUrl = `./${sliceUrlPrefix}${getSliceFileName(xIdx, yIdx)}`;
+			return [``, `& > div:nth-child(${nth}) {`, `  background-image: url("${sliceUrl}");`, `}`];
+		}),
+	);
+
+	const backgroundStyleLines = [
+		`position: absolute;`,
+		`inset: 0;`,
+		`display: grid;`,
+		`grid-template-columns: ${stretchableX.map(segmentToGridTrack).join(" ")};`,
+		`grid-template-rows: ${stretchableY.map(segmentToGridTrack).join(" ")};`,
+		...cellCssLines,
+	];
+
+	const innerLayoutStyleLines = [`position: relative;`, drawableStyle];
+
+	const css = [
+		`.root {`,
+		`  position: relative;`,
+		``,
+		`  .background {`,
+		...backgroundStyleLines.map((l) => `    ${l}`),
+		`  }`,
+		``,
+		`  .inner {`,
+		...innerLayoutStyleLines.map((line) => `    ${line}`),
+		`  }`,
+		`}`,
+	].join("\n");
+
+	const tsx = [
+		`import type { JSX } from "solid-js";`,
+		`import classes from "./index.module.css";`,
+		``,
+		`export default function ${name}(props: JSX.HTMLAttributes<HTMLDivElement>) {`,
+		`  return (`,
+		`    <div class={classes.root}>`,
+		`      <div class={classes.background}>`,
+		`        {Array.from({ length: ${totalCells} }).map((_, i) => (`,
+		`          <div />`,
+		`        ))}`,
+		`      </div>`,
+		`      <div class={classes.inner} {...props} />`,
+		`    </div>`,
+		`  );`,
+		`}`,
+		``,
+	].join("\n");
+
+	const slices = await sliceNinePatchImage(buffer);
+
+	const cssFragments: NinePatchCssFragments = {
+		type: "multiple",
+		root: { allStyles: `position: relative;` },
+		background: {
+			allStyles: backgroundStyleLines.join("\n"),
+			imageStyles: cellCssImageOnlyLines.join("\n"),
+		},
+		inner: { layoutStyles: innerLayoutStyleLines.join("\n") },
+	};
+
+	return { css, tsx, slices, cssFragments };
+}
+
+function segmentToGridTrack(seg: StretchableSegment): string {
+	const size = seg.end - seg.start;
+	return seg.stretchable ? `${size}fr` : `${size}px`;
+}

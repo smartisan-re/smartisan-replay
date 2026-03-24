@@ -28,8 +28,8 @@
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
-		"@workspace-clis/vite-plugin-android-resource": "workspace:*",
 		"@workspace-packages/typescript-config": "workspace:*",
+		"@workspace-utils/android-resource": "workspace:*",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
 		"unplugin-dts": "catalog:",
