@@ -2,7 +2,7 @@ import type { ParseNinePatchImageResult, StretchableSegment } from "../parser.ts
 import { sliceNinePatchImage } from "../slicer.ts";
 import type { NinePatchCssFragments } from "../types.ts";
 import generateDrawableStyle from "./drawable.ts";
-import { getSliceFileName } from "./utils.ts";
+import { convertPhysicalPxToCssPx, getSliceFileName } from "./utils.ts";
 
 export default async function generateFlexComponent(
 	ninePatchInfo: ParseNinePatchImageResult,
@@ -24,7 +24,15 @@ export default async function generateFlexComponent(
 		throw Error("");
 	}
 
-	const drawableStyle = generateDrawableStyle(ninePatchInfo);
+	const flexibleAxisMinSize = flexibleStretchableAxis.reduce(
+		(acc, segment) => acc + (segment.stretchable ? 0 : segment.end - segment.start),
+		0,
+	);
+
+	const drawableStyle = [
+		`min-${flexibleAxis === "row" ? "inline-size" : "block-size"}: ${convertPhysicalPxToCssPx(flexibleAxisMinSize, ninePatchInfo.purposeResolution)}px;`,
+		generateDrawableStyle(ninePatchInfo),
+	].join("\n");
 	const cellCount = flexibleStretchableAxis.length;
 
 	const cellCssLines = flexibleStretchableAxis.flatMap((segment, index) => {

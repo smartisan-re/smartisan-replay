@@ -1,5 +1,5 @@
 import type { ParseNinePatchImageResult } from "../parser.ts";
-import { getMergedDrawableArea } from "./utils.ts";
+import { convertPhysicalPxToCssPx, getMergedDrawableArea } from "./utils.ts";
 
 export default function generateDrawableStyle({
 	width,
@@ -40,8 +40,4 @@ export default function generateDrawableStyle({
 		: physicalPaddingInlineEnd;
 
 	return `padding: ${cssPaddingBlockStart}px ${cssPaddingInlineEnd}px ${cssPaddingBlockEnd}px ${cssPaddingInlineStart}px;`;
-}
-
-function convertPhysicalPxToCssPx(physicalPx: number, purposeResolution: number): number {
-	return (physicalPx * 160) / purposeResolution;
 }

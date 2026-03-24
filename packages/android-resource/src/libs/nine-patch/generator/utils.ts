@@ -27,3 +27,7 @@ export function getMergedDrawableArea(
 		return { start, end, drawable: true };
 	}
 }
+
+export function convertPhysicalPxToCssPx(physicalPx: number, purposeResolution: number): number {
+	return (physicalPx * 160) / purposeResolution;
+}

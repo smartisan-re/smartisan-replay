@@ -2,7 +2,7 @@ import type { ParseNinePatchImageResult, StretchableSegment } from "../parser.ts
 import { sliceNinePatchImage } from "../slicer.ts";
 import type { NinePatchCssFragments } from "../types.ts";
 import generateDrawableStyle from "./drawable.ts";
-import { getSliceFileName } from "./utils.ts";
+import { convertPhysicalPxToCssPx, getSliceFileName } from "./utils.ts";
 
 export default async function generateGridComponent(
 	ninePatchInfo: ParseNinePatchImageResult,
@@ -12,7 +12,21 @@ export default async function generateGridComponent(
 ) {
 	const { stretchableX, stretchableY } = ninePatchInfo;
 
-	const drawableStyle = generateDrawableStyle(ninePatchInfo);
+	const minXWidth = stretchableX.reduce(
+		(acc, segment) => acc + (segment.stretchable ? 0 : segment.end - segment.start),
+		0,
+	);
+
+	const minYHeight = stretchableY.reduce(
+		(acc, segment) => acc + (segment.stretchable ? 0 : segment.end - segment.start),
+		0,
+	);
+
+	const drawableStyle = [
+		`min-inline-size: ${convertPhysicalPxToCssPx(minXWidth, ninePatchInfo.purposeResolution)}px;`,
+		`min-block-size: ${convertPhysicalPxToCssPx(minYHeight, ninePatchInfo.purposeResolution)}px;`,
+		generateDrawableStyle(ninePatchInfo),
+	].join("\n");
 	const totalCells = stretchableX.length * stretchableY.length;
 
 	const cellCssLines = stretchableY.flatMap((_, yIdx) =>

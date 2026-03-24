@@ -1,4 +1,6 @@
 .root {
+	min-inline-size: 88px;
+	min-block-size: 44px;
 	padding: 0px 22px 0px 40px;
 	border-image: url("./search_bg_n@xxhdpi.9/x1y1.png") 132 105 0 159 fill / 132px 105px 0px 159px /
 		0 stretch;
@@ -14,6 +16,8 @@
 
 @media (resolution < 160dpi) {
 	.root {
+		min-inline-size: 88px;
+		min-block-size: 44px;
 		padding: 0px 22px 0px 40px;
 		border-image: url("./search_bg_n@mdpi.9/x1y1.png") 44 35 0 53 fill / 44px 35px 0px 53px / 0
 			stretch;

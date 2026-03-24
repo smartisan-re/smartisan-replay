@@ -2,7 +2,7 @@ import type { ParseNinePatchImageResult } from "../parser.ts";
 import { sliceNinePatchImage } from "../slicer.ts";
 import type { NinePatchCssFragments } from "../types.ts";
 import generateDrawableStyle from "./drawable.ts";
-import { getSliceFileName } from "./utils.ts";
+import { convertPhysicalPxToCssPx, getSliceFileName } from "./utils.ts";
 
 export default async function generateBorderImageComponent(
 	ninePatchInfo: ParseNinePatchImageResult,
@@ -23,7 +23,29 @@ export default async function generateBorderImageComponent(
 
 	const sliceUrl = `./${sliceUrlPrefix}${getSliceFileName(0, 0)}`;
 
-	const layoutStyles = generateDrawableStyle(ninePatchInfo);
+	const minInlineSize = stretchableX.reduce(
+		(acc, segment) => acc + (segment.stretchable ? 0 : segment.end - segment.start),
+		0,
+	);
+
+	const minBlockSize = stretchableY.reduce(
+		(acc, segment) => acc + (segment.stretchable ? 0 : segment.end - segment.start),
+		0,
+	);
+
+	const layoutStyles = [
+		...(minInlineSize
+			? [
+					`min-inline-size: ${convertPhysicalPxToCssPx(minInlineSize, ninePatchInfo.purposeResolution)}px;`,
+				]
+			: []),
+		...(minBlockSize
+			? [
+					`min-block-size: ${convertPhysicalPxToCssPx(minBlockSize, ninePatchInfo.purposeResolution)}px;`,
+				]
+			: []),
+		generateDrawableStyle(ninePatchInfo),
+	].join("\n");
 
 	const inlineStyles: {
 		sliceStart?: string;
