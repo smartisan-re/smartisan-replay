@@ -22,7 +22,10 @@ export function generateDensityComponent(
 
 	const states = collectStates(groups);
 
-	const cssLines: string[] = [`.root {`, `  background: url("./${highest.files.normal}");`];
+	const cssLines: string[] = [
+		`.root {`,
+		`  background: center / 100% 100% no-repeat url("./${highest.files.normal}");`,
+	];
 	appendStateLines(cssLines, highest, states, "  ");
 	cssLines.push(`}`);
 
@@ -32,7 +35,7 @@ export function generateDensityComponent(
 			``,
 			`@media (resolution < ${dpi}dpi) {`,
 			`  .root {`,
-			`    background: url("./${group.files.normal}");`,
+			`    background: center / 100% 100% no-repeat url("./${group.files.normal}");`,
 		);
 		appendStateLines(cssLines, group, states, "    ");
 		cssLines.push(`  }`, `}`);
@@ -80,7 +83,7 @@ function appendStateLines(
 			lines.push(
 				``,
 				`${indent}${selector} {`,
-				`${indent}  background: url("./${fileName}");`,
+				`${indent}  background: center / 100% 100% no-repeat url("./${fileName}");`,
 				`${indent}}`,
 			);
 		} else {
@@ -89,7 +92,7 @@ function appendStateLines(
 				``,
 				`${indent}/* ${state}: no asset for this density, falling back to normal */`,
 				`${indent}${selector} {`,
-				`${indent}  background: url("./${fallback}");`,
+				`${indent}  background: center / 100% 100% no-repeat url("./${fallback}");`,
 				`${indent}}`,
 			);
 		}
