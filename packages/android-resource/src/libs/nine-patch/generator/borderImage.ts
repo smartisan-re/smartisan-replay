@@ -18,7 +18,7 @@ export default async function generateBorderImageComponent(
 		(stretchableX.length === 3 && stretchableX[0]?.stretchable) ||
 		(stretchableY.length === 3 && stretchableY[0]?.stretchable)
 	) {
-		throw new Error("");
+		throw new Error("this image should processed by grid component");
 	}
 
 	const sliceUrl = `./${sliceUrlPrefix}${getSliceFileName(0, 0)}`;
