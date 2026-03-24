@@ -1,6 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import { startCase } from "es-toolkit";
+import { ANDROID_DPI, type DensityQualifier } from "../libs/android.ts";
 import { generateNinePatchComponent } from "../libs/nine-patch/index.ts";
 import type { AndroidResourceConfig } from "../types.ts";
 import { loadConfig } from "./loadConfig.ts";
@@ -17,7 +18,17 @@ export async function processNinePatch(ninePatchPath: string, dir: string): Prom
 		options = await loadConfig(configPath);
 	} catch {}
 
-	const { css, tsx, slices } = await generateNinePatchComponent(buffer, name, options?.ninePatch);
+	const basename = path.basename(ninePatchPath, ".9.png");
+	const atIndex = basename.indexOf("@");
+	const qualifierStr = atIndex !== -1 ? basename.slice(atIndex + 1) : undefined;
+	const qualifier =
+		qualifierStr && qualifierStr in ANDROID_DPI ? (qualifierStr as DensityQualifier) : undefined;
+
+	const ninePatchConfig = qualifier
+		? { purposeResolution: ANDROID_DPI[qualifier], ...options?.ninePatch }
+		: options?.ninePatch;
+
+	const { css, tsx, slices } = await generateNinePatchComponent(buffer, name, ninePatchConfig);
 
 	const outDir = ninePatchPath.replace(/\.png$/, "");
 	await fs.mkdir(outDir, { recursive: true });

@@ -153,10 +153,13 @@ async function processNinePatchFolder(
 			const filePath = path.join(folderPath, pf.fileName);
 			const buffer = await fs.readFile(filePath);
 			const sliceDir = pf.fileName.replace(/\.png$/, "");
+			const ninePatchConfig = pf.qualifier
+				? { purposeResolution: ANDROID_DPI[pf.qualifier], ...config?.ninePatch }
+				: config?.ninePatch;
 			const result = await generateNinePatchComponent(
 				buffer,
 				componentName,
-				config?.ninePatch,
+				ninePatchConfig,
 				`${sliceDir}/`,
 			);
 			return { ...pf, sliceDir, result };

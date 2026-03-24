@@ -4,6 +4,8 @@ export type NinePatchConfig = {
 		ignoreLeadingOnePixelArea?: boolean;
 		ignoreTrailingOnePixelArea?: boolean;
 	};
+} & {
+	purposeResolution?: number;
 };
 
 export type NinePatchCssFragments =

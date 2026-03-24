@@ -29,6 +29,7 @@ export interface ParseNinePatchImageResult {
 	stretchableY: StretchableSegment[];
 	drawableX: DrawableSegment[];
 	drawableY: DrawableSegment[];
+	purposeResolution: number;
 }
 
 export async function parseNinePatchImage(
@@ -70,6 +71,7 @@ export async function parseNinePatchImage(
 		),
 		drawableX: parseAreaLine(extractPixelRow(originHeight - 1), "drawable"),
 		drawableY: parseAreaLine(extractPixelCol(originWidth - 1), "drawable"),
+		purposeResolution: options?.purposeResolution ?? 160,
 	};
 }
 
