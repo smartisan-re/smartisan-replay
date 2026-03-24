@@ -1,4 +1,7 @@
+import path from "path";
+import sharp from "sharp";
 import { ANDROID_DPI, STATE_CSS_SELECTORS, type DensityQualifier } from "../android.ts";
+import { convertPhysicalPxToCssPx } from "../nine-patch/generator/utils.ts";
 
 export { ANDROID_DPI, STATE_CSS_SELECTORS, type DensityQualifier };
 
@@ -7,10 +10,11 @@ export type DensityGroup = {
 	files: Record<string, string>;
 };
 
-export function generateDensityComponent(
+export async function generateDensityComponent(
 	name: string,
 	groups: DensityGroup[],
-): { css: string; tsx: string } {
+	folderPath: string,
+): Promise<{ css: string; tsx: string }> {
 	const sorted = [...groups].sort((a, b) => {
 		const dpiA = a.qualifier ? ANDROID_DPI[a.qualifier] : ANDROID_DPI.mdpi;
 		const dpiB = b.qualifier ? ANDROID_DPI[b.qualifier] : ANDROID_DPI.mdpi;
@@ -22,21 +26,47 @@ export function generateDensityComponent(
 
 	const states = collectStates(groups);
 
+	const highestDpi = highest.qualifier ? ANDROID_DPI[highest.qualifier] : ANDROID_DPI.mdpi;
+	const normalFile = highest.files.normal;
+	if (!normalFile) throw new Error("Missing normal state file for highest density");
+
+	const { width, height } = await sharp(path.join(folderPath, normalFile)).metadata();
+	if (!width || !height) throw new Error("Could not read image dimensions");
+
+	const highestCssWidth = convertPhysicalPxToCssPx(width, highestDpi);
+	const highestCssHeight = convertPhysicalPxToCssPx(height, highestDpi);
+
 	const cssLines: string[] = [
 		`.root {`,
-		`  background: center / 100% 100% no-repeat url("./${highest.files.normal}");`,
+		`  display: inline-block;`,
+		`  min-inline-size: ${highestCssWidth}px;`,
+		`  min-block-size: ${highestCssHeight}px;`,
+		`  background: center / 100% 100% no-repeat url("./${normalFile}");`,
 	];
 	appendStateLines(cssLines, highest, states, "  ");
 	cssLines.push(`}`);
 
 	for (const group of rest) {
 		const dpi = group.qualifier ? ANDROID_DPI[group.qualifier] : ANDROID_DPI.mdpi;
-		cssLines.push(
-			``,
-			`@media (resolution < ${dpi}dpi) {`,
-			`  .root {`,
-			`    background: center / 100% 100% no-repeat url("./${group.files.normal}");`,
-		);
+		const groupNormalFile = group.files.normal;
+
+		cssLines.push(``, `@media (resolution < ${dpi}dpi) {`, `  .root {`);
+
+		if (groupNormalFile) {
+			const meta = await sharp(path.join(folderPath, groupNormalFile)).metadata();
+			if (meta.width && meta.height) {
+				const cssWidth = convertPhysicalPxToCssPx(meta.width, dpi);
+				const cssHeight = convertPhysicalPxToCssPx(meta.height, dpi);
+				if (cssWidth !== highestCssWidth) {
+					cssLines.push(`    min-inline-size: ${cssWidth}px;`);
+				}
+				if (cssHeight !== highestCssHeight) {
+					cssLines.push(`    min-block-size: ${cssHeight}px;`);
+				}
+			}
+			cssLines.push(`    background: center / 100% 100% no-repeat url("./${groupNormalFile}");`);
+		}
+
 		appendStateLines(cssLines, group, states, "    ");
 		cssLines.push(`  }`, `}`);
 	}
@@ -46,10 +76,11 @@ export function generateDensityComponent(
 	const tsx = [
 		`import type { JSX } from "solid-js";`,
 		`import classes from "./index.module.css";`,
+		`import clsx from "clsx";`,
 		``,
-		`export default function ${name}(props: JSX.HTMLAttributes<HTMLDivElement>) {`,
+		`export default function ${name}({class: propClass, ...props}: JSX.HTMLAttributes<HTMLDivElement>) {`,
 		`  return (`,
-		`    <div class={classes.root} {...props} />`,
+		`    <div class={clsx(classes.root, propClass)} {...props} />`,
 		`  );`,
 		`}`,
 		``,

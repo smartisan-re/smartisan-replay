@@ -1,0 +1,10 @@
+.root {
+	display: inline-block;
+	min-inline-size: 64px;
+	min-block-size: 64px;
+	background: center / 100% 100% no-repeat url("./dock_tools_launcher_desktop_normal@xxhdpi.png");
+
+	&:active {
+		background: center / 100% 100% no-repeat url("./dock_tools_launcher_desktop_pressed@xxhdpi.png");
+	}
+}

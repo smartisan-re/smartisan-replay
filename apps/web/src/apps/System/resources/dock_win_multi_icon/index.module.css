@@ -1,0 +1,20 @@
+.root {
+	display: inline-block;
+	min-inline-size: 18px;
+	min-block-size: 18px;
+	background: center / 100% 100% no-repeat url("./dock_win_multi_icon@xxhdpi.png");
+
+	&:focus-visible {
+		background: center / 100% 100% no-repeat url("./dock_win_multi_icon_focus@xxhdpi.png");
+	}
+}
+
+@media (resolution < 160dpi) {
+	.root {
+		background: center / 100% 100% no-repeat url("./dock_win_multi_icon@mdpi.png");
+
+		&:focus-visible {
+			background: center / 100% 100% no-repeat url("./dock_win_multi_icon_focus@mdpi.png");
+		}
+	}
+}

@@ -1,0 +1,41 @@
+.root {
+	min-inline-size: 43.333333333333336px;
+	min-block-size: 43.333333333333336px;
+	padding: 0px 0px 0px 0px;
+	border-image: url("./dock_quick_ideapills_bg_n@xxhdpi.9/x1y1.png") 65 65 65 65 fill / 65px 65px
+		65px 65px / 0 stretch;
+}
+.root:focus-visible {
+	border-image: url("./dock_quick_ideapills_bg_focus@xxhdpi.9/x1y1.png") 65 65 65 65 fill / 65px
+		65px 65px 65px / 0 stretch;
+}
+.root:hover {
+	border-image: url("./dock_quick_ideapills_bg_hover@xxhdpi.9/x1y1.png") 65 65 65 65 fill / 65px
+		65px 65px 65px / 0 stretch;
+}
+.root:active {
+	border-image: url("./dock_quick_ideapills_bg_p@xxhdpi.9/x1y1.png") 65 65 65 65 fill / 65px 65px
+		65px 65px / 0 stretch;
+}
+
+@media (resolution < 160dpi) {
+	.root {
+		min-inline-size: 42px;
+		min-block-size: 42px;
+		padding: 0px 0px 0px 0px;
+		border-image: url("./dock_quick_ideapills_bg_n@mdpi.9/x1y1.png") 21 21 21 21 fill / 21px 21px
+			21px 21px / 0 stretch;
+	}
+	.root:focus-visible {
+		border-image: url("./dock_quick_ideapills_bg_focus@mdpi.9/x1y1.png") 21 21 21 21 fill / 21px
+			21px 21px 21px / 0 stretch;
+	}
+	.root:hover {
+		border-image: url("./dock_quick_ideapills_bg_hover@mdpi.9/x1y1.png") 21 21 21 21 fill / 21px
+			21px 21px 21px / 0 stretch;
+	}
+	.root:active {
+		border-image: url("./dock_quick_ideapills_bg_p@mdpi.9/x1y1.png") 21 21 21 21 fill / 21px 21px
+			21px 21px / 0 stretch;
+	}
+}

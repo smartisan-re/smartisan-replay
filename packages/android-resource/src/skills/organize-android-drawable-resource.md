@@ -37,6 +37,8 @@ description: 将 Android 项目的 drawable 资源整理为 android-resource 代
 - `wifi_menu_wired_icon_normal` — normal 状态（没有 `android:state_*` 限定，或显式 `state_enabled="true"`）
 - `wifi_menu_wired_icon_pressed` — pressed 状态（`android:state_pressed="true"`）
 
+如果遇到提取出的各个状态的文件名不一致,请反馈给用户并等待下一步指令。
+
 **情况 B：图片文件**
 
 如果用户直接提供的是图片资源名（例如 `wifi_menu_wired_icon`），在同一个 drawable 文件夹下搜索文件名前缀匹配、但带有状态后缀的其他文件：
@@ -170,7 +172,9 @@ search_bg/
 
 ### 步骤 5：报告结果
 
-列出所有已复制的文件以及在源项目中未找到的任何密度。
+完成文件的复制之后, 就可以结束此次任务。用户会调用生成器去处理文件。
+
+列出所有已复制的文件。
 
 ## 规则
 

@@ -2,6 +2,15 @@ import { For, createMemo } from "solid-js";
 import { appStore, appActions } from "../../../appStore";
 import { getAppDefinition } from "../../../registry";
 import { windowStore, windowActions } from "../../../windowStore";
+import DrawableDockBg from "../../resources/dock_bg";
+import DrawableDockBigBangDesktop from "../../resources/dock_big_bang_desktop";
+import DrawableDockHome from "../../resources/dock_home";
+import DrawableDockNewIdeapillsSelector from "../../resources/dock_new_ideapills_selector";
+import DrawableDockQuickBg from "../../resources/dock_quick_bg";
+import DrawableDockQuickIdeapillsBg from "../../resources/dock_quick_ideapills_bg";
+import DrawableDockScreenshotApp from "../../resources/dock_screenshot_app";
+import DrawableDockToolsLauncherDesktop from "../../resources/dock_tools_launcher_desktop";
+import DrawableDockWinMultiIcon from "../../resources/dock_win_multi_icon";
 import DrawableSearchBg from "../../resources/search_bg";
 import styles from "./index.module.scss";
 
@@ -80,17 +89,50 @@ export default function Dock() {
 	});
 
 	return (
-		<div class={styles.root}>
+		<DrawableDockBg class={styles.root}>
 			<div class={styles.function_layout_left_new}>
 				<DrawableSearchBg
+					class={styles.search_view}
 					style={{
 						width: "200px",
 						height: "44px",
 					}}
 				/>
+
+				<DrawableDockQuickBg style={{ position: "relative" }}>
+					<DrawableDockWinMultiIcon
+						style={{
+							position: "absolute",
+							margin: "auto",
+							inset: 0,
+							width: "18px",
+							height: "18px",
+						}}
+					/>
+				</DrawableDockQuickBg>
 			</div>
-			<div class={styles.icons_container}></div>
-			<div class={styles.function_layout_right_new}></div>
-		</div>
+			<div class={styles.icons_container}>
+				<DrawableDockToolsLauncherDesktop />
+				<DrawableDockScreenshotApp />
+				<DrawableDockBigBangDesktop />
+			</div>
+			<div class={styles.function_layout_right_new}>
+				<DrawableDockQuickIdeapillsBg
+					style={{ display: "inline-block", width: "44px", height: "44px", position: "relative" }}
+				>
+					<DrawableDockNewIdeapillsSelector
+						style={{
+							position: "absolute",
+							margin: "auto",
+							inset: 0,
+							width: "18px",
+							height: "18px",
+						}}
+					/>
+				</DrawableDockQuickIdeapillsBg>
+
+				<DrawableDockHome style={{ display: "inline-block", width: "100px", height: "44px" }} />
+			</div>
+		</DrawableDockBg>
 	);
 }

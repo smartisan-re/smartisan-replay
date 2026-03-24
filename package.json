@@ -10,6 +10,9 @@
 		"dev": "turbo run dev",
 		"build": "turbo run build"
 	},
+	"dependencies": {
+		"clsx": "catalog:"
+	},
 	"devDependencies": {
 		"husky": "^9.1.7",
 		"lint-staged": "^16.4.0",

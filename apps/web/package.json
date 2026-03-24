@@ -12,6 +12,7 @@
 	"dependencies": {
 		"@solidjs/router": "catalog:",
 		"@workspace-app/note": "workspace:*",
+		"clsx": "catalog:",
 		"solid-js": "catalog:"
 	},
 	"devDependencies": {

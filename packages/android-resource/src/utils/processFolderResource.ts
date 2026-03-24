@@ -100,7 +100,7 @@ async function processPlainPngFolder(
 		files,
 	}));
 
-	const { css, tsx } = generateDensityComponent(componentName, groups);
+	const { css, tsx } = await generateDensityComponent(componentName, groups, folderPath);
 
 	await Promise.all([
 		fs.writeFile(path.join(folderPath, "index.module.css"), css),

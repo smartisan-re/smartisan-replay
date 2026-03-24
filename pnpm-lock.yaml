@@ -12,6 +12,9 @@ catalogs:
     '@types/node':
       specifier: ^24.10.1
       version: 24.10.4
+    clsx:
+      specifier: ^2.1.1
+      version: 2.1.1
     sass-embedded:
       specifier: ^1.97.3
       version: 1.97.3
@@ -37,6 +40,10 @@ catalogs:
 importers:
 
   .:
+    dependencies:
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
     devDependencies:
       husky:
         specifier: ^9.1.7
@@ -65,6 +72,9 @@ importers:
       '@solidjs/router':
         specifier: 'catalog:'
         version: 0.15.4(solid-js@1.9.10)
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
       prosemirror-example-setup:
         specifier: ^1.2.3
         version: 1.2.3
@@ -117,6 +127,9 @@ importers:
       '@workspace-app/note':
         specifier: workspace:*
         version: link:../note
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
       solid-js:
         specifier: 'catalog:'
         version: 1.9.10
@@ -1191,6 +1204,10 @@ packages:
   cli-truncate@5.2.0:
     resolution: {integrity: sha512-xRwvIOMGrfOAnM1JYtqQImuaNtDEv9v6oIYAs4LIHwTiKee8uwvIi363igssOC0O5U04i4AlENs79LQLu9tEMw==}
     engines: {node: '>=20'}
+
+  clsx@2.1.1:
+    resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
+    engines: {node: '>=6'}
 
   colorette@2.0.20:
     resolution: {integrity: sha512-IfEDxwoWIjkeXL1eXcDiow4UbKjhLdq6/EuSVR9GMN7KVH3r9gQ83e73hsz1Nd1T3ijd5xv1wcWRYO+D6kCI2w==}
@@ -2761,6 +2778,8 @@ snapshots:
     dependencies:
       slice-ansi: 8.0.0
       string-width: 8.2.0
+
+  clsx@2.1.1: {}
 
   colorette@2.0.20: {}
 

@@ -1,3 +1,7 @@
+/**
+ * @file 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/priv-app/SmartisanDesktopSystemUI/SmartisanDesktopSystemUI/res/layout/desktop_view_layout.xml
+ */
+
 @use "@/styles/base.scss";
 
 $dock_bg: 0 0 / auto 100% repeat-x image-set(url("../../assets/dock_bg@xxhdpi.png") 3x);
@@ -17,9 +21,14 @@ $drawable_mdpi__dock_separation_line: url("../../assets/dock_separation_line@mdp
 	width: 100%;
 	height: var(--desktop_dock_height);
 	background: $dock_bg_light;
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
 }
 
 .function_layout_left_new {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
 }
 
 .function_layout_right_new {

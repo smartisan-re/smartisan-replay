@@ -45,10 +45,11 @@ export default async function generateBackgroundImageComponent(
 	const tsx = [
 		`import type { JSX } from "solid-js";`,
 		`import classes from "./index.module.css";`,
+		`import clsx from "clsx";`,
 		``,
-		`export default function ${name}(props: JSX.HTMLAttributes<HTMLDivElement>) {`,
+		`export default function ${name}({class: propClass, ...props}: JSX.HTMLAttributes<HTMLDivElement>) {`,
 		`  return (`,
-		`    <div class={classes.root} {...props} />`,
+		`    <div class={clsx(classes.root, propClass)} {...props} />`,
 		`  );`,
 		`}`,
 		``,
