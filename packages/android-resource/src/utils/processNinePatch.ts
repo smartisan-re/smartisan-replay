@@ -9,7 +9,7 @@ export async function processNinePatch(ninePatchPath: string, dir: string): Prom
 	const rel = path.relative(dir, ninePatchPath);
 
 	const buffer = await fs.readFile(ninePatchPath);
-	const name = "As" + startCase(path.basename(ninePatchPath, ".9.png")).replaceAll(" ", "");
+	const name = "Drawable" + startCase(path.basename(ninePatchPath, ".9.png")).replaceAll(" ", "");
 
 	const configPath = ninePatchPath.replace(/\.9\.png$/, ".config.ts");
 	let options: AndroidResourceConfig | undefined;
