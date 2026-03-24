@@ -1,5 +1,5 @@
 {
-	"name": "@workspace-clis/android-resource",
+	"name": "@workspace-utils/android-resource",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
