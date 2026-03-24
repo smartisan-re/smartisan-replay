@@ -1,4 +1,3 @@
-@use "@/styles/android-drawable" as function;
 @use "@/styles/base.scss";
 
 $dock_bg: 0 0 / auto 100% repeat-x image-set(url("../../assets/dock_bg@xxhdpi.png") 3x);
@@ -32,12 +31,6 @@ $drawable_mdpi__dock_separation_line: url("../../assets/dock_separation_line@mdp
 .search_view {
 	margin-inline: 2px;
 
-	$search_bg_n: (
-		("../../assets/search_bg_n.9@xxhdpi.png", xxhdpi, 90, 44),
-		("../../assets/search_bg_n.9@mdpi.png", mdpi, 92, 46)
-	);
-	@include function.android-drawable($search_bg_n);
-
 	font-size: 15px; // 15sp TODO
 	color: #ffffff26;
 
@@ -48,10 +41,4 @@ $drawable_mdpi__dock_separation_line: url("../../assets/dock_separation_line@mdp
 }
 
 .function_tasks_btn {
-	$dock_quick_bg_n: (
-		("../../assets/dock_quick_bg_n.9@xxhdpi.png", xxhdpi, 44, 44),
-		("../../assets/dock_quick_bg_n.9@mdpi.png", mdpi, 46, 46)
-	);
-
-	@include function.android-drawable($dock_quick_bg_n);
 }

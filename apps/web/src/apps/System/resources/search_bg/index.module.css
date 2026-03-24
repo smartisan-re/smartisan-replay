@@ -7,7 +7,7 @@
 	border-image: url("./search_bg_hover@xxhdpi.9/x1y1.png") 132 105 0 159 fill / 132px 105px 0px
 		159px / 0 stretch;
 }
-.root:active {
+.root:focus-visible {
 	border-image: url("./search_bg_p@xxhdpi.9/x1y1.png") 132 105 0 159 fill / 132px 105px 0px 159px /
 		0 stretch;
 }
@@ -22,7 +22,7 @@
 		border-image: url("./search_bg_hover@mdpi.9/x1y1.png") 44 35 0 53 fill / 44px 35px 0px 53px / 0
 			stretch;
 	}
-	.root:active {
+	.root:focus-visible {
 		border-image: url("./search_bg_p@mdpi.9/x1y1.png") 44 35 0 53 fill / 44px 35px 0px 53px / 0
 			stretch;
 	}
