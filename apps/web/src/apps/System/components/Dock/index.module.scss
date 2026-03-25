@@ -3,6 +3,10 @@
  */
 
 @use "@/styles/base.scss";
+@use "@/apps/System/resources/dock_quick_ideapills_bg/index.module.scss" as
+	drawable_dock_quick_ideapills_bg;
+@use "@/apps/System/resources/dock_new_ideapills_selector/index.module.scss" as
+	drawable_dock_new_ideapills_selector;
 
 .root {
 	position: absolute;
@@ -39,4 +43,24 @@
 }
 
 .function_tasks_btn {
+}
+
+.quick_ideapills {
+	display: inline-block;
+	position: relative;
+	inline-size: 44px;
+	block-size: 44px;
+
+	@include drawable_dock_quick_ideapills_bg.rootStyle("&");
+
+	&:before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		inline-size: 18px;
+		block-size: 18px;
+	}
+
+	@include drawable_dock_new_ideapills_selector.rootStyle("&", ":before");
 }

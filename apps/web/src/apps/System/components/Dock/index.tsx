@@ -117,19 +117,7 @@ export default function Dock() {
 				<DrawableDockBigBangDesktop />
 			</div>
 			<div class={styles.function_layout_right_new}>
-				<DrawableDockQuickIdeapillsBg
-					style={{ display: "inline-block", width: "44px", height: "44px", position: "relative" }}
-				>
-					<DrawableDockNewIdeapillsSelector
-						style={{
-							position: "absolute",
-							margin: "auto",
-							inset: 0,
-							width: "18px",
-							height: "18px",
-						}}
-					/>
-				</DrawableDockQuickIdeapillsBg>
+				<button class={styles.quick_ideapills} />
 
 				<DrawableDockHome style={{ display: "inline-block", width: "100px", height: "44px" }} />
 			</div>
