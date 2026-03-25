@@ -4,23 +4,12 @@
 
 @use "@/styles/base.scss";
 
-$dock_bg: 0 0 / auto 100% repeat-x image-set(url("../../assets/dock_bg@xxhdpi.png") 3x);
-
-// 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/priv-app/LauncherOrigSmartisan/LauncherOrigSmartisan/res/drawable-xxhdpi/dock_bg_black.png
-$dock_bg_light: 0 0 / auto 100% repeat-x image-set(url("../../assets/dock_bg_light@xxhdpi.png") 3x); // 1080x334
-// 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/priv-app/LauncherOrigSmartisan/LauncherOrigSmartisan/res/drawable-xxhdpi/dock_bg_light.png
-$dock_bg_black: 0 0 / auto 100% repeat-x image-set(url("../../assets/dock_bg_black@xxhdpi.png") 3x); // 1080x334
-
-$drawable_xxhdpi__dock_separation_line: url("../../assets/dock_separation_line@xxhdpi.png"); // 6x123
-$drawable_mdpi__dock_separation_line: url("../../assets/dock_separation_line@mdpi.png"); // 4x62
-
 .root {
 	position: absolute;
 	inset-block-end: 0;
 	inset-inline: 0;
 	width: 100%;
 	height: var(--desktop_dock_height);
-	background: $dock_bg_light;
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr;
 }
