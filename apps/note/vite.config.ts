@@ -11,7 +11,7 @@ export default defineConfig(({ command, mode }) => {
 		plugins: [
 			solid(),
 			dts({ tsconfigPath: "./tsconfig.app.json" }),
-			androidResource(["@/resources"]),
+			androidResource("@/resources"),
 		],
 		resolve: {
 			alias: {

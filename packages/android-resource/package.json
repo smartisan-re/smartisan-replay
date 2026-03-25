@@ -5,6 +5,7 @@
 	"type": "module",
 	"exports": {
 		".": "./src/index.ts",
+		"./nine-patch": "./src/libs/nine-patch/index.ts",
 		"./vite": "./src/vite/index.ts"
 	},
 	"scripts": {

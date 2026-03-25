@@ -1,15 +1,12 @@
 import type { ParseNinePatchImageResult } from "../parser.ts";
 import { sliceNinePatchImage } from "../slicer.ts";
-import type { NinePatchCssFragments } from "../types.ts";
 import generateDrawableStyle from "./drawable.ts";
 import { convertPhysicalPxToCssPx, getSliceFileName } from "./utils.ts";
 
 export default async function generateBorderImageComponent(
 	ninePatchInfo: ParseNinePatchImageResult,
-	name: string,
 	buffer: Buffer<ArrayBufferLike>,
-	sliceUrlPrefix = "",
-) {
+): Promise<{ scss: string; slices: { name: string; buffer: Buffer }[] }> {
 	const { stretchableX, stretchableY } = ninePatchInfo;
 
 	if (stretchableX.length > 3 || stretchableY.length > 3) {
@@ -21,7 +18,7 @@ export default async function generateBorderImageComponent(
 		throw new Error("this image should processed by grid component");
 	}
 
-	const sliceUrl = `./${sliceUrlPrefix}${getSliceFileName(0, 0)}`;
+	const sliceUrl = `./${getSliceFileName(0, 0)}`;
 
 	const minInlineSize = stretchableX.reduce(
 		(acc, segment) => acc + (segment.stretchable ? 0 : segment.end - segment.start),
@@ -45,7 +42,7 @@ export default async function generateBorderImageComponent(
 				]
 			: []),
 		generateDrawableStyle(ninePatchInfo),
-	].join("\n");
+	];
 
 	const inlineStyles: {
 		sliceStart?: string;
@@ -101,40 +98,31 @@ export default async function generateBorderImageComponent(
 		}
 	}
 
-	const imageStyles = [
-		`border-image:`,
-		`url("${sliceUrl}")`,
-		`${blockStyles.sliceStart} ${inlineStyles.sliceEnd} ${blockStyles.sliceEnd} ${inlineStyles.sliceStart} fill /`,
-		`${blockStyles.widthStart} ${inlineStyles.widthEnd} ${blockStyles.widthEnd} ${inlineStyles.widthStart} /`,
-		`0`,
-		`stretch`,
-	].join(" ");
+	const paintingStyles = [
+		[
+			`border-image:`,
+			`url("${sliceUrl}")`,
+			`${blockStyles.sliceStart} ${inlineStyles.sliceEnd} ${blockStyles.sliceEnd} ${inlineStyles.sliceStart} fill /`,
+			`${blockStyles.widthStart} ${inlineStyles.widthEnd} ${blockStyles.widthEnd} ${inlineStyles.widthStart} /`,
+			`0`,
+			`stretch`,
+		].join(" "),
+	];
 
-	const css = [`.root {`, `  ${layoutStyles}`, `  ${imageStyles}`, `}`, ``].join("\n");
-
-	const tsx = [
-		`import type { JSX } from "solid-js";`,
-		`import classes from "./index.module.css";`,
-		`import clsx from "clsx";`,
-		``,
-		`export default function ${name}({class: propClass, ...props}: JSX.HTMLAttributes<HTMLDivElement>) {`,
-		`  return (`,
-		`    <div class={clsx(classes.root, propClass)} {...props} />`,
-		`  );`,
-		`}`,
-		``,
+	const scss = [
+		"$generator: borderImage;",
+		"",
+		"@mixin layoutStyles {",
+		...layoutStyles,
+		"}",
+		"",
+		"@mixin paintingStyles {",
+		...paintingStyles,
+		"}",
+		"",
 	].join("\n");
 
 	const slices = await sliceNinePatchImage(buffer, { cropOnly: true });
 
-	const cssFragments: NinePatchCssFragments = {
-		type: "single",
-		root: {
-			allStyles: `${layoutStyles}\n${imageStyles}`,
-			imageStyles,
-			layoutStyles,
-		},
-	};
-
-	return { css, tsx, slices, cssFragments };
+	return { scss, slices };
 }

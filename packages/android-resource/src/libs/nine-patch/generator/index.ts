@@ -1,3 +1,5 @@
+import fs from "fs/promises";
+import path from "path";
 import { parseNinePatchImage } from "../parser.ts";
 import type { NinePatchConfig } from "../types.ts";
 import generateBackgroundImageComponent from "./backgroundImage.ts";
@@ -6,25 +8,34 @@ import generateFlexComponent from "./flex.ts";
 import generateGridComponent from "./grid.ts";
 
 export async function generateNinePatchComponent(
-	buffer: Buffer<ArrayBufferLike>,
-	name: string,
+	filePath: string,
+	outDir: string,
 	options?: NinePatchConfig,
-	sliceUrlPrefix = "",
 ) {
+	const buffer = await fs.readFile(filePath);
 	const ninePatchInfo = await parseNinePatchImage(buffer, options);
 
 	const stretchableXSegmentCount = ninePatchInfo.stretchableX.length;
 	const stretchableYSegmentCount = ninePatchInfo.stretchableY.length;
 
+	let result: { scss: string; slices: Array<{ name: string; buffer: Buffer }> };
+
 	if (stretchableXSegmentCount === 1 && stretchableYSegmentCount === 1) {
-		return generateBackgroundImageComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
+		result = await generateBackgroundImageComponent(ninePatchInfo, buffer);
 	} else if (stretchableXSegmentCount <= 3 && stretchableYSegmentCount <= 3) {
-		return generateBorderImageComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
+		result = await generateBorderImageComponent(ninePatchInfo, buffer);
 	} else if (stretchableXSegmentCount === 1 && stretchableYSegmentCount > 3) {
-		return generateFlexComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
+		result = await generateFlexComponent(ninePatchInfo, buffer);
 	} else if (stretchableXSegmentCount > 3 && stretchableYSegmentCount === 1) {
-		return generateFlexComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
+		result = await generateFlexComponent(ninePatchInfo, buffer);
 	} else {
-		return generateGridComponent(ninePatchInfo, name, buffer, sliceUrlPrefix);
+		result = await generateGridComponent(ninePatchInfo, buffer);
 	}
+
+	await fs.mkdir(outDir, { recursive: true });
+
+	await Promise.all([
+		fs.writeFile(path.join(outDir, "index.module.scss"), result.scss),
+		...result.slices.map((slice) => fs.writeFile(path.join(outDir, slice.name), slice.buffer)),
+	]);
 }

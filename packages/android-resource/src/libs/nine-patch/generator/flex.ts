@@ -6,10 +6,8 @@ import { convertPhysicalPxToCssPx, getSliceFileName } from "./utils.ts";
 
 export default async function generateFlexComponent(
 	ninePatchInfo: ParseNinePatchImageResult,
-	name: string,
 	buffer: Buffer<ArrayBufferLike>,
-	sliceUrlPrefix = "",
-) {
+): Promise<{ scss: string; slices: { name: string; buffer: Buffer }[] }> {
 	const { stretchableX, stretchableY } = ninePatchInfo;
 
 	let flexibleStretchableAxis: StretchableSegment[] | undefined;
@@ -29,94 +27,40 @@ export default async function generateFlexComponent(
 		0,
 	);
 
-	const drawableStyle = [
+	const drawableStyles = [
 		`min-${flexibleAxis === "row" ? "inline-size" : "block-size"}: ${convertPhysicalPxToCssPx(flexibleAxisMinSize, ninePatchInfo.purposeResolution)}px;`,
 		generateDrawableStyle(ninePatchInfo),
-	].join("\n");
-	const cellCount = flexibleStretchableAxis.length;
-
-	const cellCssLines = flexibleStretchableAxis.flatMap((segment, index) => {
-		const sliceUrl = `./${sliceUrlPrefix}${getSliceFileName(index, 0)}`;
-		return [
-			``,
-			`& > div:nth-child(${index + 1}) {`,
-			`  flex: ${segment.stretchable ? `${segment.end - segment.start} 1` : "0 0"} ${segment.end - segment.start}px;`,
-			`  background: center / 100% 100% no-repeat url("${sliceUrl}");`,
-			`}`,
-		];
-	});
-
-	// TODO: refactor this
-	const cellCssImageOnlyLines = flexibleStretchableAxis.flatMap((_, index) => {
-		const sliceUrl = `./${sliceUrlPrefix}${getSliceFileName(index, 0)}`;
-		return [
-			``,
-			`& > div:nth-child(${index + 1}) {`,
-			`  background-image: url("${sliceUrl}");`,
-			`}`,
-		];
-	});
-
-	const backgroundAllStyleLines = [
-		`position: absolute;`,
-		`inset: 0;`,
-		`display: flex;`,
-		`flex-direction: flex-${flexibleAxis};`,
-		...cellCssLines,
 	];
 
-	const innerLayoutStyleLines = [`position: relative;`, drawableStyle];
+	const paintingStyles = [
+		`display: flex;`,
+		`flex-direction: flex-${flexibleAxis};`,
+		...flexibleStretchableAxis.flatMap((segment, index) => {
+			const sliceUrl = `./${getSliceFileName(index, 0)}`;
+			return [
+				``,
+				`& > div:nth-child(${index + 1}) {`,
+				`  flex: ${segment.stretchable ? `${segment.end - segment.start} 1` : "0 0"} ${segment.end - segment.start}px;`,
+				`  background: center / 100% 100% no-repeat url("${sliceUrl}");`,
+				`}`,
+			];
+		}),
+	];
 
-	const css = [
-		`.root {`,
-		`  position: relative;`,
-		``,
-		`  .background {`,
-		...backgroundAllStyleLines.map((line) => `    ${line}`),
-		`  }`,
-		``,
-		`  .inner {`,
-		...innerLayoutStyleLines.map((line) => `    ${line}`),
-		`  }`,
-		``,
-	].join("\n");
-
-	const tsx = [
-		`import type { JSX } from "solid-js";`,
-		`import classes from "./index.module.css";`,
-		`import clsx from "clsx";`,
-		``,
-		`interface ${name}Props {`,
-		`  rootProps?: JSX.HTMLAttributes<HTMLDivElement>;`,
-		`  innerProps?: JSX.HTMLAttributes<HTMLDivElement>;`,
-		`}`,
-		``,
-		`export default function ${name}({rootProps: {rootClass, ...rootProps}, innerProps: {innerClass, ...innerProps}}: ${name}Props) {`,
-		`  return (`,
-		`    <div class={clsx(classes.root, rootClass)} {...rootProps} />`,
-		`      <div class={classes.background}>`,
-		`        {Array.from({ length: ${cellCount} }).map((_, i) => (`,
-		`          <div />`,
-		`        ))}`,
-		`      </div>`,
-		`      <div class={clsx(classes.inner, innerClass)} {...innerProps} />`,
-		`    </div>`,
-		`  );`,
-		`}`,
-		``,
+	const scss = [
+		"$generator: flex;",
+		"",
+		"@mixin layoutStyles {",
+		...drawableStyles,
+		"}",
+		"",
+		"@mixin paintingStyles {",
+		...paintingStyles,
+		"}",
+		"",
 	].join("\n");
 
 	const slices = await sliceNinePatchImage(buffer);
 
-	const cssFragments: NinePatchCssFragments = {
-		type: "multiple",
-		root: { allStyles: `position: relative;` },
-		background: {
-			allStyles: backgroundAllStyleLines.join("\n"),
-			imageStyles: cellCssImageOnlyLines.join("\n"),
-		},
-		inner: { layoutStyles: innerLayoutStyleLines.join("\n") },
-	};
-
-	return { css, tsx, slices, cssFragments };
+	return { scss, slices };
 }
