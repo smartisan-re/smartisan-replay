@@ -43,104 +43,99 @@
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
-}
 
-.function_layout_right_new {
+	.search_view {
+		margin-inline: 2px;
+
+		@include searchview_selector.rootStyle("&");
+	}
+
+	.drawable_dock_quick_bg {
+		position: relative;
+		inline-size: 44px;
+		block-size: 44px;
+
+		@include dock_quick_bg.rootStyle("&");
+
+		&:before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			margin: auto;
+			inline-size: 18px;
+			block-size: 18px;
+		}
+
+		@include dock_new_tasks_selector.rootStyle("&", ":before");
+	}
 }
 
 .icons_container {
-}
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	column-gap: 16px;
 
-.search_view {
-	margin-inline: 2px;
+	.drawable_dock_tools_launcher_desktop {
+		inline-size: 44px;
+		block-size: 44px;
+		@include dock_tools_launcher_desktop_normal.style();
 
-	font-size: 15px; // 15sp TODO
-	color: #ffffff26;
+		&:active {
+			@include dock_tools_launcher_desktop_pressed.style();
+		}
+	}
 
-	&::placeholder {
-		font-size: 15px; // 15sp TODO
-		color: #ffffff26;
+	.drawable_dock_screenshot_app {
+		inline-size: 44px;
+		block-size: 44px;
+		@include dock_screenshot_app_normal.style();
+
+		&:active {
+			@include dock_screenshot_app_pressed.style();
+		}
+	}
+
+	.drawable_dock_big_bang_desktop {
+		inline-size: 44px;
+		block-size: 44px;
+		@include dock_big_bang_desktop_normal.style();
+
+		&:active {
+			@include dock_big_bang_desktop_pressed.style();
+		}
 	}
 }
 
-.drawable_search_bg {
-	@include searchview_selector.rootStyle("&");
-}
+.function_layout_right_new {
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
 
-.drawable_dock_quick_bg {
-	position: relative;
-	inline-size: 44px;
-	block-size: 44px;
+	.quick_ideapills {
+		display: inline-block;
+		position: relative;
+		inline-size: 44px;
+		block-size: 44px;
+		margin-inline: 4px;
 
-	@include dock_quick_bg.rootStyle("&");
+		@include dock_quick_ideapills_bg_selector.rootStyle("&");
 
-	&:before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		margin: auto;
-		inline-size: 18px;
-		block-size: 18px;
+		&:before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			margin: auto;
+			inline-size: 18px;
+			block-size: 18px;
+		}
+
+		@include dock_new_ideapills_selector.rootStyle("&", ":before");
 	}
 
-	@include dock_new_tasks_selector.rootStyle("&", ":before");
-}
-
-.drawable_dock_tools_launcher_desktop {
-	inline-size: 44px;
-	block-size: 44px;
-	@include dock_tools_launcher_desktop_normal.style();
-
-	&:active {
-		@include dock_tools_launcher_desktop_pressed.style();
+	.drawable_dock_home {
+		width: 10px;
+		height: 100%;
+		@include selector_dock_home.rootStyle("&");
 	}
-}
-
-.drawable_dock_screenshot_app {
-	inline-size: 44px;
-	block-size: 44px;
-	@include dock_screenshot_app_normal.style();
-
-	&:active {
-		@include dock_screenshot_app_pressed.style();
-	}
-}
-
-.drawable_dock_big_bang_desktop {
-	inline-size: 44px;
-	block-size: 44px;
-	@include dock_big_bang_desktop_normal.style();
-
-	&:active {
-		@include dock_big_bang_desktop_pressed.style();
-	}
-}
-
-.function_tasks_btn {
-}
-
-.quick_ideapills {
-	display: inline-block;
-	position: relative;
-	inline-size: 44px;
-	block-size: 44px;
-
-	@include dock_quick_ideapills_bg_selector.rootStyle("&");
-
-	&:before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		margin: auto;
-		inline-size: 18px;
-		block-size: 18px;
-	}
-
-	@include dock_new_ideapills_selector.rootStyle("&", ":before");
-}
-
-.drawable_dock_home {
-	width: 10px;
-	height: 10px;
-	@include selector_dock_home.rootStyle("&");
 }

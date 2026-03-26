@@ -82,33 +82,8 @@ export default function Dock() {
 	return (
 		<div class={styles.root}>
 			<div class={styles.function_layout_left_new}>
-				<button
-					class={clsx(styles.search_view, styles.drawable_search_bg)}
-					style={{
-						width: "200px",
-						height: "44px",
-					}}
-				/>
-
-				<button
-					class={styles.drawable_dock_quick_bg}
-					style={{
-						position: "relative",
-						"inline-size": "44px",
-						"block-size": "44px",
-					}}
-				>
-					<div
-						class={styles.drawable_dock_win_multi_icon}
-						style={{
-							position: "absolute",
-							margin: "auto",
-							inset: 0,
-							width: "18px",
-							height: "18px",
-						}}
-					/>
-				</button>
+				<button class={styles.search_view} />
+				<button class={styles.drawable_dock_quick_bg} />
 			</div>
 
 			<div class={styles.icons_container}>
