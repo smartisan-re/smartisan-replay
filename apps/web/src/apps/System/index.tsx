@@ -10,6 +10,13 @@ export function System() {
 			class={styles.root}
 			style={{ display: "flex", "flex-direction": "column", height: "100%", overflow: "hidden" }}
 		>
+			<style>
+				{`
+      html {
+      background: black;
+      }
+      `}
+			</style>
 			<div style={{ position: "relative", flex: 1 }}>
 				<DesktopStatusBar />
 				<Desktop />

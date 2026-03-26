@@ -1,0 +1,26 @@
+/**
+ * @generator manual
+ * @source /SmartisanDesktopSystemUI/app/src/main/res/drawable/dock_searchview_selector.xml
+ */
+
+@use "./search_bg_n.module" as search_bg_n;
+@use "./search_bg_hover.module" as search_bg_hover;
+@use "./search_bg_p.module" as search_bg_p;
+
+@mixin rootStyle($selectorBeforeState: ".root", $selectorAfterState: "") {
+	#{$selectorBeforeState}#{$selectorAfterState} {
+		@include search_bg_n.style;
+	}
+
+	#{$selectorBeforeState}:focus-visible#{$selectorAfterState} {
+		@include search_bg_p.style;
+	}
+
+	#{$selectorBeforeState}:hover#{$selectorAfterState} {
+		@include search_bg_hover.style;
+	}
+
+	#{$selectorBeforeState}:active#{$selectorAfterState} {
+		@include search_bg_p.style;
+	}
+}

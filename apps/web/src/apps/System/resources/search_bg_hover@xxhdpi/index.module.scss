@@ -1,0 +1,11 @@
+$generator: borderImage;
+
+@mixin layoutStyles {
+	min-inline-size: 264px;
+	min-block-size: 132px;
+	padding: 0px 66px 0px 120px;
+}
+
+@mixin paintingStyles {
+	border-image: url("./x1y1.png") 132 105 0 159 fill / 132px 105px 0px 159px / 0 stretch;
+}

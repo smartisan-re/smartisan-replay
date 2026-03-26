@@ -3,11 +3,11 @@ import { Batcher } from "@tanstack/pacer";
 import type { Plugin, ResolvedConfig } from "vite";
 import { generateNinePatchComponent } from "../libs/nine-patch/generator/index.ts";
 import type { NinePatchConfig } from "../libs/nine-patch/types.ts";
+import generateVariantComposerComponent from "../libs/variant-composer/index.ts";
 import { setModuleLoader } from "../utils/loadConfig.ts";
 
-type ResourceTask =
-	| { type: "ninePatch"; name: string }
-	| { type: "drawableComposer"; name: string };
+type NinePatchTask = { type: "ninePatch"; name: string };
+type VariantComposerTask = { type: "variantComposer"; resourceName: string };
 
 export default function androidResource(dir: string): Plugin {
 	let resolvedDir: string;
@@ -23,31 +23,43 @@ export default function androidResource(dir: string): Plugin {
 			setModuleLoader((p) => server.ssrLoadModule(p));
 
 			const batcher = new Batcher<string>(
-				(fileNames) => {
-					const tasks = new Map<string, ResourceTask>();
+				async (fileNames) => {
+					const ninePatchTasks = new Map<string, NinePatchTask>();
+					const variantComposerTasks = new Map<string, VariantComposerTask>();
 
 					for (const fileName of fileNames) {
-						const result = classifyFile(fileName);
+						const results = classifyFile(fileName);
 
-						if (result === "skip") continue;
-
-						if (result === "ignored") {
+						if (results.length === 0) {
 							console.log(`[android-resource] ignored: ${fileName}`);
 							continue;
 						}
 
-						tasks.set(`${result.type}:${result.name}`, result);
+						for (const result of results) {
+							if (result === "skip") continue;
+
+							if (result.type === "ninePatch") {
+								ninePatchTasks.set(result.name, result);
+							} else {
+								variantComposerTasks.set(result.resourceName, result);
+							}
+						}
 					}
 
-					for (const task of tasks.values()) {
-						if (task.type === "ninePatch") {
+					// 第一阶段：执行所有 ninePatch 任务
+					await Promise.all(
+						Array.from(ninePatchTasks.values()).map((task) =>
 							processNinePatch(task.name, resolvedDir, server).catch((error) => {
 								console.error(`[android-resource] ninePatch ${task.name}:`, error);
-							});
-						} else {
-							// TODO: drawableComposer 分支
-							console.log(`[android-resource] drawableComposer: ${task.name}`);
-						}
+							}),
+						),
+					);
+
+					// 第二阶段：ninePatch 完成后，执行 variantComposer 任务
+					for (const task of variantComposerTasks.values()) {
+						processVariantComposer(task.resourceName, resolvedDir, server).catch((error) => {
+							console.error(`[android-resource] variantComposer ${task.resourceName}:`, error);
+						});
 					}
 				},
 				{ wait: 500 },
@@ -56,10 +68,17 @@ export default function androidResource(dir: string): Plugin {
 			server.watcher.add(resolvedDir);
 			server.watcher.on("all", (event, filePath) => {
 				if (!filePath.startsWith(resolvedDir + path.sep)) return;
-				if (event !== "add" && event !== "change" && event !== "unlink") return;
+				if (
+					event !== "add" &&
+					event !== "change" &&
+					event !== "unlink" &&
+					event !== "addDir" &&
+					event !== "unlinkDir"
+				)
+					return;
 
 				const rel = path.relative(resolvedDir, filePath);
-				// 只监听第一层子文件
+				// 只监听第一层子文件和第一层子文件夹
 				if (rel.includes(path.sep)) return;
 
 				batcher.addItem(rel);
@@ -75,7 +94,7 @@ async function processNinePatch(
 ): Promise<void> {
 	const ninePatchPath = path.join(dir, `${name}.9.png`);
 	const configPath = path.join(dir, `${name}.config.ts`);
-	const outDir = path.join(dir, `${name}.9`);
+	const outDir = path.join(dir, `${name}`);
 
 	let config: NinePatchConfig | undefined;
 	try {
@@ -94,7 +113,18 @@ async function processNinePatch(
 	}
 
 	await generateNinePatchComponent(ninePatchPath, outDir, config);
-	console.log(`[android-resource] ninePatch: ${name}.9.png → ${name}.9/`);
+	console.log(`[android-resource] ninePatch: ${name}.9.png → ${name}/`);
+}
+
+async function processVariantComposer(
+	resourceName: string,
+	dir: string,
+	server: import("vite").ViteDevServer,
+): Promise<void> {
+	await generateVariantComposerComponent(dir, resourceName, path.join(dir, `${resourceName}`));
+	console.log(
+		`[android-resource] variantComposer: ${resourceName} → ${resourceName}/index.module.scss`,
+	);
 }
 
 function resolveAlias(dir: string, alias: ResolvedConfig["resolve"]["alias"]): string {
@@ -110,33 +140,47 @@ function resolveAlias(dir: string, alias: ResolvedConfig["resolve"]["alias"]): s
 	return dir;
 }
 
-function classifyFile(fileName: string): ResourceTask | "skip" | "ignored" {
-	// resource_a@variant.9.png → ninePatch
+// NOTE: 目前假设同一资源名下不会同时存在普通 .png 和 .9.png 文件。
+// 如果未来出现这种情况，variantComposer 需要同时处理两种类型的变体。
+function classifyFile(fileName: string): Array<NinePatchTask | VariantComposerTask | "skip"> {
+	// boo@hdpi.9.png → ninePatch（生成物 boo@hdpi/ 会触发 variantComposer）
+	// 不含 @ 的 .9.png 忽略
 	if (fileName.endsWith(".9.png")) {
-		return { type: "ninePatch", name: fileName.slice(0, -".9.png".length) };
+		const name = fileName.slice(0, -".9.png".length);
+		if (!name.includes("@")) return [];
+		return [{ type: "ninePatch", name }];
 	}
 
+	// boo@hdpi.config.ts → ninePatch（生成物 boo@hdpi/ 会触发 variantComposer）
+	// 不含 @ 的 .config.ts 目前无对应分支
 	if (fileName.endsWith(".config.ts")) {
 		const baseName = fileName.slice(0, -".config.ts".length);
-		// resource_a@variant.config.ts → ninePatch（与同名 .9.png 配对）
-		// TODO: 后续应该判断 Config 文件里是否有某种特定类型的导出
-		if (baseName.includes("@")) {
-			return { type: "ninePatch", name: baseName };
-		}
-		// resource_b.config.ts → drawableComposer
-		// TODO: 后续应该判断 Config 文件里是否有某种特定类型的导出
-		return { type: "drawableComposer", name: baseName };
+		if (!baseName.includes("@")) return [];
+		return [{ type: "ninePatch", name: baseName }];
 	}
 
-	// resource_c@variant.png → 用户放置的普通图片，不需要处理
-	if (fileName.endsWith(".png") && fileName.includes("@")) {
-		return "skip";
+	// foo@hdpi.png → variantComposer
+	// 不含 @ 的 .png 忽略
+	if (fileName.endsWith(".png")) {
+		const name = fileName.slice(0, -".png".length);
+		if (!name.includes("@")) return [];
+		const atIndex = name.indexOf("@");
+		return [{ type: "variantComposer", resourceName: name.slice(0, atIndex) }];
 	}
 
-	// resource_d.module.scss → drawableComposer 生成的文件，不需要处理
+	// boo@hdpi/ → ninePatch 生成的文件夹 → variantComposer
+	// NOTE: 这里没有显式判断是否为文件夹，而是依赖"含 @ 且不含 ."的文件名约定来识别。
+	// 在当前资源目录约定下不会有不含扩展名的文件，所以暂时可行。
+	if (fileName.includes("@") && !fileName.includes(".")) {
+		const atIndex = fileName.indexOf("@");
+		return [{ type: "variantComposer", resourceName: fileName.slice(0, atIndex) }];
+	}
+
+	// goo.module.scss → variantComposer 生成的文件，不需要处理
 	if (fileName.endsWith(".module.scss")) {
-		return "skip";
+		return ["skip"];
 	}
 
-	return "ignored";
+	// 其他文件 → 返回空数组，归为 ignored
+	return [];
 }

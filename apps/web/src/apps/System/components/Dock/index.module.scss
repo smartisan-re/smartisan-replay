@@ -3,10 +3,29 @@
  */
 
 @use "@/styles/base.scss";
-@use "@/apps/System/resources/dock_quick_ideapills_bg/index.module.scss" as
-	drawable_dock_quick_ideapills_bg;
-@use "@/apps/System/resources/dock_new_ideapills_selector/index.module.scss" as
-	drawable_dock_new_ideapills_selector;
+
+@use "@/apps/System/resources/dock_bg.module.scss" as drawable_dock_bg;
+@use "@/apps/System/resources/dock_searchview_selector.module" as searchview_selector;
+@use "@/apps/System/resources/dock_quick_bg.module" as dock_quick_bg;
+@use "@/apps/System/resources/dock_new_tasks_selector.module" as dock_new_tasks_selector;
+
+@use "@/apps/System/resources/dock_tools_launcher_desktop_normal.module" as
+	dock_tools_launcher_desktop_normal;
+@use "@/apps/System/resources/dock_tools_launcher_desktop_pressed.module" as
+	dock_tools_launcher_desktop_pressed;
+
+@use "@/apps/System/resources/dock_screenshot_app_normal.module" as dock_screenshot_app_normal;
+@use "@/apps/System/resources/dock_screenshot_app_pressed.module" as dock_screenshot_app_pressed;
+
+@use "@/apps/System/resources/dock_big_bang_desktop_normal.module" as dock_big_bang_desktop_normal;
+@use "@/apps/System/resources/dock_big_bang_desktop_pressed.module" as dock_big_bang_desktop_pressed;
+
+@use "@/apps/System/resources/dock_quick_ideapills_bg_selector.module.scss" as
+	dock_quick_ideapills_bg_selector;
+@use "@/apps/System/resources/dock_new_ideapills_selector.module.scss" as
+	dock_new_ideapills_selector;
+
+@use "@/apps/System/resources/selector_dock_home.module.scss" as selector_dock_home;
 
 .root {
 	position: absolute;
@@ -16,6 +35,8 @@
 	height: var(--desktop_dock_height);
 	display: grid;
 	grid-template-columns: 1fr 1fr 1fr;
+
+	@include drawable_dock_bg.style;
 }
 
 .function_layout_left_new {
@@ -42,6 +63,48 @@
 	}
 }
 
+.drawable_search_bg {
+	@include searchview_selector.rootStyle("&");
+}
+
+.drawable_dock_quick_bg {
+	@include dock_quick_bg.rootStyle("&");
+}
+
+.drawable_dock_win_multi_icon {
+	@include dock_new_tasks_selector.rootStyle("&");
+}
+
+.drawable_dock_tools_launcher_desktop {
+	inline-size: 44px;
+	block-size: 44px;
+	@include dock_tools_launcher_desktop_normal.style();
+
+	&:active {
+		@include dock_tools_launcher_desktop_pressed.style();
+	}
+}
+
+.drawable_dock_screenshot_app {
+	inline-size: 44px;
+	block-size: 44px;
+	@include dock_screenshot_app_normal.style();
+
+	&:active {
+		@include dock_screenshot_app_pressed.style();
+	}
+}
+
+.drawable_dock_big_bang_desktop {
+	inline-size: 44px;
+	block-size: 44px;
+	@include dock_big_bang_desktop_normal.style();
+
+	&:active {
+		@include dock_big_bang_desktop_pressed.style();
+	}
+}
+
 .function_tasks_btn {
 }
 
@@ -51,7 +114,7 @@
 	inline-size: 44px;
 	block-size: 44px;
 
-	@include drawable_dock_quick_ideapills_bg.rootStyle("&");
+	@include dock_quick_ideapills_bg_selector.rootStyle("&");
 
 	&:before {
 		content: "";
@@ -62,5 +125,11 @@
 		block-size: 18px;
 	}
 
-	@include drawable_dock_new_ideapills_selector.rootStyle("&", ":before");
+	@include dock_new_ideapills_selector.rootStyle("&", ":before");
+}
+
+.drawable_dock_home {
+	width: 10px;
+	height: 10px;
+	@include selector_dock_home.rootStyle("&");
 }

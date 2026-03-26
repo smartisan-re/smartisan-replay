@@ -1,0 +1,27 @@
+/**
+ * @generator manual
+ * @source SmartisanDesktopSystemUI/app/src/main/res/drawable/dock_quick_ideapills_bg_selector.xml
+ */
+
+@use "./dock_quick_bg_n.module.scss" as drawable_dock_quick_bg_n;
+@use "./dock_quick_bg_p.module.scss" as drawable_dock_quick_bg_p;
+@use "./dock_quick_bg_hover.module.scss" as drawable_dock_quick_bg_hover;
+@use "./dock_quick_ideapills_bg_focus.module.scss" as drawable_dock_quick_ideapills_bg_focus;
+
+@mixin rootStyle($selectorBeforeState: ".root", $selectorAfterState: "") {
+	#{$selectorBeforeState}#{$selectorAfterState} {
+		@include drawable_dock_quick_bg_n.style;
+	}
+
+	#{$selectorBeforeState}:focus-visible#{$selectorAfterState} {
+		@include drawable_dock_quick_ideapills_bg_focus.style;
+	}
+
+	#{$selectorBeforeState}:hover#{$selectorAfterState} {
+		@include drawable_dock_quick_bg_hover.style;
+	}
+
+	#{$selectorBeforeState}:active#{$selectorAfterState} {
+		@include drawable_dock_quick_bg_p.style;
+	}
+}

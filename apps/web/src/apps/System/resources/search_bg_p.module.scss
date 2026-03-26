@@ -1,0 +1,16 @@
+/**
+ * @generator variantComposer
+ */
+
+@use "./search_bg_p@xxhdpi/index.module.scss" as xxhdpi;
+@use "./search_bg_p@mdpi/index.module.scss" as mdpi;
+
+@mixin style {
+	@include xxhdpi.layoutStyles;
+	@include xxhdpi.paintingStyles;
+
+	@media (resolutiion < 160dpi) {
+		@include mdpi.layoutStyles;
+		@include mdpi.paintingStyles;
+	}
+}

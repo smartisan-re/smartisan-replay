@@ -1,0 +1,8 @@
+/**
+ * @generator variantComposer
+ */
+
+@mixin style {
+	background: 0 0 / 100% 100% no-repeat
+		image-set(url("./dock_ideapills_icon@xxhdpi.png") 3x, url("./dock_ideapills_icon@mdpi.png") 1x);
+}

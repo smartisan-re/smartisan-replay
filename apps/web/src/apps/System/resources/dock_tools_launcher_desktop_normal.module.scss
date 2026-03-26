@@ -1,0 +1,8 @@
+/**
+ * @generator variantComposer
+ */
+
+@mixin style {
+	background: 0 0 / 100% 100% no-repeat
+		image-set(url("./dock_tools_launcher_desktop_normal@xxhdpi.png") 3x);
+}

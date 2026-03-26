@@ -1,0 +1,16 @@
+/**
+ * @generator variantComposer
+ */
+
+@use "./dock_quick_bg_focus@xxhdpi/index.module.scss" as xxhdpi;
+@use "./dock_quick_bg_focus@mdpi/index.module.scss" as mdpi;
+
+@mixin style {
+	@include xxhdpi.layoutStyles;
+	@include xxhdpi.paintingStyles;
+
+	@media (resolutiion < 160dpi) {
+		@include mdpi.layoutStyles;
+		@include mdpi.paintingStyles;
+	}
+}
