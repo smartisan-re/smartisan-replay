@@ -174,21 +174,19 @@ targetDir/
 
 1. 分析 `~/AndroidProject/app/src/main/res/xml/dock_quick_ideapills_bg_selector.xml`
 2. 发现需要：
-
-- `@drawable/dock_quick_bg_n`
-- `@drawable/dock_quick_bg_p`
-- `@drawable/dock_quick_bg_hover`
-- `@drawable/dock_quick_ideapills_bg_focus`
-
+   - `@drawable/dock_quick_bg_n`
+   - `@drawable/dock_quick_bg_p`
+   - `@drawable/dock_quick_bg_hover`
+   - `@drawable/dock_quick_ideapills_bg_focus`
+   -
 3. 搜索：
+   - `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_n.png`
+   - `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_p.png`
+   - `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_hover.png`
+   - `~/AndroidProject/app/src/main/res/drawable*/dock_quick_ideapills_bg_focus.png`
 
-- `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_n.png`
-- `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_p.png`
-- `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_hover.png`
-- `~/AndroidProject/app/src/main/res/drawable*/dock_quick_ideapills_bg_focus.png`
-
-2. 找到：`drawable-mdpi/`、`drawable-xxhdpi/`
-3. 复制：
+4. 找到：`drawable-mdpi/`、`drawable-xxhdpi/`
+5. 复制：
 
 - `drawable-mdpi/dock_quick_bg_n.png` → `dock_quick_bg_n@mdpi.png`
 - `drawable-xxhdpi/dock_quick_bg_n.png` → `dock_quick_bg_n@xxhdpi.png`
@@ -199,7 +197,7 @@ targetDir/
 - `drawable-mdpi/dock_quick_ideapills_bg_focus.png` → `dock_quick_ideapills_bg_focus@mdpi.png`
 - `drawable-xxhdpi/dock_quick_ideapills_bg_focus.png` → `dock_quick_ideapills_bg_focus@xxhdpi.png`
 
-5. 创建与 Selector XML 同名的 `.module.scss` 文件
+6. 创建与 Selector XML 同名的 `.module.scss` 文件
 
 ```scss
 /**
