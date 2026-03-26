@@ -34,7 +34,7 @@
 	width: 100%;
 	height: var(--desktop_dock_height);
 	display: grid;
-	grid-template-columns: 1fr 1fr 1fr;
+	grid-template-columns: repeat(3, 1fr);
 
 	@include drawable_dock_bg.style;
 }
@@ -68,11 +68,22 @@
 }
 
 .drawable_dock_quick_bg {
-	@include dock_quick_bg.rootStyle("&");
-}
+	position: relative;
+	inline-size: 44px;
+	block-size: 44px;
 
-.drawable_dock_win_multi_icon {
-	@include dock_new_tasks_selector.rootStyle("&");
+	@include dock_quick_bg.rootStyle("&");
+
+	&:before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		inline-size: 18px;
+		block-size: 18px;
+	}
+
+	@include dock_new_tasks_selector.rootStyle("&", ":before");
 }
 
 .drawable_dock_tools_launcher_desktop {

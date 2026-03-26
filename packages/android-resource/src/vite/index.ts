@@ -1,6 +1,7 @@
 import path from "path";
 import { Batcher } from "@tanstack/pacer";
 import type { Plugin, ResolvedConfig } from "vite";
+import { ANDROID_DPI, type DensityQualifier } from "../libs/android.ts";
 import { generateNinePatchComponent } from "../libs/nine-patch/generator/index.ts";
 import type { NinePatchConfig } from "../libs/nine-patch/types.ts";
 import generateVariantComposerComponent from "../libs/variant-composer/index.ts";
@@ -96,7 +97,7 @@ async function processNinePatch(
 	const configPath = path.join(dir, `${name}.config.ts`);
 	const outDir = path.join(dir, `${name}`);
 
-	let config: NinePatchConfig | undefined;
+	let userConfig: NinePatchConfig | undefined;
 	try {
 		const configModule = await server.ssrLoadModule(configPath);
 		if (configModule.default != null) {
@@ -105,14 +106,25 @@ async function processNinePatch(
 					`[android-resource] ${name}.config.ts: default export is not a valid NinePatchConfig object, ignoring`,
 				);
 			} else {
-				config = configModule.default as NinePatchConfig;
+				userConfig = configModule.default as NinePatchConfig;
 			}
 		}
 	} catch {
 		// config.ts doesn't exist or failed to load — proceed without config
 	}
 
-	await generateNinePatchComponent(ninePatchPath, outDir, config);
+	const variant = name.slice(name.lastIndexOf("@") + 1);
+	let dpi = undefined;
+	if (variant in ANDROID_DPI) {
+		dpi = ANDROID_DPI[variant as DensityQualifier];
+	}
+
+	console.log(`[android-resource] ${variant}`);
+
+	await generateNinePatchComponent(ninePatchPath, outDir, {
+		purposeResolution: dpi,
+		...userConfig,
+	});
 	console.log(`[android-resource] ninePatch: ${name}.9.png → ${name}/`);
 }
 
