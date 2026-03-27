@@ -6,5 +6,5 @@ $generator: borderImage;
 }
 
 @mixin paintingStyles {
-	border-image: url("./x1y1.png") 0 0 0 4 fill / 0px 0px 0px 4px / 0 stretch;
+	border-image: url("./x1y1.png") 0 0 0 4 fill / 0px 0px 0px 1.3333333333333333px / 0 stretch;
 }

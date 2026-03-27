@@ -44,66 +44,101 @@ export default async function generateBorderImageComponent(
 		generateDrawableStyle(ninePatchInfo),
 	];
 
-	const inlineStyles: {
-		sliceStart?: string;
-		sliceEnd?: string;
-		widthStart?: string;
-		widthEnd?: string;
+	const inlineStyleNumberValues: {
+		sliceStart?: number;
+		sliceEnd?: number;
+		widthStart?: number;
+		widthEnd?: number;
 	} = {};
 
-	const blockStyles: {
-		sliceStart?: string;
-		sliceEnd?: string;
-		widthStart?: string;
-		widthEnd?: string;
+	const blockStyleNumberValues: {
+		sliceStart?: number;
+		sliceEnd?: number;
+		widthStart?: number;
+		widthEnd?: number;
 	} = {};
 
 	for (const direction of ["inline", "block"] as const) {
-		const directionStyles = direction === "inline" ? inlineStyles : blockStyles;
+		const directionStyles =
+			direction === "inline" ? inlineStyleNumberValues : blockStyleNumberValues;
 		const stretchableAxis = direction === "inline" ? stretchableX : stretchableY;
 
 		if (stretchableAxis.length === 1) {
 			if (!stretchableAxis[0]) throw Error("");
 
 			directionStyles.sliceStart = stretchableAxis[0].stretchable
-				? "0"
-				: `${stretchableAxis[0].end - stretchableAxis[0].start}`;
+				? 0
+				: stretchableAxis[0].end - stretchableAxis[0].start;
 			directionStyles.widthStart = stretchableAxis[0].stretchable
-				? "0px"
-				: `${stretchableAxis[0].end - stretchableAxis[0].start}px`;
-			directionStyles.sliceEnd = "0";
-			directionStyles.widthEnd = "0px";
+				? 0
+				: stretchableAxis[0].end - stretchableAxis[0].start;
+			directionStyles.sliceEnd = 0;
+			directionStyles.widthEnd = 0;
 		} else if (stretchableAxis.length === 2) {
 			if (!stretchableAxis[0] || !stretchableAxis[1]) throw Error("");
 
 			directionStyles.sliceStart = stretchableAxis[0].stretchable
-				? "0"
-				: `${stretchableAxis[0].end - stretchableAxis[0].start}`;
+				? 0
+				: stretchableAxis[0].end - stretchableAxis[0].start;
 			directionStyles.widthStart = stretchableAxis[0].stretchable
-				? "0px"
-				: `${stretchableAxis[0].end - stretchableAxis[0].start}px`;
+				? 0
+				: stretchableAxis[0].end - stretchableAxis[0].start;
 			directionStyles.sliceEnd = stretchableAxis[1].stretchable
-				? "0"
-				: `${stretchableAxis[1].end - stretchableAxis[1].start}`;
+				? 0
+				: stretchableAxis[1].end - stretchableAxis[1].start;
 			directionStyles.widthEnd = stretchableAxis[1].stretchable
-				? "0px"
-				: `${stretchableAxis[1].end - stretchableAxis[1].start}px`;
+				? 0
+				: stretchableAxis[1].end - stretchableAxis[1].start;
 		} else if (stretchableAxis.length === 3) {
 			if (!stretchableAxis[0] || !stretchableAxis[1] || !stretchableAxis[2]) throw Error("");
 
-			directionStyles.sliceStart = `${stretchableAxis[0].end - stretchableAxis[0].start}`;
-			directionStyles.widthStart = `${stretchableAxis[0].end - stretchableAxis[0].start}px`;
-			directionStyles.sliceEnd = `${stretchableAxis[2].end - stretchableAxis[2].start}`;
-			directionStyles.widthEnd = `${stretchableAxis[2].end - stretchableAxis[2].start}px`;
+			directionStyles.sliceStart = stretchableAxis[0].end - stretchableAxis[0].start;
+			directionStyles.widthStart = stretchableAxis[0].end - stretchableAxis[0].start;
+			directionStyles.sliceEnd = stretchableAxis[2].end - stretchableAxis[2].start;
+			directionStyles.widthEnd = stretchableAxis[2].end - stretchableAxis[2].start;
 		}
 	}
+
+	const borderWidthStringValues = {
+		blockStart:
+			blockStyleNumberValues.widthStart === undefined
+				? "0px"
+				: `${convertPhysicalPxToCssPx(
+						blockStyleNumberValues.widthStart,
+						ninePatchInfo.purposeResolution,
+					)}px`,
+
+		blockEnd:
+			blockStyleNumberValues.widthEnd === undefined
+				? "0px"
+				: `${convertPhysicalPxToCssPx(
+						blockStyleNumberValues.widthEnd,
+						ninePatchInfo.purposeResolution,
+					)}px`,
+
+		inlineStart:
+			inlineStyleNumberValues.widthStart === undefined
+				? "0px"
+				: `${convertPhysicalPxToCssPx(
+						inlineStyleNumberValues.widthStart,
+						ninePatchInfo.purposeResolution,
+					)}px`,
+
+		inlineEnd:
+			inlineStyleNumberValues.widthEnd === undefined
+				? "0px"
+				: `${convertPhysicalPxToCssPx(
+						inlineStyleNumberValues.widthEnd,
+						ninePatchInfo.purposeResolution,
+					)}px`,
+	};
 
 	const paintingStyles = [
 		[
 			`border-image:`,
 			`url("${sliceUrl}")`,
-			`${blockStyles.sliceStart} ${inlineStyles.sliceEnd} ${blockStyles.sliceEnd} ${inlineStyles.sliceStart} fill /`,
-			`${blockStyles.widthStart} ${inlineStyles.widthEnd} ${blockStyles.widthEnd} ${inlineStyles.widthStart} /`,
+			`${blockStyleNumberValues.sliceStart} ${inlineStyleNumberValues.sliceEnd} ${blockStyleNumberValues.sliceEnd} ${inlineStyleNumberValues.sliceStart} fill /`,
+			`${borderWidthStringValues.blockStart} ${borderWidthStringValues.inlineEnd} ${borderWidthStringValues.blockEnd} ${borderWidthStringValues.inlineStart} /`,
 			`0`,
 			`stretch`,
 		].join(" "),
