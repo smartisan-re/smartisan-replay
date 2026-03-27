@@ -11,6 +11,11 @@ export default defineConfig({
 		},
 	},
 	css: {
+		preprocessorOptions: {
+			scss: {
+				loadPaths: ["node_modules"],
+			},
+		},
 		transformer: "lightningcss",
 		lightningcss: {
 			cssModules: {

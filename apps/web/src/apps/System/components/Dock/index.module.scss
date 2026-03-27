@@ -2,9 +2,10 @@
  * @file 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/priv-app/SmartisanDesktopSystemUI/SmartisanDesktopSystemUI/res/layout/desktop_view_layout.xml
  */
 
+@use "@workspace-utils/android-resource/styles/utils.scss" as *;
 @use "@/styles/base.scss";
 
-@use "@/apps/System/resources/dock_bg.module.scss" as drawable_dock_bg;
+@use "@/apps/System/resources/dock_bg.module.scss" as dock_bg;
 @use "@/apps/System/resources/dock_searchview_selector.module" as searchview_selector;
 @use "@/apps/System/resources/dock_quick_bg.module" as dock_quick_bg;
 @use "@/apps/System/resources/dock_new_tasks_selector.module" as dock_new_tasks_selector;
@@ -35,25 +36,25 @@
 	height: var(--desktop_dock_height);
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
-
-	@include drawable_dock_bg.style;
+	@include dock_bg.style;
 }
 
 .function_layout_left_new {
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
+	margin-inline: dp(12);
 
 	.search_view {
-		margin-inline: 2px;
-
+		inline-size: dp(140);
 		@include searchview_selector.rootStyle("&");
 	}
 
 	.drawable_dock_quick_bg {
+		margin-inline-start: dp(6);
 		position: relative;
-		inline-size: 44px;
-		block-size: 44px;
+		inline-size: dp(44);
+		block-size: dp(44);
 
 		@include dock_quick_bg.rootStyle("&");
 
@@ -62,8 +63,8 @@
 			position: absolute;
 			inset: 0;
 			margin: auto;
-			inline-size: 18px;
-			block-size: 18px;
+			inline-size: dp(18);
+			block-size: dp(18);
 		}
 
 		@include dock_new_tasks_selector.rootStyle("&", ":before");
@@ -74,11 +75,11 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	column-gap: 16px;
+	column-gap: dp(14);
 
 	.drawable_dock_tools_launcher_desktop {
-		inline-size: 44px;
-		block-size: 44px;
+		inline-size: dp(40);
+		block-size: dp(40);
 		@include dock_tools_launcher_desktop_normal.style();
 
 		&:active {
@@ -87,8 +88,8 @@
 	}
 
 	.drawable_dock_screenshot_app {
-		inline-size: 44px;
-		block-size: 44px;
+		inline-size: dp(40);
+		block-size: dp(40);
 		@include dock_screenshot_app_normal.style();
 
 		&:active {
@@ -97,8 +98,8 @@
 	}
 
 	.drawable_dock_big_bang_desktop {
-		inline-size: 44px;
-		block-size: 44px;
+		inline-size: dp(40);
+		block-size: dp(40);
 		@include dock_big_bang_desktop_normal.style();
 
 		&:active {
@@ -115,9 +116,9 @@
 	.quick_ideapills {
 		display: inline-block;
 		position: relative;
-		inline-size: 44px;
-		block-size: 44px;
-		margin-inline: 4px;
+		inline-size: dp(42);
+		block-size: dp(42);
+		margin-inline: dp(12);
 
 		@include dock_quick_ideapills_bg_selector.rootStyle("&");
 
@@ -126,15 +127,15 @@
 			position: absolute;
 			inset: 0;
 			margin: auto;
-			inline-size: 18px;
-			block-size: 18px;
+			inline-size: dp(18);
+			block-size: dp(18);
 		}
 
 		@include dock_new_ideapills_selector.rootStyle("&", ":before");
 	}
 
 	.drawable_dock_home {
-		width: 10px;
+		width: dp(6);
 		height: 100%;
 		@include selector_dock_home.rootStyle("&");
 	}

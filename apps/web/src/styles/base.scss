@@ -1,3 +1,13 @@
+@use "@workspace-utils/android-resource/styles/base.scss" as androidResource;
+@use "@workspace-utils/android-resource/styles/utils.scss" as *;
+
+:root {
+	--device-ppi: 282.42;
+	--device-dpr: 2;
+
+	@include androidResource.styles;
+}
+
 /**
  * @file `/system/framework/framework-res/res/values/dimens.xml`
  */
@@ -16,7 +26,7 @@ $desk_view_app_dot_width: 6px; // 6.0dip
 $desk_view_drag_width: 56px; // 56.0dip
 $desk_view_function_item_size: 44px; // 44.0dip
 $desk_view_function_item_spread_size: 42px; // 42.0dip
-$desk_view_height: 60px; // 60.0dip
+$desk_view_height: dp(60); // 60.0dip
 $desk_view_height_big: 72px; // 72.0dip
 $desk_view_height_small: 48px; // 48.0dip
 $desk_view_icon_shadow_height: 75px; // 75.0dip

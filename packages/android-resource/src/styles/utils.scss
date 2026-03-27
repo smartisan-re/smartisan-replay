@@ -1,0 +1,3 @@
+@function dp($dp) {
+	@return calc(#{$dp} * var(--dp));
+}
