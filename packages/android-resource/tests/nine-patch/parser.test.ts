@@ -15,6 +15,7 @@ describe("parse nine patch image", () => {
 			stretchableY: [{ start: 0, end: 100, stretchable: false }],
 			drawableX: [{ start: 0, end: 100, drawable: false }],
 			drawableY: [{ start: 0, end: 100, drawable: false }],
+			purposeResolution: expect.any(Number),
 		});
 	});
 
@@ -49,6 +50,7 @@ describe("parse nine patch image", () => {
 				{ start: 0, end: 50, drawable: false },
 				{ start: 50, end: 100, drawable: true },
 			],
+			purposeResolution: expect.any(Number),
 		});
 	});
 
@@ -107,6 +109,7 @@ describe("parse nine patch image", () => {
 				{ start: 60, end: 70, drawable: true },
 				{ start: 70, end: 100, drawable: false },
 			],
+			purposeResolution: expect.any(Number),
 		});
 	});
 
@@ -148,6 +151,7 @@ describe("parse nine patch image", () => {
 			],
 			drawableX: [{ start: 0, end: 100, drawable: false }],
 			drawableY: [{ start: 0, end: 100, drawable: false }],
+			purposeResolution: expect.any(Number),
 		});
 	});
 
@@ -166,6 +170,7 @@ describe("parse nine patch image", () => {
 			stretchableY: [{ start: 0, end: 100, stretchable: false }],
 			drawableX: [{ start: 0, end: 100, drawable: false }],
 			drawableY: [{ start: 0, end: 100, drawable: false }],
+			purposeResolution: expect.any(Number),
 		});
 	});
 });
