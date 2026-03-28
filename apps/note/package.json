@@ -1,0 +1,44 @@
+{
+	"name": "@workspace-apps/note",
+	"version": "0.0.0",
+	"private": true,
+	"files": [
+		"dist"
+	],
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./index.css": "./dist/index.css"
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit",
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"build:watch": "DEV=true tsc -b && vite build --watch"
+	},
+	"dependencies": {
+		"clsx": "catalog:",
+		"prosemirror-example-setup": "^1.2.3",
+		"prosemirror-model": "^1.25.4",
+		"prosemirror-schema-list": "^1.5.1",
+		"prosemirror-state": "^1.4.4",
+		"prosemirror-view": "^1.41.6"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@workspace-packages/typescript-config": "workspace:*",
+		"@workspace-utils/android-resource": "workspace:*",
+		"sass-embedded": "catalog:",
+		"typescript": "catalog:",
+		"unplugin-dts": "catalog:",
+		"vite": "catalog:",
+		"vite-plugin-solid": "catalog:"
+	},
+	"peerDependencies": {
+		"@solidjs/router": "catalog:",
+		"solid-js": "catalog:"
+	}
+}

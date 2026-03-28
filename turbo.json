@@ -1,21 +1,28 @@
 {
-  "$schema": "https://turborepo.com/schema.json",
-  "ui": "tui",
-  "tasks": {
-    "build": {
-      "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": ["dist/**", "!.turbo/**"]
-    },
-    "lint": {
-      "dependsOn": ["^lint"]
-    },
-    "check-types": {
-      "dependsOn": ["^check-types"]
-    },
-    "dev": {
-      "cache": false,
-      "persistent": true
-    }
-  }
+	"$schema": "https://turborepo.com/schema.json",
+	"ui": "tui",
+	"tasks": {
+		"typecheck": {
+			"dependsOn": ["^typecheck"]
+		},
+		"build": {
+			"dependsOn": ["^build"],
+			"inputs": ["$TURBO_DEFAULT$", ".env*"],
+			"outputs": ["dist/**", "!.turbo/**"]
+		},
+		"dev": {
+			"with": ["@workspace-apps/web#dev"],
+			"cache": false,
+			"persistent": true
+		},
+		"@workspace-apps/web#dev": {
+			"with": ["@workspace-apps/note#build:watch", "@workspace-apps/note#dev"],
+			"cache": false,
+			"persistent": true
+		},
+		"@workspace-apps/note#build:watch": {
+			"cache": false,
+			"persistent": true
+		}
+	}
 }

@@ -1,0 +1,9 @@
+@mixin styles {
+	--device-ppi-fallback: 160;
+	--device-dpr-fallback: 1;
+
+	--dp: calc(
+		1px * 160 * var(--device-dpr, var(--device-dpr-fallback)) /
+			var(--device-ppi, var(--device-ppi-fallback))
+	);
+}
