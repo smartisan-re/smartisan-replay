@@ -39,5 +39,5 @@ export default function generateDrawableStyle({
 		? convertPhysicalPxToCssPx(physicalPaddingInlineEnd, purposeResolution)
 		: physicalPaddingInlineEnd;
 
-	return `padding: ${cssPaddingBlockStart}px ${cssPaddingInlineEnd}px ${cssPaddingBlockEnd}px ${cssPaddingInlineStart}px;`;
+	return `padding: dp(${cssPaddingBlockStart}) dp(${cssPaddingInlineEnd}) dp(${cssPaddingBlockEnd}) dp(${cssPaddingInlineStart});`;
 }

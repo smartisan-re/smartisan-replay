@@ -43,15 +43,16 @@
 	display: flex;
 	justify-content: flex-start;
 	align-items: center;
-	margin-inline: dp(12);
+	margin-inline: dp(10);
 
 	.search_view {
+		block-size: dp(44);
 		inline-size: dp(140);
 		@include searchview_selector.rootStyle("&");
 	}
 
 	.drawable_dock_quick_bg {
-		margin-inline-start: dp(6);
+		margin-inline-start: dp(8);
 		position: relative;
 		inline-size: dp(44);
 		block-size: dp(44);
@@ -118,7 +119,7 @@
 		position: relative;
 		inline-size: dp(42);
 		block-size: dp(42);
-		margin-inline: dp(12);
+		margin-inline: dp(14);
 
 		@include dock_quick_ideapills_bg_selector.rootStyle("&");
 
@@ -135,7 +136,7 @@
 	}
 
 	.drawable_dock_home {
-		width: dp(6);
+		width: dp(10);
 		height: 100%;
 		@include selector_dock_home.rootStyle("&");
 	}
