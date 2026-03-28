@@ -1,3 +1,4 @@
+import fs from "fs/promises";
 import path from "path";
 import { Batcher } from "@tanstack/pacer";
 import type { Plugin, ResolvedConfig } from "vite";
@@ -121,10 +122,18 @@ async function processNinePatch(
 
 	console.log(`[android-resource] ${variant}`);
 
-	await generateNinePatchComponent(ninePatchPath, outDir, {
+	const buffer = await fs.readFile(ninePatchPath);
+	const result = await generateNinePatchComponent(buffer, {
 		purposeResolution: dpi,
 		...userConfig,
 	});
+
+	await fs.mkdir(outDir, { recursive: true });
+	await Promise.all([
+		fs.writeFile(path.join(outDir, "index.module.scss"), result.scss),
+		...result.slices.map((slice) => fs.writeFile(path.join(outDir, slice.name), slice.buffer)),
+	]);
+
 	console.log(`[android-resource] ninePatch: ${name}.9.png → ${name}/`);
 }
 

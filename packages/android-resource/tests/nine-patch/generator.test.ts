@@ -20,22 +20,22 @@ describe("generate nine patch component", () => {
 			[[stretchableYStart, stretchableYEnd]],
 		);
 
-		const result = await generateNinePatchComponent(image, "NpTest");
+		const result = await generateNinePatchComponent(image);
 
 		const expectCssRegExp = new RegExp(
 			[
 				`${stretchableYStart} ${imageWidth - stretchableXEnd} ${imageHeight - stretchableYEnd} ${stretchableXStart} fill /`,
 				`\\s+`,
-				`${stretchableYStart}px ${imageWidth - stretchableXEnd}px ${imageHeight - stretchableYEnd}px ${stretchableXStart}px`,
+				`dp\\(${stretchableYStart}\\) dp\\(${imageWidth - stretchableXEnd}\\) dp\\(${imageHeight - stretchableYEnd}\\) dp\\(${stretchableXStart}\\)`,
 			].join(""),
 		);
 
 		const expectLayoutCssRegExp = new RegExp(
-			`padding: ${stretchableYStart}px ${imageWidth - stretchableXEnd}px ${imageHeight - stretchableYEnd}px ${stretchableXStart}px;`,
+			`padding: dp\\(${stretchableYStart}\\) dp\\(${imageWidth - stretchableXEnd}\\) dp\\(${imageHeight - stretchableYEnd}\\) dp\\(${stretchableXStart}\\);`,
 		);
 
-		expect(result.css).toMatch(expectCssRegExp);
-		expect(result.css).toMatch(expectLayoutCssRegExp);
+		expect(result.scss).toMatch(expectCssRegExp);
+		expect(result.scss).toMatch(expectLayoutCssRegExp);
 	});
 
 	it("border-image component: 2 segment in x axis, 2 segment in y axis, stretchable in trailing edge, drawable is inherit from stretchable", async () => {
@@ -54,17 +54,17 @@ describe("generate nine patch component", () => {
 			[],
 		);
 
-		const result = await generateNinePatchComponent(image, "NpTest");
+		const result = await generateNinePatchComponent(image);
 
 		const expectCssRegExp = new RegExp(
 			[
 				`${stretchableYStart} ${imageWidth - stretchableXEnd} ${imageHeight - stretchableYEnd} ${stretchableXStart} fill /`,
 				`\\s+`,
-				`${stretchableYStart}px ${imageWidth - stretchableXEnd}px ${imageHeight - stretchableYEnd}px ${stretchableXStart}px`,
+				`dp\\(${stretchableYStart}\\) dp\\(${imageWidth - stretchableXEnd}\\) dp\\(${imageHeight - stretchableYEnd}\\) dp\\(${stretchableXStart}\\)`,
 			].join(""),
 		);
 
-		expect(result.css).toMatch(expectCssRegExp);
+		expect(result.scss).toMatch(expectCssRegExp);
 	});
 
 	it("border-image component: 3 segment in x axis, 3 segment in y axis", async () => {
@@ -83,22 +83,22 @@ describe("generate nine patch component", () => {
 			[[stretchableYStart, stretchableYEnd]],
 		);
 
-		const result = await generateNinePatchComponent(image, "NpTest");
+		const result = await generateNinePatchComponent(image);
 
 		const expectCssRegExp = new RegExp(
 			[
 				`${stretchableYStart} ${imageWidth - stretchableXEnd} ${imageHeight - stretchableYEnd} ${stretchableXStart} fill /`,
 				`\\s+`,
-				`${stretchableYStart}px ${imageWidth - stretchableXEnd}px ${imageHeight - stretchableYEnd}px ${stretchableXStart}px`,
+				`dp\\(${stretchableYStart}\\) dp\\(${imageWidth - stretchableXEnd}\\) dp\\(${imageHeight - stretchableYEnd}\\) dp\\(${stretchableXStart}\\)`,
 			].join(""),
 		);
 
 		const expectLayoutCssRegExp = new RegExp(
-			`padding: ${stretchableYStart}px ${imageWidth - stretchableXEnd}px ${imageHeight - stretchableYEnd}px ${stretchableXStart}px;`,
+			`padding: dp\\(${stretchableYStart}\\) dp\\(${imageWidth - stretchableXEnd}\\) dp\\(${imageHeight - stretchableYEnd}\\) dp\\(${stretchableXStart}\\);`,
 		);
 
-		expect(result.css).toMatch(expectCssRegExp);
-		expect(result.css).toMatch(expectLayoutCssRegExp);
+		expect(result.scss).toMatch(expectCssRegExp);
+		expect(result.scss).toMatch(expectLayoutCssRegExp);
 	});
 
 	it("flex component: 1 segment in x axis, 4 segment in y axis", async () => {
@@ -117,25 +117,25 @@ describe("generate nine patch component", () => {
 			],
 		);
 
-		const result = await generateNinePatchComponent(image, "NpTest");
+		const result = await generateNinePatchComponent(image);
 
 		const expectCssRegExp = new RegExp(
 			[
-				`flex: 25 1 25px;`,
+				`flex: 25 1 dp\\(25\\);`,
 				".+",
-				`flex: 0 0 25px;`,
+				`flex: 0 0 dp\\(25\\);`,
 				".+",
-				`flex: 25 1 25px;`,
+				`flex: 25 1 dp\\(25\\);`,
 				".+",
-				`flex: 0 0 25px;`,
+				`flex: 0 0 dp\\(25\\);`,
 			].join(""),
 			"s",
 		);
 
-		const expectLayoutCssRegExp = new RegExp(`padding: 0px 0px 25px 0px;`);
+		const expectLayoutCssRegExp = new RegExp(`padding: dp\\(0\\) dp\\(0\\) dp\\(25\\) dp\\(0\\);`);
 
-		expect(result.css).toMatch(expectCssRegExp);
-		expect(result.css).toMatch(expectLayoutCssRegExp);
+		expect(result.scss).toMatch(expectCssRegExp);
+		expect(result.scss).toMatch(expectLayoutCssRegExp);
 	});
 
 	it("flex component: 4 segment in x axis, 1 segment in y axis", async () => {
@@ -154,25 +154,25 @@ describe("generate nine patch component", () => {
 			[],
 		);
 
-		const result = await generateNinePatchComponent(image, "NpTest");
+		const result = await generateNinePatchComponent(image);
 
 		const expectCssRegExp = new RegExp(
 			[
-				`flex: 25 1 25px;`,
+				`flex: 25 1 dp\\(25\\);`,
 				".+",
-				`flex: 0 0 25px;`,
+				`flex: 0 0 dp\\(25\\);`,
 				".+",
-				`flex: 25 1 25px;`,
+				`flex: 25 1 dp\\(25\\);`,
 				".+",
-				`flex: 0 0 25px;`,
+				`flex: 0 0 dp\\(25\\);`,
 			].join(""),
 			"s",
 		);
 
-		const expectLayoutCssRegExp = new RegExp(`padding: 0px 25px 0px 0px;`);
+		const expectLayoutCssRegExp = new RegExp(`padding: dp\\(0\\) dp\\(25\\) dp\\(0\\) dp\\(0\\);`);
 
-		expect(result.css).toMatch(expectCssRegExp);
-		expect(result.css).toMatch(expectLayoutCssRegExp);
+		expect(result.scss).toMatch(expectCssRegExp);
+		expect(result.scss).toMatch(expectLayoutCssRegExp);
 	});
 
 	it("grid component: 4 segment in x axis, 4 segment in y axis", async () => {
@@ -197,20 +197,20 @@ describe("generate nine patch component", () => {
 			],
 		);
 
-		const result = await generateNinePatchComponent(image, "NpTest");
+		const result = await generateNinePatchComponent(image);
 
 		const expectCssRegExp = new RegExp(
 			[
-				`grid-template-columns: 25fr 25px 25fr 25px;`,
+				`grid-template-columns: 25fr dp\\(25\\) 25fr dp\\(25\\);`,
 				".+",
-				`grid-template-rows: 25px 25fr 25px 25fr;`,
+				`grid-template-rows: dp\\(25\\) 25fr dp\\(25\\) 25fr;`,
 			].join(""),
 			"s",
 		);
 
-		const expectLayoutCssRegExp = new RegExp(`padding: 25px 25px 0px 0px;`);
+		const expectLayoutCssRegExp = new RegExp(`padding: dp\\(25\\) dp\\(25\\) dp\\(0\\) dp\\(0\\);`);
 
-		expect(result.css).toMatch(expectCssRegExp);
-		expect(result.css).toMatch(expectLayoutCssRegExp);
+		expect(result.scss).toMatch(expectCssRegExp);
+		expect(result.scss).toMatch(expectLayoutCssRegExp);
 	});
 });
