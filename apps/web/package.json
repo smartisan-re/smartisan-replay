@@ -1,5 +1,5 @@
 {
-	"name": "@workspace-app/web",
+	"name": "@workspace-apps/web",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -11,7 +11,7 @@
 	},
 	"dependencies": {
 		"@solidjs/router": "catalog:",
-		"@workspace-app/note": "workspace:*",
+		"@workspace-apps/note": "workspace:*",
 		"clsx": "catalog:",
 		"solid-js": "catalog:"
 	},

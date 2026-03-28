@@ -11,16 +11,16 @@
 			"outputs": ["dist/**", "!.turbo/**"]
 		},
 		"dev": {
-			"with": ["@workspace-app/web#dev"],
+			"with": ["@workspace-apps/web#dev"],
 			"cache": false,
 			"persistent": true
 		},
-		"@workspace-app/web#dev": {
-			"with": ["@workspace-app/note#build:watch", "@workspace-app/note#dev"],
+		"@workspace-apps/web#dev": {
+			"with": ["@workspace-apps/note#build:watch", "@workspace-apps/note#dev"],
 			"cache": false,
 			"persistent": true
 		},
-		"@workspace-app/note#build:watch": {
+		"@workspace-apps/note#build:watch": {
 			"cache": false,
 			"persistent": true
 		}

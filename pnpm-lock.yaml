@@ -124,7 +124,7 @@ importers:
       '@solidjs/router':
         specifier: 'catalog:'
         version: 0.15.4(solid-js@1.9.10)
-      '@workspace-app/note':
+      '@workspace-apps/note':
         specifier: workspace:*
         version: link:../note
       clsx:

@@ -1,7 +1,7 @@
 import "./styles/reset.css";
 import "./index.scss";
 import { Route, Router } from "@solidjs/router";
-import NoteApp from "@workspace-app/note";
+import NoteApp from "@workspace-apps/note";
 /* @refresh reload */
 import { render } from "solid-js/web";
 import { System } from "@/apps/System";

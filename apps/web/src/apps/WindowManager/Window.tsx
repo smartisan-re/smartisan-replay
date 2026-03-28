@@ -1,4 +1,4 @@
-import App from "@workspace-app/note";
+import App from "@workspace-apps/note";
 import { type JSX } from "solid-js";
 import { appActions } from "../appStore";
 import { windowActions, windowStore } from "../windowStore";
