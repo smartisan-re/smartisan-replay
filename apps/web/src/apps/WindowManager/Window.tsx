@@ -107,7 +107,7 @@ export function Window(props: WindowProps) {
 						</button>
 					</div>
 					{props.children}
-					<div style={{ display: "flex", justifyContent: "flex-end" }}>
+					<div style={{ display: "flex", "justify-content": "flex-end" }}>
 						<DragBackground />
 					</div>
 				</div>

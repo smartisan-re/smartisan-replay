@@ -5,19 +5,15 @@
 	"type": "module",
 	"scripts": {
 		"typecheck": "tsc -b --noEmit",
-		"dev": "vite",
-		"build": "tsc -b && vite build",
-		"preview": "vite preview"
+		"dev": "vite"
 	},
-	"dependencies": {
-		"solid-js": "catalog:"
-	},
+	"dependencies": {},
 	"devDependencies": {
 		"@types/node": "catalog:",
+		"@workspace-packages/typescript-config": "workspace:*",
 		"@workspace-utils/android-resource": "workspace:*",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
-		"vite": "catalog:",
-		"vite-plugin-solid": "catalog:"
+		"vite": "catalog:"
 	}
 }
