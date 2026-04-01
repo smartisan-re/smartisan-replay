@@ -1,6 +1,5 @@
 import { random } from "es-toolkit/math";
 import { describe, expect, it } from "vitest";
-import { ANDROID_DPI } from "@/libs/android.ts";
 import { generateNinePatchComponent } from "@/libs/nine-patch/generator";
 import { createNinePatchImage } from "./utils";
 
@@ -120,10 +119,10 @@ describe("generate nine patch component", () => {
 			);
 
 			const result = await generateNinePatchComponent(image, {
-				purposeResolution: ANDROID_DPI.xxhdpi,
+				purposeResolution: 480,
 			});
 
-			const scale = ANDROID_DPI.xxhdpi / 160;
+			const scale = 480 / 160;
 
 			const expectCssRegExp = new RegExp(
 				[

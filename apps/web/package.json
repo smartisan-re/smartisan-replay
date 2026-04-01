@@ -17,6 +17,7 @@
 	},
 	"devDependencies": {
 		"@types/node": "catalog:",
+		"@workspace-packages/resources": "workspace:*",
 		"@workspace-packages/typescript-config": "workspace:*",
 		"@workspace-utils/android-resource": "workspace:*",
 		"sass-embedded": "catalog:",

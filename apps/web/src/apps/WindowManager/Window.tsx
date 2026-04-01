@@ -1,5 +1,5 @@
-import App from "@workspace-apps/note";
 import { type JSX } from "solid-js";
+import DragBackground from "@/apps/System/components/DragBackground";
 import { appActions } from "../appStore";
 import { windowActions, windowStore } from "../windowStore";
 
@@ -107,7 +107,9 @@ export function Window(props: WindowProps) {
 						</button>
 					</div>
 					{props.children}
-					<App />
+					<div style={{ display: "flex", justifyContent: "flex-end" }}>
+						<DragBackground />
+					</div>
 				</div>
 			</div>
 		</div>

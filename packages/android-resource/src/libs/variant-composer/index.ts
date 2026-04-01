@@ -1,10 +1,10 @@
 import fs from "fs/promises";
-import { ANDROID_DPI, type DensityQualifier } from "../android.ts";
+import { type FileNameInfo, parseResourceFilename } from "../../utils/variantParser.ts";
 
-type VariantInfo =
-	| { type: "png"; variant: string; fileName: string }
-	| { type: "ninePatch"; variant: string; fileName: string }
-	| { type: "ninePatchOutput"; variant: string; dirName: string };
+type ListenedItemInfo =
+	| { type: "png"; variantsString: string; fileName: string }
+	| { type: "ninePatch"; variantsString: string; fileName: string }
+	| { type: "ninePatchOutput"; variantsString: string; dirName: string };
 
 export default async function generateVariantComposerComponent(
 	dir: string,
@@ -14,24 +14,24 @@ export default async function generateVariantComposerComponent(
 	const entries = await fs.readdir(dir, { withFileTypes: true });
 	const prefix = `${resourceName}@`;
 
-	const variants: VariantInfo[] = [];
+	const variants: ListenedItemInfo[] = [];
 
 	for (const entry of entries) {
 		if (!entry.name.startsWith(prefix)) continue;
 
 		if (entry.isFile()) {
 			if (entry.name.endsWith(".9.png")) {
-				const variant = entry.name.slice(prefix.length, -".9.png".length);
-				variants.push({ type: "ninePatch", variant, fileName: entry.name });
+				const variantsString = entry.name.slice(prefix.length, -".9.png".length);
+				variants.push({ type: "ninePatch", variantsString, fileName: entry.name });
 			} else if (entry.name.endsWith(".png")) {
-				const variant = entry.name.slice(prefix.length, -".png".length);
-				variants.push({ type: "png", variant, fileName: entry.name });
+				const variantsString = entry.name.slice(prefix.length, -".png".length);
+				variants.push({ type: "png", variantsString, fileName: entry.name });
 			}
 		} else if (entry.isDirectory()) {
 			// ninePatch 生成的文件夹，如 boo@hdpi/
 			// NOTE: 暂不对生成物文件夹做校验
-			const variant = entry.name.slice(prefix.length);
-			variants.push({ type: "ninePatchOutput", variant, dirName: entry.name });
+			const variantsString = entry.name.slice(prefix.length);
+			variants.push({ type: "ninePatchOutput", variantsString, dirName: entry.name });
 		}
 	}
 
@@ -45,12 +45,12 @@ export default async function generateVariantComposerComponent(
 	// 如果未来出现混合情况需要额外处理。
 	if (types.has("png") && !types.has("ninePatch") && !types.has("ninePatchOutput")) {
 		const pngVariants = variants.filter(
-			(v): v is VariantInfo & { type: "png" } => v.type === "png",
+			(v): v is ListenedItemInfo & { type: "png" } => v.type === "png",
 		);
 		result = await generateFromPngVariants(dir, resourceName, pngVariants, outDir);
 	} else if (!types.has("png") && (types.has("ninePatch") || types.has("ninePatchOutput"))) {
 		const ninePatchVariants = variants.filter(
-			(v): v is VariantInfo & { type: "ninePatch" | "ninePatchOutput" } => v.type !== "png",
+			(v): v is ListenedItemInfo & { type: "ninePatch" | "ninePatchOutput" } => v.type !== "png",
 		);
 		result = await generateFromNinePatchVariants(dir, resourceName, ninePatchVariants, outDir);
 	} else {
@@ -67,25 +67,20 @@ export default async function generateVariantComposerComponent(
 async function generateFromPngVariants(
 	_dir: string,
 	resourceName: string,
-	variants: Array<VariantInfo & { type: "png" }>,
+	variants: Array<ListenedItemInfo & { type: "png" }>,
 	_outDir: string,
 ) {
 	// 解析并校验密度变体
-	const resolved: Array<{ qualifier: DensityQualifier; dpi: number; fileName: string }> = [];
+	const resolved: Array<FileNameInfo> = [];
 
 	for (const v of variants) {
-		if (!(v.variant in ANDROID_DPI)) {
-			console.error(
-				`[variant-composer] ${resourceName}: unknown variant "${v.variant}" in ${v.fileName}, aborting`,
-			);
-			return;
-		}
-		const qualifier = v.variant as DensityQualifier;
-		resolved.push({ qualifier, dpi: ANDROID_DPI[qualifier], fileName: v.fileName });
+		const pngFileInfo = parseResourceFilename(v.fileName);
+
+		resolved.push(pngFileInfo);
 	}
 
 	// 从高密度到低密度排列
-	resolved.sort((a, b) => b.dpi - a.dpi);
+	resolved.sort((a, b) => b.variant.dpi - a.variant.dpi);
 
 	const scss = [
 		"/**",
@@ -95,7 +90,7 @@ async function generateFromPngVariants(
 		`@mixin style {`,
 		"background: 0 0 /  100% 100% no-repeat image-set(",
 		...resolved.flatMap((variants, index, array) => [
-			`url("./${variants.fileName}") ${variants.dpi / 160}x${array.length > 1 && index < array.length - 1 ? "," : ""}`,
+			`url("./${variants.filename}") ${variants.variant.dpi / 160}x${array.length > 1 && index < array.length - 1 ? "," : ""}`,
 		]),
 		`)`,
 		"}",
@@ -107,39 +102,29 @@ async function generateFromPngVariants(
 async function generateFromNinePatchVariants(
 	_dir: string,
 	resourceName: string,
-	variants: Array<VariantInfo & { type: "ninePatch" | "ninePatchOutput" }>,
+	variants: Array<ListenedItemInfo & { type: "ninePatch" | "ninePatchOutput" }>,
 	_outDir: string,
 ) {
 	// 解析并校验密度变体
-	const resolved: Array<{ qualifier: DensityQualifier; dpi: number; dirName: string }> = [];
+	const resolved: Array<FileNameInfo> = [];
 
 	for (const v of variants) {
 		if (v.type === "ninePatch") continue;
 
-		if (!(v.variant in ANDROID_DPI)) {
-			console.error(
-				`[variant-composer] ${resourceName}: unknown variant "${v.variant}" in ${v.dirName}, aborting`,
-			);
-			return;
-		}
+		const ninePatchOutputFolderInfo = parseResourceFilename(v.dirName);
 
-		const qualifier = v.variant as DensityQualifier;
-		resolved.push({
-			qualifier,
-			dpi: ANDROID_DPI[qualifier],
-			dirName: v.dirName,
-		});
+		resolved.push(ninePatchOutputFolderInfo);
 	}
 
 	// 从高密度到低密度排列
-	resolved.sort((a, b) => b.dpi - a.dpi);
+	resolved.sort((a, b) => b.variant.dpi - a.variant.dpi);
 
-	if (!resolved[0]?.dirName) {
+	if (!resolved[0]?.filename) {
 		return { scss: "" };
 	}
 
 	const highestScss = await fs
-		.readFile(`${_dir}/${resolved[0].dirName}/index.module.scss`, "utf-8")
+		.readFile(`${_dir}/${resolved[0].filename}/index.module.scss`, "utf-8")
 		.catch(() => null);
 
 	let scss: string | undefined;
@@ -152,15 +137,16 @@ async function generateFromNinePatchVariants(
 			" */",
 			"",
 			...resolved.map(
-				(variants) => `@use "./${variants.dirName}/index.module.scss" as ${variants.qualifier};`,
+				(variants) =>
+					`@use "./${variants.filename}/index.module.scss" as dpi_${variants.variant.name};`,
 			),
 			"",
-			`$paintingBoxCount: ${resolved[0].qualifier}.$paintingBoxCount;`,
+			`$paintingBoxCount: dpi_${resolved[0].variant.name}.$paintingBoxCount;`,
 			"",
 			`@mixin layoutStyles{`,
 			...resolved.flatMap((variants, index) => [
-				index !== 0 ? [`@media (resolutiion < ${variants.dpi}dpi) {`] : [],
-				`@include ${variants.qualifier}.layoutStyles;`,
+				index !== 0 ? [`@media (resolutiion < ${variants.variant.dpi}dpi) {`] : [],
+				`@include dpi_${variants.variant.name}.layoutStyles;`,
 				index !== 0 ? ["}"] : [],
 				"",
 			]),
@@ -168,8 +154,8 @@ async function generateFromNinePatchVariants(
 			"",
 			`@mixin paintingStyles {`,
 			...resolved.flatMap((variants, index) => [
-				index !== 0 ? [`@media (resolutiion < ${variants.dpi}dpi) {`] : [],
-				`@include ${variants.qualifier}.paintingStyles;`,
+				index !== 0 ? [`@media (resolutiion < ${variants.variant.dpi}dpi) {`] : [],
+				`@include dpi_${variants.variant.name}.paintingStyles;`,
 				index !== 0 ? ["}"] : [],
 				"",
 			]),
@@ -183,15 +169,16 @@ async function generateFromNinePatchVariants(
 			" */",
 			"",
 			...resolved.map(
-				(variants) => `@use "./${variants.dirName}/index.module.scss" as ${variants.qualifier};`,
+				(variants) =>
+					`@use "./${variants.filename}/index.module.scss" as dpi_${variants.variant.name};`,
 			),
 			"",
 			`@mixin style {`,
 			...resolved.flatMap((variants, index) => [
-				index !== 0 ? [`@media (resolutiion < ${variants.dpi}dpi) {`] : [],
+				index !== 0 ? [`@media (resolutiion < ${variants.variant.dpi}dpi) {`] : [],
 
-				`@include ${variants.qualifier}.layoutStyles;`,
-				`@include ${variants.qualifier}.paintingStyles;`,
+				`@include dpi_${variants.variant.name}.layoutStyles;`,
+				`@include dpi_${variants.variant.name}.paintingStyles;`,
 
 				index !== 0 ? ["}"] : [],
 				"",

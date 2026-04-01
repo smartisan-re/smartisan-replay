@@ -1,0 +1,23 @@
+{
+	"name": "@workspace-packages/resources",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"typecheck": "tsc -b --noEmit",
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"preview": "vite preview"
+	},
+	"dependencies": {
+		"solid-js": "catalog:"
+	},
+	"devDependencies": {
+		"@types/node": "catalog:",
+		"@workspace-utils/android-resource": "workspace:*",
+		"sass-embedded": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vite-plugin-solid": "catalog:"
+	}
+}

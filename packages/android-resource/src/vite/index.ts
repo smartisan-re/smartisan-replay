@@ -2,13 +2,13 @@ import fs from "fs/promises";
 import path from "path";
 import { Batcher } from "@tanstack/pacer";
 import type { Plugin, ResolvedConfig } from "vite";
-import { ANDROID_DPI, type DensityQualifier } from "../libs/android.ts";
 import { generateNinePatchComponent } from "../libs/nine-patch/generator/index.ts";
 import type { NinePatchConfig } from "../libs/nine-patch/types.ts";
 import generateVariantComposerComponent from "../libs/variant-composer/index.ts";
 import { setModuleLoader } from "../utils/loadConfig.ts";
+import { parseResourceFilename } from "../utils/variantParser.ts";
 
-type NinePatchTask = { type: "ninePatch"; name: string };
+type NinePatchTask = { type: "ninePatch"; fileNameWithoutSuffix: string };
 type VariantComposerTask = { type: "variantComposer"; resourceName: string };
 
 export default function androidResource(dir: string): Plugin {
@@ -41,7 +41,7 @@ export default function androidResource(dir: string): Plugin {
 							if (result === "skip") continue;
 
 							if (result.type === "ninePatch") {
-								ninePatchTasks.set(result.name, result);
+								ninePatchTasks.set(result.fileNameWithoutSuffix, result);
 							} else {
 								variantComposerTasks.set(result.resourceName, result);
 							}
@@ -51,8 +51,8 @@ export default function androidResource(dir: string): Plugin {
 					// 第一阶段：执行所有 ninePatch 任务
 					await Promise.all(
 						Array.from(ninePatchTasks.values()).map((task) =>
-							processNinePatch(task.name, resolvedDir, server).catch((error) => {
-								console.error(`[android-resource] ninePatch ${task.name}:`, error);
+							processNinePatch(task.fileNameWithoutSuffix, resolvedDir, server).catch((error) => {
+								console.error(`[android-resource] ninePatch ${task.fileNameWithoutSuffix}:`, error);
 							}),
 						),
 					);
@@ -90,13 +90,13 @@ export default function androidResource(dir: string): Plugin {
 }
 
 async function processNinePatch(
-	name: string,
+	fileNameWithoutSuffix: string,
 	dir: string,
 	server: import("vite").ViteDevServer,
 ): Promise<void> {
-	const ninePatchPath = path.join(dir, `${name}.9.png`);
-	const configPath = path.join(dir, `${name}.config.ts`);
-	const outDir = path.join(dir, `${name}`);
+	const ninePatchPath = path.join(dir, `${fileNameWithoutSuffix}.9.png`);
+	const configPath = path.join(dir, `${fileNameWithoutSuffix}.config.ts`);
+	const outDir = path.join(dir, `${fileNameWithoutSuffix}`);
 
 	let userConfig: NinePatchConfig | undefined;
 	try {
@@ -104,7 +104,7 @@ async function processNinePatch(
 		if (configModule.default != null) {
 			if (typeof configModule.default !== "object" || Array.isArray(configModule.default)) {
 				console.warn(
-					`[android-resource] ${name}.config.ts: default export is not a valid NinePatchConfig object, ignoring`,
+					`[android-resource] ${fileNameWithoutSuffix}.config.ts: default export is not a valid NinePatchConfig object, ignoring`,
 				);
 			} else {
 				userConfig = configModule.default as NinePatchConfig;
@@ -114,17 +114,13 @@ async function processNinePatch(
 		// config.ts doesn't exist or failed to load — proceed without config
 	}
 
-	const variant = name.slice(name.lastIndexOf("@") + 1);
-	let dpi = undefined;
-	if (variant in ANDROID_DPI) {
-		dpi = ANDROID_DPI[variant as DensityQualifier];
-	}
+	const resourceInfo = parseResourceFilename(`${fileNameWithoutSuffix}.9.png`);
 
-	console.log(`[android-resource] ${variant}`);
+	console.log(`[android-resource] ${resourceInfo.variant.name}`);
 
 	const buffer = await fs.readFile(ninePatchPath);
 	const result = await generateNinePatchComponent(buffer, {
-		purposeResolution: dpi,
+		purposeResolution: resourceInfo.variant.dpi,
 		...userConfig,
 	});
 
@@ -134,7 +130,9 @@ async function processNinePatch(
 		...result.slices.map((slice) => fs.writeFile(path.join(outDir, slice.name), slice.buffer)),
 	]);
 
-	console.log(`[android-resource] ninePatch: ${name}.9.png → ${name}/`);
+	console.log(
+		`[android-resource] ninePatch: ${fileNameWithoutSuffix}.9.png → ${fileNameWithoutSuffix}/`,
+	);
 }
 
 async function processVariantComposer(
@@ -169,7 +167,7 @@ function classifyFile(fileName: string): Array<NinePatchTask | VariantComposerTa
 	if (fileName.endsWith(".9.png")) {
 		const name = fileName.slice(0, -".9.png".length);
 		if (!name.includes("@")) return [];
-		return [{ type: "ninePatch", name }];
+		return [{ type: "ninePatch", fileNameWithoutSuffix: name }];
 	}
 
 	// boo@hdpi.config.ts → ninePatch（生成物 boo@hdpi/ 会触发 variantComposer）
@@ -177,7 +175,7 @@ function classifyFile(fileName: string): Array<NinePatchTask | VariantComposerTa
 	if (fileName.endsWith(".config.ts")) {
 		const baseName = fileName.slice(0, -".config.ts".length);
 		if (!baseName.includes("@")) return [];
-		return [{ type: "ninePatch", name: baseName }];
+		return [{ type: "ninePatch", fileNameWithoutSuffix: baseName }];
 	}
 
 	// foo@hdpi.png → variantComposer

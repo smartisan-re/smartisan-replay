@@ -16,7 +16,11 @@
 			"persistent": true
 		},
 		"@workspace-apps/web#dev": {
-			"with": ["@workspace-apps/note#build:watch", "@workspace-apps/note#dev"],
+			"with": [
+				"@workspace-packages/resources#dev",
+				"@workspace-apps/note#build:watch",
+				"@workspace-apps/note#dev"
+			],
 			"cache": false,
 			"persistent": true
 		},

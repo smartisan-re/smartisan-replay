@@ -137,6 +137,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
+      '@workspace-packages/resources':
+        specifier: workspace:*
+        version: link:../../packages/resources
       '@workspace-packages/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
@@ -180,6 +183,31 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 4.1.0(@types/node@24.10.4)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
+
+  packages/resources:
+    dependencies:
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.10.4
+      '@workspace-utils/android-resource':
+        specifier: workspace:*
+        version: link:../android-resource
+      sass-embedded:
+        specifier: 'catalog:'
+        version: 1.97.3
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
+      vite-plugin-solid:
+        specifier: 'catalog:'
+        version: 2.11.10(solid-js@1.9.10)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
 
   packages/typescript-config: {}
 
