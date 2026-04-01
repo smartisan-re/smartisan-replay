@@ -1,6 +1,10 @@
 import sharp from "sharp";
 import { getSliceFileName } from "./generator/utils.ts";
-import { parseNinePatchImage, type StretchableSegment } from "./parser.ts";
+import {
+	parseNinePatchImage,
+	type ParseNinePatchImageResult,
+	type StretchableSegment,
+} from "./parser.ts";
 import type { NinePatchConfig } from "./types.ts";
 
 export interface NinePatchSlice {
@@ -14,15 +18,12 @@ export interface NinePatchSlice {
 
 export async function sliceNinePatchImage(
 	buffer: Buffer<ArrayBufferLike>,
+	ninePatchInfo: ParseNinePatchImageResult,
 	sliceOptions?: {
 		cropOnly?: boolean;
 	},
-	parseOptions?: NinePatchConfig,
 ): Promise<NinePatchSlice[]> {
-	const { width, height, stretchableX, stretchableY } = await parseNinePatchImage(
-		buffer,
-		parseOptions,
-	);
+	const { width, height, stretchableX, stretchableY } = ninePatchInfo;
 
 	const croppedBuffer = await sharp(buffer).extract({ left: 1, top: 1, width, height }).toBuffer();
 

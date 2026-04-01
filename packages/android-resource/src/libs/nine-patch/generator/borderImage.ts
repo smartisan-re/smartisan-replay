@@ -162,7 +162,7 @@ export default async function generateBorderImageComponent(
 		"",
 	].join("\n");
 
-	const slices = await sliceNinePatchImage(buffer, { cropOnly: true });
+	const slices = await sliceNinePatchImage(buffer, ninePatchInfo, { cropOnly: true });
 
 	return { scss, slices };
 }

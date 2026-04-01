@@ -53,7 +53,7 @@ export default async function generateBackgroundImageComponent(
 		"",
 	].join("\n");
 
-	const slices = await sliceNinePatchImage(buffer, { cropOnly: true });
+	const slices = await sliceNinePatchImage(buffer, ninePatchInfo, { cropOnly: true });
 
 	return { scss, slices };
 }
