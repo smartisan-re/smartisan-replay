@@ -8,15 +8,15 @@ export default async function generateFlexComponent(
 	ninePatchInfo: ParseNinePatchImageResult,
 	buffer: Buffer<ArrayBufferLike>,
 ): Promise<{ scss: string; slices: { name: string; buffer: Buffer }[] }> {
-	const { stretchableX, stretchableY } = ninePatchInfo;
+	const { width, height, stretchableX, stretchableY } = ninePatchInfo;
 
 	let flexibleStretchableAxis: StretchableSegment[] | undefined;
-	let flexibleAxis: "row" | "col" | undefined;
+	let flexibleAxis: "row" | "column" | undefined;
 	if (stretchableX.length > 1 && stretchableY.length === 1) {
 		flexibleAxis = "row";
 		flexibleStretchableAxis = stretchableX;
 	} else if (stretchableX.length === 1 && stretchableY.length > 1) {
-		flexibleAxis = "col";
+		flexibleAxis = "column";
 		flexibleStretchableAxis = stretchableY;
 	} else {
 		throw Error("");
@@ -27,21 +27,23 @@ export default async function generateFlexComponent(
 		0,
 	);
 
-	const drawableStyles = [
+	const layoutStyles = [
 		`min-${flexibleAxis === "row" ? "inline-size" : "block-size"}: dp(${convertPhysicalPxToCssPx(flexibleAxisMinSize, ninePatchInfo.purposeResolution)});`,
+		`${flexibleAxis === "row" ? "block-size" : "inline-size"}: dp(${convertPhysicalPxToCssPx(flexibleAxis === "row" ? height : width, ninePatchInfo.purposeResolution)});`,
 		generateDrawableStyle(ninePatchInfo),
 	];
 
 	const paintingStyles = [
 		`display: flex;`,
-		`flex-direction: flex-${flexibleAxis};`,
+		`flex-direction: ${flexibleAxis};`,
 		...flexibleStretchableAxis.flatMap((segment, index) => {
 			const sliceUrl = `./${getSliceFileName(index, 0)}`;
 			return [
 				``,
 				`& > div:nth-child(${index + 1}) {`,
 				`  flex: ${segment.stretchable ? `${segment.end - segment.start} 1` : "0 0"} dp(${convertPhysicalPxToCssPx(segment.end - segment.start, ninePatchInfo.purposeResolution)});`,
-				`  background: center / 100% 100% no-repeat url("${sliceUrl}");`,
+				// FIXME: 在竖向的flex下可能有问题
+				`  background: center / 100% dp(${convertPhysicalPxToCssPx(height, ninePatchInfo.purposeResolution)}) no-repeat url("${sliceUrl}");`,
 				`}`,
 			];
 		}),
@@ -59,7 +61,7 @@ export default async function generateFlexComponent(
 		`$paintingBoxCount: ${slices.length};`,
 		"",
 		"@mixin layoutStyles {",
-		...drawableStyles,
+		...layoutStyles,
 		"}",
 		"",
 		"@mixin paintingStyles {",
