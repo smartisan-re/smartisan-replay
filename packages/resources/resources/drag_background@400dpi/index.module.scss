@@ -4,76 +4,40 @@
 
 @use "@workspace-utils/android-resource/styles/utils.scss" as *;
 
-$paintingBoxCount: 15;
+$paintingBoxCount: 5;
 
 @mixin layoutStyles {
 	min-inline-size: dp(113.2);
-	min-block-size: dp(81.2);
+	block-size: dp(82);
 	padding: dp(23.2) dp(36.8) dp(23.6) dp(36.8);
 }
 
 @mixin paintingStyles {
-	display: grid;
-	grid-template-columns: dp(39.6) 1fr dp(34) 1fr dp(39.6);
-	grid-template-rows: 1fr dp(81.2) 1fr;
+	display: flex;
+	flex-direction: row;
 
 	& > div:nth-child(1) {
-		background: center / 100% 100% no-repeat url("./x1y1.png");
+		flex: 0 0 dp(39.6);
+		background: center / 100% dp(82) no-repeat url("./x1y1.png");
 	}
 
 	& > div:nth-child(2) {
-		background: center / 100% 100% no-repeat url("./x1y2.png");
+		flex: 1 1 dp(0.4);
+		background: center / 100% dp(82) no-repeat url("./x1y2.png");
 	}
 
 	& > div:nth-child(3) {
-		background: center / 100% 100% no-repeat url("./x1y3.png");
+		flex: 0 0 dp(34);
+		background: center / 100% dp(82) no-repeat url("./x1y3.png");
 	}
 
 	& > div:nth-child(4) {
-		background: center / 100% 100% no-repeat url("./x1y4.png");
+		flex: 1 1 dp(0.4);
+		background: center / 100% dp(82) no-repeat url("./x1y4.png");
 	}
 
 	& > div:nth-child(5) {
-		background: center / 100% 100% no-repeat url("./x1y5.png");
-	}
-
-	& > div:nth-child(6) {
-		background: center / 100% 100% no-repeat url("./x2y1.png");
-	}
-
-	& > div:nth-child(7) {
-		background: center / 100% 100% no-repeat url("./x2y2.png");
-	}
-
-	& > div:nth-child(8) {
-		background: center / 100% 100% no-repeat url("./x2y3.png");
-	}
-
-	& > div:nth-child(9) {
-		background: center / 100% 100% no-repeat url("./x2y4.png");
-	}
-
-	& > div:nth-child(10) {
-		background: center / 100% 100% no-repeat url("./x2y5.png");
-	}
-
-	& > div:nth-child(11) {
-		background: center / 100% 100% no-repeat url("./x3y1.png");
-	}
-
-	& > div:nth-child(12) {
-		background: center / 100% 100% no-repeat url("./x3y2.png");
-	}
-
-	& > div:nth-child(13) {
-		background: center / 100% 100% no-repeat url("./x3y3.png");
-	}
-
-	& > div:nth-child(14) {
-		background: center / 100% 100% no-repeat url("./x3y4.png");
-	}
-
-	& > div:nth-child(15) {
-		background: center / 100% 100% no-repeat url("./x3y5.png");
+		flex: 0 0 dp(39.6);
+		background: center / 100% dp(82) no-repeat url("./x1y5.png");
 	}
 }
