@@ -16,14 +16,5 @@ export default defineConfig({
 				loadPaths: ["node_modules"],
 			},
 		},
-		transformer: "lightningcss",
-		lightningcss: {
-			cssModules: {
-				pattern: "[local]_[hash]",
-			},
-		},
-	},
-	build: {
-		cssMinify: "lightningcss",
 	},
 });
