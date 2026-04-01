@@ -5,7 +5,7 @@ description: 将 Android 项目的 drawable 资源整理为 android-resource 代
 
 # 整理 Android Drawable 资源
 
-此技能将 Android drawable 资源整理为 `@workspace-utils/android-resource` 所期望的目录结构，并生成 SCSS 代码。
+此技能将 Android drawable 资源整理为 `@workspace-packages/android-resource` 所期望的目录结构，并生成 SCSS 代码。
 
 ## 前提条件
 
@@ -19,7 +19,9 @@ description: 将 Android 项目的 drawable 资源整理为 android-resource 代
 
 ### 步骤 1：确认资源的所有状态
 
-用户提供的资源应当是一个 XML selector 文件（通常位于 `drawable/` 或 `drawable-xxx/` 文件夹下，例如 `drawable/dock_quick_ideapills_bg_selector.xml`），这通常是一个 `<selector>` 定义了各状态对应的 drawable。解析 XML，提取每个 `<item>` 的 `android:drawable` 引用及其对应的状态属性：
+用户提供的资源应当是一个 XML selector 文件（通常位于 `drawable/` 或 `drawable-xxx/` 文件夹下，例如
+`drawable/dock_quick_ideapills_bg_selector.xml`），这通常是一个 `<selector>` 定义了各状态对应的 drawable。解析 XML，提取每个
+`<item>` 的 `android:drawable` 引用及其对应的状态属性：
 
 ```xml
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
@@ -70,7 +72,8 @@ drawable-xxxhdpi/
 
 同时检查 `drawable/`，但如果直接在 `drawable/` 文件夹下找到资源变体，应当告诉用户并等待下一步指令。
 
-上面这个列表中包含了目前代码生成器已知的资源变体，但在搜索资源变体的时候，应当同时获取列表中暂未知的变体，比如 `drawable-ldrtl` `sw600dp` 等等，如果发现资源包含一种未知的变体，应当反馈给用户，并等待下一步指令。
+上面这个列表中包含了目前代码生成器已知的资源变体，但在搜索资源变体的时候，应当同时获取列表中暂未知的变体，比如
+`drawable-ldrtl` `sw600dp` 等等，如果发现资源包含一种未知的变体，应当反馈给用户，并等待下一步指令。
 
 ### 步骤 3：对每一个资源，将 Android 密度文件夹映射到限定符后缀
 
@@ -168,22 +171,26 @@ targetDir/
 
 ## 示例会话
 
-用户：“根据 ~/AndroidProject/app/src/main/res/xml/dock_quick_ideapills_bg_selector.xml 实现 SCSS 样式到 ~/web-project/src/resources”
+用户：“根据 ~/AndroidProject/app/src/main/res/xml/dock_quick_ideapills_bg_selector.xml 实现 SCSS 样式到 ~
+/web-project/src/resources”
 
 步骤：
 
 1. 分析 `~/AndroidProject/app/src/main/res/xml/dock_quick_ideapills_bg_selector.xml`
 2. 发现需要：
-   - `@drawable/dock_quick_bg_n`
-   - `@drawable/dock_quick_bg_p`
-   - `@drawable/dock_quick_bg_hover`
-   - `@drawable/dock_quick_ideapills_bg_focus`
-   -
+
+- `@drawable/dock_quick_bg_n`
+- `@drawable/dock_quick_bg_p`
+- `@drawable/dock_quick_bg_hover`
+- `@drawable/dock_quick_ideapills_bg_focus`
+-
+
 3. 搜索：
-   - `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_n.png`
-   - `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_p.png`
-   - `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_hover.png`
-   - `~/AndroidProject/app/src/main/res/drawable*/dock_quick_ideapills_bg_focus.png`
+
+- `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_n.png`
+- `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_p.png`
+- `~/AndroidProject/app/src/main/res/drawable*/dock_quick_bg_hover.png`
+- `~/AndroidProject/app/src/main/res/drawable*/dock_quick_ideapills_bg_focus.png`
 
 4. 找到：`drawable-mdpi/`、`drawable-xxhdpi/`
 5. 复制：

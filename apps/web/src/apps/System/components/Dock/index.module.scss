@@ -2,7 +2,7 @@
  * @file 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/priv-app/SmartisanDesktopSystemUI/SmartisanDesktopSystemUI/res/layout/desktop_view_layout.xml
  */
 
-@use "@workspace-utils/android-resource/styles/utils.scss" as *;
+@use "@workspace-packages/android-resource/styles/utils.scss" as *;
 @use "@/styles/base.scss";
 
 @use "@/apps/System/resources/dock_bg.module.scss" as dock_bg;

@@ -100,7 +100,7 @@ importers:
       '@workspace-packages/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
-      '@workspace-utils/android-resource':
+      '@workspace-packages/android-resource':
         specifier: workspace:*
         version: link:../../packages/android-resource
       sass-embedded:
@@ -143,7 +143,7 @@ importers:
       '@workspace-packages/typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
-      '@workspace-utils/android-resource':
+      '@workspace-packages/android-resource':
         specifier: workspace:*
         version: link:../../packages/android-resource
       sass-embedded:
@@ -192,7 +192,7 @@ importers:
       '@workspace-packages/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
-      '@workspace-utils/android-resource':
+      '@workspace-packages/android-resource':
         specifier: workspace:*
         version: link:../android-resource
       sass-embedded:

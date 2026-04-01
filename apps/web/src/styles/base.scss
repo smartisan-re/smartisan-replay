@@ -1,5 +1,5 @@
-@use "@workspace-utils/android-resource/styles/base.scss" as androidResource;
-@use "@workspace-utils/android-resource/styles/utils.scss" as *;
+@use "@workspace-packages/android-resource/styles/base.scss" as androidResource;
+@use "@workspace-packages/android-resource/styles/utils.scss" as *;
 
 :root {
 	--device-ppi: 282.42;
