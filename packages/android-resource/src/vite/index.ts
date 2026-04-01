@@ -124,6 +124,18 @@ async function processNinePatch(
 		...userConfig,
 	});
 
+	try {
+		const stat = await fs.stat(outDir);
+		if (!stat.isDirectory()) {
+			throw new Error(`[android-resource] ${outDir} exists but is not a directory`);
+		}
+		await fs.rm(outDir, { recursive: true });
+	} catch (error) {
+		if ((error as NodeJS.ErrnoException).code !== "ENOENT") {
+			throw error;
+		}
+	}
+
 	await fs.mkdir(outDir, { recursive: true });
 	await Promise.all([
 		fs.writeFile(path.join(outDir, "index.module.scss"), result.scss),
