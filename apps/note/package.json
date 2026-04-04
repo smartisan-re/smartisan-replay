@@ -2,25 +2,19 @@
 	"name": "@workspace-apps/note",
 	"version": "0.0.0",
 	"private": true,
-	"files": [
-		"dist"
-	],
 	"type": "module",
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"import": "./dist/index.js"
+			"import": "./src/index.tsx"
 		},
-		"./index.css": "./dist/index.css"
+		"./vite": {
+			"import": "./src/vite/index.ts"
+		}
 	},
 	"scripts": {
-		"typecheck": "tsc -b --noEmit",
-		"dev": "vite --port=5180",
-		"build": "tsc -b && vite build",
-		"build:watch": "DEV=true tsc -b && vite build --watch"
+		"typecheck": "tsc -b --noEmit"
 	},
 	"dependencies": {
-		"clsx": "catalog:",
 		"prosemirror-example-setup": "^1.2.3",
 		"prosemirror-model": "^1.25.4",
 		"prosemirror-schema-list": "^1.5.1",
@@ -33,12 +27,11 @@
 		"@workspace-packages/typescript-config": "workspace:*",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
-		"unplugin-dts": "catalog:",
-		"vite": "catalog:",
-		"vite-plugin-solid": "catalog:"
+		"vite": "catalog:"
 	},
 	"peerDependencies": {
 		"@solidjs/router": "catalog:",
+		"clsx": "catalog:",
 		"solid-js": "catalog:"
 	}
 }
