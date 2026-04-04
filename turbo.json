@@ -17,7 +17,7 @@
 		},
 		"@workspace-apps/web#dev": {
 			"with": [
-				"@workspace-packages/resources#dev",
+				"@workspace-packages/ui#dev",
 				"@workspace-apps/note#build:watch",
 				"@workspace-apps/note#dev"
 			],

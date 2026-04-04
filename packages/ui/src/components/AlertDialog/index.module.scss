@@ -1,0 +1,50 @@
+@use "./resources/dialog_full_smartisanos_light.module.scss" as dialog_full_smartisanos_light;
+
+@use "./resources/dialog_top_smartisanos_light.module.scss" as dialog_top_top_smartisanos_light;
+@use "./resources/dialog_middle_smartisanos_light.module.scss" as dialog_middle_smartisanos_light;
+@use "./resources/dialog_bottom_smartisanos_light.module.scss" as dialog_bottom_smartisanos_light;
+
+@use "./resources/dialog_bottom_pressed_single.module.scss" as dialog_bottom_pressed_single;
+@use "./resources/dialog_bottom_pressed_left.module.scss" as dialog_bottom_pressed_left;
+@use "./resources/dialog_bottom_pressed_middle.module.scss" as dialog_bottom_pressed_middle;
+@use "./resources/dialog_bottom_pressed_right.module.scss" as dialog_bottom_pressed_right;
+
+.root {
+	.header {
+		@include dialog_top_top_smartisanos_light.style;
+	}
+
+	.body {
+		@include dialog_middle_smartisanos_light.style;
+	}
+
+	.footerButtonGroup {
+		@include dialog_bottom_smartisanos_light.style;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+
+		.footerButton {
+			&:not(:active, &:focus-visible) {
+				border-image: none;
+			}
+		}
+
+		// one button in group
+		.footerButton:first-child:last-child {
+			@include dialog_bottom_pressed_single.style;
+		}
+
+		// more than one buttons in group
+		.footerButton:first-child {
+			@include dialog_bottom_pressed_left.style;
+		}
+
+		.footerButton:not(:first-child, :last-child) {
+			@include dialog_bottom_pressed_middle.style;
+		}
+
+		.footerButton:last-child {
+			@include dialog_bottom_pressed_right.style;
+		}
+	}
+}

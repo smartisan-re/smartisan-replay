@@ -97,12 +97,12 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
-      '@workspace-packages/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       '@workspace-packages/android-resource':
         specifier: workspace:*
         version: link:../../packages/android-resource
+      '@workspace-packages/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
       sass-embedded:
         specifier: 'catalog:'
         version: 1.97.3
@@ -137,15 +137,15 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
-      '@workspace-packages/resources':
-        specifier: workspace:*
-        version: link:../../packages/resources
-      '@workspace-packages/typescript-config':
-        specifier: workspace:*
-        version: link:../../packages/typescript-config
       '@workspace-packages/android-resource':
         specifier: workspace:*
         version: link:../../packages/android-resource
+      '@workspace-packages/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@workspace-packages/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       sass-embedded:
         specifier: 'catalog:'
         version: 1.97.3
@@ -184,17 +184,23 @@ importers:
         specifier: 'catalog:'
         version: 4.1.0(@types/node@24.10.4)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
 
-  packages/resources:
+  packages/typescript-config: {}
+
+  packages/ui:
+    dependencies:
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
     devDependencies:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
-      '@workspace-packages/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
       '@workspace-packages/android-resource':
         specifier: workspace:*
         version: link:../android-resource
+      '@workspace-packages/typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
       sass-embedded:
         specifier: 'catalog:'
         version: 1.97.3
@@ -204,8 +210,9 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
-
-  packages/typescript-config: {}
+      vite-plugin-solid:
+        specifier: 'catalog:'
+        version: 2.11.10(solid-js@1.9.10)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
 
 packages:
 

@@ -1,5 +1,5 @@
+import { AlertDialog } from "@workspace-packages/ui";
 import { type JSX } from "solid-js";
-import DragBackground from "@/apps/System/components/DragBackground";
 import { appActions } from "../appStore";
 import { windowActions, windowStore } from "../windowStore";
 
@@ -108,7 +108,31 @@ export function Window(props: WindowProps) {
 					</div>
 					{props.children}
 					<div style={{ display: "flex", "justify-content": "flex-end" }}>
-						<DragBackground />
+						<AlertDialog.Root>
+							<AlertDialog.Header>测试</AlertDialog.Header>
+							<AlertDialog.Body>测试</AlertDialog.Body>
+							<AlertDialog.FooterButtonGroup>
+								<AlertDialog.FooterButton>1</AlertDialog.FooterButton>
+							</AlertDialog.FooterButtonGroup>
+
+							<AlertDialog.FooterButtonGroup>
+								<AlertDialog.FooterButton>1</AlertDialog.FooterButton>
+								<AlertDialog.FooterButton>2</AlertDialog.FooterButton>
+							</AlertDialog.FooterButtonGroup>
+
+							<AlertDialog.FooterButtonGroup>
+								<AlertDialog.FooterButton>1</AlertDialog.FooterButton>
+								<AlertDialog.FooterButton>2</AlertDialog.FooterButton>
+								<AlertDialog.FooterButton>3</AlertDialog.FooterButton>
+							</AlertDialog.FooterButtonGroup>
+
+							<AlertDialog.FooterButtonGroup>
+								<AlertDialog.FooterButton>1</AlertDialog.FooterButton>
+								<AlertDialog.FooterButton>2</AlertDialog.FooterButton>
+								<AlertDialog.FooterButton>3</AlertDialog.FooterButton>
+								<AlertDialog.FooterButton>4</AlertDialog.FooterButton>
+							</AlertDialog.FooterButtonGroup>
+						</AlertDialog.Root>
 					</div>
 				</div>
 			</div>
