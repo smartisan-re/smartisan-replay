@@ -1,4 +1,3 @@
-import "./styles/reset.css";
 import "./index.scss";
 import { Route, Router } from "@solidjs/router";
 import NoteApp from "@workspace-apps/note";

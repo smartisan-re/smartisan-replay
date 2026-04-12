@@ -1,3 +1,7 @@
+@layer properties, base, components;
+
+@import "./styles/reset.css";
+
 html,
 body {
 	height: 100%;

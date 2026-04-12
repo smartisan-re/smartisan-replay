@@ -80,21 +80,34 @@ export default function Dock() {
 	});
 
 	return (
-		<div class={styles.root}>
-			<div class={styles.function_layout_left_new}>
-				<button class={styles.search_view} />
-				<button class={styles.drawable_dock_quick_bg} />
+		<div class={clsx(styles.root, styles.dark)}>
+			<div class={styles.function_layout_left}>
+				<button class={clsx(styles.function_btn, styles.function_search_all_btn)} />
+				<button class={clsx(styles.function_btn, styles.function_internet_btn)} />
+				<button class={clsx(styles.function_btn, styles.function_local_btn)} />
+				<button class={clsx(styles.function_btn, styles.function_pills_btn)} />
+				<button class={clsx(styles.function_btn, styles.function_bullet_btn)} />
+				<button class={clsx(styles.handle_view, styles.spread)} />
 			</div>
 
 			<div class={styles.icons_container}>
-				<button class={styles.drawable_dock_tools_launcher_desktop} />
-				<button class={styles.drawable_dock_screenshot_app} />
-				<button class={styles.drawable_dock_big_bang_desktop} />
+				<button class={clsx(styles.icon, styles.dock_big_bang)} />
+				<button class={clsx(styles.icon, styles.dock_tools_sortout)} />
+				<button class={clsx(styles.icon, styles.dock_tools_home)} />
+				<button class={clsx(styles.icon, styles.dock_tools_multi)} />
+				<button class={clsx(styles.icon, styles.dock_tools_launcher)} />
+				<hr class={styles.dock_separation_line} />
+				<hr class={styles.dock_separation_line} />
+				<button class={clsx(styles.icon, styles.dustbin_iv, styles.filled)} />
 			</div>
-			<div class={styles.function_layout_right_new}>
-				<button class={styles.quick_ideapills} />
 
-				<button class={styles.drawable_dock_home} />
+			<div class={styles.function_layout_right}>
+				<button class={clsx(styles.function_btn, styles.function_screenshot_btn)} />
+				<button class={clsx(styles.function_btn, styles.function_showpills_btn)} />
+				<button class={clsx(styles.function_btn, styles.function_paste_btn)} />
+				<button class={clsx(styles.function_btn, styles.function_folder_btn)} />
+				<button class={clsx(styles.function_btn, styles.function_image_btn)} />
+				<button class={clsx(styles.handle_view, styles.retract)} />
 			</div>
 		</div>
 	);
