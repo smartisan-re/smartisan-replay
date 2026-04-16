@@ -138,7 +138,7 @@ async function processNinePatch(
 
 	await fs.mkdir(outDir, { recursive: true });
 	await Promise.all([
-		fs.writeFile(path.join(outDir, "index.module.scss"), result.scss),
+		fs.writeFile(path.join(outDir, "index.scss"), result.scss),
 		...result.slices.map((slice) => fs.writeFile(path.join(outDir, slice.name), slice.buffer)),
 	]);
 
@@ -153,9 +153,7 @@ async function processVariantComposer(
 	server: import("vite").ViteDevServer,
 ): Promise<void> {
 	await generateVariantComposerComponent(dir, resourceName, path.join(dir, `${resourceName}`));
-	console.log(
-		`[android-resource] variantComposer: ${resourceName} → ${resourceName}/index.module.scss`,
-	);
+	console.log(`[android-resource] variantComposer: ${resourceName} → ${resourceName}/index.scss`);
 }
 
 function resolveAlias(dir: string, alias: ResolvedConfig["resolve"]["alias"]): string {
@@ -207,8 +205,8 @@ function classifyFile(fileName: string): Array<NinePatchTask | VariantComposerTa
 		return [{ type: "variantComposer", resourceName: fileName.slice(0, atIndex) }];
 	}
 
-	// goo.module.scss → variantComposer 生成的文件，不需要处理
-	if (fileName.endsWith(".module.scss")) {
+	// goo.scss → variantComposer 生成的文件，不需要处理
+	if (fileName.endsWith(".scss")) {
 		return ["skip"];
 	}
 

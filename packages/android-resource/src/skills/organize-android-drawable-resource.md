@@ -24,11 +24,12 @@ description: 将 Android 项目的 drawable 资源整理为 android-resource 代
 `<item>` 的 `android:drawable` 引用及其对应的状态属性：
 
 ```xml
+
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:state_hovered="true" android:drawable="@drawable/dock_quick_bg_hover" />
-    <item android:state_pressed="true" android:drawable="@drawable/dock_quick_bg_p" />
-    <item android:state_focused="true" android:drawable="@drawable/dock_quick_ideapills_bg_focus" />
-    <item android:drawable="@drawable/dock_quick_bg_n" />
+  <item android:state_hovered="true" android:drawable="@drawable/dock_quick_bg_hover"/>
+  <item android:state_pressed="true" android:drawable="@drawable/dock_quick_bg_p"/>
+  <item android:state_focused="true" android:drawable="@drawable/dock_quick_ideapills_bg_focus"/>
+  <item android:drawable="@drawable/dock_quick_bg_n"/>
 </selector>
 ```
 
@@ -130,11 +131,11 @@ targetDir/
  * @author <你使用的模型的名字>
  */
 
-/* 对每一个资源，使用 @use "./<资源名>.module.scss" as <资源名>; 引入，不必关心被引入的文件是否存在  */
-@use "./dock_quick_bg_n.module.scss" as dock_quick_bg_n;
-@use "./dock_quick_bg_p.module.scss" as dock_quick_bg_p;
-@use "./dock_quick_bg_hover.module.scss" as dock_quick_bg_hover;
-@use "./dock_quick_ideapills_bg_focus.module.scss" as dock_quick_ideapills_bg_focus;
+/* 对每一个资源，使用 @use "./<资源名>.scss" as <资源名>; 引入，不必关心被引入的文件是否存在  */
+@use "./dock_quick_bg_n.scss" as dock_quick_bg_n;
+@use "./dock_quick_bg_p.scss" as dock_quick_bg_p;
+@use "./dock_quick_bg_hover.scss" as dock_quick_bg_hover;
+@use "./dock_quick_ideapills_bg_focus.scss" as dock_quick_ideapills_bg_focus;
 
 /* @mixin 这一行固定使用下面的格式 */
 @mixin style($selectorBeforeState: "", $selectorAfterState: "") {
@@ -204,7 +205,7 @@ targetDir/
 - `drawable-mdpi/dock_quick_ideapills_bg_focus.png` → `dock_quick_ideapills_bg_focus@mdpi.png`
 - `drawable-xxhdpi/dock_quick_ideapills_bg_focus.png` → `dock_quick_ideapills_bg_focus@xxhdpi.png`
 
-6. 创建与 Selector XML 同名的 `.module.scss` 文件
+6. 创建与 Selector XML 同名的 `.scss` 文件
 
 ```scss
 /**
@@ -212,10 +213,10 @@ targetDir/
  * @source SmartisanDesktopSystemUI/app/src/main/res/drawable/dock_quick_ideapills_bg_selector.xml
  */
 
-@use "./dock_quick_bg_n.module.scss" as dock_quick_bg_n;
-@use "./dock_quick_bg_p.module.scss" as dock_quick_bg_p;
-@use "./dock_quick_bg_hover.module.scss" as dock_quick_bg_hover;
-@use "./dock_quick_ideapills_bg_focus.module.scss" as dock_quick_ideapills_bg_focus;
+@use "./dock_quick_bg_n.scss" as dock_quick_bg_n;
+@use "./dock_quick_bg_p.scss" as dock_quick_bg_p;
+@use "./dock_quick_bg_hover.scss" as dock_quick_bg_hover;
+@use "./dock_quick_ideapills_bg_focus.scss" as dock_quick_ideapills_bg_focus;
 
 @mixin rootStyle($selectorBeforeState: "", $selectorAfterState: "") {
 	#{$selectorBeforeState}#{$selectorAfterState} {

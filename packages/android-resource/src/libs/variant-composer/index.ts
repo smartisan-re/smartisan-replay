@@ -60,7 +60,7 @@ export default async function generateVariantComposerComponent(
 	}
 
 	if (result) {
-		await fs.writeFile(`${dir}/${resourceName}.module.scss`, result.scss);
+		await fs.writeFile(`${dir}/${resourceName}.scss`, result.scss);
 	}
 }
 
@@ -124,7 +124,7 @@ async function generateFromNinePatchVariants(
 	}
 
 	const highestScss = await fs
-		.readFile(`${_dir}/${resolved[0].filename}/index.module.scss`, "utf-8")
+		.readFile(`${_dir}/${resolved[0].filename}/index.scss`, "utf-8")
 		.catch(() => null);
 
 	let scss: string | undefined;
@@ -137,8 +137,7 @@ async function generateFromNinePatchVariants(
 			" */",
 			"",
 			...resolved.map(
-				(variants) =>
-					`@use "./${variants.filename}/index.module.scss" as dpi_${variants.variant.name};`,
+				(variants) => `@use "./${variants.filename}/index.scss" as dpi_${variants.variant.name};`,
 			),
 			"",
 			`$paintingBoxCount: dpi_${resolved[0].variant.name}.$paintingBoxCount;`,
@@ -169,8 +168,7 @@ async function generateFromNinePatchVariants(
 			" */",
 			"",
 			...resolved.map(
-				(variants) =>
-					`@use "./${variants.filename}/index.module.scss" as dpi_${variants.variant.name};`,
+				(variants) => `@use "./${variants.filename}/index.scss" as dpi_${variants.variant.name};`,
 			),
 			"",
 			`@mixin style {`,
