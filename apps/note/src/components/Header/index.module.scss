@@ -1,0 +1,80 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/NotesSmartisan/app/src/main/res/layout/extend_right_column_layout.xml
+ */
+
+@use "@workspace-packages/android-resource/styles/utils.scss" as *;
+
+@use "../../resources/extend_title_bar_background";
+@use "../../resources/extend_title_bar_background_shadow";
+
+@use "../../resources/ic_titlebar_fullscreen_n";
+@use "../../resources/ic_titlebar_fullscreen_p";
+
+@use "../../resources/title_bar_button_boom";
+@use "../../resources/insert_picture_icon";
+@use "../../resources/title_bar_detai_send_icon";
+
+@layer components {
+	.title_bar_button {
+		padding: dp(4);
+
+		&::before {
+			content: "";
+			display: block;
+			inline-size: dp(36);
+			block-size: dp(36);
+		}
+	}
+
+	.full_window_button {
+		&::before {
+			@include ic_titlebar_fullscreen_n.style;
+		}
+
+		&:active::before,
+		&:focus-visible::before {
+			@include ic_titlebar_fullscreen_n.style;
+		}
+	}
+
+	.text_boom_button {
+		&::before {
+			@include title_bar_button_boom.style;
+		}
+	}
+
+	.insert_image_button {
+		&::before {
+			@include insert_picture_icon.style;
+		}
+	}
+
+	.share_button {
+		&::before {
+			@include title_bar_detai_send_icon.style;
+		}
+	}
+}
+
+.root {
+	position: relative;
+	height: dp(48);
+	@include extend_title_bar_background.style;
+
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 100% 0 auto;
+		@include extend_title_bar_background_shadow.style;
+	}
+
+	.title_bar_end {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: dp(36);
+		place-content: end;
+	}
+}

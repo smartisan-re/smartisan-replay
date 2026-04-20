@@ -1,5 +1,8 @@
 import path from "path";
-import appNotePresets from "@workspace-apps/note/vite";
+import {
+	vitePresets as appNotePresets,
+	scssPresets as appNoteScssPresets,
+} from "@workspace-apps/note/vite";
 import androidResource from "@workspace-packages/android-resource/vite";
 import packageUiPresets from "@workspace-packages/ui/vite";
 import { defineConfig } from "vite";
@@ -8,7 +11,7 @@ import solid from "vite-plugin-solid";
 export default defineConfig({
 	plugins: [
 		solid(),
-		androidResource("@/apps/System/resources"),
+		androidResource("@/apps/System/components/Dock/resources"),
 		packageUiPresets(),
 		appNotePresets(),
 	],
@@ -21,6 +24,7 @@ export default defineConfig({
 		preprocessorOptions: {
 			scss: {
 				loadPaths: ["node_modules"],
+				...appNoteScssPresets(),
 			},
 		},
 	},

@@ -25,6 +25,7 @@ export const nodes = {
 	} as NodeSpec,
 
 	/// A blockquote (`<blockquote>`) wrapping one or more blocks.
+
 	blockquote: {
 		content: "block+",
 		group: "block",
@@ -123,6 +124,50 @@ export const nodes = {
 		parseDOM: [{ tag: "br" }],
 		toDOM() {
 			return brDOM;
+		},
+	} as NodeSpec,
+
+	/// A task list (`<ul class="task-list">`).
+	task_list: {
+		content: "task_list_item+",
+		group: "block",
+		parseDOM: [{ tag: "ul.task-list" }],
+		toDOM() {
+			return ["ul", { class: "task-list" }, 0];
+		},
+	} as NodeSpec,
+
+	/// A task list item (`<li class="task-list-item">`).
+	task_list_item: {
+		attrs: { checked: { default: false } },
+		content: "inline*",
+		defining: true,
+		parseDOM: [
+			{
+				tag: "li.task-list-item",
+				getAttrs(dom: HTMLElement) {
+					const checkbox = dom.querySelector(
+						"input.task-list-item-checkbox",
+					) as HTMLInputElement | null;
+					return { checked: checkbox?.checked ?? false };
+				},
+			},
+		],
+		toDOM(node) {
+			return [
+				"li",
+				{ class: "task-list-item" },
+				[
+					"input",
+					{
+						class: "task-list-item-checkbox",
+						type: "checkbox",
+						"aria-label": node.attrs.checked ? "Completed task" : "Incomplete task",
+						...(node.attrs.checked ? { checked: "checked" } : {}),
+					},
+				],
+				["span", 0],
+			];
 		},
 	} as NodeSpec,
 };
