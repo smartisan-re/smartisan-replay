@@ -8,58 +8,58 @@
 @use "@workspace-packages/android-resource/styles/utils.scss" as *;
 @use "@/styles/base.scss";
 
-@use "./resources/dock_bg.module" as dock_bg;
+@use "./resources/dock_bg";
 
-@use "./resources/key_bg_normal.module" as key_bg_normal;
-@use "./resources/key_bg_pressed.module" as key_bg_pressed;
+@use "./resources/key_bg_normal";
+@use "./resources/key_bg_pressed";
 
-@use "./resources/key_icon_searchall_black.module" as key_icon_searchall_black;
-@use "./resources/key_icon_searchall_white.module" as key_icon_searchall_white;
-@use "./resources/key_icon_internet_black.module" as key_icon_internet_black;
-@use "./resources/key_icon_internet_white.module" as key_icon_internet_white;
-@use "./resources/key_icon_local_black.module" as key_icon_local_black;
-@use "./resources/key_icon_local_white.module" as key_icon_local_white;
-@use "./resources/key_icon_pills_black.module" as key_icon_pills_black;
-@use "./resources/key_icon_pills_white.module" as key_icon_pills_white;
-@use "./resources/key_icon_bullet_black.module" as key_icon_bullet_black;
-@use "./resources/key_icon_bullet_white.module" as key_icon_bullet_white;
-@use "./resources/key_icon_retract_black_n.module" as key_icon_retract_black_n;
-@use "./resources/key_icon_retract_black_p.module" as key_icon_retract_black_p;
-@use "./resources/key_icon_retract_white_n.module" as key_icon_retract_white_n;
-@use "./resources/key_icon_retract_white_p.module" as key_icon_retract_white_p;
+@use "./resources/key_icon_searchall_black";
+@use "./resources/key_icon_searchall_white";
+@use "./resources/key_icon_internet_black";
+@use "./resources/key_icon_internet_white";
+@use "./resources/key_icon_local_black";
+@use "./resources/key_icon_local_white";
+@use "./resources/key_icon_pills_black";
+@use "./resources/key_icon_pills_white";
+@use "./resources/key_icon_bullet_black";
+@use "./resources/key_icon_bullet_white";
+@use "./resources/key_icon_retract_black_n";
+@use "./resources/key_icon_retract_black_p";
+@use "./resources/key_icon_retract_white_n";
+@use "./resources/key_icon_retract_white_p";
 
-@use "./resources/key_icon_screenshot_black.module" as key_icon_screenshot_black;
-@use "./resources/key_icon_screenshot_white.module" as key_icon_screenshot_white;
-@use "./resources/key_icon_showpills_black.module" as key_icon_showpills_black;
-@use "./resources/key_icon_showpills_white.module" as key_icon_showpills_white;
-@use "./resources/key_icon_paste_black.module" as key_icon_paste_black;
-@use "./resources/key_icon_paste_white.module" as key_icon_paste_white;
-@use "./resources/key_icon_folder_black.module" as key_icon_folder_black;
-@use "./resources/key_icon_folder_white.module" as key_icon_folder_white;
-@use "./resources/key_icon_image_black.module" as key_icon_image_black;
-@use "./resources/key_icon_image_white.module" as key_icon_image_white;
-@use "./resources/key_icon_spread_black_n.module" as key_icon_spread_black_n;
-@use "./resources/key_icon_spread_black_p.module" as key_icon_spread_black_p;
-@use "./resources/key_icon_spread_white_n.module" as key_icon_spread_white_n;
-@use "./resources/key_icon_spread_white_p.module" as key_icon_spread_white_p;
+@use "./resources/key_icon_screenshot_black";
+@use "./resources/key_icon_screenshot_white";
+@use "./resources/key_icon_showpills_black";
+@use "./resources/key_icon_showpills_white";
+@use "./resources/key_icon_paste_black";
+@use "./resources/key_icon_paste_white";
+@use "./resources/key_icon_folder_black";
+@use "./resources/key_icon_folder_white";
+@use "./resources/key_icon_image_black";
+@use "./resources/key_icon_image_white";
+@use "./resources/key_icon_spread_black_n";
+@use "./resources/key_icon_spread_black_p";
+@use "./resources/key_icon_spread_white_n";
+@use "./resources/key_icon_spread_white_p";
 
-@use "./resources/dock_big_bang_normal.module" as dock_big_bang_normal;
-@use "./resources/dock_big_bang_press.module" as dock_big_bang_press;
-@use "./resources/dock_tools_sortout_n.module" as dock_tools_sortout_n;
-@use "./resources/dock_tools_home_normal.module" as dock_tools_home_normal;
-@use "./resources/dock_tools_home_press.module" as dock_tools_home_press;
-@use "./resources/dock_tools_multi_normal.module" as dock_tools_multi_normal;
-@use "./resources/dock_tools_multi_press.module" as dock_tools_multi_press;
-@use "./resources/dock_tools_launcher_normal.module" as dock_tools_launcher_normal;
-@use "./resources/dock_tools_launcher_press.module" as dock_tools_launcher_press;
+@use "./resources/dock_big_bang_normal";
+@use "./resources/dock_big_bang_press";
+@use "./resources/dock_tools_sortout_n";
+@use "./resources/dock_tools_home_normal";
+@use "./resources/dock_tools_home_press";
+@use "./resources/dock_tools_multi_normal";
+@use "./resources/dock_tools_multi_press";
+@use "./resources/dock_tools_launcher_normal";
+@use "./resources/dock_tools_launcher_press";
 
-@use "./resources/dock_separation_line.module" as dock_separation_line;
-@use "./resources/dock_shadow.module" as dock_shadow;
+@use "./resources/dock_separation_line";
+@use "./resources/dock_shadow";
 
-@use "./resources/dock_tools_trash_normal.module" as dock_tools_trash_normal;
-@use "./resources/dock_tools_trash_press.module" as dock_tools_trash_press;
-@use "./resources/dock_tools_trash_content_normal.module" as dock_tools_trash_content_normal;
-@use "./resources/dock_tools_trash_content_press.module" as dock_tools_trash_content_press;
+@use "./resources/dock_tools_trash_normal";
+@use "./resources/dock_tools_trash_press";
+@use "./resources/dock_tools_trash_content_normal";
+@use "./resources/dock_tools_trash_content_press";
 
 @layer components {
 	.function_btn {
