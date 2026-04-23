@@ -1,0 +1,30 @@
+{
+	"name": "@sos/ui",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": {
+			"import": "./src/index.ts"
+		},
+		"./vite": {
+			"import": "./src/vite/index.ts"
+		}
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit"
+	},
+	"dependencies": {},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@sos/utils-resource": "workspace:*",
+		"@types/node": "catalog:",
+		"sass-embedded": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	},
+	"peerDependencies": {
+		"clsx": "catalog:",
+		"solid-js": "catalog:"
+	}
+}

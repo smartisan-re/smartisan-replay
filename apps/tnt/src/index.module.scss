@@ -1,0 +1,21 @@
+@use "@/styles/base.scss";
+
+.root {
+	position: relative;
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: hidden;
+	display: grid;
+	grid-auto-flow: row;
+	grid-template-rows: auto 1fr auto;
+}
+
+.statusBar {
+}
+
+.windowContainer {
+	position: relative;
+}
+
+.dock {
+}

@@ -1,0 +1,117 @@
+@use "sass:meta";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@/resources/extend_mixed_view_header_bg";
+
+@use "./resources/extend_qucikbar_pressed";
+
+@use "./resources/extend_quickbar_title_icon_normal";
+@use "./resources/extend_quickbar_title_icon_active";
+@use "./resources/extend_quickbar_title_icon_disabled";
+
+@use "./resources/extend_quickbar_center_icon_normal";
+@use "./resources/extend_quickbar_center_icon_active";
+@use "./resources/extend_quickbar_center_icon_disabled";
+
+@use "./resources/extend_quickbar_list_icon_normal";
+@use "./resources/extend_quickbar_list_icon_active";
+@use "./resources/extend_quickbar_list_icon_disabled";
+
+@use "./resources/extend_quickbar_bold_icon_normal";
+@use "./resources/extend_quickbar_bold_icon_active";
+@use "./resources/extend_quickbar_bold_icon_disabled";
+
+@use "./resources/extend_quickbar_quote_icon_normal";
+@use "./resources/extend_quickbar_quote_icon_active";
+@use "./resources/extend_quickbar_quote_icon_disabled";
+
+@use "./resources/extend_quickbar_gtasks_icon_normal";
+@use "./resources/extend_quickbar_gtasks_icon_active";
+@use "./resources/extend_quickbar_gtasks_icon_disabled";
+
+@mixin FormatButtonComponent($normalStyle, $activeStyle, $disabledStyle) {
+	&::before {
+		@include meta.apply($normalStyle);
+	}
+
+	&:active::before,
+	&[aria-pressed="true"]::before,
+	&:focus-visible::before {
+		@include meta.apply($activeStyle);
+	}
+
+	&:disabled::before {
+		@include meta.apply($disabledStyle);
+	}
+}
+
+.format_toggle_group {
+	.format_toggle {
+		padding: dp(10);
+
+		&:active,
+		&[aria-pressed="true"],
+		&:focus-visible {
+			@include extend_qucikbar_pressed.style;
+		}
+
+		&::before {
+			content: "";
+			display: block;
+			inline-size: dp(12);
+			block-size: dp(12);
+		}
+	}
+
+	.title_toggle {
+		@include FormatButtonComponent(
+			meta.get-mixin("style", $module: extend_quickbar_title_icon_normal),
+			meta.get-mixin("style", $module: extend_quickbar_title_icon_active),
+			meta.get-mixin("style", $module: extend_quickbar_title_icon_disabled)
+		);
+	}
+
+	.center_toggle {
+		@include FormatButtonComponent(
+			meta.get-mixin("style", $module: extend_quickbar_center_icon_normal),
+			meta.get-mixin("style", $module: extend_quickbar_center_icon_active),
+			meta.get-mixin("style", $module: extend_quickbar_center_icon_disabled)
+		);
+	}
+
+	.list_toggle {
+		@include FormatButtonComponent(
+			meta.get-mixin("style", $module: extend_quickbar_list_icon_normal),
+			meta.get-mixin("style", $module: extend_quickbar_list_icon_active),
+			meta.get-mixin("style", $module: extend_quickbar_list_icon_disabled)
+		);
+	}
+
+	.bold_toggle {
+		@include FormatButtonComponent(
+			meta.get-mixin("style", $module: extend_quickbar_bold_icon_normal),
+			meta.get-mixin("style", $module: extend_quickbar_bold_icon_active),
+			meta.get-mixin("style", $module: extend_quickbar_bold_icon_disabled)
+		);
+	}
+
+	.quote_toggle {
+		@include FormatButtonComponent(
+			meta.get-mixin("style", $module: extend_quickbar_quote_icon_normal),
+			meta.get-mixin("style", $module: extend_quickbar_quote_icon_active),
+			meta.get-mixin("style", $module: extend_quickbar_quote_icon_disabled)
+		);
+	}
+
+	.gtasks_toggle {
+		@include FormatButtonComponent(
+			meta.get-mixin("style", $module: extend_quickbar_gtasks_icon_normal),
+			meta.get-mixin("style", $module: extend_quickbar_gtasks_icon_active),
+			meta.get-mixin("style", $module: extend_quickbar_gtasks_icon_disabled)
+		);
+	}
+}
+
+.root {
+	@include extend_mixed_view_header_bg.style;
+}

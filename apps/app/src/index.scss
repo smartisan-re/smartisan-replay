@@ -1,0 +1,19 @@
+@layer properties, base, components;
+
+@import "./styles/reset.css";
+@import "@/assets/fonts/Smartisan_Compact.css";
+:root {
+	font-family: "Smartisan Compact CNS", system-ui;
+	background: black;
+}
+
+html,
+body {
+	height: 100%;
+	overscroll-behavior: none;
+}
+
+#root {
+	width: 100%;
+	height: 100%;
+}
