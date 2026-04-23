@@ -1,0 +1,29 @@
+{
+	"name": "@sos/app",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"typecheck": "tsc -b --noEmit",
+		"dev": "vite",
+		"build": "tsc -b && vite build",
+		"preview": "vite preview"
+	},
+	"dependencies": {
+		"@solidjs/router": "catalog:",
+		"@sos/app-note": "workspace:*",
+		"@sos/app-tnt": "workspace:*",
+		"clsx": "catalog:",
+		"solid-js": "catalog:"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@sos/ui": "workspace:*",
+		"@sos/utils-resource": "workspace:*",
+		"@types/node": "catalog:",
+		"sass-embedded": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vite-plugin-solid": "catalog:"
+	}
+}

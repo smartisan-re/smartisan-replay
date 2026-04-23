@@ -1,9 +1,0 @@
-@use "@workspace-packages/android-resource/styles/base.scss" as androidResource;
-@use "@workspace-packages/android-resource/styles/utils.scss" as *;
-
-:root {
-	--device-ppi: 282.42;
-	--device-dpr: 2;
-
-	@include androidResource.styles;
-}

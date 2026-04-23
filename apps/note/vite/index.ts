@@ -1,17 +1,47 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
-import androidResource from "@workspace-packages/android-resource/vite";
+import androidResource from "@sos/utils-resource/vite";
 import type { Importer } from "sass-embedded";
 import type { Plugin } from "vite";
 
 const SRC_PATH = path.resolve(import.meta.dirname, "../src");
 
-const SASS_EXTENSIONS = [".scss", ".sass", ".css"];
+/**
+ * Vite plugin for consuming `@sos/app-note` as source code.
+ *
+ * - Resolves `@/` imports originating from files inside this package
+ *   to the package's own `src/` directory.
+ * - Sets up the `androidResource` plugin for this package's resources.
+ */
+export function vitePresets(): Plugin[] {
+	return [
+		{
+			name: "@sos/app-note:alias",
+			resolveId: {
+				order: "pre",
+				async handler(source, importer, options) {
+					if (!source.startsWith("@/") || !importer) return;
+					if (!importer.startsWith(SRC_PATH + "/")) return;
+
+					const resolved = path.join(SRC_PATH, source.slice(2));
+					return this.resolve(resolved, importer, {
+						...options,
+						skipSelf: true,
+					});
+				},
+			},
+		},
+		androidResource(path.resolve(SRC_PATH, "resources")),
+	];
+}
 
 /**
  * Resolve a Sass file path by trying common extensions and partial prefixes.
  */
+
+const SASS_EXTENSIONS = [".scss", ".sass", ".css"];
+
 function resolveSassFile(base: string): string | null {
 	// If it already has an extension, check directly
 	if (SASS_EXTENSIONS.some((ext) => base.endsWith(ext))) {
@@ -41,35 +71,6 @@ function resolveSassFile(base: string): string | null {
 }
 
 /**
- * Vite plugin for consuming `@workspace-apps/note` as source code.
- *
- * - Resolves `@/` imports originating from files inside this package
- *   to the package's own `src/` directory.
- * - Sets up the `androidResource` plugin for this package's resources.
- */
-export function vitePresets(): Plugin[] {
-	return [
-		{
-			name: "@workspace-apps/note:alias",
-			resolveId: {
-				order: "pre",
-				async handler(source, importer, options) {
-					if (!source.startsWith("@/") || !importer) return;
-					if (!importer.startsWith(SRC_PATH + "/")) return;
-
-					const resolved = path.join(SRC_PATH, source.slice(2));
-					return this.resolve(resolved, importer, {
-						...options,
-						skipSelf: true,
-					});
-				},
-			},
-		},
-		androidResource(path.resolve(SRC_PATH, "resources")),
-	];
-}
-
-/**
  * Sass importer that resolves `@/` imports originating from files
  * inside this package to the package's own `src/` directory.
  *
@@ -77,6 +78,7 @@ export function vitePresets(): Plugin[] {
  * `FileImporter` so that relative `@use` from resolved files fall
  * through to Vite's internal importer, which handles CSS `url()` rebasing.
  */
+
 const sassImporter: Importer<"sync"> = {
 	canonicalize(url, context) {
 		if (!url.startsWith("@/")) return null;

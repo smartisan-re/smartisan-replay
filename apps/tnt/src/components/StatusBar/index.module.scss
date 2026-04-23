@@ -1,0 +1,7 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.root {
+	height: dp(40);
+
+	backdrop-filter: blur(12px);
+}

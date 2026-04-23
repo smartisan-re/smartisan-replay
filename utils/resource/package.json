@@ -1,0 +1,30 @@
+{
+	"name": "@sos/utils-resource",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./styles/*": "./src/styles/*",
+		"./nine-patch": "./src/libs/nine-patch/index.ts",
+		"./vite": "./src/vite/index.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit",
+		"test": "vitest"
+	},
+	"dependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@tanstack/pacer": "^0.20.0",
+		"@types/node": "catalog:",
+		"es-toolkit": "^1.45.1",
+		"sharp": "^0.34.5",
+		"vite": "catalog:"
+	},
+	"devDependencies": {
+		"vitest": "catalog:"
+	},
+	"peerDependencies": {
+		"vite": "^7.0.0 || ^8.0.0"
+	}
+}

@@ -1,11 +1,11 @@
 import path from "path";
-import androidResource from "@workspace-packages/android-resource/vite";
+import androidResource from "@sos/utils-resource/vite";
 import type { Plugin } from "vite";
 
 const SRC_PATH = path.resolve(import.meta.dirname, "..");
 
 /**
- * Vite plugin for consuming `@workspace-packages/ui` as source code.
+ * Vite plugin for consuming `@sos/ui` as source code.
  *
  * - Resolves `@/` imports originating from files inside this package
  *   to the package's own `src/` directory.
@@ -14,7 +14,7 @@ const SRC_PATH = path.resolve(import.meta.dirname, "..");
 export default function vitePresets(): Plugin[] {
 	return [
 		{
-			name: "@workspace-packages/ui:alias",
+			name: "@sos/ui:alias",
 			resolveId: {
 				order: "pre",
 				async handler(source, importer, options) {

@@ -1,0 +1,353 @@
+/**
+ * @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/SmartisanDesktopSystemUI/res/layout/desktop_view_layout.xml
+ * @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/SmartisanDesktopSystemUI/res/layout/desktop_item_left_layout.xml
+ * @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/SmartisanDesktopSystemUI/res/layout/desktop_item_right_layout.xml
+ * @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/SmartisanDesktopSystemUI/res/layout/desktop_separation_line_view.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@/styles/base.scss";
+
+@use "./resources/dock_bg";
+
+@use "./resources/key_bg_normal";
+@use "./resources/key_bg_pressed";
+
+@use "./resources/key_icon_searchall_black";
+@use "./resources/key_icon_searchall_white";
+@use "./resources/key_icon_internet_black";
+@use "./resources/key_icon_internet_white";
+@use "./resources/key_icon_local_black";
+@use "./resources/key_icon_local_white";
+@use "./resources/key_icon_pills_black";
+@use "./resources/key_icon_pills_white";
+@use "./resources/key_icon_bullet_black";
+@use "./resources/key_icon_bullet_white";
+@use "./resources/key_icon_retract_black_n";
+@use "./resources/key_icon_retract_black_p";
+@use "./resources/key_icon_retract_white_n";
+@use "./resources/key_icon_retract_white_p";
+
+@use "./resources/key_icon_screenshot_black";
+@use "./resources/key_icon_screenshot_white";
+@use "./resources/key_icon_showpills_black";
+@use "./resources/key_icon_showpills_white";
+@use "./resources/key_icon_paste_black";
+@use "./resources/key_icon_paste_white";
+@use "./resources/key_icon_folder_black";
+@use "./resources/key_icon_folder_white";
+@use "./resources/key_icon_image_black";
+@use "./resources/key_icon_image_white";
+@use "./resources/key_icon_spread_black_n";
+@use "./resources/key_icon_spread_black_p";
+@use "./resources/key_icon_spread_white_n";
+@use "./resources/key_icon_spread_white_p";
+
+@use "./resources/dock_big_bang_normal";
+@use "./resources/dock_big_bang_press";
+@use "./resources/dock_tools_sortout_n";
+@use "./resources/dock_tools_home_normal";
+@use "./resources/dock_tools_home_press";
+@use "./resources/dock_tools_multi_normal";
+@use "./resources/dock_tools_multi_press";
+@use "./resources/dock_tools_launcher_normal";
+@use "./resources/dock_tools_launcher_press";
+
+@use "./resources/dock_separation_line";
+@use "./resources/dock_shadow";
+
+@use "./resources/dock_tools_trash_normal";
+@use "./resources/dock_tools_trash_press";
+@use "./resources/dock_tools_trash_content_normal";
+@use "./resources/dock_tools_trash_content_press";
+
+@layer components {
+	.function_btn {
+		inline-size: dp(32);
+		block-size: dp(32);
+
+		@include key_bg_normal.style;
+
+		&:before {
+			content: "";
+			display: block;
+			inline-size: 100%;
+			block-size: 100%;
+		}
+
+		&:active,
+		&:focus-visible {
+			@include key_bg_pressed.style;
+		}
+	}
+
+	.light .function_search_all_btn::before {
+		@include key_icon_searchall_black.style;
+	}
+
+	.dark .function_search_all_btn::before {
+		@include key_icon_searchall_white.style;
+	}
+
+	.light .function_internet_btn::before {
+		@include key_icon_internet_black.style;
+	}
+
+	.dark .function_internet_btn::before {
+		@include key_icon_internet_white.style;
+	}
+
+	.light .function_local_btn::before {
+		@include key_icon_local_black.style;
+	}
+
+	.dark .function_local_btn::before {
+		@include key_icon_local_white.style;
+	}
+
+	.light .function_pills_btn::before {
+		@include key_icon_pills_black.style;
+	}
+
+	.dark .function_pills_btn::before {
+		@include key_icon_pills_white.style;
+	}
+
+	.light .function_bullet_btn::before {
+		@include key_icon_bullet_black.style;
+	}
+
+	.dark .function_bullet_btn::before {
+		@include key_icon_bullet_white.style;
+	}
+
+	.light .function_screenshot_btn::before {
+		@include key_icon_screenshot_black.style;
+	}
+
+	.dark .function_screenshot_btn::before {
+		@include key_icon_screenshot_white.style;
+	}
+
+	.light .function_showpills_btn::before {
+		@include key_icon_showpills_black.style;
+	}
+
+	.dark .function_showpills_btn::before {
+		@include key_icon_showpills_white.style;
+	}
+
+	.light .function_paste_btn::before {
+		@include key_icon_paste_black.style;
+	}
+
+	.dark .function_paste_btn::before {
+		@include key_icon_paste_white.style;
+	}
+
+	.light .function_folder_btn::before {
+		@include key_icon_folder_black.style;
+	}
+
+	.dark .function_folder_btn::before {
+		@include key_icon_folder_white.style;
+	}
+
+	.light .function_image_btn::before {
+		@include key_icon_image_black.style;
+	}
+
+	.dark .function_image_btn::before {
+		@include key_icon_image_white.style;
+	}
+
+	.light .handle_view {
+		inline-size: dp(32);
+		block-size: dp(32);
+
+		&.spread {
+			@include key_icon_spread_black_n.style;
+
+			&:active,
+			&:focus-visible {
+				@include key_icon_spread_black_p.style;
+			}
+		}
+
+		&.retract {
+			@include key_icon_retract_black_n.style;
+
+			&:active,
+			&:focus-visible {
+				@include key_icon_retract_black_p.style;
+			}
+		}
+	}
+
+	.dark .handle_view {
+		inline-size: dp(32);
+		block-size: dp(32);
+
+		&.spread {
+			@include key_icon_spread_white_n.style;
+
+			&:active,
+			&:focus-visible {
+				@include key_icon_spread_white_p.style;
+			}
+		}
+
+		&.retract {
+			@include key_icon_retract_white_n.style;
+
+			&:active,
+			&:focus-visible {
+				@include key_icon_retract_white_p.style;
+			}
+		}
+	}
+
+	.dock_separation_line {
+		inline-size: dp(18);
+		block-size: dp(62);
+		@include dock_separation_line.style;
+		background-size: dp(4) 100%;
+		background-position: center;
+
+		@media (resolutiion < 160dpi) {
+			block-size: dp(41);
+			background-size: dp(2) 100%;
+		}
+	}
+
+	.icon {
+		position: relative;
+		inline-size: dp(40);
+		block-size: dp(40);
+
+		&::before {
+			content: "";
+			display: block;
+			z-index: -1;
+			position: absolute;
+			inset: dp(-17.5) dp(-9);
+			inline-size: dp(58);
+			block-size: dp(75);
+			@include dock_shadow.style;
+		}
+	}
+}
+
+.root {
+	height: dp(64);
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	background: 0 0 / dp(6) dp(72) repeat-x url("./resources/dock_bg@xxhdpi.png");
+	backdrop-filter: blur(8px);
+}
+
+.function_layout_left {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	margin-inline: dp(8) dp(24);
+
+	.function_btn + .function_btn {
+		margin-inline-start: dp(8);
+	}
+
+	.handle_view {
+		margin-inline-start: dp(8);
+	}
+}
+
+.icons_container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	column-gap: dp(14);
+
+	.dock_big_bang {
+		inline-size: dp(40);
+		block-size: dp(40);
+		@include dock_big_bang_normal.style;
+
+		&:active {
+			@include dock_big_bang_press.style;
+		}
+	}
+
+	.dock_tools_sortout {
+		inline-size: dp(40);
+		block-size: dp(40);
+		@include dock_tools_sortout_n.style;
+	}
+
+	.dock_tools_home {
+		inline-size: dp(40);
+		block-size: dp(40);
+		@include dock_tools_home_normal.style;
+
+		&:active {
+			@include dock_tools_home_press.style;
+		}
+	}
+
+	.dock_tools_multi {
+		inline-size: dp(40);
+		block-size: dp(40);
+		@include dock_tools_multi_normal.style;
+
+		&:active {
+			@include dock_tools_multi_press.style;
+		}
+	}
+
+	.dock_tools_launcher {
+		inline-size: dp(40);
+		block-size: dp(40);
+		@include dock_tools_launcher_normal.style;
+
+		&:active {
+			@include dock_tools_launcher_press.style;
+		}
+	}
+
+	.dock_separation_line {
+		display: block;
+		border: none;
+	}
+
+	.dustbin_iv {
+		@include dock_tools_trash_normal.style;
+
+		&:active {
+			@include dock_tools_trash_press.style;
+		}
+	}
+
+	.dustbin_iv.filled {
+		@include dock_tools_trash_content_normal.style;
+
+		&:active {
+			@include dock_tools_trash_content_press.style;
+		}
+	}
+}
+
+.function_layout_right {
+	display: flex;
+	flex-direction: row-reverse;
+	justify-content: flex-start;
+	align-items: center;
+
+	margin-inline: dp(24) dp(8);
+
+	.function_btn + .function_btn {
+		margin-inline-end: dp(8);
+	}
+
+	.handle_view {
+		margin-inline-start: dp(8);
+	}
+}

@@ -11,11 +11,11 @@
 			"outputs": ["dist/**", "!.turbo/**"]
 		},
 		"dev": {
-			"with": ["@workspace-apps/web#dev"],
+			"with": ["@sos/app#dev"],
 			"cache": false,
 			"persistent": true
 		},
-		"@workspace-apps/web#dev": {
+		"@sos/app#dev": {
 			"cache": false,
 			"persistent": true
 		}

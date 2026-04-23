@@ -1,5 +1,5 @@
 {
-	"name": "@workspace-apps/note",
+	"name": "@sos/app-note",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
@@ -26,9 +26,9 @@
 		"prosemirror-view": "^1.41.6"
 	},
 	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@sos/utils-resource": "workspace:*",
 		"@types/node": "catalog:",
-		"@workspace-packages/android-resource": "workspace:*",
-		"@workspace-packages/typescript-config": "workspace:*",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:"
