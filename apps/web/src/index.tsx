@@ -3,7 +3,7 @@ import { Route, Router } from "@solidjs/router";
 import NoteApp from "@workspace-apps/note";
 /* @refresh reload */
 import { render } from "solid-js/web";
-import { System } from "@/apps/System";
+import { System } from "@/components/System";
 
 const root = document.getElementById("root");
 

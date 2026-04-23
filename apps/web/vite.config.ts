@@ -11,7 +11,7 @@ import solid from "vite-plugin-solid";
 export default defineConfig({
 	plugins: [
 		solid(),
-		androidResource("@/apps/System/components/Dock/resources"),
+		androidResource("@/components/WindowManager/resources"),
 		packageUiPresets(),
 		appNotePresets(),
 	],
