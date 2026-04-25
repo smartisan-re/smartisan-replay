@@ -1,9 +1,12 @@
 import { splitProps } from "solid-js";
+import { WindowDragRegion } from "../../WindowDragRegion.tsx";
 import { WindowBar } from "../index.ts";
 
 export interface WindowBarPresetRegularProps {
 	rootProps?: WindowBar.Root.Props;
+	contentProps?: WindowBar.Content.Props;
 	returnProps?: WindowBar.Return.Props;
+	dragRegionProps?: WindowDragRegion.Props;
 	titleProps?: WindowBar.Title.Props;
 	pinProps?: WindowBar.Pin.Props;
 	moreProps?: WindowBar.More.Props;
@@ -14,8 +17,10 @@ export interface WindowBarPresetRegularProps {
 }
 
 export function WindowBarPresetRegular(props: WindowBarPresetRegularProps) {
-	const [local, others] = splitProps(props, [
+	const [local] = splitProps(props, [
 		"rootProps",
+		"dragRegionProps",
+		"contentProps",
 		"returnProps",
 		"titleProps",
 		"pinProps",
@@ -28,14 +33,17 @@ export function WindowBarPresetRegular(props: WindowBarPresetRegularProps) {
 
 	return (
 		<WindowBar.Root {...local.rootProps}>
-			<WindowBar.Return {...local.returnProps} />
-			<WindowBar.Title {...local.titleProps} />
-			<WindowBar.Pin {...local.pinProps} />
-			<WindowBar.More {...local.moreProps} />
-			<WindowBar.Separator {...local.separatorProps} />
-			<WindowBar.Minimize {...local.minimizeProps} />
-			<WindowBar.Maximize {...local.maximizeProps} />
-			<WindowBar.Close {...local.closeProps} />
+			<WindowDragRegion {...local.dragRegionProps} />
+			<WindowBar.Content {...local.contentProps}>
+				<WindowBar.Return {...local.returnProps} />
+				<WindowBar.Title {...local.titleProps} />
+				<WindowBar.Pin {...local.pinProps} />
+				<WindowBar.More {...local.moreProps} />
+				<WindowBar.Separator {...local.separatorProps} />
+				<WindowBar.Minimize {...local.minimizeProps} />
+				<WindowBar.Maximize {...local.maximizeProps} />
+				<WindowBar.Close {...local.closeProps} />
+			</WindowBar.Content>
 		</WindowBar.Root>
 	);
 }

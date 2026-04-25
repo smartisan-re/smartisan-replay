@@ -1,0 +1,102 @@
+@use "sass:math";
+@use "sass:meta";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "./resource.module.scss" as Resource;
+
+$contentMarginDp: Resource.$contentMarginDp;
+$resizeBarWidthBleedDp: 6;
+$resizeCornerSizeDp: 16;
+
+.resizeHandle {
+	position: absolute;
+	touch-action: none;
+	user-select: none;
+	z-index: 10;
+
+	//background: rgba(255, 0, 0, 0.2); // debug
+}
+
+.resizeHandleN {
+	inset: dp(-$resizeBarWidthBleedDp) 0 auto 0;
+	block-size: dp($resizeBarWidthBleedDp + $contentMarginDp);
+	cursor: ns-resize;
+}
+
+.resizeHandleS {
+	inset: auto 0 dp(-$resizeBarWidthBleedDp) 0;
+	block-size: dp($resizeBarWidthBleedDp + $contentMarginDp);
+	cursor: ns-resize;
+}
+
+.resizeHandleW {
+	inset: 0 auto 0 dp(-$resizeBarWidthBleedDp);
+	inline-size: dp($resizeBarWidthBleedDp + $contentMarginDp);
+	cursor: ew-resize;
+}
+
+.resizeHandleE {
+	inset: 0 dp(-$resizeBarWidthBleedDp) 0 auto;
+	inline-size: dp($resizeBarWidthBleedDp + $contentMarginDp);
+	cursor: ew-resize;
+}
+
+.resizeHandleNW {
+	inset: dp(-$resizeBarWidthBleedDp) auto auto dp(-$resizeBarWidthBleedDp);
+	inline-size: dp($resizeCornerSizeDp);
+	block-size: dp($resizeCornerSizeDp);
+	cursor: nwse-resize;
+	z-index: 11;
+}
+
+.resizeHandleNE {
+	inset: dp(-$resizeBarWidthBleedDp) dp(-$resizeBarWidthBleedDp) auto auto;
+	inline-size: dp($resizeCornerSizeDp);
+	block-size: dp($resizeCornerSizeDp);
+	cursor: nesw-resize;
+	z-index: 11;
+}
+
+.resizeHandleSW {
+	inset: auto auto dp(-$resizeBarWidthBleedDp) dp(-$resizeBarWidthBleedDp);
+	inline-size: dp($resizeCornerSizeDp);
+	block-size: dp($resizeCornerSizeDp);
+	cursor: nesw-resize;
+	z-index: 11;
+}
+
+.resizeHandleSE {
+	inset: auto dp(-$resizeBarWidthBleedDp) dp(-$resizeBarWidthBleedDp) auto;
+	inline-size: dp($resizeCornerSizeDp);
+	block-size: dp($resizeCornerSizeDp);
+	cursor: nwse-resize;
+	z-index: 11;
+}
+
+:global(html[data-window-resizing]) {
+	user-select: none;
+}
+
+:global(html[data-window-resizing] iframe) {
+	pointer-events: none;
+}
+
+:global(html[data-window-resizing="n"]),
+:global(html[data-window-resizing="s"]) {
+	cursor: ns-resize !important;
+}
+
+:global(html[data-window-resizing="e"]),
+:global(html[data-window-resizing="w"]) {
+	cursor: ew-resize !important;
+}
+
+:global(html[data-window-resizing="ne"]),
+:global(html[data-window-resizing="sw"]) {
+	cursor: nesw-resize !important;
+}
+
+:global(html[data-window-resizing="nw"]),
+:global(html[data-window-resizing="se"]) {
+	cursor: nwse-resize !important;
+}

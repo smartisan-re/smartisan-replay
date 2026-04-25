@@ -1,4 +1,5 @@
 export { WindowBarRoot as Root } from "./WindowBarRoot.tsx";
+export { WindowBarContent as Content } from "./WindowBarContent.tsx";
 export { WindowBarTitle as Title } from "./WindowBarTitle.tsx";
 export { WindowBarClose as Close } from "./WindowBarClose.tsx";
 export { WindowBarMaximize as Maximize } from "./WindowBarMaximize.tsx";

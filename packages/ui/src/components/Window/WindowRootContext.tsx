@@ -1,11 +1,30 @@
-import { createContext, useContext } from "solid-js";
+import { type Accessor, createContext, useContext } from "solid-js";
+
+export interface WindowSize {
+	inline: number;
+	block: number;
+}
+
+export interface WindowPosition {
+	x: number;
+	y: number;
+}
 
 export interface WindowRootContextProps {
-	open: () => boolean;
+	open: Accessor<boolean>;
 	onOpenChange: (open: boolean) => void;
 
-	focused: () => boolean;
+	focused: Accessor<boolean>;
 	onFocusedChange: (focused: boolean) => void;
+
+	size: Accessor<WindowSize>;
+	onSizeChange: (size: WindowSize) => void;
+
+	position: Accessor<WindowPosition>;
+	onPositionChange: (position: WindowPosition) => void;
+
+	minInlineSize: number;
+	minBlockSize: number;
 }
 
 export const WindowRootContext = createContext<WindowRootContextProps | null>(null);
