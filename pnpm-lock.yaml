@@ -107,6 +107,51 @@ importers:
         specifier: 'catalog:'
         version: 2.11.10(solid-js@1.9.10)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
 
+  apps/icon-gallery:
+    dependencies:
+      '@solidjs/router':
+        specifier: 'catalog:'
+        version: 0.15.4(solid-js@1.9.10)
+      '@sos/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
+    devDependencies:
+      '@sos/icons':
+        specifier: workspace:*
+        version: link:../icons
+      '@sos/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@sos/utils':
+        specifier: workspace:*
+        version: link:../../utils/utils
+      '@sos/utils-resource':
+        specifier: workspace:*
+        version: link:../../utils/resource
+      '@sos/wallpapers':
+        specifier: workspace:*
+        version: link:../wallpapers
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.10.4
+      sass-embedded:
+        specifier: 'catalog:'
+        version: 1.97.3
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
+
+  apps/icons: {}
+
   apps/note:
     dependencies:
       '@solidjs/router':
@@ -183,6 +228,9 @@ importers:
         specifier: 'catalog:'
         version: 1.9.10
     devDependencies:
+      '@sos/app-icon-gallery':
+        specifier: workspace:*
+        version: link:../icon-gallery
       '@sos/app-note':
         specifier: workspace:*
         version: link:../note
@@ -207,6 +255,8 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
+
+  apps/wallpapers: {}
 
   packages/typescript-config: {}
 

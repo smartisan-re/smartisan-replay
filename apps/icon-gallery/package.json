@@ -18,9 +18,11 @@
 		"@sos/ui": "workspace:*"
 	},
 	"devDependencies": {
+		"@sos/icons": "workspace:*",
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
+		"@sos/wallpapers": "workspace:*",
 		"@types/node": "catalog:",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",

@@ -1,3 +1,4 @@
+import AppIconGallery from "@sos/app-icon-gallery";
 import AppNote from "@sos/app-note";
 import { Window } from "@sos/ui";
 import clsx from "clsx";
@@ -23,6 +24,25 @@ export default function Desktop(props: DesktopProps): JSX.Element {
 							<Window.Bar.Preset.Regular />
 							<Window.Content>
 								<AppNote />
+							</Window.Content>
+							<Window.Resizer />
+						</Window.Popup>
+					</Window.Positioner>
+				</Window.Portal>
+			</Window.Root>
+
+			<Window.Root
+				defaultOpen={true}
+				defaultSize={{ inline: 500, block: 400 }}
+				defaultPosition={{ x: 100, y: 100 }}
+			>
+				<Window.Trigger style={{ background: "orange" }}>图标</Window.Trigger>
+				<Window.Portal>
+					<Window.Positioner>
+						<Window.Popup>
+							<Window.Bar.Preset.Regular />
+							<Window.Content>
+								<AppIconGallery />
 							</Window.Content>
 							<Window.Resizer />
 						</Window.Popup>
