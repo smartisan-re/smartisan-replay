@@ -15,4 +15,5 @@
 		],
 		"newlinesBetween": false,
 	},
+	"ignorePatterns": ["apps/icons/icons/**"],
 }
