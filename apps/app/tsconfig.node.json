@@ -9,5 +9,5 @@
 			"@/*": ["./src/*"]
 		}
 	},
-	"include": ["vite"]
+	"include": ["vite", "vite.config.ts"]
 }
