@@ -19,21 +19,20 @@ export default function App() {
 					<Show when={windowContainer()}>
 						{(container) => (
 							<Window.Config portal={container()}>
-								<Window.Root open={open()} onOpenChange={(open) => setOpen(open)}>
+								<Window.Root
+									open={open()}
+									onOpenChange={(open) => setOpen(open)}
+									defaultSize={{ inline: 300, block: 200 }}
+									defaultPosition={{ x: 200, y: 200 }}
+								>
 									<Window.Portal>
-										<Window.Popup
-											style={{
-												position: "absolute",
-												left: `${0}px`,
-												top: `${0}px`,
-												"z-index": 100,
-												width: `${200}px`,
-												height: `${200}px`,
-											}}
-										>
-											<Window.Bar.Preset.Regular />
-											<Window.Content></Window.Content>
-										</Window.Popup>
+										<Window.Positioner style={{ "z-index": 100 }}>
+											<Window.Popup>
+												<Window.Bar.Preset.Regular />
+												<Window.Content>123</Window.Content>
+											</Window.Popup>
+											<Window.Resizer />
+										</Window.Positioner>
 									</Window.Portal>
 								</Window.Root>
 							</Window.Config>

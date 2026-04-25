@@ -6,7 +6,7 @@ export interface WindowBarRootProps extends JSX.HTMLAttributes<HTMLDivElement> {
 
 export function WindowBarRoot(props: WindowBarRootProps) {
 	const [local, others] = splitProps(props, ["class"]);
-	return <div class={clsx(classes.revone_captionbar_mouse_layout, local.class)} {...others} />;
+	return <div class={clsx(classes.barRoot, local.class)} {...others} />;
 }
 
 export namespace WindowBarRoot {

@@ -8,7 +8,7 @@
 			"import": "./src/index.ts"
 		},
 		"./vite": {
-			"import": "./src/vite/index.ts"
+			"import": "./vite/index.ts"
 		}
 	},
 	"scripts": {
@@ -17,6 +17,7 @@
 	"dependencies": {},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",
+		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
 		"@types/node": "catalog:",
 		"sass-embedded": "catalog:",

@@ -1,6 +1,7 @@
 import clsx from "clsx";
-import { type JSX, Show, splitProps } from "solid-js";
+import { type JSX, splitProps } from "solid-js";
 import classes from "./index.module.scss";
+import resourceClasses from "./resource.module.scss";
 import { useWindowRootContext } from "./WindowRootContext.tsx";
 
 export interface WindowPopupProps extends JSX.HTMLAttributes<HTMLDivElement> {
@@ -13,23 +14,21 @@ export function WindowPopup(props: WindowPopupProps) {
 	const [local, others] = splitProps(props, ["variant", "class"]);
 
 	return (
-		<Show when={windowRootContext.open()}>
-			<div
-				tabindex="-1"
-				class={clsx(classes.popup, local.class)}
-				{...{
-					[`data-${classes.darkVariantAttrName}`]: local.variant,
-					["aria-hidden"]: !windowRootContext.focused(),
-				}}
-				onFocusIn={() => windowRootContext.onFocusedChange(true)}
-				onFocusOut={(e) => {
-					if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-						windowRootContext.onFocusedChange(false);
-					}
-				}}
-				{...others}
-			/>
-		</Show>
+		<div
+			tabindex="-1"
+			class={clsx(resourceClasses.resource_window, classes.popup, local.class)}
+			{...{
+				[`data-${classes.darkVariantAttrName}`]: local.variant,
+				["aria-hidden"]: !windowRootContext.focused(),
+			}}
+			onFocusIn={() => windowRootContext.onFocusedChange(true)}
+			onFocusOut={(event) => {
+				if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+					windowRootContext.onFocusedChange(false);
+				}
+			}}
+			{...others}
+		/>
 	);
 }
 
