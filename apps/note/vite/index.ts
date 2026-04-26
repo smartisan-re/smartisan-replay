@@ -12,8 +12,6 @@ export function vitePresets(): Plugin[] {
 	];
 }
 
-export function scssPresets() {
-	return {
-		importers: [srcAliasSassImporter({ srcPath: SRC_PATH })],
-	};
+export function scssImportersPresets() {
+	return [srcAliasSassImporter({ srcPath: SRC_PATH })];
 }

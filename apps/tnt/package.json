@@ -20,6 +20,7 @@
 	"devDependencies": {
 		"@sos/app-icon-gallery": "workspace:*",
 		"@sos/app-note": "workspace:*",
+		"@sos/app-settings": "workspace:*",
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",

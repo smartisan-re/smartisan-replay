@@ -1,0 +1,16 @@
+/**
+ * @source
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.root[type="search"] {
+	display: block;
+	inline-size: 100%;
+
+	&::-webkit-search-cancel-button {
+		appearance: none;
+		margin: 0;
+		inline-size: dp(30);
+		block-size: dp(30);
+	}
+}

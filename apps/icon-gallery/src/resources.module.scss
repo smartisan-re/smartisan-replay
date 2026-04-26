@@ -1,0 +1,21 @@
+/**
+ * @source /Users/chclt/Documents/smartisan roms depack/8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/AppStoreSmartisan/AppStoreSmartisan-jadx/app/src/main/res/layout/activity_tv_main.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.tablet_columns_layout {
+	display: grid;
+	grid-template-columns: auto 1fr;
+
+	.recycler_view_nav {
+		inline-size: dp(180);
+		border-inline-end: dp(0.6) solid #dedede;
+
+		.search_bar {
+		}
+	}
+
+	.fl_container {
+	}
+}
