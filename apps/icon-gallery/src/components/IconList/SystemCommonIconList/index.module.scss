@@ -1,0 +1,8 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.iconListGroup {
+	margin-block-start: dp(24);
+	display: grid;
+	grid-template-columns: repeat(auto-fit, dp(48));
+	gap: dp(32);
+}

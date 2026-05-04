@@ -14,20 +14,27 @@ const systemCommonIconModules = import.meta.glob<string>(
 
 const systemCommonIconUrlMap = buildFlatUrlMap(systemCommonIconModules);
 
-export function getSystemCommonIconItems(): DisplayItem[] {
+export function getSystemCommonIconItems() {
 	return Object.entries(systemCommonIconList as Record<string, CommonIconInfo>).map(
-		([id, info]) => {
-			const name = info.name?.zh_CN ?? info.name?.en_US ?? id;
-			const versions: IconVersion[] = (info.logo ?? []).map((url) => ({
-				src: systemCommonIconUrlMap.get(basename(url)),
-				label: basename(url),
-			}));
+		([id, group]) => {
+			const name = group.name?.zh_CN ?? group.name?.en_US ?? id;
+
+			const icons: { src: string }[] = [];
+
+			group.logo.forEach((url) => {
+				const iconSrc = systemCommonIconUrlMap.get(basename(url));
+
+				if (iconSrc) {
+					icons.push({
+						src: iconSrc,
+					});
+				}
+			});
+
 			return {
-				key: id,
+				id,
 				name,
-				title: `${name} (${id})`,
-				src: versions[0]?.src,
-				versions,
+				icons,
 			};
 		},
 	);

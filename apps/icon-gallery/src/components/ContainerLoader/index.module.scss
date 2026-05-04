@@ -1,0 +1,26 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_common_state_loading_view.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@/resources/large_progress_indeterminate";
+
+.root {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	inline-size: dp(48);
+	block-size: dp(48);
+	animation: rotate 1s infinite linear;
+	@include large_progress_indeterminate.style;
+}
+
+@keyframes rotate {
+	from {
+		rotate: 0deg;
+	}
+
+	to {
+		rotate: 360deg;
+	}
+}
