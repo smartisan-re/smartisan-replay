@@ -26,31 +26,31 @@ export default function CategorySelect(props: CategorySelectProps) {
 
 	return (
 		<div class={clsx(classes.root, local.class)} {...others}>
-			<div class={classes.nav_collapsible_header}>
-				<h4 class={classes.text}>类别</h4>
-				<ul>
-					<For each={CATEGORY_OPTIONS}>
-						{(option) => (
-							<li>
-								<button
-									type="button"
-									class={classes.nav_list_item_layout}
-									data-active={local.value === option.value}
-									onClick={() => local.onCategoryChange(option.value)}
-								>
-									<div
-										class={clsx(
-											classes.left_icon,
-											classes[option.iconClass as keyof typeof classes],
-										)}
-									></div>
-									<div class={classes.content}>{option.label}</div>
-								</button>
-							</li>
-						)}
-					</For>
-				</ul>
+			<div class={classes.tv_item_nav_head}>
+				<h4 class={classes.tv_nav_title}>类别</h4>
 			</div>
+			<ul>
+				<For each={CATEGORY_OPTIONS}>
+					{(option) => (
+						<li>
+							<button
+								type="button"
+								class={classes.tv_item_nav_title}
+								data-active={local.value === option.value}
+								onClick={() => local.onCategoryChange(option.value)}
+							>
+								<div
+									class={clsx(
+										classes.iv_nav_dot,
+										classes[option.iconClass as keyof typeof classes],
+									)}
+								/>
+								<span class={classes.tv_nav_title}>{option.label}</span>
+							</button>
+						</li>
+					)}
+				</For>
+			</ul>
 		</div>
 	);
 }

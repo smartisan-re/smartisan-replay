@@ -1,6 +1,6 @@
 /**
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/nav_collapsible_header.xml
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/nav_list_item_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_item_nav_head.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_item_nav_title.xml
  */
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
@@ -13,55 +13,67 @@
 @use "@/resources/icon_nav_my_app_nor";
 @use "@/resources/icon_nav_my_app_pre";
 
-.nav_collapsible_header {
-	.text {
-		margin-inline-end: dp(6);
-		font-size: dp(10);
+@use "@/resources/icon_nav_bg_p";
+
+.tv_item_nav_head {
+	block-size: dp(30);
+	padding-inline: dp(12);
+	display: flex;
+	align-items: center;
+
+	.tv_nav_title {
+		font-size: 0.75rem; // todo 12sp
 		font-weight: bold;
-		line-height: dp(18);
-		color: #00000066;
+		color: #0000004d;
 	}
 }
 
-.nav_list_item_layout {
-	padding-inline: dp(12) dp(6);
+.tv_item_nav_title {
+	text-align: start;
 	inline-size: 100%;
 	block-size: dp(30);
-	text-align: start;
+	padding-inline-start: dp(6);
 	display: grid;
 	grid-template-columns: auto 1fr;
 	align-items: center;
 
-	//@include nav_item_normal.style;
+	.iv_nav_dot {
+		inline-size: dp(30);
+		block-size: dp(30);
+	}
 
-	&:active {
-		//@include nav_item_pressed.style;
+	.tv_nav_title {
+		font-size: 0.78125rem; // TODO: 12.5sp
+		font-weight: bold;
+		color: #00000099;
+	}
+
+	&[data-active="true"] .tv_nav_title {
+		color: #cc4b41;
 	}
 
 	&[data-active="true"] {
-		//@include nav_item_activated.style;
-	}
-
-	.left_icon {
-		inline-size: dp(18);
-		block-size: dp(18);
-	}
-
-	.content {
-		font-size: dp(13);
-		font-weight: bold;
-		color: #00000099;
+		@include icon_nav_bg_p.style;
 	}
 }
 
 .systemAppIcon {
 	@include icon_nav_system_app_nor.style;
+	.tv_item_nav_title[data-active="true"] & {
+		@include icon_nav_system_app_pre.style;
+	}
 }
 
 .systemCommonIcon {
 	@include icon_nav_system_tool_nor.style;
+	.tv_item_nav_title[data-active="true"] & {
+		@include icon_nav_system_tool_pre.style;
+	}
 }
 
 .thirdPartAppIcon {
 	@include icon_nav_my_app_nor.style;
+	.tv_item_nav_title[data-active="true"] & {
+		@include icon_nav_my_app_pre.style;
+	}
 }

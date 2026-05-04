@@ -1,21 +1,69 @@
 /**
- * @source /Users/chclt/Documents/smartisan roms depack/8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/AppStoreSmartisan/AppStoreSmartisan-jadx/app/src/main/res/layout/activity_tv_main.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/activity_tv_main.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_common_toolbar.xml
  */
 
+@use "sass:math";
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-.tablet_columns_layout {
+@use "@/resources/lkp_appstore_toolbar_shadow";
+
+.cl_main {
 	display: grid;
 	grid-template-columns: auto 1fr;
 
 	.recycler_view_nav {
 		inline-size: dp(180);
-		border-inline-end: dp(0.6) solid #dedede;
+		background-color: #ededed;
 
 		.search_bar {
+			border-block-end: dp(0.6700001) solid rgb(102 102 102 / 0.1);
+		}
+
+		position: relative;
+		&::after {
+			content: "";
+			display: block;
+			position: absolute;
+			inset: 0 0 0 auto;
+			inline-size: dp(0.6700001);
+			background-color: rgb(102 102 102 / 0.1);
+			//box-shadow:
+			//	0 2px 1px -1px rgba(0, 0, 0, 0.2),
+			//	0 1px 1px 0 rgba(0, 0, 0, 0.14),
+			//	0 1px 3px 0 rgba(0, 0, 0, 0.12);
 		}
 	}
 
 	.fl_container {
+		background-color: #fafafa;
+
+		.toolbar {
+			block-size: dp(48);
+			background-color: #d93c36;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			color: white;
+			font-weight: 500;
+			font-size: #{math.div(18, 16)}rem; // 18sp
+		}
+	}
+
+	.recycler_view_nav .search_bar,
+	.fl_container .toolbar {
+		position: relative;
+
+		&::after {
+			content: "";
+			display: block;
+			position: absolute;
+			inset-inline: 0;
+			inset-block-start: 100%;
+			block-size: dp(70);
+			pointer-events: none;
+			z-index: 0;
+			@include lkp_appstore_toolbar_shadow.style;
+		}
 	}
 }

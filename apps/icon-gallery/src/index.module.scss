@@ -1,16 +1,31 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
 .root {
 	inline-size: 100%;
 	block-size: 100%;
 }
 
 .gallery {
-	background: center / cover no-repeat
-		url("@sos/wallpapers/drawable-xxhdpi/smartisan_theme_grid.png");
-
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
 
 	overflow: auto;
+
+	&::-webkit-scrollbar {
+		width: 5px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: #888;
+		border-radius: 5px;
+	}
+}
+
+.toolbar {
 }
 
 .item {
@@ -19,12 +34,6 @@
 	justify-content: center;
 	align-items: center;
 	padding: 8px 4px;
-
-	&:active {
-		box-shadow:
-			inset 0 0 8px rgba(0, 0, 0, 0.2),
-			inset 0 0 12px rgba(0, 0, 0, 0.2);
-	}
 
 	&:hover .icon {
 		filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
