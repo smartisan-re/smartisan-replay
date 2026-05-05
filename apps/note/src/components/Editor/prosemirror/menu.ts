@@ -190,6 +190,9 @@ type MenuItemResult = {
 	/// A menu item to wrap the selection in a [block quote](#schema-basic.BlockQuote).
 	wrapBlockQuote?: MenuItem;
 
+	/// A menu item to insert a task list.
+	wrapTaskList?: MenuItem;
+
 	/// A menu item to set the current textblock to be a normal
 	/// [paragraph](#schema-basic.Paragraph).
 	makeParagraph?: MenuItem;

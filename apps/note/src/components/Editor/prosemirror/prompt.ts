@@ -20,7 +20,7 @@ export function openPrompt(options: {
 	};
 
 	let domFields: HTMLElement[] = [];
-	for (let name in options.fields) domFields.push(options.fields[name].render());
+	for (let name in options.fields) domFields.push(options.fields[name]!.render());
 
 	let submitButton = document.createElement("button");
 	submitButton.type = "submit";
@@ -84,6 +84,7 @@ function getValues(fields: { [name: string]: Field }, domFields: readonly HTMLEl
 	for (let name in fields) {
 		let field = fields[name],
 			dom = domFields[i++];
+		if (!field || !dom) return null;
 		let value = field.read(dom),
 			bad = field.validate(value);
 		if (bad) {
@@ -108,11 +109,29 @@ function reportInvalid(dom: HTMLElement, message: string) {
 
 /// The type of field that `openPrompt` expects to be passed to it.
 export abstract class Field {
+	readonly options: {
+		/// The starting value for the field.
+		value?: any;
+
+		/// The label for the field.
+		label: string;
+
+		/// Whether the field is required.
+		required?: boolean;
+
+		/// A function to validate the given value. Should return an
+		/// error message if it is not valid.
+		validate?: (value: any) => string | null;
+
+		/// A cleanup function for field values.
+		clean?: (value: any) => any;
+	};
+
 	/// Create a field with the given options. Options support by all
 	/// field types are:
 	constructor(
 		/// @internal
-		readonly options: {
+		options: {
 			/// The starting value for the field.
 			value?: any;
 
@@ -129,7 +148,9 @@ export abstract class Field {
 			/// A cleanup function for field values.
 			clean?: (value: any) => any;
 		},
-	) {}
+	) {
+		this.options = options;
+	}
 
 	/// Render the field to the DOM. Should be implemented by all subclasses.
 	abstract render(): HTMLElement;
