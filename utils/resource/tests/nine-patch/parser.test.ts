@@ -1,5 +1,5 @@
+import { parseNinePatchImage } from "@sos/utils-resource/nine-patch";
 import { describe, expect, it } from "vitest";
-import { parseNinePatchImage } from "@/libs/nine-patch/parser";
 import { createNinePatchImage } from "./utils";
 
 describe("parse nine patch image", () => {

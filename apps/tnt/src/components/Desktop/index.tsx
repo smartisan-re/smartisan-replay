@@ -1,44 +1,74 @@
-import { For } from "solid-js";
-import { appActions } from "../appStore.ts";
-import { APP_REGISTRY, type AppDefinition } from "../registry.ts";
-import styles from "./index.module.scss";
+import AppIconGallery from "@sos/app-icon-gallery";
+import AppNote from "@sos/app-note";
+import AppSettings from "@sos/app-settings";
+import { Window } from "@sos/ui";
+import clsx from "clsx";
+import { type JSX, splitProps } from "solid-js";
+import classes from "./index.module.scss";
 
-function DesktopIcon(props: { app: AppDefinition }) {
-	const handleDoubleClick = () => {
-		const appId = appActions.createApp(props.app.id);
-		appActions.createWindowForApp(appId, {
-			title: props.app.name,
-			x: 100 + Math.random() * 200,
-			y: 100 + Math.random() * 150,
-			width: 600,
-			height: 400,
-		});
-	};
+interface DesktopProps extends JSX.HTMLAttributes<HTMLDivElement> {}
+
+export default function Desktop(props: DesktopProps): JSX.Element {
+	const [local, others] = splitProps(props, ["class"]);
 
 	return (
-		<div onDblClick={handleDoubleClick} style={{ padding: "10px", cursor: "pointer" }}>
-			<div style={{ "font-size": "48px" }}>{props.app.icon}</div>
-			<div style={{ color: "white" }}>{props.app.name}</div>
-		</div>
-	);
-}
-
-export default function Desktop() {
-	const apps = Object.values(APP_REGISTRY);
-
-	return (
-		<>
-			<div class={styles.background} />
-			<div
-				class={styles.content}
-				style={{
-					display: "grid",
-					"grid-template-columns": "repeat(auto-fill, 100px)",
-					padding: "20px",
-				}}
+		<div class={clsx(classes.root, local.class)} {...others}>
+			<Window.Root
+				defaultOpen={true}
+				defaultSize={{ inline: 500, block: 400 }}
+				defaultPosition={{ x: 100, y: 100 }}
 			>
-				<For each={apps}>{(app) => <DesktopIcon app={app} />}</For>
-			</div>
-		</>
+				<Window.Trigger style={{ background: "orange" }}>便签</Window.Trigger>
+				<Window.Portal>
+					<Window.Positioner>
+						<Window.Popup>
+							<Window.Bar.Preset.Regular />
+							<Window.Content>
+								<AppNote />
+							</Window.Content>
+							<Window.Resizer />
+						</Window.Popup>
+					</Window.Positioner>
+				</Window.Portal>
+			</Window.Root>
+
+			<Window.Root
+				defaultOpen={true}
+				defaultSize={{ inline: 500, block: 400 }}
+				defaultPosition={{ x: 150, y: 150 }}
+			>
+				<Window.Trigger style={{ background: "orange" }}>设置</Window.Trigger>
+				<Window.Portal>
+					<Window.Positioner>
+						<Window.Popup>
+							<Window.Bar.Preset.Regular />
+							<Window.Content>
+								<AppSettings />
+							</Window.Content>
+							<Window.Resizer />
+						</Window.Popup>
+					</Window.Positioner>
+				</Window.Portal>
+			</Window.Root>
+
+			<Window.Root
+				defaultOpen={true}
+				defaultSize={{ inline: 500, block: 400 }}
+				defaultPosition={{ x: 200, y: 50 }}
+			>
+				<Window.Trigger style={{ background: "orange" }}>图标</Window.Trigger>
+				<Window.Portal>
+					<Window.Positioner>
+						<Window.Popup>
+							<Window.Bar.Preset.Regular />
+							<Window.Content>
+								<AppIconGallery />
+							</Window.Content>
+							<Window.Resizer />
+						</Window.Popup>
+					</Window.Positioner>
+				</Window.Portal>
+			</Window.Root>
+		</div>
 	);
 }

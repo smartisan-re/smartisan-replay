@@ -1,13 +1,18 @@
 import path from "path";
 import androidResource from "@sos/utils-resource/vite";
-import { srcAliasPlugin } from "@sos/utils/vite";
+import { packageSrcAliasPlugin } from "@sos/utils/vite";
 import type { Plugin } from "vite";
 
 const SRC_PATH = path.resolve(import.meta.dirname, "../src");
 
 export default function vitePresets(): Plugin[] {
 	return [
-		srcAliasPlugin({ name: "@sos/ui:alias", srcPath: SRC_PATH }),
+		packageSrcAliasPlugin({
+			name: "@sos/ui:alias",
+			packageName: "@sos/ui",
+			srcPath: SRC_PATH,
+			entry: "index.ts",
+		}),
 		androidResource(path.resolve(SRC_PATH, "resources")),
 	];
 }

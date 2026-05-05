@@ -1,9 +1,0 @@
-@use "@sos/utils-resource/styles/base.scss" as androidResource;
-@use "@sos/utils-resource/styles/utils.scss" as *;
-
-:root {
-	--device-ppi: 282.42;
-	--device-dpr: 2;
-
-	@include androidResource.styles;
-}

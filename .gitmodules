@@ -1,0 +1,3 @@
+[submodule "apps/icons/icons"]
+	path = apps/icons/icons
+	url = https://github.com/smartisan-re/smartisan-icons.git

@@ -1,0 +1,34 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/tablet_searchbar.xml
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-settings/resources/tablet_search_bg";
+
+@use "@sos/app-settings/resources/text_clear_btn";
+@use "@sos/app-settings/resources/text_clear_btn_pressed";
+@use "@sos/app-settings/resources/text_clear_btn_disabled";
+
+.root[type="search"] {
+	display: block;
+	inline-size: 100%;
+
+	@include tablet_search_bg.style;
+
+	&::-webkit-search-cancel-button {
+		appearance: none;
+		margin: 0;
+		inline-size: dp(30);
+		block-size: dp(30);
+
+		@include text_clear_btn.style;
+
+		&:active {
+			@include text_clear_btn_pressed.style;
+		}
+
+		&:disabled {
+			@include text_clear_btn_disabled.style;
+		}
+	}
+}

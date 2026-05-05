@@ -1,0 +1,88 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/activity_tv_main.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/search_bar.xml
+ */
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-icon-gallery/resources/search_field";
+@use "@sos/app-icon-gallery/resources/search_bar_unfocus";
+@use "@sos/app-icon-gallery/resources/search_field_disabled";
+
+@use "@sos/app-icon-gallery/resources/search_bar_left_icon";
+@use "@sos/app-icon-gallery/resources/search_bar_left_icon_disabled";
+@use "@sos/app-icon-gallery/resources/search_bar_left_icon_unfocus";
+
+@use "@sos/app-icon-gallery/resources/text_clear_btn";
+@use "@sos/app-icon-gallery/resources/text_clear_btn_pressed";
+@use "@sos/app-icon-gallery/resources/text_clear_btn_disabled";
+
+.root {
+	block-size: dp(48);
+	position: relative;
+	background-color: #d93c36;
+
+	&:focus-within {
+	}
+
+	.search_bar_edit_text {
+		z-index: 2;
+		position: absolute;
+		inset: 0;
+		box-sizing: content-box;
+		display: block;
+		padding-inline-start: dp(24+18);
+		color: #ffffff66;
+		font-size: #{math.div(15, 16)}rem; // 15sp
+
+		&::-webkit-search-cancel-button {
+			opacity: 1;
+			appearance: none;
+			margin: auto dp(6) auto auto;
+			inline-size: dp(30);
+			block-size: dp(30);
+
+			@include text_clear_btn.style;
+
+			&:active {
+				@include text_clear_btn_pressed.style;
+			}
+		}
+
+		&:where(:focus-visible, :not(:placeholder-shown)) {
+			color: #000000cc;
+		}
+	}
+
+	.search_bar_left_icon {
+		z-index: 3;
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: dp(12);
+		margin-block: auto;
+
+		inline-size: dp(24);
+		block-size: dp(30);
+
+		@include search_bar_left_icon_unfocus.style;
+	}
+
+	.search_bar_edit_text:where(:focus-visible, :not(:placeholder-shown)) ~ .search_bar_left_icon {
+		@include search_bar_left_icon.style;
+	}
+
+	.drawable__search_bar_edit_bg_selector {
+		z-index: 1;
+		position: absolute;
+		inset-inline: dp(6);
+		inset-block: 0;
+		block-size: dp(32);
+		margin-block: auto;
+		@include search_bar_unfocus.style;
+	}
+
+	.search_bar_edit_text:where(:focus-visible, :not(:placeholder-shown))
+		~ .drawable__search_bar_edit_bg_selector {
+		@include search_field.style;
+	}
+}

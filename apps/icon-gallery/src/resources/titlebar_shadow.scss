@@ -1,0 +1,4 @@
+@mixin style {
+	background: 0 0 / 100% 100% no-repeat
+		image-set(url("./titlebar_shadow@560dpi.webp") 3.5x, url("./titlebar_shadow@xxhdpi.webp") 3x);
+}

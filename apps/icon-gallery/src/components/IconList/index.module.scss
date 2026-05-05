@@ -1,0 +1,30 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_item_view_pager_title.xml
+ */
+
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-icon-gallery/resources/line";
+
+.tv_category_title {
+	margin-block-start: dp(24);
+	block-size: dp(40);
+	color: #00000099;
+	font-size: #{math.div(15, 16)}rem; // 15sp
+	font-weight: bold;
+}
+
+.tv_pager_title_space {
+	block-size: dp(1);
+	@include line.style;
+}
+
+.container {
+	padding-inline: dp(24);
+}
+
+.iconListGroup {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(96px, 120px));
+}

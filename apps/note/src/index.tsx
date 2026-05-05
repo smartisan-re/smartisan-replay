@@ -1,5 +1,5 @@
-import { Editor } from "@/components/Editor";
-import { Header } from "@/components/Header";
+import { Editor } from "@sos/app-note/components/Editor";
+import { Header } from "@sos/app-note/components/Header";
 
 export default function App() {
 	return (

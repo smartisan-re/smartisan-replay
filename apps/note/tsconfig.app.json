@@ -7,7 +7,8 @@
 		"jsx": "preserve",
 		"jsxImportSource": "solid-js",
 		"paths": {
-			"@/*": ["./src/*"]
+			"@sos/app-note": ["./src/index.tsx"],
+			"@sos/app-note/*": ["./src/*"]
 		}
 	},
 	"include": ["src"]
