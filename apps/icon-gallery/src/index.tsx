@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { createSignal, Match, Show, Suspense, Switch } from "solid-js";
+import { createMemo, createSignal, Match, Show, Suspense, Switch } from "solid-js";
 import CategorySelect, { type IconCategory } from "@/components/CategorySelect";
 import ContainerLoader from "@/components/ContainerLoader";
 import IconDetail from "@/components/IconDetail";
@@ -15,11 +15,17 @@ export default function App() {
 	const [category, setCategory] = createSignal<IconCategory>("system");
 	const [selected, setSelected] = createSignal<Icon | null>(null);
 
+	const [searchValue, setSearchValue] = createSignal<string>("");
+	const transformedSearchValue = createMemo(() => {
+		const trimmedValue = searchValue().trim();
+		return trimmedValue ? trimmedValue : undefined;
+	});
+
 	return (
 		<div class={clsx(resourceClasses.cl_main, classes.root)}>
 			<div class={resourceClasses.recycler_view_nav}>
 				<div class={resourceClasses.search_bar}>
-					<SearchBar />
+					<SearchBar value={searchValue()} onValueChange={setSearchValue} />
 				</div>
 				<CategorySelect value={category()} onCategoryChange={setCategory} />
 			</div>
@@ -29,14 +35,17 @@ export default function App() {
 				<div class={classes.iconListPanelContent}>
 					<Suspense fallback={<ContainerLoader />}>
 						<Switch>
-							<Match when={category() === "system"}>
+							<Match when={transformedSearchValue() === undefined && category() === "system"}>
 								<SystemIconListPage onIconClick={(icon) => setSelected(icon)} />
 							</Match>
-							<Match when={category() === "systemCommon"}>
+							<Match when={transformedSearchValue() === undefined && category() === "systemCommon"}>
 								<SystemCommonIconListPage />
 							</Match>
-							<Match when={category() === "thirdParty"}>
-								<ThirdPartyIconList onIconClick={(icon) => setSelected(icon)} />
+							<Match when={transformedSearchValue() !== undefined || category() === "thirdParty"}>
+								<ThirdPartyIconList
+									onIconClick={(icon) => setSelected(icon)}
+									keyword={transformedSearchValue()}
+								/>
 							</Match>
 						</Switch>
 					</Suspense>
@@ -46,7 +55,7 @@ export default function App() {
 			<Show when={selected()}>
 				{(icon) => (
 					<>
-						<div class={clsx(classes.iconDetailBackdrop)}></div>
+						<div class={clsx(classes.iconDetailBackdrop)} onClick={() => setSelected(null)}></div>
 						<div class={clsx(classes.iconDetailPanel)}>
 							<IconDetail
 								icon={icon()}

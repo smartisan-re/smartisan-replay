@@ -41,7 +41,7 @@
 .iconDetailPanel {
 	z-index: 1;
 	position: absolute;
-	inset: dp(20);
+	inset: dp(20) dp(20) auto;
 	max-inline-size: dp(384 + 4);
 	margin: auto;
 }
