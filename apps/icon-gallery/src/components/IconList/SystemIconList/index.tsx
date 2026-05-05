@@ -1,8 +1,14 @@
-import { createResource, For } from "solid-js";
+import { createResource, For, type JSX, splitProps } from "solid-js";
 import IconItem from "@/components/IconItem";
 import commonClasses from "../index.module.scss";
 
-export default function SystemIconListPage() {
+interface SystemIconListPageProps {
+	onIconClick?: (icon: unknown) => void;
+}
+
+export default function SystemIconListPage(props: SystemIconListPageProps): JSX.Element {
+	const [local, others] = splitProps(props, ["onIconClick"]);
+
 	const [icons] = createResource(async () => {
 		const module = await import("@/utils/icon-system");
 		return module.getSystemIconItems();
@@ -10,7 +16,16 @@ export default function SystemIconListPage() {
 
 	return (
 		<div class={commonClasses.iconListGroup}>
-			<For each={icons() ?? []}>{(item) => <IconItem icon={item} />}</For>
+			<For each={icons() ?? []}>
+				{(item) => (
+					<IconItem
+						icon={item}
+						onClick={() => {
+							local.onIconClick(item);
+						}}
+					/>
+				)}
+			</For>
 		</div>
 	);
 }

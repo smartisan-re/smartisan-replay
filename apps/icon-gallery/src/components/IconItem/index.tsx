@@ -1,10 +1,10 @@
 import { type JSX, splitProps } from "solid-js";
-import type { DisplayItem, IconEntry } from "@/utils/icon-shared.ts";
+import type { Icon, IconEntry } from "@/utils/icon-shared.ts";
 import classes from "./index.module.scss";
 
 interface IconItemProps extends JSX.HTMLAttributes<HTMLButtonElement> {
 	variant: "default" | "icon-only";
-	icon: DisplayItem;
+	icon: Icon;
 }
 
 export default function IconItem(props: IconItemProps): JSX.Element {

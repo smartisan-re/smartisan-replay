@@ -23,12 +23,15 @@ export interface IconVersion {
 	label: string;
 }
 
-export interface DisplayItem {
-	key: string;
+export interface Icon {
 	name: string;
-	title: string;
-	src: string | undefined;
-	versions: IconVersion[];
+	src: string;
+	variants: {
+		src: string;
+		from?: string;
+		updateAt?: string;
+		comment?: string;
+	}[];
 }
 
 export function basename(path: string) {

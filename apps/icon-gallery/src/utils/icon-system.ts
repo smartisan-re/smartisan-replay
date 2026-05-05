@@ -1,11 +1,5 @@
 import systemIconList from "@sos/icons/os_icons.json";
-import {
-	type AppIconInfo,
-	basename,
-	buildFlatUrlMap,
-	type DisplayItem,
-	type IconVersion,
-} from "./icon-shared";
+import { type AppIconInfo, basename, buildFlatUrlMap, type Icon } from "./icon-shared";
 
 const systemIconModules = import.meta.glob<string>("../../../icons/icons/os_icons/*.png", {
 	eager: true,
@@ -15,18 +9,27 @@ const systemIconModules = import.meta.glob<string>("../../../icons/icons/os_icon
 
 const systemIconUrlMap = buildFlatUrlMap(systemIconModules);
 
-export function getSystemIconItems(): DisplayItem[] {
+export function getSystemIconItems() {
 	return Object.entries(systemIconList as Record<string, AppIconInfo>).map(([pkg, info]) => {
-		const versions: IconVersion[] = info.icons.map((ic) => ({
-			src: systemIconUrlMap.get(basename(ic.filename)),
-			label: ic.filename,
-		}));
+		const iconList: Icon["variants"] = [];
+
+		info.icons.forEach((iconItem) => {
+			const variantSrc = systemIconUrlMap.get(basename(iconItem.filename));
+
+			if (variantSrc) {
+				iconList.push({
+					src: variantSrc,
+					comment: iconItem.comment,
+					from: iconItem.from,
+					updateAt: iconItem.last_update_time,
+				});
+			}
+		});
+
 		return {
-			key: pkg,
 			name: info.name,
-			title: `${info.name} (${pkg})`,
-			src: versions[0]?.src,
-			versions,
+			src: iconList[0]!.src,
+			variants: iconList.slice(1),
 		};
 	});
 }

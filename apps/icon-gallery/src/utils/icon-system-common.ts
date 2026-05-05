@@ -3,7 +3,7 @@ import {
 	basename,
 	buildFlatUrlMap,
 	type CommonIconInfo,
-	type DisplayItem,
+	type Icon,
 	type IconVersion,
 } from "./icon-shared";
 

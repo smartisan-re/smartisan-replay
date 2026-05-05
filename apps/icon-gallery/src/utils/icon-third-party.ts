@@ -1,11 +1,5 @@
 import thirdPartyIconList from "@sos/icons/icons.json";
-import {
-	type AppIconInfo,
-	basename,
-	buildScopedUrlMap,
-	type DisplayItem,
-	type IconVersion,
-} from "./icon-shared";
+import { type AppIconInfo, basename, buildScopedUrlMap, type Icon } from "./icon-shared";
 
 const thirdPartyIconModules = import.meta.glob<string>(
 	[
@@ -21,19 +15,29 @@ const thirdPartyIconModules = import.meta.glob<string>(
 
 const thirdPartyIconUrlMap = buildScopedUrlMap(thirdPartyIconModules, "icons");
 
-export function getThirdPartyIconItems(): DisplayItem[] {
-	return Object.entries(thirdPartyIconList as Record<string, AppIconInfo>).map(([pkg, info]) => {
-		const versions: IconVersion[] = info.icons.map((ic) => ({
-			src: thirdPartyIconUrlMap.get(ic.filename) ?? thirdPartyIconUrlMap.get(basename(ic.filename)),
-			label: ic.filename + (ic.duplicated ? " (duplicated)" : ""),
-		}));
-		const primary = info.icons.findIndex((i) => !i.duplicated);
+export function getThirdPartyIconItems(): Icon[] {
+	return Object.values(thirdPartyIconList as Record<string, AppIconInfo>).map((app) => {
+		const iconList: Icon["variants"] = [];
+
+		for (const iconItem of app.icons) {
+			if (iconItem.duplicated) continue;
+
+			const variantSrc =
+				thirdPartyIconUrlMap.get(iconItem.filename) ??
+				thirdPartyIconUrlMap.get(basename(iconItem.filename));
+
+			if (variantSrc) {
+				iconList.push({
+					src: variantSrc,
+					updateAt: iconItem.last_update_time,
+				});
+			}
+		}
+
 		return {
-			key: pkg,
-			name: info.name,
-			title: `${info.name} (${pkg})`,
-			src: versions[primary === -1 ? 0 : primary]?.src,
-			versions,
+			name: app.name,
+			src: iconList[0]!.src,
+			variants: iconList.slice(1),
 		};
 	});
 }
