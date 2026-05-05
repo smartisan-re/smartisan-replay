@@ -1,9 +1,10 @@
 import { createMemo, createResource, For, type JSX, splitProps } from "solid-js";
 import IconItem from "@/components/IconItem";
+import type { Icon } from "@/utils/icon-shared.ts";
 import commonClasses from "../index.module.scss";
 
 interface ThirdPartyIconListProps {
-	onIconClick?: (icon: unknown) => void;
+	onIconClick: (icon: Icon) => void;
 	keyword?: string;
 }
 

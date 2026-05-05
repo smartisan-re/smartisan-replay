@@ -1,11 +1,10 @@
 import systemCommonIconList from "@sos/icons/os_common_icon.json";
-import {
-	basename,
-	buildFlatUrlMap,
-	type CommonIconInfo,
-	type Icon,
-	type IconVersion,
-} from "./icon-shared";
+import { basename, buildFlatUrlMap } from "./icon-shared";
+
+interface CommonIconInfo {
+	name: Record<string, string>;
+	logo: string[];
+}
 
 const systemCommonIconModules = import.meta.glob<string>(
 	"../../../icons/icons/os_common_icon/*.png",

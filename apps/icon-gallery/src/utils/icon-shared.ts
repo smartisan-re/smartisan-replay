@@ -13,16 +13,6 @@ export interface AppIconInfo {
 	icons: IconEntry[];
 }
 
-export interface CommonIconInfo {
-	name: Record<string, string>;
-	logo: string[];
-}
-
-export interface IconVersion {
-	src: string | undefined;
-	label: string;
-}
-
 export interface Icon {
 	name: string;
 	src: string;

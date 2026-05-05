@@ -9,8 +9,8 @@ const systemIconModules = import.meta.glob<string>("../../../icons/icons/os_icon
 
 const systemIconUrlMap = buildFlatUrlMap(systemIconModules);
 
-export function getSystemIconItems() {
-	return Object.entries(systemIconList as Record<string, AppIconInfo>).map(([pkg, info]) => {
+export function getSystemIconItems(): Icon[] {
+	return Object.values(systemIconList as Record<string, AppIconInfo>).map((info) => {
 		const iconList: Icon["variants"] = [];
 
 		info.icons.forEach((iconItem) => {

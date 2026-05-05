@@ -1,9 +1,10 @@
 import { createResource, For, type JSX, splitProps } from "solid-js";
 import IconItem from "@/components/IconItem";
+import type { Icon } from "@/utils/icon-shared.ts";
 import commonClasses from "../index.module.scss";
 
 interface SystemIconListPageProps {
-	onIconClick?: (icon: unknown) => void;
+	onIconClick: (icon: Icon) => void;
 }
 
 export default function SystemIconListPage(props: SystemIconListPageProps): JSX.Element {
@@ -17,11 +18,11 @@ export default function SystemIconListPage(props: SystemIconListPageProps): JSX.
 	return (
 		<div class={commonClasses.iconListGroup}>
 			<For each={icons() ?? []}>
-				{(item) => (
+				{(icon) => (
 					<IconItem
-						icon={item}
+						icon={icon}
 						onClick={() => {
-							local.onIconClick(item);
+							local.onIconClick(icon);
 						}}
 					/>
 				)}
