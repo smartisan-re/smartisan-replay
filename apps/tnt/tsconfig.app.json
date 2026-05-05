@@ -7,7 +7,16 @@
 		"jsx": "preserve",
 		"jsxImportSource": "solid-js",
 		"paths": {
-			"@/*": ["./src/*"]
+			"@sos/app-tnt": ["./src/index.tsx"],
+			"@sos/app-tnt/*": ["./src/*"],
+			"@sos/ui": ["../../packages/ui/src/index.ts"],
+			"@sos/ui/*": ["../../packages/ui/src/*"],
+			"@sos/app-note": ["../note/src/index.tsx"],
+			"@sos/app-note/*": ["../note/src/*"],
+			"@sos/app-settings": ["../settings/src/index.tsx"],
+			"@sos/app-settings/*": ["../settings/src/*"],
+			"@sos/app-icon-gallery": ["../icon-gallery/src/index.tsx"],
+			"@sos/app-icon-gallery/*": ["../icon-gallery/src/*"]
 		}
 	},
 	"include": ["src"]

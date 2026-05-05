@@ -1,5 +1,5 @@
+import SearchBar from "@sos/app-settings/components/SearchBar";
 import clsx from "clsx";
-import SearchBar from "@/components/SearchBar";
 import classes from "./index.module.scss";
 import resourceClasses from "./resources.module.scss";
 

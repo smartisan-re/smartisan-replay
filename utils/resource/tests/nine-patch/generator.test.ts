@@ -1,6 +1,6 @@
+import { generateNinePatchComponent } from "@sos/utils-resource/nine-patch";
 import { random } from "es-toolkit/math";
 import { describe, expect, it } from "vitest";
-import { generateNinePatchComponent } from "@/libs/nine-patch/generator";
 import { createNinePatchImage } from "./utils";
 
 describe("generate nine patch component", () => {

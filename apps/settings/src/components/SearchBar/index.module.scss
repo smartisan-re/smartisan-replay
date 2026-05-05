@@ -3,11 +3,11 @@
  */
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@use "@/resources/tablet_search_bg";
+@use "@sos/app-settings/resources/tablet_search_bg";
 
-@use "@/resources/text_clear_btn";
-@use "@/resources/text_clear_btn_pressed";
-@use "@/resources/text_clear_btn_disabled";
+@use "@sos/app-settings/resources/text_clear_btn";
+@use "@sos/app-settings/resources/text_clear_btn_pressed";
+@use "@sos/app-settings/resources/text_clear_btn_disabled";
 
 .root[type="search"] {
 	display: block;

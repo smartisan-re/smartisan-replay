@@ -4,7 +4,7 @@ import classes from "./index.module.scss";
 
 export default function SystemCommonIconListPage() {
 	const [iconGroups] = createResource(async () => {
-		const module = await import("@/utils/icon-system-common");
+		const module = await import("@sos/app-icon-gallery/utils/icon-system-common");
 		return module.getSystemCommonIconItems();
 	});
 

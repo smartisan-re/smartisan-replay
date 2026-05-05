@@ -1,6 +1,6 @@
+import type { Icon } from "@sos/app-icon-gallery/utils/icon-shared.ts";
 import clsx from "clsx";
 import { For, type JSX, splitProps } from "solid-js";
-import type { Icon } from "@/utils/icon-shared.ts";
 import classes from "./index.module.scss";
 
 interface IconDetailProps extends JSX.HTMLAttributes<HTMLDivElement> {

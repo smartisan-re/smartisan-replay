@@ -5,7 +5,7 @@
 @use "sass:math";
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@use "@/resources/line";
+@use "@sos/app-icon-gallery/resources/line";
 
 .tv_category_title {
 	margin-block-start: dp(24);

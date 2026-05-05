@@ -1,5 +1,5 @@
+import { callHandler } from "@sos/ui/utils";
 import { type JSX, mergeProps, splitProps } from "solid-js";
-import { callHandler } from "@/utils";
 import { useWindowRootContext } from "./WindowRootContext.tsx";
 
 export interface WindowTriggerProps extends JSX.ButtonHTMLAttributes<HTMLButtonElement> {}

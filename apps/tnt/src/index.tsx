@@ -1,6 +1,6 @@
+import Background from "@sos/app-tnt/components/Background";
 import { Window } from "@sos/ui";
 import { createSignal, Show } from "solid-js";
-import Background from "@/components/Background";
 import Desktop from "./components/Desktop";
 import Dock from "./components/Dock";
 import DesktopStatusBar from "./components/StatusBar";

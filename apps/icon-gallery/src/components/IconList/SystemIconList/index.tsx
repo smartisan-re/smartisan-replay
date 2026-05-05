@@ -1,6 +1,6 @@
+import IconItem from "@sos/app-icon-gallery/components/IconItem";
+import type { Icon } from "@sos/app-icon-gallery/utils/icon-shared.ts";
 import { createResource, For, type JSX, splitProps } from "solid-js";
-import IconItem from "@/components/IconItem";
-import type { Icon } from "@/utils/icon-shared.ts";
 import commonClasses from "../index.module.scss";
 
 interface SystemIconListPageProps {
@@ -11,7 +11,7 @@ export default function SystemIconListPage(props: SystemIconListPageProps): JSX.
 	const [local, others] = splitProps(props, ["onIconClick"]);
 
 	const [icons] = createResource(async () => {
-		const module = await import("@/utils/icon-system");
+		const module = await import("@sos/app-icon-gallery/utils/icon-system");
 		return module.getSystemIconItems();
 	});
 

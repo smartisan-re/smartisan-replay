@@ -6,8 +6,8 @@
 @use "sass:math";
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@use "@/resources/cancel_icon";
-@use "@/resources/titlebar_shadow";
+@use "@sos/app-icon-gallery/resources/cancel_icon";
+@use "@sos/app-icon-gallery/resources/titlebar_shadow";
 
 .tv_item_app_detail_header {
 	position: relative;

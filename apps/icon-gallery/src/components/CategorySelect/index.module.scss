@@ -4,16 +4,16 @@
  */
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@use "@/resources/icon_nav_system_app_nor";
-@use "@/resources/icon_nav_system_app_pre";
+@use "@sos/app-icon-gallery/resources/icon_nav_system_app_nor";
+@use "@sos/app-icon-gallery/resources/icon_nav_system_app_pre";
 
-@use "@/resources/icon_nav_system_tool_nor";
-@use "@/resources/icon_nav_system_tool_pre";
+@use "@sos/app-icon-gallery/resources/icon_nav_system_tool_nor";
+@use "@sos/app-icon-gallery/resources/icon_nav_system_tool_pre";
 
-@use "@/resources/icon_nav_my_app_nor";
-@use "@/resources/icon_nav_my_app_pre";
+@use "@sos/app-icon-gallery/resources/icon_nav_my_app_nor";
+@use "@sos/app-icon-gallery/resources/icon_nav_my_app_pre";
 
-@use "@/resources/icon_nav_bg_p";
+@use "@sos/app-icon-gallery/resources/icon_nav_bg_p";
 
 .tv_item_nav_head {
 	block-size: dp(30);

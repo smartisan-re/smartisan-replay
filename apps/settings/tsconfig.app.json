@@ -7,7 +7,8 @@
 		"jsx": "preserve",
 		"jsxImportSource": "solid-js",
 		"paths": {
-			"@/*": ["./src/*"]
+			"@sos/app-settings": ["./src/index.tsx"],
+			"@sos/app-settings/*": ["./src/*"]
 		}
 	},
 	"include": ["src"]

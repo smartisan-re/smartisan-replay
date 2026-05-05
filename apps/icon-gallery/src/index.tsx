@@ -1,13 +1,13 @@
+import CategorySelect, { type IconCategory } from "@sos/app-icon-gallery/components/CategorySelect";
+import ContainerLoader from "@sos/app-icon-gallery/components/ContainerLoader";
+import IconDetail from "@sos/app-icon-gallery/components/IconDetail";
+import SystemCommonIconListPage from "@sos/app-icon-gallery/components/IconList/SystemCommonIconList";
+import SystemIconListPage from "@sos/app-icon-gallery/components/IconList/SystemIconList";
+import ThirdPartyIconList from "@sos/app-icon-gallery/components/IconList/ThirdPartyIconList";
+import SearchBar from "@sos/app-icon-gallery/components/SearchBar";
+import type { Icon } from "@sos/app-icon-gallery/utils/icon-shared";
 import clsx from "clsx";
 import { createMemo, createSignal, Match, Show, Suspense, Switch } from "solid-js";
-import CategorySelect, { type IconCategory } from "@/components/CategorySelect";
-import ContainerLoader from "@/components/ContainerLoader";
-import IconDetail from "@/components/IconDetail";
-import SystemCommonIconListPage from "@/components/IconList/SystemCommonIconList";
-import SystemIconListPage from "@/components/IconList/SystemIconList";
-import ThirdPartyIconList from "@/components/IconList/ThirdPartyIconList";
-import SearchBar from "@/components/SearchBar";
-import type { Icon } from "@/utils/icon-shared";
 import classes from "./index.module.scss";
 import resourceClasses from "./resources.module.scss";
 

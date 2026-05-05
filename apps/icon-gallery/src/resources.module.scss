@@ -6,7 +6,7 @@
 @use "sass:math";
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@use "@/resources/lkp_appstore_toolbar_shadow";
+@use "@sos/app-icon-gallery/resources/lkp_appstore_toolbar_shadow";
 
 .cl_main {
 	display: grid;

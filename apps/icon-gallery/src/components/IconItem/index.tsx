@@ -1,5 +1,5 @@
+import type { Icon } from "@sos/app-icon-gallery/utils/icon-shared.ts";
 import { type JSX, splitProps } from "solid-js";
-import type { Icon } from "@/utils/icon-shared.ts";
 import classes from "./index.module.scss";
 
 interface IconItemProps extends JSX.HTMLAttributes<HTMLButtonElement> {

@@ -5,17 +5,17 @@
 @use "sass:math";
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@use "@/resources/search_field";
-@use "@/resources/search_bar_unfocus";
-@use "@/resources/search_field_disabled";
+@use "@sos/app-icon-gallery/resources/search_field";
+@use "@sos/app-icon-gallery/resources/search_bar_unfocus";
+@use "@sos/app-icon-gallery/resources/search_field_disabled";
 
-@use "@/resources/search_bar_left_icon";
-@use "@/resources/search_bar_left_icon_disabled";
-@use "@/resources/search_bar_left_icon_unfocus";
+@use "@sos/app-icon-gallery/resources/search_bar_left_icon";
+@use "@sos/app-icon-gallery/resources/search_bar_left_icon_disabled";
+@use "@sos/app-icon-gallery/resources/search_bar_left_icon_unfocus";
 
-@use "@/resources/text_clear_btn";
-@use "@/resources/text_clear_btn_pressed";
-@use "@/resources/text_clear_btn_disabled";
+@use "@sos/app-icon-gallery/resources/text_clear_btn";
+@use "@sos/app-icon-gallery/resources/text_clear_btn_pressed";
+@use "@sos/app-icon-gallery/resources/text_clear_btn_disabled";
 
 .root {
 	block-size: dp(48);

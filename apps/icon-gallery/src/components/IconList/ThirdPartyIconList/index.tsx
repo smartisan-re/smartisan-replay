@@ -1,6 +1,6 @@
+import IconItem from "@sos/app-icon-gallery/components/IconItem";
+import type { Icon } from "@sos/app-icon-gallery/utils/icon-shared.ts";
 import { createMemo, createResource, For, type JSX, splitProps } from "solid-js";
-import IconItem from "@/components/IconItem";
-import type { Icon } from "@/utils/icon-shared.ts";
 import commonClasses from "../index.module.scss";
 
 interface ThirdPartyIconListProps {
@@ -12,7 +12,7 @@ export default function ThirdPartyIconList(props: ThirdPartyIconListProps): JSX.
 	const [local, others] = splitProps(props, ["onIconClick", "keyword"]);
 
 	const [icons] = createResource(async () => {
-		const module = await import("@/utils/icon-third-party");
+		const module = await import("@sos/app-icon-gallery/utils/icon-third-party");
 		return module.getThirdPartyIconItems();
 	});
 

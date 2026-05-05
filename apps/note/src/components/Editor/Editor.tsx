@@ -1,3 +1,6 @@
+import { buildMenuItems } from "@sos/app-note/components/Editor/prosemirror/menu.ts";
+import { schema } from "@sos/app-note/components/Editor/prosemirror/schema.ts";
+import { QuickBar } from "@sos/app-note/components/Editor/QuickBar";
 import { exampleSetup } from "prosemirror-example-setup";
 import styleStringExampleSetup from "prosemirror-example-setup/style/style.css?raw";
 import { InputRule, inputRules } from "prosemirror-inputrules";
@@ -9,9 +12,6 @@ import { EditorState } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import styleStringProsemirror from "prosemirror-view/style/prosemirror.css?inline";
 import { type JSX, onCleanup, onMount } from "solid-js";
-import { buildMenuItems } from "@/components/Editor/prosemirror/menu.ts";
-import { schema } from "@/components/Editor/prosemirror/schema.ts";
-import { QuickBar } from "@/components/Editor/QuickBar";
 import styleStringEditor from "./index.scss?inline";
 
 const mySchema = new Schema({
