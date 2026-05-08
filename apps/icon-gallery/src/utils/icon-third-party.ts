@@ -1,4 +1,4 @@
-import thirdPartyIconList from "@sos/icons/icons.json";
+import thirdPartyIconList from "@sos/packages-icons/icons.json";
 import { type AppIconInfo, basename, buildScopedUrlMap, type Icon } from "./icon-shared";
 
 const thirdPartyIconModules = import.meta.glob<string>(

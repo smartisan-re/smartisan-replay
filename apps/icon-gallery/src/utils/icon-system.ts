@@ -1,4 +1,4 @@
-import systemIconList from "@sos/icons/os_icons.json";
+import systemIconList from "@sos/packages-icons/os_icons.json";
 import { type AppIconInfo, basename, buildFlatUrlMap, type Icon } from "./icon-shared";
 
 const systemIconModules = import.meta.glob<string>("../../../icons/icons/os_icons/*.png", {

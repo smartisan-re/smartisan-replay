@@ -1,4 +1,4 @@
-import systemCommonIconList from "@sos/icons/os_common_icon.json";
+import systemCommonIconList from "@sos/packages-icons/os_common_icon.json";
 import { basename, buildFlatUrlMap } from "./icon-shared";
 
 interface CommonIconInfo {
