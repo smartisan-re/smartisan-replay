@@ -2,7 +2,7 @@ import path from "path";
 import {
 	vitePresets as appIconGalleryPresets,
 	scssImportersPresets as appIconGalleryImportersPresets,
-} from "@sos/app-icon-gallery/vite";
+} from "@sos/app-app-store/vite";
 import {
 	vitePresets as appNotePresets,
 	scssImportersPresets as appNoteImportersPresets,

@@ -18,7 +18,7 @@
 		"@sos/ui": "workspace:*"
 	},
 	"devDependencies": {
-		"@sos/app-icon-gallery": "workspace:*",
+		"@sos/app-app-store": "workspace:*",
 		"@sos/app-note": "workspace:*",
 		"@sos/app-settings": "workspace:*",
 		"@sos/packages-typescript-config": "workspace:*",

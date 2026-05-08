@@ -15,8 +15,8 @@
 			"@sos/app-note/*": ["../note/src/*"],
 			"@sos/app-settings": ["../settings/src/index.tsx"],
 			"@sos/app-settings/*": ["../settings/src/*"],
-			"@sos/app-icon-gallery": ["../icon-gallery/src/index.tsx"],
-			"@sos/app-icon-gallery/*": ["../icon-gallery/src/*"]
+			"@sos/app-app-store": ["../app-store/src/index.tsx"],
+			"@sos/app-app-store/*": ["../app-store/src/*"]
 		}
 	},
 	"include": ["src"]

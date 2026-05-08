@@ -1,4 +1,4 @@
-import AppIconGallery from "@sos/app-icon-gallery";
+import AppIconGallery from "@sos/app-app-store";
 import AppNote from "@sos/app-note";
 import AppSettings from "@sos/app-settings";
 import { Window } from "@sos/ui";
