@@ -1,10 +1,4 @@
-import { Schema, type NodeSpec, type MarkSpec, type DOMOutputSpec } from "prosemirror-model";
-
-const pDOM: DOMOutputSpec = ["p", ["span", 0]],
-	blockquoteDOM: DOMOutputSpec = ["blockquote", 0],
-	hrDOM: DOMOutputSpec = ["hr"],
-	preDOM: DOMOutputSpec = ["pre", ["code", 0]],
-	brDOM: DOMOutputSpec = ["br"];
+import { Schema, type NodeSpec, type MarkSpec } from "prosemirror-model";
 
 /// [Specs](#model.NodeSpec) for the nodes defined in this schema.
 export const nodes = {
@@ -20,28 +14,18 @@ export const nodes = {
 		group: "block",
 		parseDOM: [{ tag: "p" }],
 		toDOM() {
-			return pDOM;
+			return ["p", ["span", 0]];
 		},
 	} as NodeSpec,
 
 	/// A blockquote (`<blockquote>`) wrapping one or more blocks.
-
 	blockquote: {
 		content: "block+",
 		group: "block",
 		defining: true,
 		parseDOM: [{ tag: "blockquote" }],
 		toDOM() {
-			return blockquoteDOM;
-		},
-	} as NodeSpec,
-
-	/// A horizontal rule (`<hr>`).
-	horizontal_rule: {
-		group: "block",
-		parseDOM: [{ tag: "hr" }],
-		toDOM() {
-			return hrDOM;
+			return ["blockquote", 0];
 		},
 	} as NodeSpec,
 
@@ -63,21 +47,6 @@ export const nodes = {
 		],
 		toDOM(node) {
 			return ["h" + node.attrs.level, 0];
-		},
-	} as NodeSpec,
-
-	/// A code listing. Disallows marks or non-text inline
-	/// nodes by default. Represented as a `<pre>` element with a
-	/// `<code>` element inside of it.
-	code_block: {
-		content: "text*",
-		marks: "",
-		group: "block",
-		code: true,
-		defining: true,
-		parseDOM: [{ tag: "pre", preserveWhitespace: "full" }],
-		toDOM() {
-			return preDOM;
 		},
 	} as NodeSpec,
 
@@ -123,7 +92,7 @@ export const nodes = {
 		selectable: false,
 		parseDOM: [{ tag: "br" }],
 		toDOM() {
-			return brDOM;
+			return ["br"];
 		},
 	} as NodeSpec,
 
@@ -172,12 +141,8 @@ export const nodes = {
 	} as NodeSpec,
 };
 
-const emDOM: DOMOutputSpec = ["em", 0],
-	strongDOM: DOMOutputSpec = ["strong", 0],
-	codeDOM: DOMOutputSpec = ["code", 0];
-
 /// [Specs](#model.MarkSpec) for the marks in the schema.
-export const marks = {
+export const marks: Record<string, MarkSpec> = {
 	/// A link. Has `href` and `title` attributes. `title`
 	/// defaults to the empty string. Rendered and parsed as an `<a>`
 	/// element.
@@ -201,20 +166,6 @@ export const marks = {
 		},
 	} as MarkSpec,
 
-	/// An emphasis mark. Rendered as an `<em>` element. Has parse rules
-	/// that also match `<i>` and `font-style: italic`.
-	em: {
-		parseDOM: [
-			{ tag: "i" },
-			{ tag: "em" },
-			{ style: "font-style=italic" },
-			{ style: "font-style=normal", clearMark: (m) => m.type.name == "em" },
-		],
-		toDOM() {
-			return emDOM;
-		},
-	} as MarkSpec,
-
 	/// A strong mark. Rendered as `<strong>`, parse rules also match
 	/// `<b>` and `font-weight: bold`.
 	strong: {
@@ -231,18 +182,9 @@ export const marks = {
 			},
 		],
 		toDOM() {
-			return strongDOM;
+			return ["strong", 0];
 		},
-	} as MarkSpec,
-
-	/// Code font mark. Represented as a `<code>` element.
-	code: {
-		code: true,
-		parseDOM: [{ tag: "code" }],
-		toDOM() {
-			return codeDOM;
-		},
-	} as MarkSpec,
+	},
 };
 
 /// This schema roughly corresponds to the document schema used by

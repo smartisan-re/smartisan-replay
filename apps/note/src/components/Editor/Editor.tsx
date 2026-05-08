@@ -164,7 +164,6 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 					...exampleSetup({ schema: mySchema, menuBar: false }),
 
 					menuBar({
-						floating: true,
 						content: buildMenuItems(mySchema).fullMenu,
 					}),
 				],

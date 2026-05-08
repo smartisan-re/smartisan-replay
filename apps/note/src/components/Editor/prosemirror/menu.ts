@@ -17,7 +17,6 @@ import {
 import { Schema, NodeType, MarkType } from "prosemirror-model";
 import { wrapInList } from "prosemirror-schema-list";
 import { NodeSelection, EditorState, type Command } from "prosemirror-state";
-import { TextField, openPrompt } from "./prompt";
 
 // Helpers to create specific types of items
 
@@ -107,39 +106,6 @@ function markItem(markType: MarkType, options: Partial<MenuItemSpec>) {
 	for (let prop in options) (passedOptions as any)[prop] = (options as any)[prop];
 	return cmdItem(toggleMark(markType), passedOptions);
 }
-
-// function linkItem(markType: MarkType) {
-// 	return new MenuItem({
-// 		title: "Add or remove link",
-// 		icon: icons.link,
-// 		active(state) {
-// 			return markActive(state, markType);
-// 		},
-// 		enable(state) {
-// 			return !state.selection.empty;
-// 		},
-// 		run(state, dispatch, view) {
-// 			if (markActive(state, markType)) {
-// 				toggleMark(markType)(state, dispatch);
-// 				return true;
-// 			}
-// 			openPrompt({
-// 				title: "Create a link",
-// 				fields: {
-// 					href: new TextField({
-// 						label: "Link target",
-// 						required: true,
-// 					}),
-// 					title: new TextField({ label: "Title" }),
-// 				},
-// 				callback(attrs) {
-// 					toggleMark(markType, attrs)(view.state, view.dispatch);
-// 					view.focus();
-// 				},
-// 			});
-// 		},
-// 	});
-// }
 
 function wrapListItem(nodeType: NodeType, options: Partial<MenuItemSpec>) {
 	return cmdItem(wrapInList(nodeType, (options as any).attrs), options);
@@ -265,16 +231,7 @@ export function buildMenuItems(schema: Schema): MenuItemResult {
 		});
 	if (schema.nodes.task_list && schema.nodes.task_list_item)
 		r.wrapTaskList = insertTaskList(schema.nodes.task_list, schema.nodes.task_list_item);
-	if ((node = schema.nodes.paragraph))
-		r.makeParagraph = blockTypeItem(node, {
-			title: "Change to paragraph",
-			label: "Plain",
-		});
-	// if ((node = schema.nodes.code_block))
-	// 	r.makeCodeBlock = blockTypeItem(node, {
-	// 		title: "Change to code block",
-	// 		label: "Code",
-	// 	});
+
 	if ((node = schema.nodes.heading))
 		for (let i = 1; i <= 10; i++)
 			(r as any)["makeHead" + i] = blockTypeItem(node, {
@@ -282,19 +239,6 @@ export function buildMenuItems(schema: Schema): MenuItemResult {
 				label: "Level " + i,
 				attrs: { level: i },
 			});
-	// if ((node = schema.nodes.horizontal_rule)) {
-	// 	let hr = node;
-	// 	r.insertHorizontalRule = new MenuItem({
-	// 		title: "Insert horizontal rule",
-	// 		label: "Horizontal rule",
-	// 		enable(state) {
-	// 			return canInsert(state, hr);
-	// 		},
-	// 		run(state, dispatch) {
-	// 			dispatch(state.tr.replaceSelectionWith(hr.create()));
-	// 		},
-	// 	});
-	// }
 
 	let cut = <T>(arr: T[]) => arr.filter((x) => x) as NonNullable<T>[];
 	r.insertMenu = new Dropdown(cut([r.insertImage /*, r.insertHorizontalRule*/]), {
@@ -305,31 +249,16 @@ export function buildMenuItems(schema: Schema): MenuItemResult {
 			r.makeParagraph,
 			// r.makeCodeBlock,
 			r.makeHead1 &&
-				new DropdownSubmenu(
-					cut([r.makeHead1, r.makeHead2, r.makeHead3, r.makeHead4, r.makeHead5, r.makeHead6]),
-					{ label: "Heading" },
-				),
+				new DropdownSubmenu(cut([r.makeHead1, r.makeHead2, r.makeHead3]), { label: "Heading" }),
 		]),
 		{ label: "Type..." },
 	);
 
-	r.inlineMenu = [cut([r.toggleStrong /*, r.toggleEm, r.toggleCode, r.toggleLink*/])];
-	r.blockMenu = [
-		cut([
-			r.wrapBulletList,
-			r.wrapOrderedList,
-			r.wrapTaskList,
-			r.wrapBlockQuote,
-			joinUpItem,
-			liftItem,
-			selectParentNodeItem,
-		]),
+	r.fullMenu = [
+		cut([r.toggleStrong]),
+		cut([r.typeMenu]),
+		cut([r.wrapBulletList, r.wrapOrderedList, r.wrapTaskList, r.wrapBlockQuote]),
 	];
-	r.fullMenu = r.inlineMenu.concat(
-		[[r.insertMenu, r.typeMenu]],
-		[[undoItem, redoItem]],
-		r.blockMenu,
-	);
 
 	return r;
 }
