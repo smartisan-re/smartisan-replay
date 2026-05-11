@@ -11,10 +11,6 @@
 @use "../../resources/rtf_icon_gtasks_light";
 
 .ProseMirror {
-	position: relative;
-}
-
-.ProseMirror {
 	word-wrap: break-word;
 	white-space: pre-wrap;
 	white-space: break-spaces;
@@ -355,22 +351,20 @@ img.ProseMirror-separator {
  @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/layout/mixed_view_rich_edit_view_item.xml
  */
 
-:root {
-	font-size: dp(16);
-}
+$lineHeightDp: 42;
 
 .ProseMirror {
-	font-size: 1rem;
 	color: #6e482f;
 	caret-color: #ab8a72;
 
 	outline: none;
 
-	--line-height: #{dp(42)};
+	--line-height: #{dp($lineHeightDp)};
 	line-height: var(--line-height);
 	--fill-lines-count: max(0, calc(round(down, (100dvh - 100%) / var(--line-height)) - 3));
 
 	@include extend_mixed_view_item_bg.style;
+	padding: 0 dp(18) 0 dp(39);
 	border-image-repeat: stretch round;
 	border-image-slice: 0 79 0 222 fill;
 	border-image-width: 0 dp(26.333333333333332) 0 dp(74);
@@ -393,7 +387,7 @@ img.ProseMirror-separator {
 
 	&::before {
 		inset: calc(100% + calc(var(--fill-lines-count) * var(--line-height))) 0 auto 0;
-		height: dp(42);
+		height: dp($lineHeightDp);
 		@include extend_mixed_view_footer_bg.style;
 	}
 
@@ -411,9 +405,8 @@ img.ProseMirror-separator {
 }
 
 .ProseMirror h1 {
-	//font-size: dp(18);
-	font-size: #{math.div(18, 16)}rem;
-	font-weight: 500;
+	font-size: sp(18);
+	font-weight: bold;
 }
 
 .ProseMirror ol {
@@ -421,40 +414,46 @@ img.ProseMirror-separator {
 	list-style: auto;
 }
 
-.ProseMirror ul:not(.task-list) {
-	padding-left: dp(34);
+.ProseMirror ul:not([data-type="taskList"]) {
+	padding-left: dp(22);
 
 	li {
 		position: relative;
 
 		&::before {
+			$dotSizeDp: 4.6;
 			content: "";
 			display: block;
 			position: absolute;
 			inset-inline-start: dp(-16);
-			inline-size: dp(20);
-			block-size: dp(20);
+			inset-block-start: dp(($lineHeightDp - $dotSizeDp) / 2);
+			inline-size: dp($dotSizeDp);
+			block-size: dp($dotSizeDp);
 			background: #ede3d5;
 			border-radius: dp(2.3299866);
 		}
 	}
 }
 
-.ProseMirror .task-list {
-	--task-list-padding-inline-start: #{dp(33.329987)};
+.ProseMirror ul[data-type="taskList"] {
+	padding-left: dp(22);
 
-	padding-inline-start: var(--task-list-padding-inline-start);
-	.task-list-item {
+	li[data-checked] {
 		position: relative;
 
-		.task-list-item-checkbox {
+		> label {
+			display: contents;
+		}
+
+		> label > input[type="checkbox"] {
+			$checkboxSizeDp: 28.669983;
 			appearance: none;
 			display: block;
 			position: absolute;
-			inset-inline-start: calc(-1 * var(--task-list-padding-inline-start));
-			inset-block-start: calc((var(--line-height) - #{dp(28.669983)}) / 2);
-			inline-size: dp(28.669983);
-			block-size: dp(28.669983);
+			inset-inline-start: dp(-28);
+			inset-block-start: dp(($lineHeightDp - $checkboxSizeDp) / 2);
+			inline-size: dp($checkboxSizeDp);
+			block-size: dp($checkboxSizeDp);
 
 			@include rtf_icon_gtasks.style;
 
@@ -463,19 +462,21 @@ img.ProseMirror-separator {
 				@include rtf_icon_gtasks_light.style;
 			}
 		}
-	}
 
-	padding-left: dp(34);
+		&[data-checked="true"] > div {
+			opacity: 0.3;
+		}
+	}
 }
 
 .ProseMirror strong {
-	font-weight: 500;
+	font-weight: bold;
 }
 
 .ProseMirror blockquote {
+	padding-left: dp(23);
 	position: relative;
-	padding-left: dp(39);
-	font-size: #{math.div(14, 16)}rem;
+	font-size: sp(14);
 
 	color: #9e836c;
 
@@ -483,8 +484,8 @@ img.ProseMirror-separator {
 		content: "";
 		display: block;
 		position: absolute;
-		inset-inline-start: 0;
-		inset-block-start: 0;
+		inset-inline-start: dp(-1);
+		inset-block-start: dp($lineHeightDp * 0.32);
 		width: dp(23);
 		@include note_quote_editing_sign.style;
 	}

@@ -96,28 +96,32 @@ export const nodes = {
 		},
 	} as NodeSpec,
 
-	/// A task list (`<ul class="task-list">`).
+	/// A task list (`<ul data-type="taskList">`).
 	task_list: {
 		content: "task_list_item+",
 		group: "block",
-		parseDOM: [{ tag: "ul.task-list" }],
+		parseDOM: [{ tag: 'ul[data-type="taskList"]' }, { tag: "ul.task-list" }],
 		toDOM() {
-			return ["ul", { class: "task-list" }, 0];
+			return ["ul", { "data-type": "taskList" }, 0];
 		},
 	} as NodeSpec,
 
-	/// A task list item (`<li class="task-list-item">`).
+	/// A task list item (`<li data-checked="true|false">`).
 	task_list_item: {
 		attrs: { checked: { default: false } },
 		content: "inline*",
 		defining: true,
 		parseDOM: [
 			{
+				tag: "li[data-checked]",
+				getAttrs(dom: HTMLElement) {
+					return { checked: dom.getAttribute("data-checked") === "true" };
+				},
+			},
+			{
 				tag: "li.task-list-item",
 				getAttrs(dom: HTMLElement) {
-					const checkbox = dom.querySelector(
-						"input.task-list-item-checkbox",
-					) as HTMLInputElement | null;
+					const checkbox = dom.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
 					return { checked: checkbox?.checked ?? false };
 				},
 			},
@@ -125,17 +129,19 @@ export const nodes = {
 		toDOM(node) {
 			return [
 				"li",
-				{ class: "task-list-item" },
+				{ "data-checked": node.attrs.checked ? "true" : "false" },
 				[
-					"input",
-					{
-						class: "task-list-item-checkbox",
-						type: "checkbox",
-						"aria-label": node.attrs.checked ? "Completed task" : "Incomplete task",
-						...(node.attrs.checked ? { checked: "checked" } : {}),
-					},
+					"label",
+					{ contenteditable: "false" },
+					[
+						"input",
+						{
+							type: "checkbox",
+							...(node.attrs.checked ? { checked: "checked" } : {}),
+						},
+					],
 				],
-				["span", 0],
+				["div", 0],
 			];
 		},
 	} as NodeSpec,

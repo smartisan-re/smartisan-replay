@@ -1,5 +1,5 @@
 import { buildMenuItems } from "@sos/app-note/components/Editor/prosemirror/menu.ts";
-import { schema } from "@sos/app-note/components/Editor/prosemirror/schema.ts";
+import { nodes, schema } from "@sos/app-note/components/Editor/prosemirror/schema.ts";
 import { QuickBar } from "@sos/app-note/components/Editor/QuickBar";
 import { exampleSetup } from "prosemirror-example-setup";
 import styleStringExampleSetup from "prosemirror-example-setup/style/style.css?raw";
@@ -19,7 +19,7 @@ const mySchema = new Schema({
 	marks: schema.spec.marks,
 });
 
-function requireNodeType(name: string): NodeType {
+function requireNodeType(name: keyof typeof nodes): NodeType {
 	const nodeType = mySchema.nodes[name];
 	if (!nodeType) throw new Error(`Missing ProseMirror node type: ${name}`);
 	return nodeType;
@@ -42,13 +42,13 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 					inputRules({
 						rules: [
 							// "- [ ] " → unchecked task list item
-							new InputRule(/^\s*-\s*\[\s?\]\s$/, (state, match, start, end) => {
+							new InputRule(/^\s*-?\s*\[\s?\]\s$/, (state, match, start, end) => {
 								const item = taskListItemType.create({ checked: false });
 								const list = taskListType.create(null, item);
 								return state.tr.replaceWith(start - 1, end, list);
 							}),
 							// "- [x] " → checked task list item
-							new InputRule(/^\s*-\s*\[[xX]\]\s$/, (state, match, start, end) => {
+							new InputRule(/^\s*-?\s*\[[xX]\]\s$/, (state, match, start, end) => {
 								const item = taskListItemType.create({ checked: true });
 								const list = taskListType.create(null, item);
 								return state.tr.replaceWith(start - 1, end, list);
@@ -171,16 +171,11 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 			nodeViews: {
 				task_list_item(node, view, getPos) {
 					const li = document.createElement("li");
-					li.classList.add("task-list-item");
+					li.setAttribute("data-checked", node.attrs.checked ? "true" : "false");
 
 					const checkbox = document.createElement("input");
 					checkbox.type = "checkbox";
-					checkbox.classList.add("task-list-item-checkbox");
 					checkbox.checked = node.attrs.checked;
-					checkbox.setAttribute(
-						"aria-label",
-						node.attrs.checked ? "Completed task" : "Incomplete task",
-					);
 					checkbox.addEventListener("change", () => {
 						const pos = typeof getPos === "function" ? getPos() : undefined;
 						if (pos == null) return;
@@ -192,13 +187,12 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 						);
 					});
 
-					const checkboxWrapper = document.createElement("span");
-					checkboxWrapper.contentEditable = "false";
-					checkboxWrapper.appendChild(checkbox);
-					li.appendChild(checkboxWrapper);
+					const label = document.createElement("label");
+					label.contentEditable = "false";
+					label.appendChild(checkbox);
+					li.appendChild(label);
 
-					const content = document.createElement("span");
-					content.style.outline = "none";
+					const content = document.createElement("div");
 					li.appendChild(content);
 
 					return {
@@ -207,10 +201,7 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 						update(updatedNode) {
 							if (updatedNode.type.name !== "task_list_item") return false;
 							checkbox.checked = updatedNode.attrs.checked;
-							checkbox.setAttribute(
-								"aria-label",
-								updatedNode.attrs.checked ? "Completed task" : "Incomplete task",
-							);
+							li.setAttribute("data-checked", updatedNode.attrs.checked ? "true" : "false");
 							return true;
 						},
 					};
@@ -226,7 +217,7 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 			<style>{styleStringProsemirror}</style>
 			<QuickBar />
 			<div ref={(el) => (containerElement = el)} {...props}>
-				<div ref={(el) => (contentElement = el)} />
+				<div ref={(el) => (contentElement = el)}></div>
 			</div>
 		</div>
 	);
