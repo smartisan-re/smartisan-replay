@@ -494,3 +494,39 @@ $lineHeightDp: 42;
 html {
 	@include note_background_extend.style;
 }
+
+// ── Autospace ─────────────────────────────────────────────────────────────────
+
+.text-autospace {
+	display: inline-block;
+	letter-spacing: 0.1875em;
+
+	position: relative;
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		block-size: 1em;
+		margin-block: auto;
+		border: 1px dashed rgb(0 0 255 / 0.3);
+	}
+}
+
+// Placeholder: the contenteditable=false full-width space that separates
+// existing text from the cursor zone. Hidden visually but present in the DOM.
+.autospace-placeholder {
+	display: inline-block;
+	margin-inline-start: -1em;
+	//transform: scaleX(0);
+	transform-origin: left;
+	color: transparent;
+	// Debug border — remove when done
+	outline: 1px dashed #4a90d9;
+}
+
+// Zone: the editable span where IME text accumulates during composition.
+.autospace-zone {
+	display: inline-block;
+	// Debug border — remove when done
+	outline: 1px dashed orange;
+}

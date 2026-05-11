@@ -1,3 +1,4 @@
+import { autospacePlugin } from "@sos/app-note/components/Editor/prosemirror/autospace.ts";
 import { buildMenuItems } from "@sos/app-note/components/Editor/prosemirror/menu.ts";
 import { nodes, schema } from "@sos/app-note/components/Editor/prosemirror/schema.ts";
 import { QuickBar } from "@sos/app-note/components/Editor/QuickBar";
@@ -162,6 +163,8 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 					}),
 
 					...exampleSetup({ schema: mySchema, menuBar: false }),
+
+					autospacePlugin,
 
 					menuBar({
 						content: buildMenuItems(mySchema).fullMenu,
