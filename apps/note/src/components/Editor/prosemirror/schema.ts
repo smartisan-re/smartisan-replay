@@ -10,11 +10,22 @@ export const nodes = {
 	/// A plain paragraph textblock. Represented in the DOM
 	/// as a `<p>` element.
 	paragraph: {
+		attrs: { align: { default: null, validate: "string|null" } },
 		content: "inline*",
 		group: "block",
-		parseDOM: [{ tag: "p" }],
-		toDOM() {
-			return ["p", ["span", 0]];
+		parseDOM: [
+			{
+				tag: "p",
+				getAttrs(dom: HTMLElement) {
+					const align = dom.style.textAlign || dom.getAttribute("align");
+					return { align: align === "center" ? "center" : null };
+				},
+			},
+		],
+		toDOM(node) {
+			const attrs: Record<string, string> = {};
+			if (node.attrs.align === "center") attrs.style = "text-align: center";
+			return ["p", attrs, ["span", 0]];
 		},
 	} as NodeSpec,
 
@@ -33,20 +44,24 @@ export const nodes = {
 	/// should hold the number 1 to 6. Parsed and serialized as `<h1>` to
 	/// `<h6>` elements.
 	heading: {
-		attrs: { level: { default: 1, validate: "number" } },
+		attrs: {
+			level: { default: 1, validate: "number" },
+			align: { default: null, validate: "string|null" },
+		},
 		content: "inline*",
 		group: "block",
 		defining: true,
-		parseDOM: [
-			{ tag: "h1", attrs: { level: 1 } },
-			{ tag: "h2", attrs: { level: 2 } },
-			{ tag: "h3", attrs: { level: 3 } },
-			{ tag: "h4", attrs: { level: 4 } },
-			{ tag: "h5", attrs: { level: 5 } },
-			{ tag: "h6", attrs: { level: 6 } },
-		],
+		parseDOM: ([1, 2, 3, 4, 5, 6] as const).map((level) => ({
+			tag: `h${level}`,
+			getAttrs(dom: HTMLElement) {
+				const align = dom.style.textAlign || dom.getAttribute("align");
+				return { level, align: align === "center" ? "center" : null };
+			},
+		})),
 		toDOM(node) {
-			return ["h" + node.attrs.level, 0];
+			const attrs: Record<string, string> = {};
+			if (node.attrs.align === "center") attrs.style = "text-align: center";
+			return ["h" + node.attrs.level, attrs, 0];
 		},
 	} as NodeSpec,
 

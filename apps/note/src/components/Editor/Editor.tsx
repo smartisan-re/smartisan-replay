@@ -1,224 +1,93 @@
+import { autoMergeListsPlugin } from "@sos/app-note/components/Editor/prosemirror/auto-merge-lists.ts";
 import { autospacePlugin } from "@sos/app-note/components/Editor/prosemirror/autospace.ts";
-import { buildMenuItems } from "@sos/app-note/components/Editor/prosemirror/menu.ts";
-import { nodes, schema } from "@sos/app-note/components/Editor/prosemirror/schema.ts";
+import { createInputRulesPlugin } from "@sos/app-note/components/Editor/prosemirror/input-rules.ts";
+import { createKeymapPlugins } from "@sos/app-note/components/Editor/prosemirror/keymap.ts";
+import { createQuickBarCommands } from "@sos/app-note/components/Editor/prosemirror/quickbar-commands.ts";
+import {
+	mySchema,
+	requireNodeType,
+} from "@sos/app-note/components/Editor/prosemirror/schema-extended.ts";
+import {
+	createTaskListBackspaceCommand,
+	createTaskListEnterCommand,
+} from "@sos/app-note/components/Editor/prosemirror/task-list-commands.ts";
+import { taskListItemNodeView } from "@sos/app-note/components/Editor/prosemirror/task-list-node-view.ts";
 import { QuickBar } from "@sos/app-note/components/Editor/QuickBar";
-import { exampleSetup } from "prosemirror-example-setup";
-import styleStringExampleSetup from "prosemirror-example-setup/style/style.css?raw";
-import { InputRule, inputRules } from "prosemirror-inputrules";
-import { keymap } from "prosemirror-keymap";
-import { menuBar } from "prosemirror-menu";
-import { DOMParser, Schema, type NodeType } from "prosemirror-model";
-import { addListNodes } from "prosemirror-schema-list";
-import { EditorState, TextSelection } from "prosemirror-state";
+import { dropCursor } from "prosemirror-dropcursor";
+import { gapCursor } from "prosemirror-gapcursor";
+import { history } from "prosemirror-history";
+import { DOMParser } from "prosemirror-model";
+import { EditorState, type Transaction } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import styleStringProsemirror from "prosemirror-view/style/prosemirror.css?inline";
-import { type JSX, onCleanup, onMount } from "solid-js";
+import { createSignal, type JSX, onCleanup, onMount } from "solid-js";
 import styleStringEditor from "./index.scss?inline";
-
-const mySchema = new Schema({
-	nodes: addListNodes(schema.spec.nodes, "paragraph block*", "block"),
-	marks: schema.spec.marks,
-});
-
-function requireNodeType(name: keyof typeof nodes): NodeType {
-	const nodeType = mySchema.nodes[name];
-	if (!nodeType) throw new Error(`Missing ProseMirror node type: ${name}`);
-	return nodeType;
-}
 
 export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 	let containerElement: HTMLDivElement | undefined;
 	let contentElement: HTMLDivElement | undefined;
 
+	const [editorState, setEditorState] = createSignal<EditorState | undefined>();
+	let viewRef: EditorView | undefined;
+
+	const commands = createQuickBarCommands(
+		() => viewRef,
+		() => editorState(),
+	);
+
 	onMount(() => {
 		if (!containerElement || !contentElement) return;
-		const doc = DOMParser.fromSchema(mySchema).parse(contentElement);
-		const paragraphType = requireNodeType("paragraph");
-		const taskListItemType = requireNodeType("task_list_item");
-		const taskListType = requireNodeType("task_list");
+
+		const taskListDeps = {
+			taskListItemType: requireNodeType("task_list_item"),
+			paragraphType: requireNodeType("paragraph"),
+		};
+		const taskListEnter = createTaskListEnterCommand(taskListDeps);
+		const taskListBackspace = createTaskListBackspaceCommand(taskListDeps);
+
+		const initialState = EditorState.create({
+			doc: DOMParser.fromSchema(mySchema).parse(contentElement),
+			plugins: [
+				createInputRulesPlugin(),
+				...createKeymapPlugins({
+					commands,
+					hardBreakType: mySchema.nodes.hard_break,
+					listItemType: mySchema.nodes.list_item,
+					taskListEnter,
+					taskListBackspace,
+				}),
+				dropCursor(),
+				gapCursor(),
+				history(),
+				autospacePlugin,
+				autoMergeListsPlugin(),
+			],
+		});
+		setEditorState(initialState);
+
 		const view = new EditorView(containerElement, {
-			state: EditorState.create({
-				doc,
-				plugins: [
-					inputRules({
-						rules: [
-							// "- [ ] " → unchecked task list item
-							new InputRule(/^\s*-?\s*\[\s?\]\s$/, (state, match, start, end) => {
-								const item = taskListItemType.create({ checked: false });
-								const list = taskListType.create(null, item);
-								return state.tr.replaceWith(start - 1, end, list);
-							}),
-							// "- [x] " → checked task list item
-							new InputRule(/^\s*-?\s*\[[xX]\]\s$/, (state, match, start, end) => {
-								const item = taskListItemType.create({ checked: true });
-								const list = taskListType.create(null, item);
-								return state.tr.replaceWith(start - 1, end, list);
-							}),
-						],
-					}),
-
-					keymap({
-						Enter: (state, dispatch) => {
-							const { $from, $to } = state.selection;
-
-							// Check if we're inside a task_list_item
-							let itemDepth = -1;
-							for (let d = $from.depth; d > 0; d--) {
-								if ($from.node(d).type === taskListItemType) {
-									itemDepth = d;
-									break;
-								}
-							}
-							if (itemDepth === -1) return false;
-
-							const item = $from.node(itemDepth);
-
-							// If the item is empty, lift out of the list (exit task list)
-							if (item.content.size === 0) {
-								if (!dispatch) return true;
-								const itemPos = $from.before(itemDepth);
-								const listDepth = itemDepth - 1;
-								const list = $from.node(listDepth);
-								const listPos = $from.before(listDepth);
-
-								if (list.childCount === 1) {
-									// Only item in list: replace the whole list with a paragraph
-									const tr = state.tr;
-									tr.replaceWith(listPos, listPos + list.nodeSize, paragraphType.create());
-									tr.setSelection(TextSelection.near(tr.doc.resolve(listPos + 1)));
-									dispatch(tr);
-								} else {
-									// Multiple items: just lift this item out
-									const tr = state.tr;
-									const itemEnd = $from.after(itemDepth);
-									tr.replaceWith(itemPos, itemEnd, paragraphType.create());
-									dispatch(tr);
-								}
-								return true;
-							}
-
-							// Non-empty item: split into a new task_list_item
-							if (!dispatch) return true;
-							const tr = state.tr;
-							tr.delete($from.pos, $to.pos);
-							const splitPos = tr.mapping.map($from.pos);
-							tr.split(splitPos, 1, [{ type: taskListItemType, attrs: { checked: false } }]);
-							dispatch(tr);
-							return true;
-						},
-						Backspace: (state, dispatch) => {
-							const { $from, empty } = state.selection;
-							if (!empty) return false;
-
-							let itemDepth = -1;
-							for (let d = $from.depth; d > 0; d--) {
-								if ($from.node(d).type === taskListItemType) {
-									itemDepth = d;
-									break;
-								}
-							}
-							if (itemDepth === -1) return false;
-
-							// Only handle when cursor is at the start of the item's text
-							if ($from.pos !== $from.start(itemDepth)) return false;
-
-							const item = $from.node(itemDepth);
-							const itemPos = $from.before(itemDepth);
-							const listDepth = itemDepth - 1;
-							const list = $from.node(listDepth);
-							const listPos = $from.before(listDepth);
-
-							if (!dispatch) return true;
-							const tr = state.tr;
-
-							if (list.childCount === 1) {
-								// Only item: replace list with paragraph containing item's content
-								tr.replaceWith(
-									listPos,
-									listPos + list.nodeSize,
-									paragraphType.create(null, item.content),
-								);
-								tr.setSelection(TextSelection.near(tr.doc.resolve(listPos + 1)));
-							} else {
-								// Multiple items: convert this item to paragraph before the list
-								const itemEnd = $from.after(itemDepth);
-								const indexInList = $from.index(listDepth);
-								if (indexInList === 0) {
-									// First item: insert paragraph before list
-									tr.replaceWith(itemPos, itemEnd, []);
-									tr.insert(listPos, paragraphType.create(null, item.content));
-								} else {
-									// Other items: replace item with paragraph after the list portion
-									tr.replaceWith(itemPos, itemEnd, []);
-									// Insert paragraph after the list
-									tr.insert(
-										tr.mapping.map(listPos + list.nodeSize),
-										paragraphType.create(null, item.content),
-									);
-								}
-							}
-							dispatch(tr);
-							return true;
-						},
-					}),
-
-					...exampleSetup({ schema: mySchema, menuBar: false }),
-
-					autospacePlugin,
-
-					menuBar({
-						content: buildMenuItems(mySchema).fullMenu,
-					}),
-				],
-			}),
+			state: initialState,
+			dispatchTransaction(tr: Transaction) {
+				const newState = view.state.apply(tr);
+				view.updateState(newState);
+				setEditorState(newState);
+			},
 			nodeViews: {
-				task_list_item(node, view, getPos) {
-					const li = document.createElement("li");
-					li.setAttribute("data-checked", node.attrs.checked ? "true" : "false");
-
-					const checkbox = document.createElement("input");
-					checkbox.type = "checkbox";
-					checkbox.checked = node.attrs.checked;
-					checkbox.addEventListener("change", () => {
-						const pos = typeof getPos === "function" ? getPos() : undefined;
-						if (pos == null) return;
-						view.dispatch(
-							view.state.tr.setNodeMarkup(pos, undefined, {
-								...node.attrs,
-								checked: checkbox.checked,
-							}),
-						);
-					});
-
-					const label = document.createElement("label");
-					label.contentEditable = "false";
-					label.appendChild(checkbox);
-					li.appendChild(label);
-
-					const content = document.createElement("div");
-					li.appendChild(content);
-
-					return {
-						dom: li,
-						contentDOM: content,
-						update(updatedNode) {
-							if (updatedNode.type.name !== "task_list_item") return false;
-							checkbox.checked = updatedNode.attrs.checked;
-							li.setAttribute("data-checked", updatedNode.attrs.checked ? "true" : "false");
-							return true;
-						},
-					};
-				},
+				task_list_item: taskListItemNodeView,
 			},
 		});
-		onCleanup(() => view.destroy());
+		viewRef = view;
+		onCleanup(() => {
+			view.destroy();
+			viewRef = undefined;
+		});
 	});
 
 	return (
 		<div class="background">
 			<style>{styleStringEditor}</style>
 			<style>{styleStringProsemirror}</style>
-			<QuickBar />
+			<QuickBar commands={commands} />
 			<div ref={(el) => (containerElement = el)} {...props}>
 				<div ref={(el) => (contentElement = el)}></div>
 			</div>
