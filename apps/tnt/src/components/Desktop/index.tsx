@@ -33,7 +33,7 @@ export default function Desktop(props: DesktopProps): JSX.Element {
 			</Window.Root>
 
 			<Window.Root
-				defaultOpen={true}
+				defaultOpen={false}
 				defaultSize={{ inline: 500, block: 400 }}
 				defaultPosition={{ x: 150, y: 150 }}
 			>
@@ -52,7 +52,7 @@ export default function Desktop(props: DesktopProps): JSX.Element {
 			</Window.Root>
 
 			<Window.Root
-				defaultOpen={true}
+				defaultOpen={false}
 				defaultSize={{ inline: 500, block: 400 }}
 				defaultPosition={{ x: 200, y: 50 }}
 			>

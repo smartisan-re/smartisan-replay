@@ -114,4 +114,14 @@
 
 .root {
 	@include extend_mixed_view_header_bg.style;
+
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-content: center;
+	align-items: center;
+}
+
+.tv_text_count {
+	color: #b9a691;
+	font-size: dp(10);
 }

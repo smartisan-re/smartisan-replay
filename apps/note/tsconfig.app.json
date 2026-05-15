@@ -11,5 +11,5 @@
 			"@sos/app-note/*": ["./src/*"]
 		}
 	},
-	"include": ["src"]
+	"include": ["src", "test"]
 }
