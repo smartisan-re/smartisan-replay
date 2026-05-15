@@ -584,6 +584,21 @@ $lineHeightDp: 42;
 	}
 }
 
+.prosemirror-dropcursor-block {
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		display: block;
+		inset-block-start: dp(-1 * math.div(18.6666666667, 2));
+		inset-inline-start: dp(-22.5);
+		width: dp(70.6666666667);
+		height: dp(18.6666666667);
+		background: 0 0 / 100% 100% no-repeat url("../../resources/detail_note_img_indicator.png");
+	}
+}
+
 html {
 	@include note_background_extend.style;
 }
