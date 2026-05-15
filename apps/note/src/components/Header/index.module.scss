@@ -60,6 +60,7 @@
 .root {
 	position: relative;
 	height: dp(48);
+	padding: 0 dp(6);
 	@include extend_title_bar_background.style;
 
 	display: grid;
