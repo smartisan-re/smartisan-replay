@@ -3,6 +3,7 @@ import { Show } from "solid-js";
 import classes from "./QuickBar.module.scss";
 
 export interface QuickBarCommands {
+	getWordCount: () => number;
 	toggleHeading: () => void;
 	isHeadingActive: () => boolean;
 	toggleCenter: () => void;
@@ -29,6 +30,7 @@ export function QuickBar(props: QuickBarProps) {
 
 	return (
 		<div class={clsx(classes.root)}>
+			<div class={classes.tv_text_count}>共 {props.commands?.getWordCount() ?? 0} 字</div>
 			<div class={clsx(classes.format_toggle_group)}>
 				<Show when={props.commands} keyed>
 					{(commands) => (

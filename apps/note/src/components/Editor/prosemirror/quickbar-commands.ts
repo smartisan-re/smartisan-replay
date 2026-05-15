@@ -260,6 +260,16 @@ export function createQuickBarCommands(
 	}
 
 	const commands: QuickBarCommands = {
+		// --- word count ---
+		// Simplest possible: count characters in the document's plain text.
+		// Treats each CJK char and each ASCII char as 1; ignores
+		// whitespace-vs-word distinctions. Good enough for a status display.
+		getWordCount: () => {
+			const state = getState();
+			if (!state) return 0;
+			return state.doc.textContent.length;
+		},
+
 		// --- bold ---
 		isBoldActive: () => {
 			const state = getState();
