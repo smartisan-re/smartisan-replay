@@ -1,5 +1,11 @@
 import { autoMergeListsPlugin } from "@sos/app-note/components/Editor/prosemirror/auto-merge-lists.ts";
 import { autospacePlugin } from "@sos/app-note/components/Editor/prosemirror/autospace.ts";
+import {
+	createFigureCaptionPlugin,
+	createTrailingParagraphPlugin,
+	figureNodeView,
+	insertFigureAfterCurrentBlock,
+} from "@sos/app-note/components/Editor/prosemirror/figure.ts";
 import { createInputRulesPlugin } from "@sos/app-note/components/Editor/prosemirror/input-rules.ts";
 import { createKeymapPlugins } from "@sos/app-note/components/Editor/prosemirror/keymap.ts";
 import { createQuickBarCommands } from "@sos/app-note/components/Editor/prosemirror/quickbar-commands.ts";
@@ -20,10 +26,15 @@ import { DOMParser } from "prosemirror-model";
 import { EditorState, type Transaction } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import styleStringProsemirror from "prosemirror-view/style/prosemirror.css?inline";
-import { createSignal, type JSX, onCleanup, onMount } from "solid-js";
+import { createSignal, type JSX, onCleanup, onMount, splitProps } from "solid-js";
 import styleStringEditor from "./index.scss?inline";
 
-export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
+export function Editor(
+	props: JSX.HTMLAttributes<HTMLDivElement> & {
+		onReady?: (handle: { insertImage: (src: string) => void }) => void;
+	},
+) {
+	const [local, divProps] = splitProps(props, ["onReady"]);
 	let containerElement: HTMLDivElement | undefined;
 	let contentElement: HTMLDivElement | undefined;
 
@@ -61,6 +72,8 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 				history(),
 				autospacePlugin,
 				autoMergeListsPlugin(),
+				createFigureCaptionPlugin(),
+				createTrailingParagraphPlugin(),
 			],
 		});
 		setEditorState(initialState);
@@ -74,9 +87,16 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 			},
 			nodeViews: {
 				task_list_item: taskListItemNodeView,
+				figure: (node, view, getPos) => figureNodeView(node, view, getPos),
 			},
 		});
 		viewRef = view;
+		local.onReady?.({
+			insertImage: (src) => {
+				if (!viewRef) return;
+				insertFigureAfterCurrentBlock(viewRef, src);
+			},
+		});
 		onCleanup(() => {
 			view.destroy();
 			viewRef = undefined;
@@ -88,7 +108,7 @@ export function Editor(props: JSX.HTMLAttributes<HTMLDivElement>) {
 			<style>{styleStringEditor}</style>
 			<style>{styleStringProsemirror}</style>
 			<QuickBar commands={commands} />
-			<div ref={(el) => (containerElement = el)} {...props}>
+			<div ref={(el) => (containerElement = el)} {...divProps}>
 				<div ref={(el) => (contentElement = el)}></div>
 			</div>
 		</div>

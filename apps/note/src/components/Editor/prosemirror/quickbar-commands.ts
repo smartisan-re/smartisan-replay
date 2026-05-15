@@ -46,8 +46,15 @@ interface BlockInfo {
 	isInAnyWrapper: boolean;
 }
 
-function getBlockInfo(state: EditorState): BlockInfo {
+function getBlockInfo(state: EditorState): BlockInfo | null {
 	const { $from } = state.selection;
+	// Non-textblock selections (NodeSelection on a block node like a figure,
+	// or a GapCursor between top-level blocks) have no surrounding textblock
+	// to inspect. Return null so the QuickBar treats every block format as
+	// inactive and every toggle as a no-op, instead of attempting
+	// `$from.before(0)` which throws "There is no position before the
+	// top-level node".
+	if (!$from.parent.isTextblock || $from.depth === 0) return null;
 	const textblock = $from.parent;
 	const textblockDepth = $from.depth;
 
@@ -185,6 +192,7 @@ export function createQuickBarCommands(
 		if (!view || !replacement) return;
 		const state = view.state;
 		const info = getBlockInfo(state);
+		if (!info) return;
 		const parentOffset = state.selection.$from.parentOffset;
 
 		// Build the slice that will replace [info.rangeFrom, info.rangeTo].
@@ -267,12 +275,13 @@ export function createQuickBarCommands(
 		isHeadingActive: () => {
 			const state = getState();
 			if (!state) return false;
-			return getBlockInfo(state).isHeading;
+			return getBlockInfo(state)?.isHeading ?? false;
 		},
 		toggleHeading: () => {
 			const view = getView();
 			if (!view) return;
 			const info = getBlockInfo(view.state);
+			if (!info) return;
 			// Replaces any wrapper and the textblock in one step. Align is
 			// preserved so "heading + center" can coexist.
 			const next = info.isHeading ? buildParagraph(info, { keepAlign: true }) : buildHeading(info);
@@ -284,12 +293,13 @@ export function createQuickBarCommands(
 			const state = getState();
 			if (!state) return false;
 			const info = getBlockInfo(state);
-			return info.textblock.attrs?.align === "center";
+			return info?.textblock.attrs?.align === "center";
 		},
 		isCenterDisabled: () => {
 			const state = getState();
-			if (!state) return false;
+			if (!state) return true;
 			const info = getBlockInfo(state);
+			if (!info) return true;
 			// Only paragraph / heading carry an `align` attribute.
 			return info.isInAnyWrapper || !info.textblock.type.spec.attrs?.align;
 		},
@@ -299,6 +309,7 @@ export function createQuickBarCommands(
 			if (!view) return;
 			const state = view.state;
 			const info = getBlockInfo(state);
+			if (!info) return;
 			const blockStart = state.selection.$from.before(info.textblockDepth);
 			const nextAlign = info.textblock.attrs.align === "center" ? null : "center";
 			const tr = state.tr.setNodeMarkup(blockStart, undefined, {
@@ -313,12 +324,13 @@ export function createQuickBarCommands(
 		isListActive: () => {
 			const state = getState();
 			if (!state) return false;
-			return getBlockInfo(state).isInBulletList;
+			return getBlockInfo(state)?.isInBulletList ?? false;
 		},
 		toggleList: () => {
 			const view = getView();
 			if (!view) return;
 			const info = getBlockInfo(view.state);
+			if (!info) return;
 			const next = info.isInBulletList ? buildParagraph(info) : buildBulletList(info);
 			replaceCurrentBlock(next);
 		},
@@ -327,12 +339,13 @@ export function createQuickBarCommands(
 		isBlockquoteActive: () => {
 			const state = getState();
 			if (!state) return false;
-			return getBlockInfo(state).isInBlockquote;
+			return getBlockInfo(state)?.isInBlockquote ?? false;
 		},
 		toggleBlockquote: () => {
 			const view = getView();
 			if (!view) return;
 			const info = getBlockInfo(view.state);
+			if (!info) return;
 			const next = info.isInBlockquote ? buildParagraph(info) : buildBlockquote(info);
 			replaceCurrentBlock(next);
 		},
@@ -341,12 +354,13 @@ export function createQuickBarCommands(
 		isTaskListActive: () => {
 			const state = getState();
 			if (!state) return false;
-			return getBlockInfo(state).isInTaskList;
+			return getBlockInfo(state)?.isInTaskList ?? false;
 		},
 		toggleTaskList: () => {
 			const view = getView();
 			if (!view) return;
 			const info = getBlockInfo(view.state);
+			if (!info) return;
 			const next = info.isInTaskList ? buildParagraph(info) : buildTaskList(info);
 			replaceCurrentBlock(next);
 		},

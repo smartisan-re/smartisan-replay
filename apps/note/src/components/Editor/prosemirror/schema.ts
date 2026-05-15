@@ -1,3 +1,4 @@
+import { figureNodeSpec } from "@sos/app-note/components/Editor/prosemirror/figure.ts";
 import { Schema, type NodeSpec, type MarkSpec } from "prosemirror-model";
 
 /// [Specs](#model.NodeSpec) for the nodes defined in this schema.
@@ -160,6 +161,10 @@ export const nodes = {
 			];
 		},
 	} as NodeSpec,
+
+	/// A block-level figure with an image and an editable caption. See
+	/// `figure.ts` for the full spec and its NodeView.
+	figure: figureNodeSpec,
 };
 
 /// [Specs](#model.MarkSpec) for the marks in the schema.

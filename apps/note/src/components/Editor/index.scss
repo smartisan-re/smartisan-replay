@@ -1,3 +1,7 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/layout/detail_note_item_image.xml
+ */
+
 @use "sass:math";
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
@@ -9,6 +13,12 @@
 @use "../../resources/note_quote_editing_sign";
 @use "../../resources/rtf_icon_gtasks";
 @use "../../resources/rtf_icon_gtasks_light";
+
+@use "../../resources/item_image_btn_unbrella_edit_detail";
+@use "../../resources/item_image_btn_unbrella_delete";
+
+@use "../../resources/detail_note_image_bg";
+@use "../../resources/detail_note_item_image_move";
 
 .ProseMirror {
 	word-wrap: break-word;
@@ -426,7 +436,7 @@ $lineHeightDp: 42;
 			display: block;
 			position: absolute;
 			inset-inline-start: dp(-16);
-			inset-block-start: dp(($lineHeightDp - $dotSizeDp) / 2);
+			inset-block-start: dp(math.div($lineHeightDp - $dotSizeDp, 2));
 			inline-size: dp($dotSizeDp);
 			block-size: dp($dotSizeDp);
 			background: #ede3d5;
@@ -451,7 +461,7 @@ $lineHeightDp: 42;
 			display: block;
 			position: absolute;
 			inset-inline-start: dp(-28);
-			inset-block-start: dp(($lineHeightDp - $checkboxSizeDp) / 2);
+			inset-block-start: dp(math.div($lineHeightDp - $checkboxSizeDp, 2));
 			inline-size: dp($checkboxSizeDp);
 			block-size: dp($checkboxSizeDp);
 
@@ -471,6 +481,89 @@ $lineHeightDp: 42;
 
 .ProseMirror strong {
 	font-weight: bold;
+}
+
+.ProseMirror .figure-container {
+	position: relative;
+	margin: dp(8) 0;
+
+	// Caption is hidden when it has no content AND the selection is not
+	// inside this figure. The plugin in `figure.ts` toggles these classes.
+	&.is-caption-empty:not(.is-caption-active) > figure > figcaption {
+		display: none;
+	}
+
+	// Hint that the image itself is clickable to start a caption.
+	> figure > img {
+		cursor: text;
+	}
+
+	figure {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+
+		img {
+			max-width: 100%;
+			height: auto;
+			user-select: none;
+		}
+
+		figcaption {
+			margin-top: dp(4);
+			font-size: sp(13);
+			color: #9e836c;
+			text-align: center;
+			min-width: 1em;
+		}
+	}
+
+	.edit_des {
+		position: absolute;
+		inset: dp(6) auto auto dp(40);
+		inline-size: dp(51);
+		block-size: dp(51);
+
+		@include item_image_btn_unbrella_edit_detail.style;
+	}
+
+	.delete {
+		position: absolute;
+		inset: dp(6) auto auto dp(40+51);
+		inline-size: dp(51);
+		block-size: dp(51);
+		@include item_image_btn_unbrella_delete.style;
+	}
+
+	> .figure-drag-handle {
+		position: absolute;
+		top: dp(4);
+		right: dp(4);
+		inline-size: dp(51);
+		block-size: dp(51);
+		@include detail_note_item_image_move.style;
+		cursor: grabbing;
+	}
+}
+
+.ProseMirror figure {
+	@include detail_note_image_bg.style;
+
+	img {
+		max-width: 100%;
+		height: auto;
+		user-select: none;
+		background: white;
+	}
+
+	figcaption {
+		margin: dp(6) dp(5) 0;
+		font-size: sp(15);
+		line-height: 1.25;
+		color: #645647; // 非编辑模式下是 #cfc7bd
+		text-align: center;
+	}
 }
 
 .ProseMirror blockquote {
