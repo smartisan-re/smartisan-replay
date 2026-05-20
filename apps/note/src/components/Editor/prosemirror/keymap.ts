@@ -1,11 +1,56 @@
 import type { QuickBarCommands } from "@sos/app-note/components/Editor/QuickBar";
-import { baseKeymap, chainCommands, exitCode } from "prosemirror-commands";
+import { baseKeymap, chainCommands, exitCode, joinTextblockBackward } from "prosemirror-commands";
 import { redo, undo } from "prosemirror-history";
 import { undoInputRule } from "prosemirror-inputrules";
 import { keymap } from "prosemirror-keymap";
 import type { NodeType } from "prosemirror-model";
-import { splitListItem } from "prosemirror-schema-list";
+import { liftListItem, splitListItem } from "prosemirror-schema-list";
 import { type Command, type Plugin, TextSelection, type Transaction } from "prosemirror-state";
+
+/**
+ * Backspace at the *start* of a top-level textblock whose previous sibling
+ * is a list should merge into the *text* of the list's last leaf textblock
+ * (via `joinTextblockBackward`) rather than nesting the current block into
+ * the last list item (`joinBackward`'s default).
+ *
+ * Without this, the lift produced by `liftListItemAtStart` would be undone
+ * on the very next Backspace press — the empty paragraph would be re-
+ * absorbed as a second `<p>` inside the previous `<li>`, causing repeated
+ * Backspace to toggle between list and paragraph.
+ */
+const JOIN_TEXT_INTO_PREV_LIST_TYPES = new Set(["bullet_list", "ordered_list", "task_list"]);
+const joinTextIntoPreviousList: Command = (state, dispatch, view) => {
+	const sel = state.selection;
+	if (!(sel instanceof TextSelection) || !sel.empty) return false;
+	const { $from } = sel;
+	if ($from.parentOffset !== 0 || $from.depth !== 1) return false;
+	const $before = state.doc.resolve($from.before(1));
+	const prev = $before.nodeBefore;
+	if (!prev || !JOIN_TEXT_INTO_PREV_LIST_TYPES.has(prev.type.name)) return false;
+	return joinTextblockBackward(state, dispatch, view);
+};
+
+/**
+ * Backspace at the *start* of a list item should lift the item out of the
+ * list rather than join it into the previous item's content (the default
+ * `joinBackward` behaviour). This matches Tiptap / Notion / Google Docs
+ * and avoids the confusing case where the user's empty new line ends up
+ * absorbed as a second paragraph of the previous bullet.
+ */
+function liftListItemAtStart(itemType: NodeType): Command {
+	return (state, dispatch) => {
+		const sel = state.selection;
+		if (!(sel instanceof TextSelection) || !sel.empty) return false;
+		const { $from } = sel;
+		if ($from.parentOffset !== 0) return false;
+		for (let d = $from.depth; d > 0; d--) {
+			if ($from.node(d).type === itemType) {
+				return liftListItem(itemType)(state, dispatch);
+			}
+		}
+		return false;
+	};
+}
 
 const IS_MAC = typeof navigator !== "undefined" && /Mac|iP(hone|[oa]d)/.test(navigator.platform);
 
@@ -119,6 +164,8 @@ export function createKeymapPlugins(opts: {
 
 	const backspaceCommands: Command[] = [undoInputRuleWithCaretAtEnd];
 	if (taskListBackspace) backspaceCommands.push(taskListBackspace);
+	if (listItemType) backspaceCommands.push(liftListItemAtStart(listItemType));
+	backspaceCommands.push(joinTextIntoPreviousList);
 
 	const editingKeys: Record<string, Command> = {
 		"Mod-z": undo,
