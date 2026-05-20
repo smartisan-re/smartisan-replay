@@ -1,5 +1,12 @@
 import type { QuickBarCommands } from "@sos/app-note/components/Editor/QuickBar";
-import { baseKeymap, chainCommands, exitCode, joinTextblockBackward } from "prosemirror-commands";
+import {
+	baseKeymap,
+	chainCommands,
+	exitCode,
+	joinTextblockBackward,
+	selectTextblockEnd,
+	selectTextblockStart,
+} from "prosemirror-commands";
 import { redo, undo } from "prosemirror-history";
 import { undoInputRule } from "prosemirror-inputrules";
 import { keymap } from "prosemirror-keymap";
@@ -53,6 +60,30 @@ function liftListItemAtStart(itemType: NodeType): Command {
 }
 
 const IS_MAC = typeof navigator !== "undefined" && /Mac|iP(hone|[oa]d)/.test(navigator.platform);
+
+/**
+ * Move (or extend) the DOM selection to the start/end of the current visual
+ * line, mirroring the platform-native behaviour of `Cmd+←` / `Cmd+→` on
+ * macOS. Returns `false` when there is no usable DOM selection or the
+ * browser lacks `Selection.modify`, so the chain can fall back to
+ * textblock-boundary commands.
+ *
+ * `alter`:
+ *   - `"move"`  → Home/End: collapse selection to the boundary.
+ *   - `"extend"` → Shift+Home/Shift+End: extend the existing selection.
+ */
+function visualLineBoundary(direction: "left" | "right", alter: "move" | "extend"): Command {
+	return (_state, _dispatch, view) => {
+		if (!view) return false;
+		const sel = view.dom.ownerDocument?.getSelection();
+		if (!sel || typeof sel.modify !== "function") return false;
+		// Selection.modify directly mutates the DOM selection; ProseMirror's
+		// selectionchange handler will then sync it back into editor state on
+		// the next tick, so we don't dispatch a transaction here.
+		sel.modify(alter, direction, "lineboundary");
+		return true;
+	};
+}
 
 /**
  * Translate a QuickBarCommands setter into a ProseMirror `Command`. The
@@ -173,6 +204,17 @@ export function createKeymapPlugins(opts: {
 		...(IS_MAC ? {} : { "Mod-y": redo }),
 		Enter: chainCommands(...enterCommands, baseKeymap.Enter ?? (() => false)),
 		Backspace: chainCommands(...backspaceCommands, baseKeymap.Backspace ?? (() => false)),
+
+		// Home / End — macOS doesn't bind these to caret movement in
+		// contenteditable by default (they scroll the document, like Fn+←/→).
+		// We bind them to visual-line-boundary motion via the DOM Selection
+		// API so they behave like Cmd+←/→. Shift variants extend the
+		// selection. Falls back to textblock-boundary motion if the browser
+		// doesn't support `Selection.modify`.
+		Home: chainCommands(visualLineBoundary("left", "move"), selectTextblockStart),
+		End: chainCommands(visualLineBoundary("right", "move"), selectTextblockEnd),
+		"Shift-Home": chainCommands(visualLineBoundary("left", "extend"), selectTextblockStart),
+		"Shift-End": chainCommands(visualLineBoundary("right", "extend"), selectTextblockEnd),
 	};
 
 	if (hardBreakType) {
