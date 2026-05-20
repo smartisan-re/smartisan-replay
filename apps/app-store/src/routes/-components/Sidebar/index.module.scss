@@ -1,6 +1,5 @@
 /**
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_item_nav_head.xml
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_item_nav_title.xml
+ * @source apps/app-store/src/components/CategorySelect/index.module.scss
  */
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
@@ -13,6 +12,9 @@
 @use "@sos/app-app-store/resources/icon_nav_my_app_nor";
 @use "@sos/app-app-store/resources/icon_nav_my_app_pre";
 
+@use "@sos/app-app-store/resources/icon_nav_game_gift_nor";
+@use "@sos/app-app-store/resources/icon_nav_game_gift_pre";
+
 @use "@sos/app-app-store/resources/icon_nav_bg_p";
 
 .tv_item_nav_head {
@@ -22,7 +24,7 @@
 	align-items: center;
 
 	.tv_nav_title {
-		font-size: 0.75rem; // todo 12sp
+		font-size: 0.75rem;
 		font-weight: bold;
 		color: #0000004d;
 	}
@@ -36,6 +38,7 @@
 	display: grid;
 	grid-template-columns: auto 1fr;
 	align-items: center;
+	text-decoration: none;
 
 	.iv_nav_dot {
 		inline-size: dp(30);
@@ -43,7 +46,7 @@
 	}
 
 	.tv_nav_title {
-		font-size: 0.78125rem; // TODO: 12.5sp
+		font-size: 0.78125rem;
 		font-weight: bold;
 		color: #00000099;
 	}
@@ -75,5 +78,12 @@
 	@include icon_nav_my_app_nor.style;
 	.tv_item_nav_title[data-active="true"] & {
 		@include icon_nav_my_app_pre.style;
+	}
+}
+
+.gameGiftIcon {
+	@include icon_nav_game_gift_nor.style;
+	.tv_item_nav_title[data-active="true"] & {
+		@include icon_nav_game_gift_pre.style;
 	}
 }
