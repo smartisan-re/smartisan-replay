@@ -371,7 +371,10 @@ $lineHeightDp: 42;
 
 	--line-height: #{dp($lineHeightDp)};
 	line-height: var(--line-height);
-	--fill-lines-count: max(0, calc(round(down, (100dvh - 100%) / var(--line-height)) - 3));
+	--fill-lines-count: max(
+		0,
+		calc(round(up, (100cqh - 100%) / var(--line-height)) - 3)
+	); // TODO: 兼容性
 
 	@include extend_mixed_view_item_bg.style;
 	padding: 0 dp(18) 0 dp(39);
@@ -474,7 +477,7 @@ $lineHeightDp: 42;
 		}
 
 		&[data-checked="true"] > div {
-			opacity: 0.3;
+			color: color-mix(in srgb, currentColor 30%, transparent); // TODO 检查兼容性要求
 		}
 	}
 }
