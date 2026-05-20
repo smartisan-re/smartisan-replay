@@ -49,6 +49,7 @@ export interface FakeView {
 	state: EditorState;
 	dispatch(tr: Transaction): void;
 	focus(): void;
+	endOfTextblock(dir: "up" | "down" | "left" | "right" | "forward" | "backward"): boolean;
 }
 
 export function createFakeView(initial: EditorState): FakeView {
@@ -58,6 +59,19 @@ export function createFakeView(initial: EditorState): FakeView {
 			view.state = view.state.apply(tr);
 		},
 		focus() {},
+		// Stub for `prosemirror-commands`' `atBlockStart` / `atBlockEnd`
+		// helpers. They fall back to checking `$cursor.parentOffset` when no
+		// view is provided, but the keymap plugin always passes the view in,
+		// so we approximate with the same offset-based check headlessly.
+		endOfTextblock(dir) {
+			const sel = view.state.selection;
+			const $cursor = sel instanceof TextSelection && sel.empty ? (sel.$cursor ?? sel.$from) : null;
+			if (!$cursor) return false;
+			if (dir === "backward" || dir === "up" || dir === "left") {
+				return $cursor.parentOffset === 0;
+			}
+			return $cursor.parentOffset === $cursor.parent.content.size;
+		},
 	};
 	return view;
 }

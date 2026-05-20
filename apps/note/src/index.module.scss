@@ -1,0 +1,11 @@
+@use "base";
+
+.root {
+	height: 100%;
+	display: grid;
+	grid-template-rows: auto 1fr;
+
+	.header {
+		z-index: base.$title_bar_z_index;
+	}
+}

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Show } from "solid-js";
+import { type JSX, Show, splitProps } from "solid-js";
 import classes from "./QuickBar.module.scss";
 
 export interface QuickBarCommands {
@@ -20,19 +20,20 @@ export interface QuickBarCommands {
 	isTaskListActive: () => boolean;
 }
 
-export interface QuickBarProps {
+export interface QuickBarProps extends JSX.HTMLAttributes<HTMLDivElement> {
 	commands?: QuickBarCommands;
 }
 
 export function QuickBar(props: QuickBarProps) {
+	const [local, others] = splitProps(props, ["commands", "class"]);
 	// Prevent the editor from losing focus when clicking a toggle.
 	const onMouseDown = (e: MouseEvent) => e.preventDefault();
 
 	return (
-		<div class={clsx(classes.root)}>
-			<div class={classes.tv_text_count}>共 {props.commands?.getWordCount() ?? 0} 字</div>
+		<div class={clsx(classes.root, local.class)} {...others}>
+			<div class={classes.tv_text_count}>共 {local.commands?.getWordCount() ?? 0} 字</div>
 			<div class={clsx(classes.format_toggle_group)}>
-				<Show when={props.commands} keyed>
+				<Show when={local.commands} keyed>
 					{(commands) => (
 						<>
 							<button

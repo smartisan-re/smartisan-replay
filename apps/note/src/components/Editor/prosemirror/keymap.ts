@@ -1,13 +1,89 @@
 import type { QuickBarCommands } from "@sos/app-note/components/Editor/QuickBar";
-import { baseKeymap, chainCommands, exitCode } from "prosemirror-commands";
+import {
+	baseKeymap,
+	chainCommands,
+	exitCode,
+	joinTextblockBackward,
+	selectTextblockEnd,
+	selectTextblockStart,
+} from "prosemirror-commands";
 import { redo, undo } from "prosemirror-history";
 import { undoInputRule } from "prosemirror-inputrules";
 import { keymap } from "prosemirror-keymap";
 import type { NodeType } from "prosemirror-model";
-import { splitListItem } from "prosemirror-schema-list";
+import { liftListItem, splitListItem } from "prosemirror-schema-list";
 import { type Command, type Plugin, TextSelection, type Transaction } from "prosemirror-state";
 
+/**
+ * Backspace at the *start* of a top-level textblock whose previous sibling
+ * is a list should merge into the *text* of the list's last leaf textblock
+ * (via `joinTextblockBackward`) rather than nesting the current block into
+ * the last list item (`joinBackward`'s default).
+ *
+ * Without this, the lift produced by `liftListItemAtStart` would be undone
+ * on the very next Backspace press — the empty paragraph would be re-
+ * absorbed as a second `<p>` inside the previous `<li>`, causing repeated
+ * Backspace to toggle between list and paragraph.
+ */
+const JOIN_TEXT_INTO_PREV_LIST_TYPES = new Set(["bullet_list", "ordered_list", "task_list"]);
+const joinTextIntoPreviousList: Command = (state, dispatch, view) => {
+	const sel = state.selection;
+	if (!(sel instanceof TextSelection) || !sel.empty) return false;
+	const { $from } = sel;
+	if ($from.parentOffset !== 0 || $from.depth !== 1) return false;
+	const $before = state.doc.resolve($from.before(1));
+	const prev = $before.nodeBefore;
+	if (!prev || !JOIN_TEXT_INTO_PREV_LIST_TYPES.has(prev.type.name)) return false;
+	return joinTextblockBackward(state, dispatch, view);
+};
+
+/**
+ * Backspace at the *start* of a list item should lift the item out of the
+ * list rather than join it into the previous item's content (the default
+ * `joinBackward` behaviour). This matches Tiptap / Notion / Google Docs
+ * and avoids the confusing case where the user's empty new line ends up
+ * absorbed as a second paragraph of the previous bullet.
+ */
+function liftListItemAtStart(itemType: NodeType): Command {
+	return (state, dispatch) => {
+		const sel = state.selection;
+		if (!(sel instanceof TextSelection) || !sel.empty) return false;
+		const { $from } = sel;
+		if ($from.parentOffset !== 0) return false;
+		for (let d = $from.depth; d > 0; d--) {
+			if ($from.node(d).type === itemType) {
+				return liftListItem(itemType)(state, dispatch);
+			}
+		}
+		return false;
+	};
+}
+
 const IS_MAC = typeof navigator !== "undefined" && /Mac|iP(hone|[oa]d)/.test(navigator.platform);
+
+/**
+ * Move (or extend) the DOM selection to the start/end of the current visual
+ * line, mirroring the platform-native behaviour of `Cmd+←` / `Cmd+→` on
+ * macOS. Returns `false` when there is no usable DOM selection or the
+ * browser lacks `Selection.modify`, so the chain can fall back to
+ * textblock-boundary commands.
+ *
+ * `alter`:
+ *   - `"move"`  → Home/End: collapse selection to the boundary.
+ *   - `"extend"` → Shift+Home/Shift+End: extend the existing selection.
+ */
+function visualLineBoundary(direction: "left" | "right", alter: "move" | "extend"): Command {
+	return (_state, _dispatch, view) => {
+		if (!view) return false;
+		const sel = view.dom.ownerDocument?.getSelection();
+		if (!sel || typeof sel.modify !== "function") return false;
+		// Selection.modify directly mutates the DOM selection; ProseMirror's
+		// selectionchange handler will then sync it back into editor state on
+		// the next tick, so we don't dispatch a transaction here.
+		sel.modify(alter, direction, "lineboundary");
+		return true;
+	};
+}
 
 /**
  * Translate a QuickBarCommands setter into a ProseMirror `Command`. The
@@ -119,6 +195,8 @@ export function createKeymapPlugins(opts: {
 
 	const backspaceCommands: Command[] = [undoInputRuleWithCaretAtEnd];
 	if (taskListBackspace) backspaceCommands.push(taskListBackspace);
+	if (listItemType) backspaceCommands.push(liftListItemAtStart(listItemType));
+	backspaceCommands.push(joinTextIntoPreviousList);
 
 	const editingKeys: Record<string, Command> = {
 		"Mod-z": undo,
@@ -126,6 +204,17 @@ export function createKeymapPlugins(opts: {
 		...(IS_MAC ? {} : { "Mod-y": redo }),
 		Enter: chainCommands(...enterCommands, baseKeymap.Enter ?? (() => false)),
 		Backspace: chainCommands(...backspaceCommands, baseKeymap.Backspace ?? (() => false)),
+
+		// Home / End — macOS doesn't bind these to caret movement in
+		// contenteditable by default (they scroll the document, like Fn+←/→).
+		// We bind them to visual-line-boundary motion via the DOM Selection
+		// API so they behave like Cmd+←/→. Shift variants extend the
+		// selection. Falls back to textblock-boundary motion if the browser
+		// doesn't support `Selection.modify`.
+		Home: chainCommands(visualLineBoundary("left", "move"), selectTextblockStart),
+		End: chainCommands(visualLineBoundary("right", "move"), selectTextblockEnd),
+		"Shift-Home": chainCommands(visualLineBoundary("left", "extend"), selectTextblockStart),
+		"Shift-End": chainCommands(visualLineBoundary("right", "extend"), selectTextblockEnd),
 	};
 
 	if (hardBreakType) {

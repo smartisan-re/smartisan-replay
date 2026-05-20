@@ -27,6 +27,7 @@ import { EditorState, type Transaction } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import styleStringProsemirror from "prosemirror-view/style/prosemirror.css?inline";
 import { createSignal, type JSX, onCleanup, onMount, splitProps } from "solid-js";
+import classes from "./index.module.scss";
 import styleStringEditor from "./index.scss?inline";
 
 export function Editor(
@@ -104,10 +105,10 @@ export function Editor(
 	});
 
 	return (
-		<div class="background">
+		<div class={classes.root}>
 			<style>{styleStringEditor}</style>
 			<style>{styleStringProsemirror}</style>
-			<QuickBar commands={commands} />
+			<QuickBar commands={commands} class={classes.actionBar} />
 			<div ref={(el) => (containerElement = el)} {...divProps}>
 				<div ref={(el) => (contentElement = el)}></div>
 			</div>

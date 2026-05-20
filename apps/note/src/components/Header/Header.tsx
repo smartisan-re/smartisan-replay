@@ -1,8 +1,13 @@
 import { useEditorHandle } from "@sos/app-note/components/Editor/EditorContext.ts";
 import clsx from "clsx";
+import { type JSX, splitProps } from "solid-js";
 import classes from "./index.module.scss";
 
-export function Header() {
+interface HeaderProps extends JSX.HTMLAttributes<HTMLDivElement> {}
+
+export function Header(props: HeaderProps) {
+	const [local, others] = splitProps(props, ["class"]);
+
 	const editor = useEditorHandle();
 
 	function pickImage() {
@@ -27,7 +32,7 @@ export function Header() {
 	}
 
 	return (
-		<div class={classes.root}>
+		<div class={clsx(classes.root, local.class)} {...others}>
 			<div class={classes.title_bar_start}>
 				{/*<button class={clsx(classes.title_bar_button, classes.full_window_button)}></button>*/}
 			</div>

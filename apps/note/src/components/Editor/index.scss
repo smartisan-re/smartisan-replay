@@ -29,10 +29,6 @@
 	font-feature-settings: "liga" 0; /* the above doesn't seem to work in Edge */
 }
 
-.ProseMirror pre {
-	white-space: pre-wrap;
-}
-
 .ProseMirror-hideselection *::selection {
 	background: transparent;
 }
@@ -54,185 +50,6 @@
 	outline: 2px solid #8cf;
 }
 
-/* Make sure li selections wrap around markers */
-
-li.ProseMirror-selectednode {
-	outline: none;
-}
-
-li.ProseMirror-selectednode:after {
-	content: "";
-	position: absolute;
-	left: -32px;
-	right: -2px;
-	top: -2px;
-	bottom: -2px;
-	border: 2px solid #8cf;
-	pointer-events: none;
-}
-
-/* Protect against generic img rules */
-
-img.ProseMirror-separator {
-	display: inline !important;
-	border: none !important;
-	margin: 0 !important;
-}
-
-.ProseMirror-textblock-dropdown {
-	min-width: 3em;
-}
-
-.ProseMirror-menu {
-	margin: 0 -4px;
-	line-height: 1;
-}
-
-.ProseMirror-tooltip .ProseMirror-menu {
-	width: -webkit-fit-content;
-	width: fit-content;
-	white-space: pre;
-}
-
-.ProseMirror-menuitem {
-	margin-right: 3px;
-	display: inline-block;
-}
-
-.ProseMirror-menuseparator {
-	border-right: 1px solid #ddd;
-	margin-right: 3px;
-}
-
-.ProseMirror-menu-dropdown,
-.ProseMirror-menu-dropdown-menu {
-	font-size: 90%;
-	white-space: nowrap;
-}
-
-.ProseMirror-menu-dropdown {
-	vertical-align: 1px;
-	cursor: pointer;
-	position: relative;
-	padding-right: 15px;
-}
-
-.ProseMirror-menu-dropdown-wrap {
-	padding: 1px 0 1px 4px;
-	display: inline-block;
-	position: relative;
-}
-
-.ProseMirror-menu-dropdown:after {
-	content: "";
-	border-left: 4px solid transparent;
-	border-right: 4px solid transparent;
-	border-top: 4px solid currentColor;
-	opacity: 0.6;
-	position: absolute;
-	right: 4px;
-	top: calc(50% - 2px);
-}
-
-.ProseMirror-menu-dropdown-menu,
-.ProseMirror-menu-submenu {
-	position: absolute;
-	background: white;
-	color: #666;
-	border: 1px solid #aaa;
-	padding: 2px;
-}
-
-.ProseMirror-menu-dropdown-menu {
-	z-index: 15;
-	min-width: 6em;
-}
-
-.ProseMirror-menu-dropdown-item {
-	cursor: pointer;
-	padding: 2px 8px 2px 4px;
-}
-
-.ProseMirror-menu-dropdown-item:hover {
-	background: #f2f2f2;
-}
-
-.ProseMirror-menu-submenu-wrap {
-	position: relative;
-	margin-right: -4px;
-}
-
-.ProseMirror-menu-submenu-label:after {
-	content: "";
-	border-top: 4px solid transparent;
-	border-bottom: 4px solid transparent;
-	border-left: 4px solid currentColor;
-	opacity: 0.6;
-	position: absolute;
-	right: 4px;
-	top: calc(50% - 4px);
-}
-
-.ProseMirror-menu-submenu {
-	display: none;
-	min-width: 4em;
-	left: 100%;
-	top: -3px;
-}
-
-.ProseMirror-menu-active {
-	background: #eee;
-	border-radius: 4px;
-}
-
-.ProseMirror-menu-disabled {
-	opacity: 0.3;
-}
-
-.ProseMirror-menu-submenu-wrap:hover .ProseMirror-menu-submenu,
-.ProseMirror-menu-submenu-wrap-active .ProseMirror-menu-submenu {
-	display: block;
-}
-
-.ProseMirror-menubar {
-	border-top-left-radius: inherit;
-	border-top-right-radius: inherit;
-	position: relative;
-	min-height: 1em;
-	color: #666;
-	padding: 1px 6px;
-	top: 0;
-	left: 0;
-	right: 0;
-	border-bottom: 1px solid silver;
-	background: white;
-	z-index: 10;
-	-moz-box-sizing: border-box;
-	box-sizing: border-box;
-	overflow: visible;
-}
-
-.ProseMirror-icon {
-	display: inline-block;
-	line-height: 0.8;
-	vertical-align: -2px; /* Compensate for padding */
-	padding: 2px 8px;
-	cursor: pointer;
-}
-
-.ProseMirror-menu-disabled.ProseMirror-icon {
-	cursor: default;
-}
-
-.ProseMirror-icon svg {
-	fill: currentColor;
-	height: 1em;
-}
-
-.ProseMirror-icon span {
-	vertical-align: text-top;
-}
-
 .ProseMirror-gapcursor {
 	display: none;
 	pointer-events: none;
@@ -243,9 +60,9 @@ img.ProseMirror-separator {
 	content: "";
 	display: block;
 	position: absolute;
-	top: -2px;
-	width: 20px;
-	border-top: 1px solid black;
+	inset-block-start: -2px;
+	inline-size: 20px;
+	border-block-start: 1px solid black;
 	animation: ProseMirror-cursor-blink 1.1s steps(2, start) infinite;
 }
 
@@ -257,104 +74,6 @@ img.ProseMirror-separator {
 
 .ProseMirror-focused .ProseMirror-gapcursor {
 	display: block;
-}
-
-/* Add space around the hr to make clicking it easier */
-
-.ProseMirror-example-setup-style hr {
-	padding: 2px 10px;
-	border: none;
-	margin: 1em 0;
-}
-
-.ProseMirror-example-setup-style hr:after {
-	content: "";
-	display: block;
-	height: 1px;
-	background-color: silver;
-	line-height: 2px;
-}
-
-.ProseMirror-example-setup-style img {
-	cursor: default;
-}
-
-.ProseMirror-prompt {
-	background: white;
-	padding: 5px 10px 5px 15px;
-	border: 1px solid silver;
-	position: fixed;
-	border-radius: 3px;
-	z-index: 11;
-	box-shadow: -0.5px 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-.ProseMirror-prompt h5 {
-	margin: 0;
-	font-weight: normal;
-	font-size: 100%;
-	color: #444;
-}
-
-.ProseMirror-prompt input[type="text"],
-.ProseMirror-prompt textarea {
-	background: #eee;
-	border: none;
-	outline: none;
-}
-
-.ProseMirror-prompt input[type="text"] {
-	padding: 0 4px;
-}
-
-.ProseMirror-prompt-close {
-	position: absolute;
-	left: 2px;
-	top: 1px;
-	color: #666;
-	border: none;
-	background: transparent;
-	padding: 0;
-}
-
-.ProseMirror-prompt-close:after {
-	content: "✕";
-	font-size: 12px;
-}
-
-.ProseMirror-invalid {
-	background: #ffc;
-	border: 1px solid #cc7;
-	border-radius: 4px;
-	padding: 5px 10px;
-	position: absolute;
-	min-width: 10em;
-}
-
-.ProseMirror-prompt-buttons {
-	margin-top: 5px;
-	display: none;
-}
-
-#editor,
-.editor {
-	background: white;
-	color: black;
-	background-clip: padding-box;
-	border-radius: 4px;
-	border: 2px solid rgba(0, 0, 0, 0.2);
-	padding: 5px 0;
-	margin-bottom: 23px;
-}
-
-.ProseMirror p:first-child,
-.ProseMirror h1:first-child,
-.ProseMirror h2:first-child,
-.ProseMirror h3:first-child,
-.ProseMirror h4:first-child,
-.ProseMirror h5:first-child,
-.ProseMirror h6:first-child {
-	//margin-top: 10px;
 }
 
 /**
@@ -371,10 +90,14 @@ $lineHeightDp: 42;
 
 	--line-height: #{dp($lineHeightDp)};
 	line-height: var(--line-height);
-	--fill-lines-count: max(0, calc(round(down, (100dvh - 100%) / var(--line-height)) - 3));
+	--fill-lines-count: max(
+		0,
+		calc(round(up, (100cqh - 100%) / var(--line-height)) - 3)
+	); // TODO: 兼容性
 
 	@include extend_mixed_view_item_bg.style;
-	padding: 0 dp(18) 0 dp(39);
+	padding-block: 0;
+	padding-inline: dp(39) dp(18);
 	border-image-repeat: stretch round;
 	border-image-slice: 0 79 0 222 fill;
 	border-image-width: 0 dp(26.333333333333332) 0 dp(74);
@@ -390,14 +113,16 @@ $lineHeightDp: 42;
 	}
 
 	&::after {
-		inset: 100% 0 auto 0;
-		height: calc(var(--fill-lines-count) * var(--line-height));
+		inset-block: 100% auto;
+		inset-inline: 0;
+		block-size: calc(var(--fill-lines-count) * var(--line-height));
 		@include extend_mixed_view_item_bg.style;
 	}
 
 	&::before {
-		inset: calc(100% + calc(var(--fill-lines-count) * var(--line-height))) 0 auto 0;
-		height: dp($lineHeightDp);
+		inset-block: calc(100% + calc(var(--fill-lines-count) * var(--line-height))) auto;
+		inset-inline: 0;
+		block-size: dp($lineHeightDp);
 		@include extend_mixed_view_footer_bg.style;
 	}
 
@@ -410,22 +135,18 @@ $lineHeightDp: 42;
 	}
 }
 
-.ProseMirror p {
-	//padding: 0 dp(18) 0 dp(39);
-}
-
 .ProseMirror h1 {
 	font-size: sp(18);
 	font-weight: bold;
 }
 
 .ProseMirror ol {
-	padding-left: dp(34);
+	padding-inline-start: dp(22);
 	list-style: auto;
 }
 
 .ProseMirror ul:not([data-type="taskList"]) {
-	padding-left: dp(22);
+	padding-inline-start: dp(22);
 
 	li {
 		position: relative;
@@ -446,7 +167,7 @@ $lineHeightDp: 42;
 }
 
 .ProseMirror ul[data-type="taskList"] {
-	padding-left: dp(22);
+	padding-inline-start: dp(22);
 
 	li[data-checked] {
 		position: relative;
@@ -474,7 +195,7 @@ $lineHeightDp: 42;
 		}
 
 		&[data-checked="true"] > div {
-			opacity: 0.3;
+			color: color-mix(in srgb, currentColor 30%, transparent); // TODO 检查兼容性要求
 		}
 	}
 }
@@ -485,7 +206,7 @@ $lineHeightDp: 42;
 
 .ProseMirror .figure-container {
 	position: relative;
-	margin: dp(8) 0;
+	padding-block: dp(8);
 
 	// Caption is hidden when it has no content AND the selection is not
 	// inside this figure. The plugin in `figure.ts` toggles these classes.
@@ -503,25 +224,30 @@ $lineHeightDp: 42;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
+		@include detail_note_image_bg.style;
 
 		img {
-			max-width: 100%;
-			height: auto;
+			max-inline-size: 100%;
+			block-size: auto;
 			user-select: none;
+			background: white;
 		}
 
 		figcaption {
-			margin-top: dp(4);
-			font-size: sp(13);
-			color: #9e836c;
+			margin-block: dp(6) 0;
+			margin-inline: dp(5);
+			font-size: sp(15);
+			line-height: 1.25;
+			color: #645647; // 非编辑模式下是 #cfc7bd
 			text-align: center;
-			min-width: 1em;
+			min-inline-size: 1em;
 		}
 	}
 
 	.edit_des {
 		position: absolute;
-		inset: dp(6) auto auto dp(40);
+		inset-block-start: dp(8+6);
+		inset-inline-start: dp(40);
 		inline-size: dp(51);
 		block-size: dp(51);
 
@@ -530,7 +256,8 @@ $lineHeightDp: 42;
 
 	.delete {
 		position: absolute;
-		inset: dp(6) auto auto dp(40+51);
+		inset-block-start: dp(8+6);
+		inset-inline-start: dp(40+51);
 		inline-size: dp(51);
 		block-size: dp(51);
 		@include item_image_btn_unbrella_delete.style;
@@ -538,8 +265,8 @@ $lineHeightDp: 42;
 
 	> .figure-drag-handle {
 		position: absolute;
-		top: dp(4);
-		right: dp(4);
+		inset-block-start: dp(4);
+		inset-inline-end: dp(4);
 		inline-size: dp(51);
 		block-size: dp(51);
 		@include detail_note_item_image_move.style;
@@ -547,27 +274,8 @@ $lineHeightDp: 42;
 	}
 }
 
-.ProseMirror figure {
-	@include detail_note_image_bg.style;
-
-	img {
-		max-width: 100%;
-		height: auto;
-		user-select: none;
-		background: white;
-	}
-
-	figcaption {
-		margin: dp(6) dp(5) 0;
-		font-size: sp(15);
-		line-height: 1.25;
-		color: #645647; // 非编辑模式下是 #cfc7bd
-		text-align: center;
-	}
-}
-
 .ProseMirror blockquote {
-	padding-left: dp(23);
+	padding-inline-start: dp(23);
 	position: relative;
 	font-size: sp(14);
 
@@ -579,7 +287,7 @@ $lineHeightDp: 42;
 		position: absolute;
 		inset-inline-start: dp(-1);
 		inset-block-start: dp($lineHeightDp * 0.32);
-		width: dp(23);
+		inline-size: dp(23);
 		@include note_quote_editing_sign.style;
 	}
 }
@@ -593,17 +301,11 @@ $lineHeightDp: 42;
 		display: block;
 		inset-block-start: dp(-1 * math.div(18.6666666667, 2));
 		inset-inline-start: dp(-22.5);
-		width: dp(70.6666666667);
-		height: dp(18.6666666667);
+		inline-size: dp(70.6666666667);
+		block-size: dp(18.6666666667);
 		background: 0 0 / 100% 100% no-repeat url("../../resources/detail_note_img_indicator.png");
 	}
 }
-
-html {
-	@include note_background_extend.style;
-}
-
-// ── Autospace ─────────────────────────────────────────────────────────────────
 
 .text-autospace {
 	display: inline-block;
@@ -618,23 +320,4 @@ html {
 		margin-block: auto;
 		border: 1px dashed rgb(0 0 255 / 0.3);
 	}
-}
-
-// Placeholder: the contenteditable=false full-width space that separates
-// existing text from the cursor zone. Hidden visually but present in the DOM.
-.autospace-placeholder {
-	display: inline-block;
-	margin-inline-start: -1em;
-	//transform: scaleX(0);
-	transform-origin: left;
-	color: transparent;
-	// Debug border — remove when done
-	outline: 1px dashed #4a90d9;
-}
-
-// Zone: the editable span where IME text accumulates during composition.
-.autospace-zone {
-	display: inline-block;
-	// Debug border — remove when done
-	outline: 1px dashed orange;
 }
