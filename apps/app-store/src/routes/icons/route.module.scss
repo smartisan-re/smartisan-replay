@@ -28,3 +28,27 @@
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(96px, 120px));
 }
+
+.panel {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	overflow: hidden;
+}
+
+.panelContent {
+	position: relative;
+	overflow: auto;
+
+	&::-webkit-scrollbar {
+		width: 5px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: #dfdfdf;
+		border-radius: 5px;
+	}
+}

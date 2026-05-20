@@ -9,7 +9,7 @@ const root = document.getElementById("root");
 
 render(
 	() => (
-		<Router>
+		<Router explicitLinks>
 			<Route path="/" component={TntApp} />
 			<Route path="/app/note" component={() => <NoteApp />} />
 		</Router>
