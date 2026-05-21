@@ -1,4 +1,4 @@
-import { useIsRouting } from "@solidjs/router";
+import { useLocation } from "@solidjs/router";
 import clsx from "clsx";
 import { type JSX, Show, Suspense } from "solid-js";
 import ContainerLoader from "../-components/ContainerLoader";
@@ -10,16 +10,14 @@ interface IconsLayoutProps {
 }
 
 export default function IconsLayout(props: IconsLayoutProps) {
-	const isRouting = useIsRouting();
+	const location = useLocation();
 	return (
 		<div class={clsx(resourceClasses.fl_container, classes.panel)}>
 			<div class={resourceClasses.toolbar}>Smartisan 图标</div>
 			<div class={classes.panelContent}>
-				<Suspense fallback={<ContainerLoader />}>
-					<Show when={!isRouting()} fallback={<ContainerLoader />}>
-						{props.children}
-					</Show>
-				</Suspense>
+				<Show when={location.pathname.split("/").slice(0, 3).join("/")} keyed>
+					<Suspense fallback={<ContainerLoader />}>{props.children}</Suspense>
+				</Show>
 			</div>
 		</div>
 	);

@@ -1,10 +1,12 @@
+import { Services } from "@sos/app-app-store/services";
 import { createResource, For } from "solid-js";
-import { loadSystemCommonIconGroups } from "../../-utils/icon-loader";
 import commonClasses from "../route.module.scss";
 import classes from "./index.module.scss";
 
 export default function SystemCommonRoute() {
-	const [iconGroups] = createResource(loadSystemCommonIconGroups);
+	const [iconGroups] = createResource(() => Services.GetSystemCommonIconGroups.Query(), {
+		initialValue: [],
+	});
 
 	return (
 		<div class={commonClasses.container}>

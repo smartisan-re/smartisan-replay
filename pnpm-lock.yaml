@@ -6,18 +6,33 @@ settings:
 
 catalogs:
   default:
+    '@solid-primitives/refs':
+      specifier: ^1.1.3
+      version: 1.1.3
+    '@solidjs/router':
+      specifier: ^0.15.4
+      version: 0.15.4
     '@types/node':
       specifier: ^24.10.1
       version: 24.10.4
+    clsx:
+      specifier: ^2.1.1
+      version: 2.1.1
     sass-embedded:
       specifier: ^1.97.3
       version: 1.97.3
+    solid-js:
+      specifier: ^1.9.10
+      version: 1.9.10
     typescript:
       specifier: ^5.9.3
       version: 5.9.3
     vite:
       specifier: ^7.3.1
       version: 7.3.1
+    vite-plugin-solid:
+      specifier: ^2.11.10
+      version: 2.11.10
     vitest:
       specifier: ^4.1.0
       version: 4.1.0
@@ -54,6 +69,9 @@ importers:
 
   apps/app:
     dependencies:
+      '@solid-primitives/refs':
+        specifier: 'catalog:'
+        version: 1.1.3(solid-js@1.9.10)
       '@solidjs/router':
         specifier: 'catalog:'
         version: 0.15.4(solid-js@1.9.10)
@@ -97,19 +115,16 @@ importers:
 
   apps/app-store:
     dependencies:
-      '@solidjs/router':
-        specifier: 'catalog:'
-        version: 0.15.4(solid-js@1.9.10)
       '@sos/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      solid-js:
-        specifier: 'catalog:'
-        version: 1.9.10
     devDependencies:
+      '@solid-primitives/refs':
+        specifier: 'catalog:'
+        version: 1.1.3(solid-js@1.9.10)
+      '@solidjs/router':
+        specifier: 'catalog:'
+        version: 0.15.4(solid-js@1.9.10)
       '@sos/packages-icons':
         specifier: workspace:*
         version: link:../../packages/icons
@@ -128,9 +143,15 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
       sass-embedded:
         specifier: 'catalog:'
         version: 1.97.3
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -250,19 +271,16 @@ importers:
 
   apps/tnt:
     dependencies:
-      '@solidjs/router':
-        specifier: 'catalog:'
-        version: 0.15.4(solid-js@1.9.10)
       '@sos/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
-      solid-js:
-        specifier: 'catalog:'
-        version: 1.9.10
     devDependencies:
+      '@solid-primitives/refs':
+        specifier: 'catalog:'
+        version: 1.1.3(solid-js@1.9.10)
+      '@solidjs/router':
+        specifier: 'catalog:'
+        version: 0.15.4(solid-js@1.9.10)
       '@sos/app-app-store':
         specifier: workspace:*
         version: link:../app-store
@@ -284,9 +302,15 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
       sass-embedded:
         specifier: 'catalog:'
         version: 1.97.3
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -1233,6 +1257,16 @@ packages:
     resolution: {integrity: sha512-mxRFDdHIWRxg3UfIIAwCm6NzvxG0jDX/wBN6KsQFTvKFqqg9vTrWUE68qEjHt19A5wwx5X5aUi2zuZT7YR0jrA==}
     cpu: [x64]
     os: [win32]
+
+  '@solid-primitives/refs@1.1.3':
+    resolution: {integrity: sha512-aam02fjNKpBteewF/UliPSQCVJsIIGOLEWQOh+ll6R/QePzBOOBMcC4G+5jTaO75JuUS1d/14Q1YXT3X0Ow6iA==}
+    peerDependencies:
+      solid-js: ^1.6.12
+
+  '@solid-primitives/utils@6.4.0':
+    resolution: {integrity: sha512-AeGTBg8Wtkh/0s+evyLtP8piQoS4wyqqQaAFs2HJcFMMjYAtUgo+ZPduRXLjPlqKVc2ejeR544oeqpbn8Egn8A==}
+    peerDependencies:
+      solid-js: ^1.6.12
 
   '@solidjs/router@0.15.4':
     resolution: {integrity: sha512-WOpgg9a9T638cR+5FGbFi/IV4l2FpmBs1GpIMSPa0Ce9vyJN7Wts+X2PqMf9IYn0zUj2MlSJtm1gp7/HI/n5TQ==}
@@ -2713,6 +2747,15 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.57.1':
     optional: true
+
+  '@solid-primitives/refs@1.1.3(solid-js@1.9.10)':
+    dependencies:
+      '@solid-primitives/utils': 6.4.0(solid-js@1.9.10)
+      solid-js: 1.9.10
+
+  '@solid-primitives/utils@6.4.0(solid-js@1.9.10)':
+    dependencies:
+      solid-js: 1.9.10
 
   '@solidjs/router@0.15.4(solid-js@1.9.10)':
     dependencies:

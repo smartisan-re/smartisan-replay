@@ -1,7 +1,7 @@
 import { useNavigate, useParams } from "@solidjs/router";
+import { Services } from "@sos/app-app-store/services";
 import { createResource, Show } from "solid-js";
 import IconDetailOverlay from "../../-components/IconDetailOverlay";
-import { findIcon } from "../../-utils/icon-loader";
 
 export default function ThirdPartyIconDetailRoute() {
 	const params = useParams<{ iconId: string }>();
@@ -9,7 +9,7 @@ export default function ThirdPartyIconDetailRoute() {
 
 	const [icon] = createResource(
 		() => params.iconId,
-		(raw) => findIcon("thirdParty", decodeURIComponent(raw)),
+		(raw) => Services.FindIcon.Query({ category: "thirdParty", name: decodeURIComponent(raw) }),
 	);
 
 	return (

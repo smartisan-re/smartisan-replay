@@ -18,6 +18,8 @@
 		"@sos/ui": "workspace:*"
 	},
 	"devDependencies": {
+		"@solid-primitives/refs": "catalog:",
+		"@solidjs/router": "catalog:",
 		"@sos/app-app-store": "workspace:*",
 		"@sos/app-note": "workspace:*",
 		"@sos/app-settings": "workspace:*",
@@ -25,13 +27,10 @@
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
 		"@types/node": "catalog:",
+		"clsx": "catalog:",
 		"sass-embedded": "catalog:",
+		"solid-js": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:"
-	},
-	"peerDependencies": {
-		"@solidjs/router": "catalog:",
-		"clsx": "catalog:",
-		"solid-js": "catalog:"
 	}
 }

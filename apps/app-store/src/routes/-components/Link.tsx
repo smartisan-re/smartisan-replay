@@ -1,4 +1,6 @@
+import { mergeRefs } from "@solid-primitives/refs";
 import { A, type AnchorProps } from "@solidjs/router";
+import { splitProps } from "solid-js";
 
 /**
  * `<A>` 会给 `<a>` 加上 `link` 属性,
@@ -11,12 +13,13 @@ import { A, type AnchorProps } from "@solidjs/router";
  * 本轮同步赋值之后即可,微任务会在任何点击事件前 flush。
  */
 export default function Link(props: AnchorProps) {
+	const [local, others] = splitProps(props, ["ref"]);
 	return (
 		<A
-			{...props}
-			ref={(el: HTMLAnchorElement) => {
+			{...others}
+			ref={mergeRefs((el) => {
 				queueMicrotask(() => el.removeAttribute("link"));
-			}}
+			}, local.ref)}
 		/>
 	);
 }

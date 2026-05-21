@@ -1,6 +1,6 @@
 import { useLocation, useMatch, useNavigate, useSearchParams } from "@solidjs/router";
 import clsx from "clsx";
-import { createEffect, createSignal } from "solid-js";
+import { createEffect, createSignal, untrack } from "solid-js";
 import resourceClasses from "../../../resources.module.scss";
 import Link from "../Link.tsx";
 import SearchBar from "../SearchBar";
@@ -16,9 +16,10 @@ export default function Sidebar() {
 	const [text, setText] = createSignal(searchParams.query ?? "");
 
 	// Keep input in sync with the URL (e.g. router-driven changes / leaving search).
+	// `untrack` so this effect only re-runs on URL change, not on every keystroke.
 	createEffect(() => {
 		const query = searchParams.query ?? "";
-		if (query !== text()) setText(query);
+		if (query !== untrack(text)) setText(query);
 	});
 
 	const handleInput = (value: string) => {
