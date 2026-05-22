@@ -1,7 +1,7 @@
 import { useNavigate } from "@solidjs/router";
 import IconItem from "@sos/app-app-store/routes/-components/IconItem";
+import { Services } from "@sos/app-app-store/services";
 import { createResource, For, type JSX } from "solid-js";
-import { loadIcons } from "../../-utils/icon-loader";
 import classes from "../route.module.scss";
 
 interface ThirdPartyLayoutProps {
@@ -10,7 +10,7 @@ interface ThirdPartyLayoutProps {
 
 export default function ThirdPartyLayout(props: ThirdPartyLayoutProps) {
 	const navigate = useNavigate();
-	const [icons] = createResource(() => loadIcons("thirdParty"));
+	const [icons] = createResource(() => Services.GetThirdPartyIcons.Query(), { initialValue: [] });
 
 	return (
 		<>
