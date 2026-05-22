@@ -3,6 +3,9 @@
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
+	"exports": {
+		"./types": "./src/types/index.ts"
+	},
 	"scripts": {
 		"typecheck": "tsc -b --noEmit",
 		"dev": "vite",
@@ -12,7 +15,6 @@
 	"dependencies": {
 		"@solid-primitives/refs": "catalog:",
 		"@solidjs/router": "catalog:",
-		"@sos/app-note": "workspace:*",
 		"@sos/app-tnt": "workspace:*",
 		"clsx": "catalog:",
 		"solid-js": "catalog:"

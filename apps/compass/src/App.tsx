@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import classes from "./index.module.scss";
+import classes from "./App.module.scss";
 import { createCompassRotation } from "./utils/use-compass-rotation";
 
 export default function App() {

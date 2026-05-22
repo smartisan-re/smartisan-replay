@@ -1,10 +1,10 @@
 import Background from "@sos/app-tnt/components/Background";
 import { Window } from "@sos/ui";
 import { createSignal, Show } from "solid-js";
+import classes from "./App.module.scss";
 import Desktop from "./components/Desktop";
 import Dock from "./components/Dock";
 import DesktopStatusBar from "./components/StatusBar";
-import classes from "./index.module.scss";
 
 export default function App() {
 	const [windowContainer, setWindowContainer] = createSignal<HTMLDivElement>();

@@ -8,6 +8,7 @@
 		"jsxImportSource": "solid-js",
 		"paths": {
 			"@/*": ["./src/*"],
+			"@sos/app/types": ["../../apps/app/src/types/index.ts"],
 			"@sos/ui": ["../../packages/ui/src/index.ts"],
 			"@sos/ui/*": ["../../packages/ui/src/*"],
 			"@sos/app-tnt": ["../tnt/src/index.tsx"],

@@ -1,7 +1,7 @@
-import AppIconGallery from "@sos/app-app-store";
-import AppCompass from "@sos/app-compass";
-import AppNote from "@sos/app-note";
-import AppSettings from "@sos/app-settings";
+import * as AppStore from "@sos/app-app-store";
+import * as Compass from "@sos/app-compass";
+import * as Note from "@sos/app-note";
+import * as Settings from "@sos/app-settings";
 import { Window } from "@sos/ui";
 import clsx from "clsx";
 import { type JSX, splitProps } from "solid-js";
@@ -19,13 +19,15 @@ export default function Desktop(props: DesktopProps): JSX.Element {
 				defaultSize={{ inline: 500, block: 400 }}
 				defaultPosition={{ x: 100, y: 100 }}
 			>
-				<Window.Trigger style={{ background: "orange" }}>便签</Window.Trigger>
+				<Window.Trigger>
+					<img src={Note.metadata.icon} alt={Note.metadata.name} width="64" height="64" />
+				</Window.Trigger>
 				<Window.Portal>
 					<Window.Positioner>
 						<Window.Popup>
-							<Window.Bar.Preset.Regular />
+							<Window.Bar.Preset.Regular titleProps={{ children: Note.metadata.name }} />
 							<Window.Content>
-								<AppNote />
+								<Note.App />
 							</Window.Content>
 							<Window.Resizer />
 						</Window.Popup>
@@ -38,13 +40,15 @@ export default function Desktop(props: DesktopProps): JSX.Element {
 				defaultSize={{ inline: 500, block: 400 }}
 				defaultPosition={{ x: 150, y: 150 }}
 			>
-				<Window.Trigger style={{ background: "orange" }}>设置</Window.Trigger>
+				<Window.Trigger>
+					<img src={Settings.metadata.icon} alt={Settings.metadata.name} width="64" height="64" />
+				</Window.Trigger>
 				<Window.Portal>
 					<Window.Positioner>
 						<Window.Popup>
-							<Window.Bar.Preset.Regular />
+							<Window.Bar.Preset.Regular titleProps={{ children: Settings.metadata.name }} />
 							<Window.Content>
-								<AppSettings />
+								<Settings.App />
 							</Window.Content>
 							<Window.Resizer />
 						</Window.Popup>
@@ -57,13 +61,15 @@ export default function Desktop(props: DesktopProps): JSX.Element {
 				defaultSize={{ inline: 500, block: 400 }}
 				defaultPosition={{ x: 200, y: 50 }}
 			>
-				<Window.Trigger style={{ background: "orange" }}>图标</Window.Trigger>
+				<Window.Trigger>
+					<img src={AppStore.metadata.icon} alt={AppStore.metadata.name} width="64" height="64" />
+				</Window.Trigger>
 				<Window.Portal>
 					<Window.Positioner>
 						<Window.Popup>
-							<Window.Bar.Preset.Regular />
+							<Window.Bar.Preset.Regular titleProps={{ children: AppStore.metadata.name }} />
 							<Window.Content>
-								<AppIconGallery />
+								<AppStore.App />
 							</Window.Content>
 							<Window.Resizer />
 						</Window.Popup>
@@ -76,13 +82,15 @@ export default function Desktop(props: DesktopProps): JSX.Element {
 				defaultSize={{ inline: 500, block: 400 }}
 				defaultPosition={{ x: 150, y: 150 }}
 			>
-				<Window.Trigger style={{ background: "orange" }}>指南针</Window.Trigger>
+				<Window.Trigger>
+					<img src={Compass.metadata.icon} alt={Compass.metadata.name} width="64" height="64" />
+				</Window.Trigger>
 				<Window.Portal>
 					<Window.Positioner>
 						<Window.Popup>
-							<Window.Bar.Preset.Regular />
+							<Window.Bar.Preset.Regular titleProps={{ children: Compass.metadata.name }} />
 							<Window.Content>
-								<AppCompass />
+								<Compass.App />
 							</Window.Content>
 							<Window.Resizer />
 						</Window.Popup>

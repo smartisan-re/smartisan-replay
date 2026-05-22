@@ -4,9 +4,7 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		".": {
-			"import": "./src/index.tsx"
-		},
+		".": "./src/index.ts",
 		"./vite": {
 			"import": "./vite/index.ts"
 		}

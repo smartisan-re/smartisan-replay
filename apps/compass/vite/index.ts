@@ -15,6 +15,7 @@ export function vitePresets(): Plugin[] {
 			name: "@sos/app-compass:alias",
 			packageName: "@sos/app-compass",
 			srcPath: SRC_PATH,
+			entry: "index.ts",
 		}),
 		packageSrcScssTransform({
 			name: "@sos/app-compass:scss-alias",
