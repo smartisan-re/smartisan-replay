@@ -21,6 +21,7 @@
 		"@solid-primitives/refs": "catalog:",
 		"@solidjs/router": "catalog:",
 		"@sos/app-app-store": "workspace:*",
+		"@sos/app-compass": "workspace:*",
 		"@sos/app-note": "workspace:*",
 		"@sos/app-settings": "workspace:*",
 		"@sos/packages-typescript-config": "workspace:*",
