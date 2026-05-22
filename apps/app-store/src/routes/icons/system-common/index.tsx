@@ -24,6 +24,7 @@ export default function SystemCommonRoute() {
 										title="系统通用图标"
 										src={icon.src}
 										loading="lazy"
+										class={classes.iconImage}
 									/>
 								)}
 							</For>

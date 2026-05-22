@@ -48,7 +48,23 @@ export default function Sidebar() {
 
 			<nav>
 				<div class={classes.tv_item_nav_head}>
-					<h4 class={classes.tv_nav_title}>类别</h4>
+					<h4 class={classes.tv_nav_title}>社区项目</h4>
+				</div>
+				<ul>
+					<li>
+						<Link
+							href="/community"
+							class={classes.tv_item_nav_title}
+							data-active={!!communityMatch()}
+						>
+							<div class={clsx(classes.iv_nav_dot, classes.gameGiftIcon)} />
+							<span class={classes.tv_nav_title}>社区项目</span>
+						</Link>
+					</li>
+				</ul>
+
+				<div class={classes.tv_item_nav_head}>
+					<h4 class={classes.tv_nav_title}>Smartisan 图标</h4>
 				</div>
 				<ul>
 					<li>
@@ -79,22 +95,6 @@ export default function Sidebar() {
 						>
 							<div class={clsx(classes.iv_nav_dot, classes.thirdPartAppIcon)} />
 							<span class={classes.tv_nav_title}>三方软件图标</span>
-						</Link>
-					</li>
-				</ul>
-
-				<div class={classes.tv_item_nav_head}>
-					<h4 class={classes.tv_nav_title}>社区项目</h4>
-				</div>
-				<ul>
-					<li>
-						<Link
-							href="/community"
-							class={classes.tv_item_nav_title}
-							data-active={!!communityMatch()}
-						>
-							<div class={clsx(classes.iv_nav_dot, classes.gameGiftIcon)} />
-							<span class={classes.tv_nav_title}>社区项目</span>
 						</Link>
 					</li>
 				</ul>
