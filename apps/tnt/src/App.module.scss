@@ -1,12 +1,23 @@
-.wrapper {
+@use "./base.module.scss";
+
+.root {
 	position: relative;
 	inline-size: 100%;
 	block-size: 100%;
 	overflow: hidden;
-}
 
-.windowContainer {
-	position: relative;
+	::-webkit-scrollbar {
+		width: 5px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: rgba(0, 0, 0, 0.07);
+		border-radius: 5px;
+	}
 }
 
 .background {
@@ -14,19 +25,23 @@
 	inset: 0;
 }
 
-.root {
+.wrapper {
 	position: absolute;
 	inset: 0;
 	display: grid;
 	grid-auto-flow: row;
 	grid-template-rows: auto 1fr auto;
-	pointer-events: none;
 
 	.statusBar {
-		pointer-events: auto;
+		z-index: base.$status_bar_z_index;
+	}
+
+	.windowContainer {
+		position: relative;
+		z-index: base.$window_container_z_index;
 	}
 
 	.dock {
-		pointer-events: auto;
+		z-index: base.$dock_z_index;
 	}
 }

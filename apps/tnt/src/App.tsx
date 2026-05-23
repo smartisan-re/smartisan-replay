@@ -1,31 +1,25 @@
 import Background from "@sos/app-tnt/components/Background";
-import { Window } from "@sos/ui";
-import { createSignal, Show } from "solid-js";
 import classes from "./App.module.scss";
-import Desktop from "./components/Desktop";
-import Dock from "./components/Dock";
+import { Desktop } from "./components/Desktop";
+import { Dock } from "./components/Dock";
 import DesktopStatusBar from "./components/StatusBar";
 
 export default function App() {
-	const [windowContainer, setWindowContainer] = createSignal<HTMLDivElement>();
-
 	return (
-		<div class={classes.wrapper}>
+		<div class={classes.root}>
 			<Background class={classes.background} />
-			<div ref={setWindowContainer} class={classes.windowContainer}>
-				<Show when={windowContainer()}>
-					{(container) => (
-						<Window.Config portal={container()}>
-							<Desktop style={{ padding: "80px 0" }} />
-						</Window.Config>
-					)}
-				</Show>
-			</div>
-			<div class={classes.root}>
-				<DesktopStatusBar class={classes.statusBar} />
-				<div />
-				<Dock class={classes.dock} />
-			</div>
+			<Desktop.Root>
+				<div class={classes.wrapper}>
+					<DesktopStatusBar class={classes.statusBar} />
+					<Desktop.WindowsContainer class={classes.windowContainer}>
+						<Desktop.WindowList />
+					</Desktop.WindowsContainer>
+
+					<Dock.Root class={classes.dock}>
+						<Dock.WindowTriggerList />
+					</Dock.Root>
+				</div>
+			</Desktop.Root>
 		</div>
 	);
 }

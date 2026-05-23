@@ -1,1 +1,1 @@
-export * as App from "./app";
+export * as AppType from "./app";

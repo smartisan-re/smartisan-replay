@@ -87,7 +87,7 @@ $contentMarginDp: 4;
 	background: #ebebeb;
 	box-shadow: 0 10px 32px rgba(0, 0, 0, 0.2); // 实际应是一组 skia 阴影参数
 
-	&[aria-hidden="true"] {
+	&:not(:focus-within) {
 		background: #ffffff;
 		box-shadow: 0 10px 16px rgba(0, 0, 0, 0.2); // 实际应是一组 skia 阴影参数
 	}
@@ -96,7 +96,7 @@ $contentMarginDp: 4;
 		background: #1f1f1f;
 	}
 
-	&[data-variant="dark"][aria-hidden="true"] {
+	&[data-variant="dark"]:not(:focus-within) {
 		background: #292929;
 	}
 }
@@ -108,7 +108,7 @@ $contentMarginDp: 4;
 
 	@include revone_window_mouse_frame_actived_titlebar.style;
 
-	.resource_window[aria-hidden="true"] & {
+	.resource_window:not(:focus-within) & {
 		@include revone_window_mouse_frame_inactived_titlebar.style;
 	}
 
@@ -116,16 +116,16 @@ $contentMarginDp: 4;
 		@include revone_window_mouse_frame_actived_titlebar_dark.style;
 	}
 
-	.resource_window[data-variant="dark"][aria-hidden="true"] & {
+	.resource_window[data-variant="dark"]:not(:focus-within) & {
 		@include revone_window_mouse_frame_inactived_titlebar_dark.style;
 	}
 
 	// 由素材生成的样式有点不对，在下面覆盖
 	:is(
 			.resource_window,
-			.resource_window[aria-hidden="true"],
+			.resource_window:not(:focus-within),
 			.resource_window[data-variant="dark"],
-			.resource_window[data-variant="dark"][aria-hidden="true"]
+			.resource_window[data-variant="dark"]:not(:focus-within)
 		)
 		& {
 		min-block-size: unset;
@@ -148,7 +148,7 @@ $contentMarginDp: 4;
 ) {
 	@include meta.apply($windowFocusedStyle);
 
-	.resource_window[aria-hidden="true"] & {
+	.resource_window:not(:focus-within) & {
 		@include meta.apply($windowUnfocusedStyle);
 		@if $windowUnfocusedDisabledStyle != null {
 			&:disabled {
@@ -173,7 +173,7 @@ $contentMarginDp: 4;
 		@include meta.apply($windowFocusedDarkStyle);
 	}
 
-	.resource_window[data-variant="dark"][aria-hidden="true"] & {
+	.resource_window[data-variant="dark"]:not(:focus-within) & {
 		@include meta.apply($windowUnfocusedDarkStyle);
 		@if $windowUnfocusedDisabledDarkStyle != null {
 			&:disabled {
@@ -253,7 +253,7 @@ $contentMarginDp: 4;
 	font-weight: bold;
 	color: #00000066;
 
-	.resource_window[aria-hidden="true"] & {
+	.resource_window:not(:focus-within) & {
 		color: #0000004d;
 	}
 
@@ -425,7 +425,7 @@ $contentMarginDp: 4;
 	border-width: dp($borderWidthDp);
 	@include revone_content_frame_actived1.style;
 
-	.resource_window[aria-hidden="true"] & {
+	.resource_window:not(:focus-within) & {
 		@include revone_content_frame_inactived1.style;
 	}
 
@@ -433,7 +433,7 @@ $contentMarginDp: 4;
 		@include revone_content_frame_actived1_dark.style;
 	}
 
-	.resource_window[data-variant="dark"][aria-hidden="true"] & {
+	.resource_window[data-variant="dark"]:not(:focus-within) & {
 		@include revone_content_frame_inactived1_dark.style;
 	}
 }
