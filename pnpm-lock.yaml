@@ -153,6 +153,43 @@ importers:
         specifier: 'catalog:'
         version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
 
+  apps/browser:
+    dependencies:
+      '@solidjs/router':
+        specifier: 'catalog:'
+        version: 0.15.4(solid-js@1.9.10)
+      '@sos/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
+    devDependencies:
+      '@sos/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@sos/utils':
+        specifier: workspace:*
+        version: link:../../utils/utils
+      '@sos/utils-resource':
+        specifier: workspace:*
+        version: link:../../utils/resource
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.10.4
+      sass-embedded:
+        specifier: 'catalog:'
+        version: 1.97.3
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
+
   apps/compass:
     dependencies:
       '@sos/ui':
@@ -312,6 +349,9 @@ importers:
       '@sos/app-app-store':
         specifier: workspace:*
         version: link:../app-store
+      '@sos/app-browser':
+        specifier: workspace:*
+        version: link:../browser
       '@sos/app-compass':
         specifier: workspace:*
         version: link:../compass
