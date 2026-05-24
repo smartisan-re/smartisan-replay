@@ -7,10 +7,7 @@
 		"jsx": "preserve",
 		"jsxImportSource": "solid-js",
 		"paths": {
-			"@sos/utils-resource": ["./src/index.ts"],
-			"@sos/utils-resource/nine-patch": ["./src/libs/nine-patch/index.ts"],
-			"@sos/utils-resource/styles/*": ["./src/styles/*"],
-			"@sos/utils-resource/vite": ["./src/vite/index.ts"]
+			"@sos/utils-resource/*": ["./src/*"]
 		}
 	},
 	"include": ["src", "tests"]
