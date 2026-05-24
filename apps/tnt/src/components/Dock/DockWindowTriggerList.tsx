@@ -1,4 +1,5 @@
 import * as AppStore from "@sos/app-app-store";
+import * as Browser from "@sos/app-browser";
 import * as Compass from "@sos/app-compass";
 import * as Note from "@sos/app-note";
 import * as Settings from "@sos/app-settings";
@@ -12,6 +13,7 @@ const PINNED_APPS: readonly AppType.Metadata[] = [
 	Note.metadata,
 	Settings.metadata,
 	Compass.metadata,
+	Browser.metadata,
 ];
 
 export function DockWindowTriggerList(): JSX.Element {
