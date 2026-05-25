@@ -1,0 +1,261 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/PermissionManager/app/src/main/res/layout/security_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/PermissionManager/app/src/main/res/layout/rotate_pannel_layout.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-security/resources/common_bg";
+@use "@sos/app-security/resources/title_bar_bg_blue_securitycenter";
+@use "@sos/app-security/resources/group_list_single";
+@use "@sos/app-security/resources/list_content_item_single_shadow";
+
+@use "@sos/app-security/resources/scanning_fanblade";
+@use "@sos/app-security/resources/scanning_grille";
+@use "@sos/app-security/resources/scanning_pie";
+@use "@sos/app-security/resources/clean_accomplish";
+
+@use "@sos/app-security/resources/icon_garbage_clean";
+@use "@sos/app-security/resources/icon_memory_clean";
+@use "@sos/app-security/resources/icon_power_save";
+@use "@sos/app-security/resources/icon_app_management";
+@use "@sos/app-security/resources/icon_harassment_intercept";
+@use "@sos/app-security/resources/icon_net_management";
+@use "@sos/app-security/resources/icon_storage_space";
+@use "@sos/app-security/resources/icon_advanced_setting";
+
+@use "@sos/app-security/resources/cleanup_point_red";
+
+.root {
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: auto;
+}
+
+.root {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	@include common_bg.style;
+	background-size: dp(90) dp(90);
+	background-repeat: repeat;
+
+	.title {
+		block-size: dp(48);
+		font-size: sp(18);
+		display: grid;
+		place-items: center;
+		color: white;
+		// TODO 感觉素材不对
+		@include title_bar_bg_blue_securitycenter.style;
+	}
+
+	.ScrollView {
+		.ll_container {
+			inline-size: 100%;
+			margin-inline: auto;
+			max-inline-size: dp(720);
+			padding-block: dp(14) dp(7);
+			@include list_content_item_single_shadow.style;
+
+			.list_content_container {
+				@include group_list_single.style;
+
+				.main_head {
+					position: relative;
+					block-size: dp(300);
+				}
+
+				.main_splite_line {
+					display: block;
+					block-size: dp(0.6700001);
+					background: rgba(0, 0, 0, 0.08);
+				}
+
+				.type_container {
+					padding-block: dp(25);
+					display: grid;
+					grid-template-columns: repeat(4, 1fr);
+					row-gap: dp(25);
+
+					// TODO: CSS variable in container query
+					@container (min-width: 720px) {
+						grid-template-columns: repeat(8, 1fr);
+					}
+
+					.style__MainPageSubContainerStyle {
+						display: grid;
+						grid-auto-flow: row;
+						grid-auto-columns: auto;
+						justify-items: center;
+					}
+
+					.style__MainPageSubImageStyle {
+						inline-size: dp(25);
+						block-size: dp(25);
+					}
+
+					.style_MainPageSubTextStyle {
+						margin-block-start: dp(7);
+						padding-inline: dp(5);
+						font-size: dp(10);
+						color: #000000cc;
+						text-overflow: ellipsis;
+						white-space: nowrap;
+					}
+
+					.style__MainPageSubCircleStyle {
+						margin-block-start: dp(5);
+						inline-size: dp(5);
+						block-size: dp(5);
+
+						@include cleanup_point_red.style;
+					}
+				}
+			}
+		}
+	}
+}
+
+.main_rotate_pannel {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	inline-size: dp(222);
+	block-size: dp(222);
+
+	.rotate_fan {
+		position: absolute;
+		inset: 0;
+
+		.fanblade {
+			position: absolute;
+			inset: 0;
+			@include scanning_fanblade.style;
+		}
+		.grille {
+			position: absolute;
+			inset: 0;
+			@include scanning_grille.style;
+		}
+	}
+
+	.scanning_pie {
+		position: absolute;
+		inset: 0;
+
+		@include scanning_pie.style;
+	}
+
+	// 扫描中 / 清理中
+	.scanning_group {
+		position: absolute;
+		inset: 0;
+		inline-size: fit-content;
+		block-size: fit-content;
+		margin: auto;
+		text-align: center;
+
+		.scanning_progress {
+			position: relative;
+			margin-block-start: dp(3);
+			padding-inline: dp(7);
+			font-size: dp(35);
+			font-weight: bold;
+			font-family: "Smartisan Compact CNT", system-ui;
+			line-height: 1;
+
+			.sub {
+				position: absolute;
+				inset-inline-end: -0.4em;
+				inset-block-start: 0.4em;
+				font-size: dp(12);
+			}
+
+			//security:adjustSubTextThreshold="3"
+			//security:lineSpacingMultiplier="2.0"
+			//security:maxDigits="3"
+			//security:singleNumberWidthMultiplier="1.2"
+		}
+
+		.scanning_text {
+			margin-block-start: dp(5);
+			font-size: dp(10);
+			font-weight: bold;
+		}
+	}
+
+	// 扫描完成
+	.score_group {
+		position: absolute;
+		inset: 0;
+		inline-size: fit-content;
+		block-size: fit-content;
+		margin: auto;
+		text-align: center;
+
+		.score_number {
+			position: relative;
+			margin-block: dp(1) dp(3);
+			padding-inline: dp(7);
+			font-size: dp(36);
+			font-weight: bold;
+			font-family: "Smartisan Compact CNT", system-ui;
+			line-height: 1;
+
+			.sub {
+				position: absolute;
+				inset-inline-end: -0.4em;
+				inset-block-start: 0.4em;
+				font-size: dp(10);
+			}
+
+			//security:adjustSubTextThreshold="3"
+			//security:lineSpacingMultiplier="2.0"
+			//security:singleNumberWidthMultiplier="1.2"
+			//security:textColor="@android:color/holo_red_light" #FF4444
+		}
+
+		.score_text {
+			margin-block-start: dp(1);
+			font-size: dp(13);
+			font-weight: bold;
+		}
+	}
+
+	// 清理完成
+	.clean_done_image {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+
+		inline-size: dp(40);
+		block-size: dp(40);
+
+		@include clean_accomplish.style;
+	}
+}
+
+.junk_files_cleanup .style__MainPageSubImageStyle {
+	@include icon_garbage_clean.style;
+}
+.memory_completely_cleanup .style__MainPageSubImageStyle {
+	@include icon_memory_clean.style;
+}
+.battery_optimization .style__MainPageSubImageStyle {
+	@include icon_power_save.style;
+}
+.application_manager .style__MainPageSubImageStyle {
+	@include icon_app_management.style;
+}
+.prevent_disturb .style__MainPageSubImageStyle {
+	@include icon_harassment_intercept.style;
+}
+.item_data_usage .style__MainPageSubImageStyle {
+	@include icon_net_management.style;
+}
+.item_storage .style__MainPageSubImageStyle {
+	@include icon_storage_space.style;
+}
+.item_advanced .style__MainPageSubImageStyle {
+	@include icon_advanced_setting.style;
+}
