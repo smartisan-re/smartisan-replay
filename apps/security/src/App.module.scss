@@ -59,6 +59,7 @@
 
 			.list_content_container {
 				@include group_list_single.style;
+				position: relative;
 
 				.main_head {
 					position: relative;
@@ -109,7 +110,23 @@
 						block-size: dp(5);
 
 						@include cleanup_point_red.style;
+
+						transform-origin: center;
+						transition:
+							transform 200ms ease-in,
+							opacity 160ms ease-in;
+
+						&[data-cleared="true"] {
+							transform: scale(0);
+							opacity: 0;
+						}
 					}
+				}
+
+				.bezier_bubble_view1 {
+					position: absolute;
+					inset: 0;
+					pointer-events: none;
 				}
 			}
 		}
@@ -122,6 +139,7 @@
 	margin: auto;
 	inline-size: dp(222);
 	block-size: dp(222);
+	overflow: hidden;
 
 	.rotate_fan {
 		position: absolute;
@@ -130,7 +148,7 @@
 		.fanblade {
 			position: absolute;
 			inset: 0;
-			@include scanning_fanblade.style;
+			// @include scanning_fanblade.style;
 		}
 		.grille {
 			position: absolute;
@@ -142,8 +160,7 @@
 	.scanning_pie {
 		position: absolute;
 		inset: 0;
-
-		@include scanning_pie.style;
+		// @include scanning_pie.style;
 	}
 
 	// 扫描中 / 清理中
@@ -164,17 +181,16 @@
 			font-family: "Smartisan Compact CNT", system-ui;
 			line-height: 1;
 
+			&[data-value="100"] {
+				transform: translateX(-0.035em);
+			}
+
 			.sub {
 				position: absolute;
 				inset-inline-end: -0.4em;
 				inset-block-start: 0.4em;
 				font-size: dp(12);
 			}
-
-			//security:adjustSubTextThreshold="3"
-			//security:lineSpacingMultiplier="2.0"
-			//security:maxDigits="3"
-			//security:singleNumberWidthMultiplier="1.2"
 		}
 
 		.scanning_text {
@@ -202,17 +218,16 @@
 			font-family: "Smartisan Compact CNT", system-ui;
 			line-height: 1;
 
+			&[data-value="100"] {
+				transform: translateX(-0.05em);
+			}
+
 			.sub {
 				position: absolute;
 				inset-inline-end: -0.4em;
 				inset-block-start: 0.4em;
 				font-size: dp(10);
 			}
-
-			//security:adjustSubTextThreshold="3"
-			//security:lineSpacingMultiplier="2.0"
-			//security:singleNumberWidthMultiplier="1.2"
-			//security:textColor="@android:color/holo_red_light" #FF4444
 		}
 
 		.score_text {
@@ -232,6 +247,139 @@
 		block-size: dp(40);
 
 		@include clean_accomplish.style;
+	}
+}
+
+$scanningDuration: 10000ms;
+$cleaningDuration: 12000ms;
+
+.main_rotate_pannel {
+	.fanblade {
+		mask: 0 0 / 100% 100% no-repeat image-set(url("./resources/scanning_fanblade@xxhdpi.png") 3x);
+		background-color: var(--accent-color);
+	}
+
+	.scanning_pie {
+		mask: 0 0 / 100% 100% no-repeat image-set(url("./resources/scanning_pie@xxhdpi.png") 3x);
+		background-color: var(--accent-color);
+	}
+
+	.scanning_group,
+	.score_group {
+		color: var(--accent-color);
+	}
+
+	.scanning_group,
+	.score_group,
+	.clean_done_image {
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 300ms ease;
+	}
+
+	&[data-rotate-state="scanning"],
+	&[data-rotate-state="cleaning"] {
+		.scanning_group {
+			opacity: 1;
+		}
+	}
+
+	.fanblade {
+		transform: rotate(0);
+		transition: transform $scanningDuration ease-in-out;
+	}
+
+	&[data-rotate-state="scanning"] .fanblade {
+		transform: rotate(40turn);
+		transition-duration: $scanningDuration;
+	}
+
+	&[data-rotate-state="scan_end"] .fanblade {
+		transform: rotate(40turn);
+	}
+
+	&[data-rotate-state="cleaning"] .fanblade {
+		transform: rotate(0);
+		transition-duration: $cleaningDuration;
+	}
+
+	&[data-rotate-state="scan_end"] .score_group {
+		opacity: 1;
+		pointer-events: auto;
+		transition: opacity 1000ms ease;
+	}
+
+	// TODO BAD Code
+
+	// CLEAN_END：复刻 RotatePannel.10 内 ScrollingNumbersView 的回调链
+	// （以"分数滚动结束"那一刻为 T=0）：
+	//   T+500..700ms:  scanning_group  alpha 1→0 (200ms)
+	//   T+500..1000ms: clean_done_image alpha 0→1 + scale 0→1 (500ms)
+	//   T+2000..2300ms:clean_done_image alpha 1→0 (300ms)
+	//   T+2200..2700ms:score_group     alpha 0→1 (500ms)
+	// 我们用 CSS animation + animation-fill-mode: both 让"延迟阶段"也保持 0% 关键帧的值，
+	// 这样无需 JS 排程即可达成相同时序。
+	&[data-rotate-state="clean_end"] {
+		.scanning_group {
+			animation: rotate-pannel-clean-end-scanning-fade-out 200ms ease 500ms both;
+		}
+		.clean_done_image {
+			animation: rotate-pannel-clean-end-check-pop 2300ms ease 0ms both;
+		}
+		.score_group {
+			animation: rotate-pannel-clean-end-score-fade-in 500ms ease 2200ms both;
+			pointer-events: auto;
+		}
+	}
+
+	// CLEAN_END 之后原版隐藏"一键优化"文案（RotatePannel.10 的 i.setVisibility(GONE)）。
+	&[data-rotate-state="clean_end"] .score_text {
+		display: none;
+	}
+}
+
+// CLEAN_END 时序：scanning_group 在 500ms 延迟后用 200ms 淡出。
+// 对应 RotatePannel.10：b.animate().setStartDelay(500).alpha(0).setDuration(200)
+@keyframes rotate-pannel-clean-end-scanning-fade-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+// CLEAN_END 时序：clean_done_image 全程 2300ms。
+// 对应 RotatePannel.10 内的 j 链：
+//   delay 500ms → alpha 0→1, scale 0→1, duration 500ms （止于 1000ms）
+//   onAnimationEnd → delay 1000ms → alpha 1→0, duration 300ms （2000→2300ms）
+// 占总时长比例：500/2300≈21.74%，1000/2300≈43.48%，2000/2300≈86.96%。
+@keyframes rotate-pannel-clean-end-check-pop {
+	0%,
+	21.74% {
+		opacity: 0;
+		transform: scale(0);
+	}
+	43.48%,
+	86.96% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(1);
+	}
+}
+
+// CLEAN_END 时序：score_group 在 2200ms 延迟后用 500ms 淡入。
+// 对应 RotatePannel.10 内 j 的 onAnimationEnd → c.animate().setStartDelay(1200).alpha(1).setDuration(500)
+// 其中 1200ms 起算于 j 淡入结束（即原 chain 内的 1000ms）→ 2200ms = 1000 + 1200。
+@keyframes rotate-pannel-clean-end-score-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
 	}
 }
 
