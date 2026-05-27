@@ -1,8 +1,16 @@
 import iconSmartisanCom from "@sos/app-browser/assets/smartisan_com.png?url";
-import { For } from "solid-js";
+import { createEffect, For } from "solid-js";
+import { createIframeTabContent } from "../Browser/browser-routes";
+import { useTabContentRootContext } from "../Browser/TabContent/TabContentRootContext";
 import classes from "./index.module.scss";
 
-export function HomePage() {
+export function NewTabPage() {
+	const tabContentRootContext = useTabContentRootContext();
+
+	createEffect(() => {
+		tabContentRootContext.setTitle("新标签页");
+	});
+
 	return (
 		<div class={classes.root}>
 			<div class={classes.inner}>
@@ -17,7 +25,15 @@ export function HomePage() {
 				<div class={classes.RecyclerView}>
 					<For each={Array.from({ length: 20 })}>
 						{() => (
-							<button type="button" class={classes.item_navigation_website}>
+							<button
+								type="button"
+								class={classes.item_navigation_website}
+								onClick={() =>
+									tabContentRootContext.navigate(
+										createIframeTabContent("https://smartisandict.youdao.com/dict?q=坚果"),
+									)
+								}
+							>
 								<div
 									class={classes.ic_container}
 									style={{

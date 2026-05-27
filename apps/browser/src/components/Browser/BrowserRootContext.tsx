@@ -1,20 +1,15 @@
 import { type Accessor, createContext, useContext } from "solid-js";
-import type { BrowserTab, BrowserTabContent } from "./types";
-
-export interface BrowserCreateTabOptions {
-	title?: string;
-	activate?: boolean;
-}
+import type { BrowserTab, BrowserTabContentContext, TabContentType } from "./types";
 
 export interface BrowserRootContextProps {
 	tabs: Accessor<BrowserTab[]>;
 	activeTabId: Accessor<string | undefined>;
 	activeTab: Accessor<BrowserTab | undefined>;
+	getTabContentContext: (tabId: string) => BrowserTabContentContext | undefined;
 
 	setActiveTab: (tabId: string) => void;
-	createTab: (content: BrowserTabContent, options?: BrowserCreateTabOptions) => string;
+	createTab: (tab: TabContentType) => string;
 	closeTab: (tabId: string) => void;
-	updateTab: (tabId: string, patch: Partial<BrowserTab>) => void;
 }
 
 export const BrowserRootContext = createContext<BrowserRootContextProps | null>(null);
