@@ -1,0 +1,16 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@mixin layoutStyles {
+	inline-size: dp(17.333333);
+	block-size: dp(31.333333);
+}
+
+@mixin paintingStyles {
+	background: center / auto no-repeat
+		image-set(url("./popup_bottom_arrow_green_left@xxhdpi.webp") 3x);
+}
+
+@mixin style {
+	@include layoutStyles;
+	@include paintingStyles;
+}
