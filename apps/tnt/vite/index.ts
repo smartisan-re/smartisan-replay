@@ -16,6 +16,10 @@ import {
 	scssImportersPresets as appNoteImportersPresets,
 } from "@sos/app-note/vite";
 import {
+	vitePresets as appSecurityPresets,
+	scssImportersPresets as appSecurityImportersPresets,
+} from "@sos/app-security/vite";
+import {
 	vitePresets as appSettingsPresets,
 	scssImportersPresets as appSettingsImportersPresets,
 } from "@sos/app-settings/vite";
@@ -36,6 +40,7 @@ export function vitePresets(): Plugin[] {
 		...appIconGalleryPresets(),
 		...appCompassPresets(),
 		...appBrowserPresets(),
+		...appSecurityPresets(),
 
 		packageSrcAliasPlugin({
 			name: "@sos/app-tnt:alias",
@@ -59,6 +64,7 @@ export function scssImportersPresets() {
 		...appIconGalleryImportersPresets(),
 		...appCompassImportersPresets(),
 		...appBrowserImportersPresets(),
+		...appSecurityImportersPresets(),
 
 		packageSrcSassImporter({ packageName: "@sos/app-tnt", srcPath: SRC_PATH }),
 	];

@@ -18,7 +18,9 @@
 			"@sos/app-app-store": ["../../apps/app-store/src/index.ts"],
 			"@sos/app-app-store/*": ["../../apps/app-store/src/*"],
 			"@sos/app-browser": ["../../apps/browser/src/index.ts"],
-			"@sos/app-browser/*": ["../../apps/browser/src/*"]
+			"@sos/app-browser/*": ["../../apps/browser/src/*"],
+			"@sos/app-security": ["../../apps/security/src/index.ts"],
+			"@sos/app-security/*": ["../../apps/security/src/*"]
 		}
 	},
 	"include": ["src"]

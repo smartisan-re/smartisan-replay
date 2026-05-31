@@ -1,0 +1,409 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/PermissionManager/app/src/main/res/layout/security_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/PermissionManager/app/src/main/res/layout/rotate_pannel_layout.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-security/resources/common_bg";
+@use "@sos/app-security/resources/title_bar_bg_blue_securitycenter";
+@use "@sos/app-security/resources/group_list_single";
+@use "@sos/app-security/resources/list_content_item_single_shadow";
+
+@use "@sos/app-security/resources/scanning_fanblade";
+@use "@sos/app-security/resources/scanning_grille";
+@use "@sos/app-security/resources/scanning_pie";
+@use "@sos/app-security/resources/clean_accomplish";
+
+@use "@sos/app-security/resources/icon_garbage_clean";
+@use "@sos/app-security/resources/icon_memory_clean";
+@use "@sos/app-security/resources/icon_power_save";
+@use "@sos/app-security/resources/icon_app_management";
+@use "@sos/app-security/resources/icon_harassment_intercept";
+@use "@sos/app-security/resources/icon_net_management";
+@use "@sos/app-security/resources/icon_storage_space";
+@use "@sos/app-security/resources/icon_advanced_setting";
+
+@use "@sos/app-security/resources/cleanup_point_red";
+
+.root {
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: auto;
+}
+
+.root {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	@include common_bg.style;
+	background-size: dp(90) dp(90);
+	background-repeat: repeat;
+
+	.title {
+		block-size: dp(48);
+		font-size: sp(18);
+		display: grid;
+		place-items: center;
+		color: white;
+		// TODO 感觉素材不对
+		@include title_bar_bg_blue_securitycenter.style;
+	}
+
+	.ScrollView {
+		.ll_container {
+			inline-size: 100%;
+			margin-inline: auto;
+			max-inline-size: dp(720);
+			padding-block: dp(14) dp(7);
+			@include list_content_item_single_shadow.style;
+
+			.list_content_container {
+				@include group_list_single.style;
+				position: relative;
+
+				.main_head {
+					position: relative;
+					block-size: dp(300);
+				}
+
+				.main_splite_line {
+					display: block;
+					block-size: dp(0.6700001);
+					background: rgba(0, 0, 0, 0.08);
+				}
+
+				.type_container {
+					padding-block: dp(25);
+					display: grid;
+					grid-template-columns: repeat(4, 1fr);
+					row-gap: dp(25);
+
+					// TODO: CSS variable in container query
+					@container (min-width: 720px) {
+						grid-template-columns: repeat(8, 1fr);
+					}
+
+					.style__MainPageSubContainerStyle {
+						display: grid;
+						grid-auto-flow: row;
+						grid-auto-columns: auto;
+						justify-items: center;
+					}
+
+					.style__MainPageSubImageStyle {
+						inline-size: dp(25);
+						block-size: dp(25);
+					}
+
+					.style_MainPageSubTextStyle {
+						margin-block-start: dp(7);
+						padding-inline: dp(5);
+						font-size: dp(10);
+						color: #000000cc;
+						text-overflow: ellipsis;
+						white-space: nowrap;
+					}
+
+					.style__MainPageSubCircleStyle {
+						margin-block-start: dp(5);
+						inline-size: dp(5);
+						block-size: dp(5);
+
+						@include cleanup_point_red.style;
+
+						transform-origin: center;
+						transition:
+							transform 200ms ease-in,
+							opacity 160ms ease-in;
+
+						&[data-cleared="true"] {
+							transform: scale(0);
+							opacity: 0;
+						}
+					}
+				}
+
+				.bezier_bubble_view1 {
+					position: absolute;
+					inset: 0;
+					pointer-events: none;
+				}
+			}
+		}
+	}
+}
+
+.main_rotate_pannel {
+	position: absolute;
+	inset: 0;
+	margin: auto;
+	inline-size: dp(222);
+	block-size: dp(222);
+	overflow: hidden;
+
+	.rotate_fan {
+		position: absolute;
+		inset: 0;
+
+		.fanblade {
+			position: absolute;
+			inset: 0;
+			// @include scanning_fanblade.style;
+		}
+		.grille {
+			position: absolute;
+			inset: 0;
+			@include scanning_grille.style;
+		}
+	}
+
+	.scanning_pie {
+		position: absolute;
+		inset: 0;
+		// @include scanning_pie.style;
+	}
+
+	// 扫描中 / 清理中
+	.scanning_group {
+		position: absolute;
+		inset: 0;
+		inline-size: fit-content;
+		block-size: fit-content;
+		margin: auto;
+		text-align: center;
+
+		.scanning_progress {
+			position: relative;
+			margin-block-start: dp(3);
+			padding-inline: dp(7);
+			font-size: dp(35);
+			font-weight: bold;
+			font-family: "Smartisan Compact CNT", system-ui;
+			line-height: 1;
+
+			&[data-value="100"] {
+				transform: translateX(-0.035em);
+			}
+
+			.sub {
+				position: absolute;
+				inset-inline-end: -0.4em;
+				inset-block-start: 0.4em;
+				font-size: dp(12);
+			}
+		}
+
+		.scanning_text {
+			margin-block-start: dp(5);
+			font-size: dp(10);
+			font-weight: bold;
+		}
+	}
+
+	// 扫描完成
+	.score_group {
+		position: absolute;
+		inset: 0;
+		inline-size: fit-content;
+		block-size: fit-content;
+		margin: auto;
+		text-align: center;
+
+		.score_number {
+			position: relative;
+			margin-block: dp(1) dp(3);
+			padding-inline: dp(7);
+			font-size: dp(36);
+			font-weight: bold;
+			font-family: "Smartisan Compact CNT", system-ui;
+			line-height: 1;
+
+			&[data-value="100"] {
+				transform: translateX(-0.05em);
+			}
+
+			.sub {
+				position: absolute;
+				inset-inline-end: -0.4em;
+				inset-block-start: 0.4em;
+				font-size: dp(10);
+			}
+		}
+
+		.score_text {
+			margin-block-start: dp(1);
+			font-size: dp(13);
+			font-weight: bold;
+		}
+	}
+
+	// 清理完成
+	.clean_done_image {
+		position: absolute;
+		inset: 0;
+		margin: auto;
+
+		inline-size: dp(40);
+		block-size: dp(40);
+
+		@include clean_accomplish.style;
+	}
+}
+
+$scanningDuration: 10000ms;
+$cleaningDuration: 12000ms;
+
+.main_rotate_pannel {
+	.fanblade {
+		mask: 0 0 / 100% 100% no-repeat image-set(url("./resources/scanning_fanblade@xxhdpi.png") 3x);
+		background-color: var(--accent-color);
+	}
+
+	.scanning_pie {
+		mask: 0 0 / 100% 100% no-repeat image-set(url("./resources/scanning_pie@xxhdpi.png") 3x);
+		background-color: var(--accent-color);
+	}
+
+	.scanning_group,
+	.score_group {
+		color: var(--accent-color);
+	}
+
+	.scanning_group,
+	.score_group,
+	.clean_done_image {
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 300ms ease;
+	}
+
+	&[data-rotate-state="scanning"],
+	&[data-rotate-state="cleaning"] {
+		.scanning_group {
+			opacity: 1;
+		}
+	}
+
+	.fanblade {
+		transform: rotate(0);
+		transition: transform $scanningDuration ease-in-out;
+	}
+
+	&[data-rotate-state="scanning"] .fanblade {
+		transform: rotate(40turn);
+		transition-duration: $scanningDuration;
+	}
+
+	&[data-rotate-state="scan_end"] .fanblade {
+		transform: rotate(40turn);
+	}
+
+	&[data-rotate-state="cleaning"] .fanblade {
+		transform: rotate(0);
+		transition-duration: $cleaningDuration;
+	}
+
+	&[data-rotate-state="scan_end"] .score_group {
+		opacity: 1;
+		pointer-events: auto;
+		transition: opacity 1000ms ease;
+	}
+
+	// TODO BAD Code
+
+	// CLEAN_END：复刻 RotatePannel.10 内 ScrollingNumbersView 的回调链
+	// （以"分数滚动结束"那一刻为 T=0）：
+	//   T+500..700ms:  scanning_group  alpha 1→0 (200ms)
+	//   T+500..1000ms: clean_done_image alpha 0→1 + scale 0→1 (500ms)
+	//   T+2000..2300ms:clean_done_image alpha 1→0 (300ms)
+	//   T+2200..2700ms:score_group     alpha 0→1 (500ms)
+	// 我们用 CSS animation + animation-fill-mode: both 让"延迟阶段"也保持 0% 关键帧的值，
+	// 这样无需 JS 排程即可达成相同时序。
+	&[data-rotate-state="clean_end"] {
+		.scanning_group {
+			animation: rotate-pannel-clean-end-scanning-fade-out 200ms ease 500ms both;
+		}
+		.clean_done_image {
+			animation: rotate-pannel-clean-end-check-pop 2300ms ease 0ms both;
+		}
+		.score_group {
+			animation: rotate-pannel-clean-end-score-fade-in 500ms ease 2200ms both;
+			pointer-events: auto;
+		}
+	}
+
+	// CLEAN_END 之后原版隐藏"一键优化"文案（RotatePannel.10 的 i.setVisibility(GONE)）。
+	&[data-rotate-state="clean_end"] .score_text {
+		display: none;
+	}
+}
+
+// CLEAN_END 时序：scanning_group 在 500ms 延迟后用 200ms 淡出。
+// 对应 RotatePannel.10：b.animate().setStartDelay(500).alpha(0).setDuration(200)
+@keyframes rotate-pannel-clean-end-scanning-fade-out {
+	from {
+		opacity: 1;
+	}
+	to {
+		opacity: 0;
+	}
+}
+
+// CLEAN_END 时序：clean_done_image 全程 2300ms。
+// 对应 RotatePannel.10 内的 j 链：
+//   delay 500ms → alpha 0→1, scale 0→1, duration 500ms （止于 1000ms）
+//   onAnimationEnd → delay 1000ms → alpha 1→0, duration 300ms （2000→2300ms）
+// 占总时长比例：500/2300≈21.74%，1000/2300≈43.48%，2000/2300≈86.96%。
+@keyframes rotate-pannel-clean-end-check-pop {
+	0%,
+	21.74% {
+		opacity: 0;
+		transform: scale(0);
+	}
+	43.48%,
+	86.96% {
+		opacity: 1;
+		transform: scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(1);
+	}
+}
+
+// CLEAN_END 时序：score_group 在 2200ms 延迟后用 500ms 淡入。
+// 对应 RotatePannel.10 内 j 的 onAnimationEnd → c.animate().setStartDelay(1200).alpha(1).setDuration(500)
+// 其中 1200ms 起算于 j 淡入结束（即原 chain 内的 1000ms）→ 2200ms = 1000 + 1200。
+@keyframes rotate-pannel-clean-end-score-fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.junk_files_cleanup .style__MainPageSubImageStyle {
+	@include icon_garbage_clean.style;
+}
+.memory_completely_cleanup .style__MainPageSubImageStyle {
+	@include icon_memory_clean.style;
+}
+.battery_optimization .style__MainPageSubImageStyle {
+	@include icon_power_save.style;
+}
+.application_manager .style__MainPageSubImageStyle {
+	@include icon_app_management.style;
+}
+.prevent_disturb .style__MainPageSubImageStyle {
+	@include icon_harassment_intercept.style;
+}
+.item_data_usage .style__MainPageSubImageStyle {
+	@include icon_net_management.style;
+}
+.item_storage .style__MainPageSubImageStyle {
+	@include icon_storage_space.style;
+}
+.item_advanced .style__MainPageSubImageStyle {
+	@include icon_advanced_setting.style;
+}
