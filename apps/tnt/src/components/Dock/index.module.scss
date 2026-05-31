@@ -213,7 +213,7 @@
 		background-size: dp(4) 100%;
 		background-position: center;
 
-		@media (resolutiion < 160dpi) {
+		@media (resolution < 160dpi) {
 			block-size: dp(41);
 			background-size: dp(2) 100%;
 		}
