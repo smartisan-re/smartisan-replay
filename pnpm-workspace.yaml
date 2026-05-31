@@ -5,6 +5,7 @@ packages:
 
 catalog:
   "@solidjs/router": "^0.15.4"
+  "@solid-primitives/props": "^3.2.1"
   "@solid-primitives/refs": "^1.1.3"
   "@types/node": "^24.10.1"
   clsx: ^2.1.1

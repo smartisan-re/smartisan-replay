@@ -16,6 +16,7 @@
 	},
 	"dependencies": {},
 	"devDependencies": {
+		"@solid-primitives/props": "catalog:",
 		"@solid-primitives/refs": "catalog:",
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",
