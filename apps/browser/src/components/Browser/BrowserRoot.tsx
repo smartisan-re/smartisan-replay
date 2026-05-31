@@ -1,8 +1,9 @@
-import { type JSX, onMount } from "solid-js";
+import { createMemoryHistory } from "@solidjs/router";
+import { createSignal, onCleanup, type JSX } from "solid-js";
 import { createStore, produce } from "solid-js/store";
-import { DEFAULT_NEW_TAB_CONTENT } from "../../utils/localComponents";
-import { type BrowserCreateTabOptions, BrowserRootContext } from "./BrowserRootContext";
-import type { BrowserTab, BrowserTabContent } from "./types";
+import { createNewTabContent, getInitialRouterPath, getRouteDisplayUrl } from "./browser-routes";
+import { BrowserRootContext } from "./BrowserRootContext";
+import type { BrowserTab, BrowserTabContentContext, TabContentType } from "./types";
 
 export interface BrowserRootProps {
 	children?: JSX.Element;
@@ -17,41 +18,81 @@ function generateTabId(): string {
 	return crypto.randomUUID();
 }
 
-/**
- * @deprecated
- */
-function deriveTitleFromContent(content: BrowserTabContent): string {
-	switch (content.kind) {
-		case "iframe":
-			return content.url;
-		case "local":
-			return content.componentKey;
+const REFRESH_BLANK_DURATION_MS = 2000;
+
+function createTabContentContext(
+	tabId: string,
+	content: TabContentType,
+	setTabTitle: (tabId: string, title: string) => void,
+): BrowserTabContentContext {
+	const history = createMemoryHistory();
+	history.set({ value: getInitialRouterPath(content), replace: true });
+
+	const [displayUrl, setDisplayUrl] = createSignal(getRouteDisplayUrl(content));
+	const [isRefreshing, setIsRefreshing] = createSignal(false);
+	let refreshTimeoutHandle: ReturnType<typeof setTimeout> | undefined;
+
+	function clearRefreshTimeout(): void {
+		if (refreshTimeoutHandle !== undefined) {
+			clearTimeout(refreshTimeoutHandle);
+			refreshTimeoutHandle = undefined;
+		}
 	}
+
+	return {
+		history,
+		displayUrl,
+		setDisplayUrl,
+		setTitle: (title) => setTabTitle(tabId, title),
+		isRefreshing,
+		navigate: (content) => history.set({ value: getInitialRouterPath(content) }),
+		goBack: () => history.go(-1),
+		goForward: () => history.go(1),
+		refresh: () => {
+			clearRefreshTimeout();
+			setIsRefreshing(true);
+			refreshTimeoutHandle = setTimeout(() => {
+				refreshTimeoutHandle = undefined;
+				setIsRefreshing(false);
+			}, REFRESH_BLANK_DURATION_MS);
+		},
+		dispose: clearRefreshTimeout,
+	};
+}
+
+function createBrowserTab(
+	content: TabContentType,
+	setTabTitle: (tabId: string, title: string) => void,
+): BrowserTab {
+	const tabId = generateTabId();
+	return {
+		tabId,
+		content,
+		contentContext: createTabContentContext(tabId, content, setTabTitle),
+	};
 }
 
 export function BrowserRoot(props: BrowserRootProps) {
+	const initialTab = createBrowserTab(createNewTabContent(), setTabTitle);
 	const [store, setStore] = createStore<BrowserRootStore>({
-		tabs: [],
-		activeTabId: undefined,
+		tabs: [initialTab],
+		activeTabId: initialTab.tabId,
 	});
 
-	function createTab(content: BrowserTabContent, options?: BrowserCreateTabOptions): string {
-		const tabId = generateTabId();
-		const newTab: BrowserTab = {
-			tabId,
-			title: options?.title ?? deriveTitleFromContent(content),
-			content,
-		};
-		const shouldActivate = options?.activate ?? true;
+	function setTabTitle(tabId: string, title: string): void {
+		setStore("tabs", (tab) => tab.tabId === tabId, "title", title);
+	}
+
+	function createTab(content: TabContentType): string {
+		const newTab = createBrowserTab(content, setTabTitle);
+
 		setStore(
 			produce((draft) => {
 				draft.tabs.push(newTab);
-				if (shouldActivate) {
-					draft.activeTabId = tabId;
-				}
+				draft.activeTabId = newTab.tabId;
 			}),
 		);
-		return tabId;
+		return newTab.tabId;
 	}
 
 	function setActiveTab(tabId: string): void {
@@ -63,28 +104,38 @@ export function BrowserRoot(props: BrowserRootProps) {
 		if (closingIndex === -1) {
 			return;
 		}
+
+		const closingTab = store.tabs[closingIndex];
+		if (!closingTab) {
+			return;
+		}
+
+		const remainingTabs = store.tabs.filter((tab) => tab.tabId !== tabId);
+		closingTab.contentContext.dispose();
+
+		if (remainingTabs.length === 0) {
+			const newTab = createBrowserTab(createNewTabContent(), setTabTitle);
+			setStore("tabs", [newTab]);
+			setStore("activeTabId", newTab.tabId);
+			return;
+		}
+
 		const wasActive = store.activeTabId === tabId;
-		setStore(
-			produce((draft) => {
-				draft.tabs.splice(closingIndex, 1);
-				if (wasActive) {
-					const nextTab = draft.tabs[closingIndex] ?? draft.tabs[closingIndex - 1];
-					draft.activeTabId = nextTab?.tabId;
-				}
-			}),
-		);
-		if (store.tabs.length === 0) {
-			createTab(DEFAULT_NEW_TAB_CONTENT);
+		const nextActiveTab =
+			remainingTabs[closingIndex] ?? remainingTabs[closingIndex - 1] ?? remainingTabs[0];
+		setStore("tabs", remainingTabs);
+		if (wasActive && nextActiveTab) {
+			setStore("activeTabId", nextActiveTab.tabId);
 		}
 	}
 
-	function updateTab(tabId: string, patch: Partial<BrowserTab>): void {
-		setStore("tabs", (tab) => tab.tabId === tabId, patch);
+	function getTabContentContext(tabId: string): BrowserTabContentContext | undefined {
+		return store.tabs.find((tab) => tab.tabId === tabId)?.contentContext;
 	}
 
-	onMount(() => {
-		if (store.tabs.length === 0) {
-			createTab(DEFAULT_NEW_TAB_CONTENT);
+	onCleanup(() => {
+		for (const tab of store.tabs) {
+			tab.contentContext.dispose();
 		}
 	});
 
@@ -94,10 +145,10 @@ export function BrowserRoot(props: BrowserRootProps) {
 				tabs: () => store.tabs,
 				activeTabId: () => store.activeTabId,
 				activeTab: () => store.tabs.find((tab) => tab.tabId === store.activeTabId),
+				getTabContentContext,
 				setActiveTab,
 				createTab,
 				closeTab,
-				updateTab,
 			}}
 		>
 			{props.children}

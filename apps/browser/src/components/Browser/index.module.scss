@@ -94,6 +94,7 @@ $color__bg_tab_strip_outline: #cccccc;
 		.tab_title {
 			margin-inline-start: dp(8);
 			position: relative;
+			overflow: hidden;
 			padding-block-end: dp(1);
 			white-space: nowrap;
 			font-size: sp(12);
