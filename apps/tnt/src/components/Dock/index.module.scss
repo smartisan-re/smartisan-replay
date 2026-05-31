@@ -218,23 +218,6 @@
 			background-size: dp(2) 100%;
 		}
 	}
-
-	.icon {
-		position: relative;
-		inline-size: dp(40);
-		block-size: dp(40);
-
-		&::before {
-			content: "";
-			display: block;
-			z-index: -1;
-			position: absolute;
-			inset: dp(-17.5) dp(-9);
-			inline-size: dp(58);
-			block-size: dp(75);
-			@include dock_shadow.style;
-		}
-	}
 }
 
 .root {
