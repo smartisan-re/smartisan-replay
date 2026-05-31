@@ -1,4 +1,5 @@
 import SearchBar from "@sos/app-settings/components/SearchBar";
+import { Popup } from "@sos/ui";
 import clsx from "clsx";
 import classes from "./App.module.scss";
 import resourceClasses from "./resources.module.scss";
@@ -11,7 +12,21 @@ export default function App() {
 					<SearchBar />
 				</div>
 			</div>
-			<div class={resourceClasses.third_column}>Settings</div>
+			<div class={resourceClasses.third_column}>
+				{["default", "red", "orange", "green", "purple", "share", "time"].map((variant) => (
+					<>
+						<Popup.Root variant={variant}>
+							<Popup.Content></Popup.Content>
+							<Popup.Arrow />
+						</Popup.Root>
+
+						<Popup.Root variant={variant} side={"inline-end"}>
+							<Popup.Content></Popup.Content>
+							<Popup.Arrow />
+						</Popup.Root>
+					</>
+				))}
+			</div>
 		</div>
 	);
 }
