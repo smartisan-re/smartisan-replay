@@ -1,0 +1,586 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/CalculatorSmartisan/app/src/main/res/layout-land-xxhdpi/main.xml
+ */
+
+@use "sass:meta";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "./resources/cal_bg";
+
+@use "./resources-land/typebox" as typebox_land;
+
+@use "./resources-land/pic_deg" as pic_deg_land;
+
+@use "./resources-land/btn_white_n" as btn_white_n_land;
+@use "./resources-land/btn_white_p" as btn_white_p_land;
+@use "./resources-land/btn_black_n" as btn_black_n_land;
+@use "./resources-land/btn_black_p" as btn_black_p_land;
+@use "./resources-land/btn_gray_n" as btn_gray_n_land;
+@use "./resources-land/btn_gray_p" as btn_gray_p_land;
+@use "./resources-land/btn_red_n" as btn_red_n_land;
+@use "./resources-land/btn_red_p" as btn_red_p_land;
+
+@use "./resources-land/nd2" as nd2_land;
+@use "./resources-land/leftparen" as leftparen_land;
+@use "./resources-land/rightparen" as rightparen_land;
+@use "./resources-land/mod" as mod_land;
+@use "./resources-land/mc" as mc_land;
+@use "./resources-land/madd" as madd_land;
+@use "./resources-land/mminus" as mminus_land;
+@use "./resources-land/mr" as mr_land;
+@use "./resources-land/reverse" as reverse_land;
+@use "./resources-land/x2" as x2_land;
+@use "./resources-land/x3" as x3_land;
+@use "./resources-land/yx" as yx_land;
+@use "./resources-land/del" as del_land;
+@use "./resources-land/c" as c_land;
+@use "./resources-land/ac" as ac_land;
+@use "./resources-land/addminus" as addminus_land;
+@use "./resources-land/div" as div_land;
+@use "./resources-land/multiply" as multiply_land;
+@use "./resources-land/fib" as fib_land;
+@use "./resources-land/sqrt" as sqrt_land;
+@use "./resources-land/x_sqrt_y" as x_sqrt_y_land;
+@use "./resources-land/log" as log_land;
+@use "./resources-land/d7" as d7_land;
+@use "./resources-land/d8" as d8_land;
+@use "./resources-land/d9" as d9_land;
+@use "./resources-land/minus" as minus_land;
+@use "./resources-land/sin" as sin_land;
+@use "./resources-land/sin_1" as sin_1_land;
+@use "./resources-land/cos" as cos_land;
+@use "./resources-land/cos_1" as cos_1_land;
+@use "./resources-land/tan" as tan_land;
+@use "./resources-land/tan_1" as tan_1_land;
+@use "./resources-land/ln" as ln_land;
+@use "./resources-land/log2" as log2_land;
+@use "./resources-land/d4" as d4_land;
+@use "./resources-land/d5" as d5_land;
+@use "./resources-land/d6" as d6_land;
+@use "./resources-land/add" as add_land;
+@use "./resources-land/sinh" as sinh_land;
+@use "./resources-land/sinh_1" as sinh_1_land;
+@use "./resources-land/cosh" as cosh_land;
+@use "./resources-land/cosh_1" as cosh_1_land;
+@use "./resources-land/tanh" as tanh_land;
+@use "./resources-land/tanh_1" as tanh_1_land;
+@use "./resources-land/ex" as ex_land;
+@use "./resources-land/two_x" as two_x_land;
+@use "./resources-land/d1" as d1_land;
+@use "./resources-land/d2" as d2_land;
+@use "./resources-land/d3" as d3_land;
+@use "./resources-land/rad" as rad_land;
+@use "./resources-land/deg" as deg_land;
+@use "./resources-land/pi" as pi_land;
+@use "./resources-land/ee" as ee_land;
+@use "./resources-land/rand" as rand_land;
+@use "./resources-land/d0" as d0_land;
+@use "./resources-land/dot" as dot_land;
+@use "./resources-land/amount" as amount_land;
+
+.root {
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: auto;
+}
+
+@mixin drawable__cal_selector_btn_white__land {
+	@include btn_white_n_land.style;
+
+	&:active {
+		@include btn_white_p_land.style;
+	}
+}
+
+@mixin drawable__cal_selector_btn_black_land {
+	@include btn_black_n_land.style;
+
+	&:active {
+		@include btn_black_p_land.style;
+	}
+}
+
+@mixin drawable__cal_selector_btn_grey_land {
+	@include btn_gray_n_land.style;
+
+	&:active {
+		@include btn_gray_p_land.style;
+	}
+}
+
+@mixin drawable__selector_amount_land {
+	@include btn_red_n_land.style;
+
+	&:active {
+		@include btn_red_p_land.style;
+	}
+}
+
+@mixin CalculatorButton($backgroundStyles, $foregroundStyles) {
+	@include meta.apply($backgroundStyles);
+
+	&::before {
+		content: "";
+		display: block;
+		margin: auto;
+		@include meta.apply($foregroundStyles);
+	}
+}
+
+.root {
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: 1fr auto;
+
+	@include cal_bg.style;
+
+	.top {
+		margin-block-start: dp(12);
+		margin-inline: dp(12);
+		@include typebox_land.style;
+
+		display: grid;
+		grid-template: 1fr auto auto / auto 1fr;
+		place-items: end;
+
+		.show_input {
+			grid-area: 2 / 2 / 3 / 3;
+			margin-inline: dp(3) dp(12);
+			margin-block-end: dp(6);
+		}
+
+		.show_result {
+			grid-area: 3 / 2 / 4 / 3;
+			margin-inline: dp(12) dp(12);
+			margin-block-end: dp(14);
+		}
+
+		.rad_deg {
+			grid-area: 3 / 1 / 4 / 2;
+			margin-inline-start: dp(12);
+			margin-block-end: dp(14);
+			@include pic_deg_land.style;
+		}
+	}
+
+	.bottom {
+		margin-block: dp(14.399994) dp(6);
+		margin-inline: dp(10.799988);
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+
+		.basicFunction {
+			grid-area: 1 / 2 / 2 / 3;
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+
+			.mc {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_black_land"),
+					meta.get-mixin("style", $module: "mc_land")
+				);
+			}
+
+			.madd {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_black_land"),
+					meta.get-mixin("style", $module: "madd_land")
+				);
+			}
+
+			.mminus {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_black_land"),
+					meta.get-mixin("style", $module: "mminus_land")
+				);
+			}
+
+			.mr {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_black_land"),
+					meta.get-mixin("style", $module: "mr_land")
+				);
+			}
+
+			.del {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
+					meta.get-mixin("style", $module: "del_land")
+				);
+			}
+
+			.c {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
+					meta.get-mixin("style", $module: "c_land")
+				);
+			}
+
+			.ac {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
+					meta.get-mixin("style", $module: "ac_land")
+				);
+			}
+
+			.neg {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
+					meta.get-mixin("style", $module: "addminus_land")
+				);
+			}
+
+			.div {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
+					meta.get-mixin("style", $module: "div_land")
+				);
+			}
+
+			.mul {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
+					meta.get-mixin("style", $module: "multiply_land")
+				);
+			}
+
+			.digit7 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d7_land")
+				);
+			}
+
+			.digit8 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d8_land")
+				);
+			}
+
+			.digit9 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d9_land")
+				);
+			}
+
+			.minus {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
+					meta.get-mixin("style", $module: "minus_land")
+				);
+			}
+
+			.digit4 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d4_land")
+				);
+			}
+
+			.digit5 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d5_land")
+				);
+			}
+
+			.digit6 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d6_land")
+				);
+			}
+
+			.add {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
+					meta.get-mixin("style", $module: "add_land")
+				);
+			}
+
+			.digit1 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d1_land")
+				);
+			}
+
+			.digit2 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d2_land")
+				);
+			}
+
+			.digit3 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d3_land")
+				);
+			}
+
+			.equal {
+				grid-row: span 2;
+				@include CalculatorButton(
+					meta.get-mixin("drawable__selector_amount_land"),
+					meta.get-mixin("style", $module: "amount_land")
+				);
+			}
+
+			.digit0 {
+				grid-column: span 2;
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "d0_land")
+				);
+			}
+
+			.dot {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "dot_land")
+				);
+			}
+		}
+
+		.extendFunction {
+			grid-area: 1 / 1 / 2 / 2;
+
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+
+			.second {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "nd2_land")
+				);
+			}
+
+			.leftparen {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "leftparen_land")
+				);
+			}
+
+			.rightparen {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "rightparen_land")
+				);
+			}
+
+			.mod {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "mod_land")
+				);
+			}
+
+			.reci {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "reverse_land")
+				);
+			}
+
+			.x2 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "x2_land")
+				);
+			}
+
+			.x3 {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "x3_land")
+				);
+			}
+
+			.yx {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "yx_land")
+				);
+			}
+
+			.fac {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "fib_land")
+				);
+			}
+
+			.sqrt {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "sqrt_land")
+				);
+			}
+
+			.x_sqrt_y {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "x_sqrt_y_land")
+				);
+			}
+
+			.log {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "log_land")
+				);
+			}
+
+			.sin {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "sin_land")
+				);
+			}
+
+			.sin_reci {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "sin_1_land")
+				);
+			}
+
+			.cos {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "cos_land")
+				);
+			}
+
+			.cos_reci {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "cos_1_land")
+				);
+			}
+
+			.tan {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "tan_land")
+				);
+			}
+
+			.tan_reci {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "tan_1_land")
+				);
+			}
+
+			.ln {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "ln_land")
+				);
+			}
+
+			.log2x {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "log2_land")
+				);
+			}
+
+			.sinh {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "sinh_land")
+				);
+			}
+
+			.sinh_reci {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "sinh_1_land")
+				);
+			}
+
+			.cosh {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "cosh_land")
+				);
+			}
+
+			.cosh_reci {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "cosh_1_land")
+				);
+			}
+
+			.tanh {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "tanh_land")
+				);
+			}
+
+			.tanh_reci {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "tanh_1_land")
+				);
+			}
+
+			.ex {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "ex_land")
+				);
+			}
+
+			.twoc {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "two_x_land")
+				);
+			}
+
+			.rad {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "rad_land")
+				);
+			}
+
+			.deg {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "deg_land")
+				);
+			}
+
+			.pi {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "pi_land")
+				);
+			}
+
+			.ee {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "ee_land")
+				);
+			}
+
+			.rand {
+				@include CalculatorButton(
+					meta.get-mixin("drawable__cal_selector_btn_white__land"),
+					meta.get-mixin("style", $module: "rand_land")
+				);
+			}
+		}
+	}
+}

@@ -22,7 +22,9 @@
 			"@sos/app-browser": ["../../apps/browser/src/index.ts"],
 			"@sos/app-browser/*": ["../../apps/browser/src/*"],
 			"@sos/app-security": ["../../apps/security/src/index.ts"],
-			"@sos/app-security/*": ["../../apps/security/src/*"]
+			"@sos/app-security/*": ["../../apps/security/src/*"],
+			"@sos/app-calculator": ["../../apps/calculator/src/index.ts"],
+			"@sos/app-calculator/*": ["../../apps/calculator/src/*"]
 		}
 	},
 	"include": ["src"]
