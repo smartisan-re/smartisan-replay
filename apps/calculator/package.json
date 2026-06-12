@@ -10,10 +10,12 @@
 		}
 	},
 	"scripts": {
+		"test": "vitest run",
 		"typecheck": "tsc -b --noEmit"
 	},
 	"dependencies": {
-		"@sos/ui": "workspace:*"
+		"@sos/ui": "workspace:*",
+		"decimal.js": "^10.6.0"
 	},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",
@@ -23,7 +25,8 @@
 		"@types/node": "catalog:",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
-		"vite": "catalog:"
+		"vite": "catalog:",
+		"vitest": "catalog:"
 	},
 	"peerDependencies": {
 		"@solidjs/router": "catalog:",

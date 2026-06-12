@@ -12,5 +12,5 @@
 			"@sos/app-calculator/*": ["./src/*"]
 		}
 	},
-	"include": ["src"]
+	"include": ["src", "test"]
 }

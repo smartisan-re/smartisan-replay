@@ -143,6 +143,31 @@
 		grid-template: 1fr auto auto / auto 1fr;
 		place-items: end;
 
+		.debug {
+			grid-area: 1 / 1 / 2 / 3;
+			justify-self: start;
+			align-self: start;
+			margin-inline: dp(12);
+			margin-block: dp(14);
+			overflow: hidden;
+
+			.debugInfoTable {
+				th,
+				td {
+					padding-block: dp(2);
+					padding-inline: dp(4);
+				}
+
+				th {
+					text-align: end;
+				}
+
+				td {
+					text-align: start;
+				}
+			}
+		}
+
 		.show_input {
 			grid-area: 2 / 2 / 3 / 3;
 			margin-inline: dp(3) dp(12);
@@ -151,7 +176,7 @@
 
 		.show_result {
 			grid-area: 3 / 2 / 4 / 3;
-			margin-inline: dp(12) dp(12);
+			margin-inline: dp(12);
 			margin-block-end: dp(14);
 		}
 
