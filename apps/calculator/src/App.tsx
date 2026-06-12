@@ -3,8 +3,9 @@ import classes from "./App.module.scss";
 import {
 	clearControl,
 	clearEntry,
-	currentInputText,
+	currentInputChars,
 	currentNumericValue,
+	currentResultChars,
 	currentResultText,
 	evaluate,
 	initialCoreState,
@@ -33,8 +34,9 @@ export default function App(props: Props = {}) {
 	const [memory, setMemory] = createSignal(initialMemoryState());
 	const [secondMode, setSecondMode] = createSignal(false);
 	const clearMode = createMemo(() => clearControl(core()));
-	const inputText = createMemo(() => currentInputText(core()));
+	const inputChars = createMemo(() => currentInputChars(core()));
 	const resultText = createMemo(() => currentResultText(core(), maxDigits()));
+	const resultChars = createMemo(() => currentResultChars(resultText()));
 	const actualResultText = createMemo(() =>
 		core().isError ? "ERROR" : toPlainDecimalText(currentNumericValue(core())),
 	);
@@ -85,8 +87,16 @@ export default function App(props: Props = {}) {
 						</tbody>
 					</table>
 				</div>
-				<div class={classes.show_input}>{inputText()}</div>
-				<div class={classes.show_result}>{resultText()}</div>
+				<div class={classes.show_input}>
+					{inputChars().map((char) => (
+						<span data-char={char} />
+					))}
+				</div>
+				<div class={classes.show_result}>
+					{resultChars().map((char) => (
+						<span data-char={char} />
+					))}
+				</div>
 				<div class={classes.rad_deg} />
 			</div>
 			<div class={classes.bottom}>

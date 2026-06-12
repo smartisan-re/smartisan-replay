@@ -18,7 +18,7 @@ export const operators: Record<OperatorKey, OperatorDefinition> = {
 	multiply: binary("multiply", "*", 3),
 	divide: binary("divide", "/", 3),
 	power: binary("power", "^", 4),
-	root: binary("root", "y√x", 4),
+	root: binary("root", "x√", 4),
 	ee: binary("ee", "ee", 4),
 
 	sqrt: prefix("sqrt", "√", 6),

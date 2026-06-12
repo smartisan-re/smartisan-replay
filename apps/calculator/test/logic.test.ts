@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
 	clearControl,
+	currentInputChars,
 	clearEntry,
 	currentInputText,
 	currentNumericValue,
 	currentResultText,
+	currentResultChars,
 	evaluate,
 	initialCoreState,
 	initialMemoryState,
@@ -468,6 +470,104 @@ describe("derived controls and display formatting", () => {
 
 	it("does not format positive zero as negative zero", () => {
 		expect(resultText([digit("0"), equal])).toBe("0");
+	});
+});
+
+describe("input char rendering", () => {
+	it("renders basic arithmetic input as character spans", () => {
+		const state = run([digit("2"), operator("multiply"), digit("3")]);
+
+		expect(currentInputChars(state)).toEqual(["2", "multiply", "3"]);
+	});
+
+	it("renders inverse trig functions with power and trailing blank", () => {
+		const state = run([operator("acos")]);
+
+		expect(currentInputChars(state)).toEqual([
+			"c_small",
+			"o_small",
+			"s_small",
+			"power",
+			"super_minus_1",
+			"blank",
+		]);
+	});
+
+	it("renders root, exponent, variables, and equals", () => {
+		expect(currentInputChars(run([digit("3"), operator("root")]))).toEqual([
+			"3",
+			"x_upper",
+			"sqrt",
+		]);
+		expect(currentInputChars(run([operator("exp"), digit("2")]))).toEqual([
+			"e_small",
+			"power",
+			"2",
+		]);
+		expect(currentInputChars(run([operator("pow2"), digit("3")]))).toEqual(["2", "power", "3"]);
+		expect(
+			currentInputChars(run([variable("ans"), operator("add"), variable("random"), equal])),
+		).toEqual(["a", "n_small", "s_small", "plus", "r", "a_small", "n_small", "pound", "equals"]);
+	});
+
+	it("renders negative and minus based on token context", () => {
+		expect(currentInputChars(run([operator("negate"), digit("1")]))).toEqual(["negative", "1"]);
+		expect(currentInputChars(run([digit("2"), operator("subtract"), digit("1")]))).toEqual([
+			"2",
+			"minus",
+			"1",
+		]);
+	});
+
+	it("marks scientific notation and unknown number characters as invalid", () => {
+		const state = insertValue(initialCoreState(), "1e+3");
+
+		expect(currentInputChars(state)).toEqual(["1", "_unknown", "_unknown", "3"]);
+	});
+});
+
+describe("result char rendering", () => {
+	it("renders numbers, punctuation, signs, and scientific notation", () => {
+		expect(currentResultChars("1'024.5")).toEqual(["1", "comma", "0", "2", "4", "point", "5"]);
+		expect(currentResultChars("-1.00000000000E+20")).toEqual([
+			"minus",
+			"1",
+			"point",
+			"0",
+			"0",
+			"0",
+			"0",
+			"0",
+			"0",
+			"0",
+			"0",
+			"0",
+			"0",
+			"0",
+			"e",
+			"add",
+			"2",
+			"0",
+		]);
+	});
+
+	it("renders only uppercase ANS and uppercase ERROR specially", () => {
+		expect(currentResultChars("ANS")).toEqual(["a", "n", "s"]);
+		expect(currentResultChars("ERROR")).toEqual(["error"]);
+		expect(currentResultChars("Ans")).toEqual(["_unknown", "_unknown", "_unknown"]);
+		expect(currentResultChars("Error")).toEqual([
+			"_unknown",
+			"_unknown",
+			"_unknown",
+			"_unknown",
+			"_unknown",
+		]);
+	});
+
+	it("marks lowercase scientific notation, pi, and random as unknown", () => {
+		expect(currentResultChars("1e+3")).toEqual(["1", "_unknown", "add", "3"]);
+		expect(currentResultChars("π")).toEqual(["_unknown"]);
+		expect(currentResultChars("Ran#")).toEqual(["_unknown", "_unknown", "_unknown", "_unknown"]);
 	});
 });
 

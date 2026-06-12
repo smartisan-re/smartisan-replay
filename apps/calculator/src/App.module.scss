@@ -9,6 +9,81 @@
 
 @use "./resources-land/typebox" as typebox_land;
 
+@use "./resources-land/pic_bg" as pic_bg_land;
+@use "./resources-land/pic0" as pic0_land;
+@use "./resources-land/pic1" as pic1_land;
+@use "./resources-land/pic2" as pic2_land;
+@use "./resources-land/pic3" as pic3_land;
+@use "./resources-land/pic4" as pic4_land;
+@use "./resources-land/pic5" as pic5_land;
+@use "./resources-land/pic6" as pic6_land;
+@use "./resources-land/pic7" as pic7_land;
+@use "./resources-land/pic8" as pic8_land;
+@use "./resources-land/pic9" as pic9_land;
+@use "./resources-land/pic_a" as pic_a_land;
+@use "./resources-land/pic_e" as pic_e_land;
+@use "./resources-land/pic_n" as pic_n_land;
+@use "./resources-land/pic_s" as pic_s_land;
+@use "./resources-land/pic_add" as pic_add_land;
+@use "./resources-land/pic_minus" as pic_minus_land;
+@use "./resources-land/comma" as comma_land;
+@use "./resources-land/point" as point_land;
+@use "./resources-land/pic_error" as pic_error_land;
+
+@use "./resources-land/dot_array_bg" as dot_array_bg_land;
+@use "./resources-land/dot_array_0" as dot_array_0_land;
+@use "./resources-land/dot_array_1" as dot_array_1_land;
+@use "./resources-land/dot_array_2" as dot_array_2_land;
+@use "./resources-land/dot_array_3" as dot_array_3_land;
+@use "./resources-land/dot_array_4" as dot_array_4_land;
+@use "./resources-land/dot_array_5" as dot_array_5_land;
+@use "./resources-land/dot_array_6" as dot_array_6_land;
+@use "./resources-land/dot_array_7" as dot_array_7_land;
+@use "./resources-land/dot_array_8" as dot_array_8_land;
+@use "./resources-land/dot_array_9" as dot_array_9_land;
+@use "./resources-land/dot_array_power_0" as dot_array_power_0_land;
+@use "./resources-land/dot_array_power_1" as dot_array_power_1_land;
+@use "./resources-land/dot_array_power_2" as dot_array_power_2_land;
+@use "./resources-land/dot_array_power_3" as dot_array_power_3_land;
+@use "./resources-land/dot_array_power_4" as dot_array_power_4_land;
+@use "./resources-land/dot_array_power_5" as dot_array_power_5_land;
+@use "./resources-land/dot_array_power_6" as dot_array_power_6_land;
+@use "./resources-land/dot_array_power_7" as dot_array_power_7_land;
+@use "./resources-land/dot_array_power_8" as dot_array_power_8_land;
+@use "./resources-land/dot_array_power_9" as dot_array_power_9_land;
+@use "./resources-land/dot_array_power_minus_1" as dot_array_power_minus_1_land;
+@use "./resources-land/dot_array_a" as dot_array_a_land;
+@use "./resources-land/dot_array_e" as dot_array_e_land;
+@use "./resources-land/dot_array_r" as dot_array_r_land;
+@use "./resources-land/dot_array_a_small" as dot_array_a_small_land;
+@use "./resources-land/dot_array_c_small" as dot_array_c_small_land;
+@use "./resources-land/dot_array_e_small" as dot_array_e_small_land;
+@use "./resources-land/dot_array_g_small" as dot_array_g_small_land;
+@use "./resources-land/dot_array_h_small" as dot_array_h_small_land;
+@use "./resources-land/dot_array_i_small" as dot_array_i_small_land;
+@use "./resources-land/dot_array_l_small" as dot_array_l_small_land;
+@use "./resources-land/dot_array_n_small" as dot_array_n_small_land;
+@use "./resources-land/dot_array_o_small" as dot_array_o_small_land;
+@use "./resources-land/dot_array_s_small" as dot_array_s_small_land;
+@use "./resources-land/dot_array_t_small" as dot_array_t_small_land;
+@use "./resources-land/dot_array_x_small" as dot_array_x_small_land;
+@use "./resources-land/dot_array_x_uper" as dot_array_x_uper_land;
+@use "./resources-land/dot_array_div" as dot_array_div_land;
+@use "./resources-land/dot_array_dot" as dot_array_dot_land;
+@use "./resources-land/dot_array_equals" as dot_array_equals_land;
+@use "./resources-land/dot_array_frac" as dot_array_frac_land;
+@use "./resources-land/dot_array_left_parent" as dot_array_left_parent_land;
+@use "./resources-land/dot_array_minus" as dot_array_minus_land;
+@use "./resources-land/dot_array_mod" as dot_array_mod_land;
+@use "./resources-land/dot_array_multiply" as dot_array_multiply_land;
+@use "./resources-land/dot_array_negative" as dot_array_negative_land;
+@use "./resources-land/dot_array_pi" as dot_array_pi_land;
+@use "./resources-land/dot_array_plus" as dot_array_plus_land;
+@use "./resources-land/dot_array_pound" as dot_array_pound_land;
+@use "./resources-land/dot_array_power" as dot_array_power_land;
+@use "./resources-land/dot_array_right_parent" as dot_array_right_parent_land;
+@use "./resources-land/dot_array_sqrt" as dot_array_sqrt_land;
+
 @use "./resources-land/pic_deg" as pic_deg_land;
 
 @use "./resources-land/btn_white_n" as btn_white_n_land;
@@ -170,14 +245,349 @@
 
 		.show_input {
 			grid-area: 2 / 2 / 3 / 3;
-			margin-inline: dp(3) dp(12);
+			margin-inline: dp(12);
 			margin-block-end: dp(6);
+			text-align: end;
+
+			@include dot_array_bg_land.layoutStyles();
+			inline-size: round(down, calc(100% - 2 * #{dp(12)}), #{dp(12)});
+
+			@include dot_array_bg_land.paintingStyles();
+			background-position: 100% 0;
+			background-size: dp(12) dp(12.333333333333334);
+			background-repeat: repeat-x;
+
+			[data-char] {
+				display: inline-block;
+				vertical-align: top;
+				@include dot_array_bg_land.layoutStyles();
+			}
+
+			[data-char="_unknown"] {
+				@include dot_array_bg_land.paintingStyles();
+			}
+
+			[data-char="blank"] {
+			}
+
+			[data-char="0"] {
+				@include dot_array_0_land.paintingStyles();
+			}
+
+			[data-char="1"] {
+				@include dot_array_1_land.paintingStyles();
+			}
+
+			[data-char="2"] {
+				@include dot_array_2_land.paintingStyles();
+			}
+
+			[data-char="3"] {
+				@include dot_array_3_land.paintingStyles();
+			}
+
+			[data-char="4"] {
+				@include dot_array_4_land.paintingStyles();
+			}
+
+			[data-char="5"] {
+				@include dot_array_5_land.paintingStyles();
+			}
+
+			[data-char="6"] {
+				@include dot_array_6_land.paintingStyles();
+			}
+
+			[data-char="7"] {
+				@include dot_array_7_land.paintingStyles();
+			}
+
+			[data-char="8"] {
+				@include dot_array_8_land.paintingStyles();
+			}
+
+			[data-char="9"] {
+				@include dot_array_9_land.paintingStyles();
+			}
+
+			[data-char="super_0"] {
+				@include dot_array_power_0_land.paintingStyles();
+			}
+
+			[data-char="super_1"] {
+				@include dot_array_power_1_land.paintingStyles();
+			}
+
+			[data-char="super_2"] {
+				@include dot_array_power_2_land.paintingStyles();
+			}
+
+			[data-char="super_3"] {
+				@include dot_array_power_3_land.paintingStyles();
+			}
+
+			[data-char="super_4"] {
+				@include dot_array_power_4_land.paintingStyles();
+			}
+
+			[data-char="super_5"] {
+				@include dot_array_power_5_land.paintingStyles();
+			}
+
+			[data-char="super_6"] {
+				@include dot_array_power_6_land.paintingStyles();
+			}
+
+			[data-char="super_7"] {
+				@include dot_array_power_7_land.paintingStyles();
+			}
+
+			[data-char="super_8"] {
+				@include dot_array_power_8_land.paintingStyles();
+			}
+
+			[data-char="super_9"] {
+				@include dot_array_power_9_land.paintingStyles();
+			}
+
+			[data-char="super_minus_1"] {
+				@include dot_array_power_minus_1_land.paintingStyles();
+			}
+			[data-char="a"] {
+				@include dot_array_a_land.paintingStyles();
+			}
+
+			[data-char="e"] {
+				@include dot_array_e_land.paintingStyles();
+			}
+
+			[data-char="r"] {
+				@include dot_array_r_land.paintingStyles();
+			}
+
+			[data-char="a_small"] {
+				@include dot_array_a_small_land.paintingStyles();
+			}
+
+			[data-char="c_small"] {
+				@include dot_array_c_small_land.paintingStyles();
+			}
+
+			[data-char="e_small"] {
+				@include dot_array_e_small_land.paintingStyles();
+			}
+
+			[data-char="g_small"] {
+				@include dot_array_g_small_land.paintingStyles();
+			}
+
+			[data-char="h_small"] {
+				@include dot_array_h_small_land.paintingStyles();
+			}
+
+			[data-char="i_small"] {
+				@include dot_array_i_small_land.paintingStyles();
+			}
+
+			[data-char="l_small"] {
+				@include dot_array_l_small_land.paintingStyles();
+			}
+
+			[data-char="n_small"] {
+				@include dot_array_n_small_land.paintingStyles();
+			}
+
+			[data-char="o_small"] {
+				@include dot_array_o_small_land.paintingStyles();
+			}
+
+			[data-char="s_small"] {
+				@include dot_array_s_small_land.paintingStyles();
+			}
+
+			[data-char="t_small"] {
+				@include dot_array_t_small_land.paintingStyles();
+			}
+
+			[data-char="x_small"] {
+				@include dot_array_x_small_land.paintingStyles();
+			}
+
+			[data-char="x_uper"] {
+				@include dot_array_x_uper_land.paintingStyles();
+			}
+
+			[data-char="div"] {
+				@include dot_array_div_land.paintingStyles();
+			}
+
+			[data-char="dot"] {
+				@include dot_array_dot_land.paintingStyles();
+			}
+
+			[data-char="equals"] {
+				@include dot_array_equals_land.paintingStyles();
+			}
+
+			[data-char="frac"] {
+				@include dot_array_frac_land.paintingStyles();
+			}
+
+			[data-char="left_parent"] {
+				@include dot_array_left_parent_land.paintingStyles();
+			}
+
+			[data-char="minus"] {
+				@include dot_array_minus_land.paintingStyles();
+			}
+
+			[data-char="minus"] {
+				@include dot_array_minus_land.paintingStyles();
+			}
+
+			[data-char="mod"] {
+				@include dot_array_mod_land.paintingStyles();
+			}
+
+			[data-char="multiply"] {
+				@include dot_array_multiply_land.paintingStyles();
+			}
+
+			[data-char="negative"] {
+				@include dot_array_negative_land.paintingStyles();
+			}
+
+			[data-char="pi"] {
+				@include dot_array_pi_land.paintingStyles();
+			}
+
+			[data-char="plus"] {
+				@include dot_array_plus_land.paintingStyles();
+			}
+
+			[data-char="pound"] {
+				@include dot_array_pound_land.paintingStyles();
+			}
+
+			[data-char="power"] {
+				@include dot_array_power_land.paintingStyles();
+			}
+
+			[data-char="right_parent"] {
+				@include dot_array_right_parent_land.paintingStyles();
+			}
+
+			[data-char="sqrt"] {
+				@include dot_array_sqrt_land.paintingStyles();
+			}
 		}
 
 		.show_result {
 			grid-area: 3 / 2 / 4 / 3;
 			margin-inline: dp(12);
 			margin-block-end: dp(14);
+			text-align: end;
+
+			@include pic_bg_land.layoutStyles();
+			inline-size: round(down, calc(100% - 2 * #{dp(12)}), #{dp(15.666666666666666)});
+
+			@include pic_bg_land.paintingStyles();
+			background-position: 100% 0;
+			background-size: dp(15.666666666666666) dp(19);
+			background-repeat: repeat-x;
+
+			[data-char] {
+				display: inline-block;
+				vertical-align: baseline;
+				@include pic_bg_land.layoutStyles();
+			}
+
+			[data-char="_unknown"] {
+				@include pic_bg_land.paintingStyles();
+			}
+
+			[data-char="blank"] {
+			}
+
+			[data-char="0"] {
+				@include pic0_land.paintingStyles();
+			}
+
+			[data-char="1"] {
+				@include pic1_land.paintingStyles();
+			}
+
+			[data-char="2"] {
+				@include pic2_land.paintingStyles();
+			}
+
+			[data-char="3"] {
+				@include pic3_land.paintingStyles();
+			}
+
+			[data-char="4"] {
+				@include pic4_land.paintingStyles();
+			}
+
+			[data-char="5"] {
+				@include pic5_land.paintingStyles();
+			}
+
+			[data-char="6"] {
+				@include pic6_land.paintingStyles();
+			}
+
+			[data-char="7"] {
+				@include pic7_land.paintingStyles();
+			}
+
+			[data-char="8"] {
+				@include pic8_land.paintingStyles();
+			}
+
+			[data-char="9"] {
+				@include pic9_land.paintingStyles();
+			}
+
+			[data-char="a"] {
+				@include pic_a_land.paintingStyles();
+			}
+
+			[data-char="e"] {
+				@include pic_e_land.paintingStyles();
+			}
+
+			[data-char="n"] {
+				@include pic_n_land.paintingStyles();
+			}
+
+			[data-char="s"] {
+				@include pic_s_land.paintingStyles();
+			}
+
+			[data-char="add"] {
+				@include pic_add_land.paintingStyles();
+			}
+
+			[data-char="minus"] {
+				@include pic_minus_land.paintingStyles();
+			}
+
+			[data-char="comma"] {
+				vertical-align: top;
+				@include comma_land.style();
+				margin-inline-end: dp(-2);
+			}
+
+			[data-char="point"] {
+				vertical-align: baseline;
+				@include point_land.style();
+				margin-inline-start: dp(-2.3333333333333335);
+			}
+
+			[data-char="error"] {
+				@include pic_error_land.style();
+			}
 		}
 
 		.rad_deg {
