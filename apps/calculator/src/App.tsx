@@ -54,7 +54,7 @@ export default function App(props: Props = {}) {
 		<div class={classes.root}>
 			<div class={classes.top}>
 				<div class={classes.debug}>
-					<table class={classes.debugInfoTable}>
+					<table class={classes.debugInfoTable} hidden>
 						<tbody>
 							<tr>
 								<th>Rad/Deg</th>
@@ -123,6 +123,7 @@ export default function App(props: Props = {}) {
 						type="button"
 						aria-label="读取存储的数据"
 						class={classes.mr}
+						data-active={memory().hasValue}
 						onClick={recallMemory}
 					/>
 
@@ -216,6 +217,7 @@ export default function App(props: Props = {}) {
 						type="button"
 						aria-label="替代三角函数"
 						class={classes.second}
+						data-active={secondMode()}
 						onClick={() => setSecondMode((value) => !value)}
 					/>
 					<button
