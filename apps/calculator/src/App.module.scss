@@ -1102,7 +1102,7 @@
 					meta.get-mixin("styles", $module: "point"),
 					meta.get-mixin("styles", $module: "point_land")
 				);
-				margin-inline-end: calc(-1 * var(--rsc-inline-size));
+				margin-inline-start: calc(-1 * var(--rsc-inline-size));
 			}
 
 			[data-char="error"] {
