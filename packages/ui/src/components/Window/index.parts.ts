@@ -7,4 +7,3 @@ export { WindowConfig as Config } from "./WindowConfig.tsx";
 export { WindowPortal as Portal } from "./WindowPortal.tsx";
 export { WindowResizer as Resizer } from "./WindowResizer.tsx";
 export { WindowDragRegion as DragRegion } from "./WindowDragRegion.tsx";
-export { WindowTrigger as Trigger } from "./WindowTrigger.tsx";

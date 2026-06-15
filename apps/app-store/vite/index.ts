@@ -15,6 +15,7 @@ export function vitePresets(): Plugin[] {
 			name: "@sos/app-app-store:alias",
 			packageName: "@sos/app-app-store",
 			srcPath: SRC_PATH,
+			entry: "index.ts",
 		}),
 		packageSrcScssTransform({
 			name: "@sos/app-app-store:scss-alias",

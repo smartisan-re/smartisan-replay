@@ -1,4 +1,4 @@
-import { type Accessor, createContext, useContext } from "solid-js";
+import { type Accessor, createContext, type Setter, useContext } from "solid-js";
 
 export interface WindowSize {
 	inline: number;
@@ -14,9 +14,6 @@ export interface WindowRootContextProps {
 	open: Accessor<boolean>;
 	onOpenChange: (open: boolean) => void;
 
-	focused: Accessor<boolean>;
-	onFocusedChange: (focused: boolean) => void;
-
 	size: Accessor<WindowSize>;
 	onSizeChange: (size: WindowSize) => void;
 
@@ -25,6 +22,10 @@ export interface WindowRootContextProps {
 
 	minInlineSize: number;
 	minBlockSize: number;
+	aspectRatio: Accessor<number | undefined>;
+
+	popupElement: Accessor<HTMLElement | undefined>;
+	setPopupElement: Setter<HTMLElement | undefined>;
 }
 
 export const WindowRootContext = createContext<WindowRootContextProps | null>(null);

@@ -16,16 +16,16 @@
 	},
 	"dependencies": {},
 	"devDependencies": {
+		"@solid-primitives/props": "catalog:",
+		"@solid-primitives/refs": "catalog:",
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
 		"@types/node": "catalog:",
+		"clsx": "catalog:",
 		"sass-embedded": "catalog:",
+		"solid-js": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:"
-	},
-	"peerDependencies": {
-		"clsx": "catalog:",
-		"solid-js": "catalog:"
 	}
 }

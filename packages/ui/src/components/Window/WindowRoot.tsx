@@ -2,62 +2,46 @@ import { createSignal, type JSX } from "solid-js";
 import { WindowRootContext, type WindowPosition, type WindowSize } from "./WindowRootContext.tsx";
 
 export interface WindowRootProps {
-	defaultOpen?: boolean;
-	onOpenChange?: (open: boolean) => void;
+	open: boolean;
+	onOpenChange: (open: boolean) => void;
 
-	defaultSize?: WindowSize;
-	onSizeChange?: (size: WindowSize) => void;
+	size: WindowSize;
+	onSizeChange: (size: WindowSize) => void;
 
-	defaultPosition?: WindowPosition;
-	onPositionChange?: (position: WindowPosition) => void;
+	position: WindowPosition;
+	onPositionChange: (position: WindowPosition) => void;
+
+	minInlineSize?: number;
+	minBlockSize?: number;
+	aspectRatio?: number;
 
 	children?: JSX.Element;
 }
 
 export function WindowRoot(props: WindowRootProps) {
-	const [focused, setFocused] = createSignal<boolean>(true);
-
-	const minInlineSize = 200;
-	const minBlockSize = 200;
-
-	const [open, setOpen] = createSignal<boolean>(props.defaultOpen ?? false);
-	const onOpenChange = (next: boolean) => {
-		setOpen(next);
-		props.onOpenChange?.(next);
-	};
-
-	const [size, setSize] = createSignal<WindowSize>(
-		props.defaultSize ?? { inline: 320, block: 240 },
-	);
-	const onSizeChange = (next: WindowSize) => {
-		setSize(next);
-		props.onSizeChange?.(next);
-	};
-
-	const [position, setPosition] = createSignal<WindowPosition>(
-		props.defaultPosition ?? { x: 0, y: 0 },
-	);
-	const onPositionChange = (next: WindowPosition) => {
-		setPosition(next);
-		props.onPositionChange?.(next);
-	};
+	const [popupElement, setPopupElement] = createSignal<HTMLElement | undefined>(undefined);
 
 	return (
 		<WindowRootContext.Provider
 			value={{
-				open,
-				onOpenChange,
-				focused: focused,
-				onFocusedChange: setFocused,
-				size,
-				onSizeChange,
-				position,
-				onPositionChange,
-				minInlineSize,
-				minBlockSize,
+				open: () => props.open,
+				onOpenChange: (next) => props.onOpenChange(next),
+				size: () => props.size,
+				onSizeChange: (next) => props.onSizeChange(next),
+				position: () => props.position,
+				onPositionChange: (next) => props.onPositionChange(next),
+				minInlineSize: props.minInlineSize ?? 200,
+				minBlockSize: props.minBlockSize ?? 200,
+				aspectRatio: () => props.aspectRatio,
+				popupElement,
+				setPopupElement,
 			}}
 		>
 			{props.children}
 		</WindowRootContext.Provider>
 	);
+}
+
+export namespace WindowRoot {
+	export type Props = WindowRootProps;
 }

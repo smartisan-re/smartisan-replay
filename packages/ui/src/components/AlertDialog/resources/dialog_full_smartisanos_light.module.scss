@@ -9,7 +9,7 @@
 	@include dpi_xxhdpi.layoutStyles;
 	@include dpi_xxhdpi.paintingStyles;
 
-	@media (resolutiion < 160dpi) {
+	@media (resolution < 160dpi) {
 		@include dpi_mdpi.layoutStyles;
 		@include dpi_mdpi.paintingStyles;
 	}
