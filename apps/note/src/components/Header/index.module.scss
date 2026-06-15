@@ -4,15 +4,15 @@
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@use "../../resources/extend_title_bar_background";
-@use "../../resources/extend_title_bar_background_shadow";
+@use "@sos/app-note/resources/extend_title_bar_background";
+@use "@sos/app-note/resources/extend_title_bar_background_shadow";
 
-@use "../../resources/ic_titlebar_fullscreen_n";
-@use "../../resources/ic_titlebar_fullscreen_p";
+@use "@sos/app-note/resources/ic_titlebar_fullscreen_n";
+@use "@sos/app-note/resources/ic_titlebar_fullscreen_p";
 
-@use "../../resources/title_bar_button_boom";
-@use "../../resources/insert_picture_icon";
-@use "../../resources/title_bar_detai_send_icon";
+@use "@sos/app-note/resources/title_bar_button_boom";
+@use "@sos/app-note/resources/insert_picture_icon";
+@use "@sos/app-note/resources/title_bar_detai_send_icon";
 
 @layer components {
 	.title_bar_button {
@@ -29,30 +29,30 @@
 
 	.full_window_button {
 		&::before {
-			@include ic_titlebar_fullscreen_n.style;
+			@include ic_titlebar_fullscreen_n.styles;
 		}
 
 		&:active::before,
 		&:focus-visible::before {
-			@include ic_titlebar_fullscreen_n.style;
+			@include ic_titlebar_fullscreen_n.styles;
 		}
 	}
 
 	.text_boom_button {
 		&::before {
-			@include title_bar_button_boom.style;
+			@include title_bar_button_boom.styles;
 		}
 	}
 
 	.insert_image_button {
 		&::before {
-			@include insert_picture_icon.style;
+			@include insert_picture_icon.styles;
 		}
 	}
 
 	.share_button {
 		&::before {
-			@include title_bar_detai_send_icon.style;
+			@include title_bar_detai_send_icon.styles;
 		}
 	}
 }
@@ -61,7 +61,8 @@
 	position: relative;
 	height: dp(48);
 	padding: 0 dp(6);
-	@include extend_title_bar_background.style;
+	@include extend_title_bar_background.styles;
+	inline-size: unset;
 
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
@@ -70,7 +71,7 @@
 		content: "";
 		position: absolute;
 		inset: 100% 0 auto;
-		@include extend_title_bar_background_shadow.style;
+		@include extend_title_bar_background_shadow.styles;
 	}
 
 	.title_bar_start {

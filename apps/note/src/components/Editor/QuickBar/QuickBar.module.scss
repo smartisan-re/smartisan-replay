@@ -3,31 +3,31 @@
 
 @use "@sos/app-note/resources/extend_mixed_view_header_bg";
 
-@use "./resources/extend_qucikbar_pressed";
+@use "@sos/app-note/resources/extend_qucikbar_pressed";
 
-@use "./resources/extend_quickbar_title_icon_normal";
-@use "./resources/extend_quickbar_title_icon_active";
-@use "./resources/extend_quickbar_title_icon_disabled";
+@use "@sos/app-note/resources/extend_quickbar_title_icon_normal";
+@use "@sos/app-note/resources/extend_quickbar_title_icon_active";
+@use "@sos/app-note/resources/extend_quickbar_title_icon_disabled";
 
-@use "./resources/extend_quickbar_center_icon_normal";
-@use "./resources/extend_quickbar_center_icon_active";
-@use "./resources/extend_quickbar_center_icon_disabled";
+@use "@sos/app-note/resources/extend_quickbar_center_icon_normal";
+@use "@sos/app-note/resources/extend_quickbar_center_icon_active";
+@use "@sos/app-note/resources/extend_quickbar_center_icon_disabled";
 
-@use "./resources/extend_quickbar_list_icon_normal";
-@use "./resources/extend_quickbar_list_icon_active";
-@use "./resources/extend_quickbar_list_icon_disabled";
+@use "@sos/app-note/resources/extend_quickbar_list_icon_normal";
+@use "@sos/app-note/resources/extend_quickbar_list_icon_active";
+@use "@sos/app-note/resources/extend_quickbar_list_icon_disabled";
 
-@use "./resources/extend_quickbar_bold_icon_normal";
-@use "./resources/extend_quickbar_bold_icon_active";
-@use "./resources/extend_quickbar_bold_icon_disabled";
+@use "@sos/app-note/resources/extend_quickbar_bold_icon_normal";
+@use "@sos/app-note/resources/extend_quickbar_bold_icon_active";
+@use "@sos/app-note/resources/extend_quickbar_bold_icon_disabled";
 
-@use "./resources/extend_quickbar_quote_icon_normal";
-@use "./resources/extend_quickbar_quote_icon_active";
-@use "./resources/extend_quickbar_quote_icon_disabled";
+@use "@sos/app-note/resources/extend_quickbar_quote_icon_normal";
+@use "@sos/app-note/resources/extend_quickbar_quote_icon_active";
+@use "@sos/app-note/resources/extend_quickbar_quote_icon_disabled";
 
-@use "./resources/extend_quickbar_gtasks_icon_normal";
-@use "./resources/extend_quickbar_gtasks_icon_active";
-@use "./resources/extend_quickbar_gtasks_icon_disabled";
+@use "@sos/app-note/resources/extend_quickbar_gtasks_icon_normal";
+@use "@sos/app-note/resources/extend_quickbar_gtasks_icon_active";
+@use "@sos/app-note/resources/extend_quickbar_gtasks_icon_disabled";
 
 @mixin FormatButtonComponent($normalStyle, $activeStyle, $disabledStyle) {
 	&::before {
@@ -46,18 +46,26 @@
 }
 
 .format_toggle_group {
+	display: grid;
+	grid-auto-flow: column;
+
 	.format_toggle {
-		padding: dp(10);
+		position: relative;
+		@include extend_qucikbar_pressed.metaStyles;
+		@include extend_qucikbar_pressed.layoutStyles;
 
 		&:active,
 		&[aria-pressed="true"],
 		&:focus-visible {
-			@include extend_qucikbar_pressed.style;
+			@include extend_qucikbar_pressed.paintingStyles;
 		}
 
 		&::before {
 			content: "";
 			display: block;
+			position: absolute;
+			inset: 0;
+			margin: auto;
 			inline-size: dp(12);
 			block-size: dp(12);
 		}
@@ -65,55 +73,55 @@
 
 	.title_toggle {
 		@include FormatButtonComponent(
-			meta.get-mixin("style", $module: extend_quickbar_title_icon_normal),
-			meta.get-mixin("style", $module: extend_quickbar_title_icon_active),
-			meta.get-mixin("style", $module: extend_quickbar_title_icon_disabled)
+			meta.get-mixin("styles", $module: extend_quickbar_title_icon_normal),
+			meta.get-mixin("styles", $module: extend_quickbar_title_icon_active),
+			meta.get-mixin("styles", $module: extend_quickbar_title_icon_disabled)
 		);
 	}
 
 	.center_toggle {
 		@include FormatButtonComponent(
-			meta.get-mixin("style", $module: extend_quickbar_center_icon_normal),
-			meta.get-mixin("style", $module: extend_quickbar_center_icon_active),
-			meta.get-mixin("style", $module: extend_quickbar_center_icon_disabled)
+			meta.get-mixin("styles", $module: extend_quickbar_center_icon_normal),
+			meta.get-mixin("styles", $module: extend_quickbar_center_icon_active),
+			meta.get-mixin("styles", $module: extend_quickbar_center_icon_disabled)
 		);
 	}
 
 	.list_toggle {
 		@include FormatButtonComponent(
-			meta.get-mixin("style", $module: extend_quickbar_list_icon_normal),
-			meta.get-mixin("style", $module: extend_quickbar_list_icon_active),
-			meta.get-mixin("style", $module: extend_quickbar_list_icon_disabled)
+			meta.get-mixin("styles", $module: extend_quickbar_list_icon_normal),
+			meta.get-mixin("styles", $module: extend_quickbar_list_icon_active),
+			meta.get-mixin("styles", $module: extend_quickbar_list_icon_disabled)
 		);
 	}
 
 	.bold_toggle {
 		@include FormatButtonComponent(
-			meta.get-mixin("style", $module: extend_quickbar_bold_icon_normal),
-			meta.get-mixin("style", $module: extend_quickbar_bold_icon_active),
-			meta.get-mixin("style", $module: extend_quickbar_bold_icon_disabled)
+			meta.get-mixin("styles", $module: extend_quickbar_bold_icon_normal),
+			meta.get-mixin("styles", $module: extend_quickbar_bold_icon_active),
+			meta.get-mixin("styles", $module: extend_quickbar_bold_icon_disabled)
 		);
 	}
 
 	.quote_toggle {
 		@include FormatButtonComponent(
-			meta.get-mixin("style", $module: extend_quickbar_quote_icon_normal),
-			meta.get-mixin("style", $module: extend_quickbar_quote_icon_active),
-			meta.get-mixin("style", $module: extend_quickbar_quote_icon_disabled)
+			meta.get-mixin("styles", $module: extend_quickbar_quote_icon_normal),
+			meta.get-mixin("styles", $module: extend_quickbar_quote_icon_active),
+			meta.get-mixin("styles", $module: extend_quickbar_quote_icon_disabled)
 		);
 	}
 
 	.gtasks_toggle {
 		@include FormatButtonComponent(
-			meta.get-mixin("style", $module: extend_quickbar_gtasks_icon_normal),
-			meta.get-mixin("style", $module: extend_quickbar_gtasks_icon_active),
-			meta.get-mixin("style", $module: extend_quickbar_gtasks_icon_disabled)
+			meta.get-mixin("styles", $module: extend_quickbar_gtasks_icon_normal),
+			meta.get-mixin("styles", $module: extend_quickbar_gtasks_icon_active),
+			meta.get-mixin("styles", $module: extend_quickbar_gtasks_icon_disabled)
 		);
 	}
 }
 
 .root {
-	@include extend_mixed_view_header_bg.style;
+	@include extend_mixed_view_header_bg.styles;
 
 	display: grid;
 	grid-template-columns: 1fr auto 1fr;
