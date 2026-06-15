@@ -405,7 +405,26 @@
 
 @mixin DotArrayChar($styles, $landStyles: null) {
 	@include PortraitMode {
-		@include meta.apply($styles);
+		// 见 `.show_input` 备注
+		position: relative;
+		display: inline-block;
+		margin-inline-start: dp(4);
+
+		&::before {
+			content: "";
+			display: block;
+			position: absolute;
+			@include dot_array_bg.metaStyles();
+			@include dot_array_bg.layoutStyles();
+			@include dot_array_bg.paintingStyles();
+		}
+
+		&::after {
+			content: "";
+			display: block;
+			position: relative;
+			@include meta.apply($styles);
+		}
 	}
 
 	@if $landStyles != null {
@@ -470,11 +489,19 @@
 			text-align: end;
 
 			@include PortraitMode {
+				// 因为这个素材没有留出边距，而 background-image 又无法简便控制间距，简单起见，此处不展示背景图，
+				// 退而求其次，把这个背景加在每个字符上作为每个字符的背景，见 `@mixin DotArrayChar`
 				--rsc-margin-inline: #{dp(19)};
 				--rsc-margin-block-end: #{dp(20)};
 				@include dot_array_bg.metaStyles();
 				@include dot_array_bg.layoutStyles();
-				@include dot_array_bg.paintingStyles();
+				inline-size: calc(100% - 2 * var(--rsc-margin-inline));
+
+				//@include dot_array_bg.paintingStyles();
+				//inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), var(--rsc-inline-size));
+				//background-position: 100% 0;
+				//background-size: calc(var(--rsc-inline-size) + #{dp(6)}) var(--rsc-block-size);
+				//background-repeat: repeat-x;
 			}
 
 			@include LandscapeMode {
@@ -483,15 +510,15 @@
 				@include dot_array_bg_land.metaStyles();
 				@include dot_array_bg_land.layoutStyles();
 				@include dot_array_bg_land.paintingStyles();
+
+				inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), var(--rsc-inline-size));
+				background-position: 100% 0;
+				background-size: var(--rsc-inline-size) var(--rsc-block-size);
+				background-repeat: repeat-x;
 			}
 
 			margin-inline: var(--rsc-margin-inline);
 			margin-block-end: var(--rsc-margin-block-end);
-
-			inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), var(--rsc-inline-size));
-			background-position: 100% 0;
-			background-size: var(--rsc-inline-size) var(--rsc-block-size);
-			background-repeat: repeat-x;
 
 			[data-char] {
 				display: inline-block;
