@@ -4,10 +4,20 @@
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
+@mixin metaStyles {
+	--rsc-min-inline-size: #{dp(35.333333333333336)};
+	--rsc-min-block-size: #{dp(39)};
+	--rsc-padding-inline-start: #{dp(1.6666666666666667)};
+	--rsc-padding-inline-end: #{dp(1.6666666666666667)};
+	--rsc-padding-block-start: #{dp(0)};
+	--rsc-padding-block-end: #{dp(6)};
+}
+
 @mixin layoutStyles {
-	min-inline-size: dp(35.333333333333336);
-	min-block-size: dp(39);
-	padding: dp(0) dp(1.6666666666666667) dp(6) dp(1.6666666666666667);
+	min-inline-size: var(--rsc-min-inline-size);
+	min-block-size: var(--rsc-min-block-size);
+	padding-inline: var(--rsc-padding-inline-start) var(--rsc-padding-inline-end);
+	padding-block: var(--rsc-padding-block-start) var(--rsc-padding-block-end);
 }
 
 @mixin paintingStyles {

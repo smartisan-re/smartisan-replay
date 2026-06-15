@@ -275,66 +275,66 @@
 }
 
 @mixin drawable__cal_selector_btn_white {
-	@include btn_white_n.style;
+	@include btn_white_n.styles;
 
 	&:active {
-		@include btn_white_p.style;
+		@include btn_white_p.styles;
 	}
 }
 
 @mixin drawable__cal_selector_btn_white__land {
-	@include btn_white_n_land.style;
+	@include btn_white_n_land.styles;
 
 	&:active {
-		@include btn_white_p_land.style;
+		@include btn_white_p_land.styles;
 	}
 }
 
 @mixin drawable__cal_selector_btn_black {
-	@include btn_black_n.style;
+	@include btn_black_n.styles;
 
 	&:active {
-		@include btn_black_p.style;
+		@include btn_black_p.styles;
 	}
 }
 
 @mixin drawable__cal_selector_btn_black_land {
-	@include btn_black_n_land.style;
+	@include btn_black_n_land.styles;
 
 	&:active {
-		@include btn_black_p_land.style;
+		@include btn_black_p_land.styles;
 	}
 }
 
 @mixin drawable__cal_selector_btn_grey {
-	@include btn_gray_n.style;
+	@include btn_gray_n.styles;
 
 	&:active {
-		@include btn_gray_p.style;
+		@include btn_gray_p.styles;
 	}
 }
 
 @mixin drawable__cal_selector_btn_grey_land {
-	@include btn_gray_n_land.style;
+	@include btn_gray_n_land.styles;
 
 	&:active {
-		@include btn_gray_p_land.style;
+		@include btn_gray_p_land.styles;
 	}
 }
 
 @mixin drawable__selector_amount {
-	@include btn_red_n.style;
+	@include btn_red_n.styles;
 
 	&:active {
-		@include btn_red_p.style;
+		@include btn_red_p.styles;
 	}
 }
 
 @mixin drawable__selector_amount_land {
-	@include btn_red_n_land.style;
+	@include btn_red_n_land.styles;
 
 	&:active {
-		@include btn_red_p_land.style;
+		@include btn_red_p_land.styles;
 	}
 }
 
@@ -420,19 +420,19 @@
 	grid-template-columns: 1fr;
 	grid-template-rows: 1fr auto;
 
-	@include cal_bg.style;
+	@include cal_bg.styles;
 
 	.top {
 		margin-block-start: dp(12);
 		margin-inline: dp(12);
 
 		@include PortraitMode {
-			@include typebox.style;
+			@include typebox.styles;
 			min-block-size: dp(160);
 		}
 
 		@include LandscapeMode {
-			@include typebox_land.style;
+			@include typebox_land.styles;
 			min-block-size: dp(80);
 		}
 
@@ -467,50 +467,49 @@
 
 		.show_input {
 			grid-area: 2 / 2 / 3 / 3;
-
 			text-align: end;
 
 			@include PortraitMode {
-				margin-inline: dp(19);
-				margin-block-end: dp(20);
-
+				--rsc-margin-inline: #{dp(19)};
+				--rsc-margin-block-end: #{dp(20)};
+				@include dot_array_bg.metaStyles();
 				@include dot_array_bg.layoutStyles();
-				inline-size: round(
-					down,
-					calc(100% - 2 * #{dp(12.666666666666666)}),
-					#{dp(12.666666666666666)}
-				);
-
 				@include dot_array_bg.paintingStyles();
-				background-position: 100% 0;
-				background-size: dp(12.666666666666666) dp(15.333333333333334);
-				background-repeat: repeat-x;
-
-				@media (resolution < 400dpi) {
-					inline-size: round(down, calc(100% - 2 * #{dp(15.2)}), #{dp(15.2)});
-					background-size: dp(15.2) dp(18.4);
-				}
 			}
 
 			@include LandscapeMode {
-				margin-inline: dp(12);
-				margin-block-end: dp(6);
-
+				--rsc-margin-inline: #{dp(12)};
+				--rsc-margin-block-end: #{dp(6)};
+				@include dot_array_bg_land.metaStyles();
 				@include dot_array_bg_land.layoutStyles();
-				inline-size: round(down, calc(100% - 2 * #{dp(12)}), #{dp(12)});
-
 				@include dot_array_bg_land.paintingStyles();
-				background-position: 100% 0;
-				background-size: dp(12) dp(12.333333333333334);
-				background-repeat: repeat-x;
 			}
+
+			margin-inline: var(--rsc-margin-inline);
+			margin-block-end: var(--rsc-margin-block-end);
+
+			inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), var(--rsc-inline-size));
+			background-position: 100% 0;
+			background-size: var(--rsc-inline-size) var(--rsc-block-size);
+			background-repeat: repeat-x;
 
 			[data-char] {
 				display: inline-block;
 				vertical-align: top;
+
+				@mixin mixin__dot_array_bg {
+					@include dot_array_bg.metaStyles;
+					@include dot_array_bg.layoutStyles;
+				}
+
+				@mixin mixin__dot_array_bg_land {
+					@include dot_array_bg_land.metaStyles;
+					@include dot_array_bg_land.layoutStyles;
+				}
+
 				@include DotArrayChar(
-					meta.get-mixin("layoutStyles", $module: "dot_array_bg"),
-					meta.get-mixin("layoutStyles", $module: "dot_array_bg_land")
+					meta.get-mixin("mixin__dot_array_bg"),
+					meta.get-mixin("mixin__dot_array_bg_land")
 				);
 			}
 
@@ -900,43 +899,43 @@
 			text-align: end;
 
 			@include PortraitMode {
-				margin-inline: dp(16);
-				margin-block-end: dp(26);
-
+				--rsc-margin-inline: #{dp(16)};
+				--rsc-margin-block-end: #{dp(26)};
+				@include pic_bg.metaStyles();
 				@include pic_bg.layoutStyles();
-				inline-size: round(down, calc(100% - 2 * #{dp(12)}), #{dp(30)});
-
 				@include pic_bg.paintingStyles();
-				background-position: 100% 0;
-				background-size: dp(30) dp(38);
-				background-repeat: repeat-x;
-
-				@media (resolution < 400dpi) {
-					inline-size: round(down, calc(100% - 2 * #{dp(12)}), #{dp(26)});
-					background-size: dp(36) dp(45.6);
-				}
 			}
 
 			@include LandscapeMode {
-				margin-inline: dp(12);
-				margin-block-end: dp(14);
-
+				--rsc-margin-inline: #{dp(12)};
+				--rsc-margin-block-end: #{dp(14)};
+				@include pic_bg_land.metaStyles();
 				@include pic_bg_land.layoutStyles();
-				inline-size: round(down, calc(100% - 2 * #{dp(12)}), #{dp(15.666666666666666)});
-
 				@include pic_bg_land.paintingStyles();
-				background-position: 100% 0;
-				background-size: dp(15.666666666666666) dp(19);
-				background-repeat: repeat-x;
 			}
+
+			margin-inline: var(--rsc-margin-inline);
+			margin-block-end: var(--rsc-margin-block-end);
+			inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), var(--rsc-inline-size));
+			background-position: 100% 0;
+			background-size: var(--rsc-inline-size) var(--rsc-block-size);
+			background-repeat: repeat-x;
 
 			[data-char] {
 				display: inline-block;
 				vertical-align: baseline;
-				@include SegmentChar(
-					meta.get-mixin("layoutStyles", $module: "pic_bg"),
-					meta.get-mixin("layoutStyles", $module: "pic_bg_land")
-				);
+
+				@mixin mixin__pic_bg {
+					@include pic_bg.metaStyles();
+					@include pic_bg.layoutStyles();
+				}
+
+				@mixin mixin__pic_bg_land {
+					@include pic_bg_land.metaStyles();
+					@include pic_bg_land.layoutStyles();
+				}
+
+				@include SegmentChar(meta.get-mixin("mixin__pic_bg"), meta.get-mixin("mixin__pic_bg_land"));
 			}
 
 			[data-char="_unknown"] {
@@ -1064,45 +1063,25 @@
 			[data-char="comma"] {
 				vertical-align: top;
 				@include SegmentChar(
-					meta.get-mixin("style", $module: "comma"),
-					meta.get-mixin("style", $module: "comma_land")
+					meta.get-mixin("styles", $module: "comma"),
+					meta.get-mixin("styles", $module: "comma_land")
 				);
-
-				@include PortraitMode {
-					margin-inline-end: dp(-3);
-					@media (resolution < 400dpi) {
-						margin-inline-end: dp(-3.6);
-					}
-				}
-
-				@include LandscapeMode {
-					margin-inline-end: dp(-2);
-				}
+				margin-inline-end: calc(-1 * var(--rsc-inline-size));
 			}
 
 			[data-char="point"] {
 				vertical-align: baseline;
 				@include SegmentChar(
-					meta.get-mixin("style", $module: "point"),
-					meta.get-mixin("style", $module: "point_land")
+					meta.get-mixin("styles", $module: "point"),
+					meta.get-mixin("styles", $module: "point_land")
 				);
-
-				@include PortraitMode {
-					margin-inline-start: dp(-3.3333333333333335);
-					@media (resolution < 400dpi) {
-						margin-inline-start: dp(-4);
-					}
-				}
-
-				@include LandscapeMode {
-					margin-inline-start: dp(-2.3333333333333335);
-				}
+				margin-inline-end: calc(-1 * var(--rsc-inline-size));
 			}
 
 			[data-char="error"] {
 				@include SegmentChar(
-					meta.get-mixin("style", $module: "pic_error"),
-					meta.get-mixin("style", $module: "pic_error_land")
+					meta.get-mixin("styles", $module: "pic_error"),
+					meta.get-mixin("styles", $module: "pic_error_land")
 				);
 			}
 		}
@@ -1111,7 +1090,7 @@
 			grid-area: 3 / 1 / 4 / 2;
 			margin-inline-start: dp(12);
 			margin-block-end: dp(14);
-			@include pic_deg_land.style;
+			@include pic_deg_land.styles;
 		}
 	}
 
@@ -1148,36 +1127,36 @@
 			.mc {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_black"),
-					meta.get-mixin("style", $module: "mc"),
+					meta.get-mixin("styles", $module: "mc"),
 					meta.get-mixin("drawable__cal_selector_btn_black_land"),
-					meta.get-mixin("style", $module: "mc_land")
+					meta.get-mixin("styles", $module: "mc_land")
 				);
 			}
 
 			.madd {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_black"),
-					meta.get-mixin("style", $module: "madd"),
+					meta.get-mixin("styles", $module: "madd"),
 					meta.get-mixin("drawable__cal_selector_btn_black_land"),
-					meta.get-mixin("style", $module: "madd_land")
+					meta.get-mixin("styles", $module: "madd_land")
 				);
 			}
 
 			.mminus {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_black"),
-					meta.get-mixin("style", $module: "mminus"),
+					meta.get-mixin("styles", $module: "mminus"),
 					meta.get-mixin("drawable__cal_selector_btn_black_land"),
-					meta.get-mixin("style", $module: "mminus_land")
+					meta.get-mixin("styles", $module: "mminus_land")
 				);
 			}
 
 			.mr {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_black"),
-					meta.get-mixin("style", $module: "mr"),
+					meta.get-mixin("styles", $module: "mr"),
 					meta.get-mixin("drawable__cal_selector_btn_black_land"),
-					meta.get-mixin("style", $module: "mr_land")
+					meta.get-mixin("styles", $module: "mr_land")
 				);
 
 				&[data-active="true"] {
@@ -1189,14 +1168,14 @@
 						@include PortraitMode {
 							inset-block-start: dp(9);
 							inset-inline-end: dp(16);
-							@include focus.style;
+							@include focus.styles;
 						}
 
 						@include LandscapeMode {
 							inset-block-start: dp(6);
 							inset-inline-end: dp(9);
 
-							@include focus_land.style;
+							@include focus_land.styles;
 						}
 					}
 				}
@@ -1205,153 +1184,153 @@
 			.del {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_grey"),
-					meta.get-mixin("style", $module: "del"),
+					meta.get-mixin("styles", $module: "del"),
 					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
-					meta.get-mixin("style", $module: "del_land")
+					meta.get-mixin("styles", $module: "del_land")
 				);
 			}
 
 			.c {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_grey"),
-					meta.get-mixin("style", $module: "c"),
+					meta.get-mixin("styles", $module: "c"),
 					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
-					meta.get-mixin("style", $module: "c_land")
+					meta.get-mixin("styles", $module: "c_land")
 				);
 			}
 
 			.ac {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_grey"),
-					meta.get-mixin("style", $module: "ac"),
+					meta.get-mixin("styles", $module: "ac"),
 					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
-					meta.get-mixin("style", $module: "ac_land")
+					meta.get-mixin("styles", $module: "ac_land")
 				);
 			}
 
 			.neg {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_grey"),
-					meta.get-mixin("style", $module: "addminus"),
+					meta.get-mixin("styles", $module: "addminus"),
 					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
-					meta.get-mixin("style", $module: "addminus_land")
+					meta.get-mixin("styles", $module: "addminus_land")
 				);
 			}
 
 			.div {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_grey"),
-					meta.get-mixin("style", $module: "div"),
+					meta.get-mixin("styles", $module: "div"),
 					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
-					meta.get-mixin("style", $module: "div_land")
+					meta.get-mixin("styles", $module: "div_land")
 				);
 			}
 
 			.mul {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_grey"),
-					meta.get-mixin("style", $module: "multiply"),
+					meta.get-mixin("styles", $module: "multiply"),
 					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
-					meta.get-mixin("style", $module: "multiply_land")
+					meta.get-mixin("styles", $module: "multiply_land")
 				);
 			}
 
 			.digit7 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d7"),
+					meta.get-mixin("styles", $module: "d7"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d7_land")
+					meta.get-mixin("styles", $module: "d7_land")
 				);
 			}
 
 			.digit8 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d8"),
+					meta.get-mixin("styles", $module: "d8"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d8_land")
+					meta.get-mixin("styles", $module: "d8_land")
 				);
 			}
 
 			.digit9 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d9"),
+					meta.get-mixin("styles", $module: "d9"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d9_land")
+					meta.get-mixin("styles", $module: "d9_land")
 				);
 			}
 
 			.minus {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_grey"),
-					meta.get-mixin("style", $module: "minus"),
+					meta.get-mixin("styles", $module: "minus"),
 					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
-					meta.get-mixin("style", $module: "minus_land")
+					meta.get-mixin("styles", $module: "minus_land")
 				);
 			}
 
 			.digit4 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d4"),
+					meta.get-mixin("styles", $module: "d4"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d4_land")
+					meta.get-mixin("styles", $module: "d4_land")
 				);
 			}
 
 			.digit5 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d5"),
+					meta.get-mixin("styles", $module: "d5"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d5_land")
+					meta.get-mixin("styles", $module: "d5_land")
 				);
 			}
 
 			.digit6 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d6"),
+					meta.get-mixin("styles", $module: "d6"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d6_land")
+					meta.get-mixin("styles", $module: "d6_land")
 				);
 			}
 
 			.add {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_grey"),
-					meta.get-mixin("style", $module: "add"),
+					meta.get-mixin("styles", $module: "add"),
 					meta.get-mixin("drawable__cal_selector_btn_grey_land"),
-					meta.get-mixin("style", $module: "add_land")
+					meta.get-mixin("styles", $module: "add_land")
 				);
 			}
 
 			.digit1 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d1"),
+					meta.get-mixin("styles", $module: "d1"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d1_land")
+					meta.get-mixin("styles", $module: "d1_land")
 				);
 			}
 
 			.digit2 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d2"),
+					meta.get-mixin("styles", $module: "d2"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d2_land")
+					meta.get-mixin("styles", $module: "d2_land")
 				);
 			}
 
 			.digit3 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d3"),
+					meta.get-mixin("styles", $module: "d3"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d3_land")
+					meta.get-mixin("styles", $module: "d3_land")
 				);
 			}
 
@@ -1360,9 +1339,9 @@
 
 				@include CalculatorButton(
 					meta.get-mixin("drawable__selector_amount"),
-					meta.get-mixin("style", $module: "amount"),
+					meta.get-mixin("styles", $module: "amount"),
 					meta.get-mixin("drawable__selector_amount_land"),
-					meta.get-mixin("style", $module: "amount_land")
+					meta.get-mixin("styles", $module: "amount_land")
 				);
 			}
 
@@ -1371,18 +1350,18 @@
 
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "d0"),
+					meta.get-mixin("styles", $module: "d0"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "d0_land")
+					meta.get-mixin("styles", $module: "d0_land")
 				);
 			}
 
 			.dot {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white"),
-					meta.get-mixin("style", $module: "dot"),
+					meta.get-mixin("styles", $module: "dot"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "dot_land")
+					meta.get-mixin("styles", $module: "dot_land")
 				);
 			}
 		}
@@ -1394,17 +1373,17 @@
 			.second {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "nd2_land"),
+					meta.get-mixin("styles", $module: "nd2_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "nd2_land")
+					meta.get-mixin("styles", $module: "nd2_land")
 				);
 
 				&[data-active="true"] {
 					@include CalculatorButton(
 						meta.get-mixin("drawable__cal_selector_btn_white__land"),
-						meta.get-mixin("style", $module: "nd2_highlight_land"),
+						meta.get-mixin("styles", $module: "nd2_highlight_land"),
 						meta.get-mixin("drawable__cal_selector_btn_white__land"),
-						meta.get-mixin("style", $module: "nd2_highlight_land")
+						meta.get-mixin("styles", $module: "nd2_highlight_land")
 					);
 				}
 			}
@@ -1412,288 +1391,288 @@
 			.leftparen {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "leftparen_land"),
+					meta.get-mixin("styles", $module: "leftparen_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "leftparen_land")
+					meta.get-mixin("styles", $module: "leftparen_land")
 				);
 			}
 
 			.rightparen {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "rightparen_land"),
+					meta.get-mixin("styles", $module: "rightparen_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "rightparen_land")
+					meta.get-mixin("styles", $module: "rightparen_land")
 				);
 			}
 
 			.mod {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "mod_land"),
+					meta.get-mixin("styles", $module: "mod_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "mod_land")
+					meta.get-mixin("styles", $module: "mod_land")
 				);
 			}
 
 			.reci {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "reverse_land"),
+					meta.get-mixin("styles", $module: "reverse_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "reverse_land")
+					meta.get-mixin("styles", $module: "reverse_land")
 				);
 			}
 
 			.x2 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "x2_land"),
+					meta.get-mixin("styles", $module: "x2_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "x2_land")
+					meta.get-mixin("styles", $module: "x2_land")
 				);
 			}
 
 			.x3 {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "x3_land"),
+					meta.get-mixin("styles", $module: "x3_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "x3_land")
+					meta.get-mixin("styles", $module: "x3_land")
 				);
 			}
 
 			.yx {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "yx_land"),
+					meta.get-mixin("styles", $module: "yx_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "yx_land")
+					meta.get-mixin("styles", $module: "yx_land")
 				);
 			}
 
 			.fac {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "fib_land"),
+					meta.get-mixin("styles", $module: "fib_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "fib_land")
+					meta.get-mixin("styles", $module: "fib_land")
 				);
 			}
 
 			.sqrt {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sqrt_land"),
+					meta.get-mixin("styles", $module: "sqrt_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sqrt_land")
+					meta.get-mixin("styles", $module: "sqrt_land")
 				);
 			}
 
 			.x_sqrt_y {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "x_sqrt_y_land"),
+					meta.get-mixin("styles", $module: "x_sqrt_y_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "x_sqrt_y_land")
+					meta.get-mixin("styles", $module: "x_sqrt_y_land")
 				);
 			}
 
 			.log {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "log_land"),
+					meta.get-mixin("styles", $module: "log_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "log_land")
+					meta.get-mixin("styles", $module: "log_land")
 				);
 			}
 
 			.sin {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sin_land"),
+					meta.get-mixin("styles", $module: "sin_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sin_land")
+					meta.get-mixin("styles", $module: "sin_land")
 				);
 			}
 
 			.sin_reci {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sin_1_land"),
+					meta.get-mixin("styles", $module: "sin_1_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sin_1_land")
+					meta.get-mixin("styles", $module: "sin_1_land")
 				);
 			}
 
 			.cos {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "cos_land"),
+					meta.get-mixin("styles", $module: "cos_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "cos_land")
+					meta.get-mixin("styles", $module: "cos_land")
 				);
 			}
 
 			.cos_reci {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "cos_1_land"),
+					meta.get-mixin("styles", $module: "cos_1_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "cos_1_land")
+					meta.get-mixin("styles", $module: "cos_1_land")
 				);
 			}
 
 			.tan {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "tan_land"),
+					meta.get-mixin("styles", $module: "tan_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "tan_land")
+					meta.get-mixin("styles", $module: "tan_land")
 				);
 			}
 
 			.tan_reci {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "tan_1_land"),
+					meta.get-mixin("styles", $module: "tan_1_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "tan_1_land")
+					meta.get-mixin("styles", $module: "tan_1_land")
 				);
 			}
 
 			.ln {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "ln_land"),
+					meta.get-mixin("styles", $module: "ln_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "ln_land")
+					meta.get-mixin("styles", $module: "ln_land")
 				);
 			}
 
 			.log2x {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "log2_land"),
+					meta.get-mixin("styles", $module: "log2_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "log2_land")
+					meta.get-mixin("styles", $module: "log2_land")
 				);
 			}
 
 			.sinh {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sinh_land"),
+					meta.get-mixin("styles", $module: "sinh_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sinh_land")
+					meta.get-mixin("styles", $module: "sinh_land")
 				);
 			}
 
 			.sinh_reci {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sinh_1_land"),
+					meta.get-mixin("styles", $module: "sinh_1_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "sinh_1_land")
+					meta.get-mixin("styles", $module: "sinh_1_land")
 				);
 			}
 
 			.cosh {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "cosh_land"),
+					meta.get-mixin("styles", $module: "cosh_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "cosh_land")
+					meta.get-mixin("styles", $module: "cosh_land")
 				);
 			}
 
 			.cosh_reci {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "cosh_1_land"),
+					meta.get-mixin("styles", $module: "cosh_1_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "cosh_1_land")
+					meta.get-mixin("styles", $module: "cosh_1_land")
 				);
 			}
 
 			.tanh {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "tanh_land"),
+					meta.get-mixin("styles", $module: "tanh_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "tanh_land")
+					meta.get-mixin("styles", $module: "tanh_land")
 				);
 			}
 
 			.tanh_reci {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "tanh_1_land"),
+					meta.get-mixin("styles", $module: "tanh_1_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "tanh_1_land")
+					meta.get-mixin("styles", $module: "tanh_1_land")
 				);
 			}
 
 			.ex {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "ex_land"),
+					meta.get-mixin("styles", $module: "ex_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "ex_land")
+					meta.get-mixin("styles", $module: "ex_land")
 				);
 			}
 
 			.twoc {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "two_x_land"),
+					meta.get-mixin("styles", $module: "two_x_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "two_x_land")
+					meta.get-mixin("styles", $module: "two_x_land")
 				);
 			}
 
 			.rad {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "rad_land"),
+					meta.get-mixin("styles", $module: "rad_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "rad_land")
+					meta.get-mixin("styles", $module: "rad_land")
 				);
 			}
 
 			.deg {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "deg_land"),
+					meta.get-mixin("styles", $module: "deg_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "deg_land")
+					meta.get-mixin("styles", $module: "deg_land")
 				);
 			}
 
 			.pi {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "pi_land"),
+					meta.get-mixin("styles", $module: "pi_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "pi_land")
+					meta.get-mixin("styles", $module: "pi_land")
 				);
 			}
 
 			.ee {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "ee_land"),
+					meta.get-mixin("styles", $module: "ee_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "ee_land")
+					meta.get-mixin("styles", $module: "ee_land")
 				);
 			}
 
 			.rand {
 				@include CalculatorButton(
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "rand_land"),
+					meta.get-mixin("styles", $module: "rand_land"),
 					meta.get-mixin("drawable__cal_selector_btn_white__land"),
-					meta.get-mixin("style", $module: "rand_land")
+					meta.get-mixin("styles", $module: "rand_land")
 				);
 			}
 		}

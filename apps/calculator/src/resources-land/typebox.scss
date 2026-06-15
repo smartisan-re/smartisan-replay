@@ -4,7 +4,8 @@
 
 @use "./typebox@xxhdpi/index.scss" as dpi_xxhdpi;
 
-@mixin style {
+@mixin styles {
+	@include dpi_xxhdpi.metaStyles;
 	@include dpi_xxhdpi.layoutStyles;
 	@include dpi_xxhdpi.paintingStyles;
 }

@@ -4,16 +4,22 @@
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
+@mixin metaStyles {
+	--rsc-inline-size: #{dp(48)};
+	--rsc-block-size: #{dp(36)};
+}
+
 @mixin layoutStyles {
-	inline-size: dp(48);
-	block-size: dp(36);
+	inline-size: var(--rsc-inline-size);
+	block-size: var(--rsc-block-size);
 }
 
 @mixin paintingStyles {
 	background: 0 0 / 100% 100% no-repeat image-set(url("./ee@xxhdpi.png") 3x);
 }
 
-@mixin style {
+@mixin styles {
+	@include metaStyles;
 	@include layoutStyles;
 	@include paintingStyles;
 }

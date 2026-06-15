@@ -4,14 +4,19 @@
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@mixin layoutStyles {
-	inline-size: dp(12.666666666666666);
-	block-size: dp(15.333333333333334);
+@mixin metaStyles {
+	--rsc-inline-size: #{dp(12.666666666666666)};
+	--rsc-block-size: #{dp(15.333333333333334)};
 
 	@media (resolution < 400dpi) {
-		inline-size: dp(15.2);
-		block-size: dp(18.4);
+		--rsc-inline-size: #{dp(15.2)};
+		--rsc-block-size: #{dp(18.4)};
 	}
+}
+
+@mixin layoutStyles {
+	inline-size: var(--rsc-inline-size);
+	block-size: var(--rsc-block-size);
 }
 
 @mixin paintingStyles {
@@ -19,7 +24,8 @@
 		image-set(url("./dot_array_5@xxhdpi.png") 3x, url("./dot_array_5@400dpi.png") 2.5x);
 }
 
-@mixin style {
+@mixin styles {
+	@include metaStyles;
 	@include layoutStyles;
 	@include paintingStyles;
 }
