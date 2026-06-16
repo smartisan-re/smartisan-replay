@@ -14,6 +14,10 @@
 		"test": "vitest"
 	},
 	"dependencies": {
+		"@solid-primitives/refs": "catalog:",
+		"@solidjs/router": "catalog:",
+		"@sos/ui": "workspace:*",
+		"clsx": "catalog:",
 		"prosemirror-commands": "^1.7.1",
 		"prosemirror-dropcursor": "^1.8.2",
 		"prosemirror-gapcursor": "^1.4.1",
@@ -24,7 +28,8 @@
 		"prosemirror-schema-list": "^1.5.1",
 		"prosemirror-state": "^1.4.4",
 		"prosemirror-transform": "^1.12.0",
-		"prosemirror-view": "^1.41.6"
+		"prosemirror-view": "^1.41.6",
+		"solid-js": "catalog:"
 	},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",
@@ -36,10 +41,5 @@
 		"typescript": "catalog:",
 		"vite": "catalog:",
 		"vitest": "catalog:"
-	},
-	"peerDependencies": {
-		"@solidjs/router": "catalog:",
-		"clsx": "catalog:",
-		"solid-js": "catalog:"
 	}
 }

@@ -1,0 +1,81 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/java/com/smartisanos/notes/extend/ExtendFragment.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/java/com/smartisanos/notes/extend/ExtendNoteSearchBarImpl.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/NotesSmartisan/NotesSmartisan-jadx/app/src/main/res/layout/extend_middle_column_layout.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-note/resources/extend_title_bar_background";
+@use "@sos/app-note/resources/extend_title_bar_background_shadow";
+
+@use "@sos/app-note/resources/extend_column_divider_bg";
+
+@use "@sos/app-note/resources/note_background_left";
+
+@use "@sos/app-note/resources/note_background_middle";
+
+@use "@sos/app-note/resources/extend_btn_clear_search_normal";
+@use "@sos/app-note/resources/extend_btn_clear_search_pressed";
+@use "@sos/app-note/resources/extend_btn_clear_search_disabled";
+
+@use "@sos/app-note/resources/extend_folder_icon_all_normal";
+
+.root {
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.first_column {
+	@include note_background_left.paintingStyles();
+
+	.search_bar {
+		border-image: unset;
+		@include extend_title_bar_background.metaStyles;
+		block-size: var(--rsc-block-size);
+		@include extend_title_bar_background.paintingStyles;
+
+		&::after {
+			background: unset;
+			@include extend_title_bar_background_shadow.styles;
+		}
+	}
+}
+
+.first_divider {
+	background: unset;
+	@include extend_column_divider_bg.styles();
+}
+
+.second_column {
+	@include note_background_middle.paintingStyles();
+
+	.middle_title_bar {
+		position: relative;
+		@include extend_title_bar_background.metaStyles();
+		block-size: var(--rsc-block-size);
+		@include extend_title_bar_background.paintingStyles();
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset-inline: 0;
+			inset-block-start: 100%;
+			@include extend_title_bar_background_shadow.styles;
+			pointer-events: none;
+		}
+	}
+}
+
+.second_divider {
+	background: unset;
+	@include extend_column_divider_bg.styles();
+}
+
+.root .first_column .content {
+	color: #5c3c2aa8;
+}
+
+.drawable__extend_folder_icon_all_normal {
+	@include extend_folder_icon_all_normal.styles;
+}
