@@ -1,11 +1,18 @@
 import Link from "@sos/app-note/routes/Link.tsx";
+import { format } from "date-fns";
 import classes from "./index.module.scss";
 
-export function NoteItemLink() {
+interface NoteItemLinkProps {
+	href: string;
+	summary: string;
+	updatedAt: string;
+}
+
+export function NoteItemLink(props: NoteItemLinkProps) {
 	return (
-		<Link href={"/notes"} class={classes.list_item}>
-			<div class={classes.textview_ago}>时间</div>
-			<div class={classes.textview_summary}>摘要</div>
+		<Link href={props.href} class={classes.list_item}>
+			<div class={classes.textview_ago}>{format(new Date(props.updatedAt), "yyyy/MM/dd")}</div>
+			<div class={classes.textview_summary}>{props.summary}</div>
 		</Link>
 	);
 }

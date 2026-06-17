@@ -1,8 +1,7 @@
+import { builtinNoteDocuments } from "@sos/app-note/documents";
 import { NoteItemLink } from "@sos/app-note/routes/-components/NoteItemLink";
-import Link from "@sos/app-note/routes/Link.tsx";
-import { TabletColumnsLayout, SearchBar } from "@sos/ui";
-import { type JSX, splitProps } from "solid-js";
-import Sidebar from "./-components/Sidebar";
+import { TabletColumnsLayout } from "@sos/ui";
+import { For, type JSX, splitProps } from "solid-js";
 import classes from "./__root.module.scss";
 
 interface RootLayoutProps extends JSX.HTMLAttributes<HTMLDivElement> {}
@@ -30,11 +29,15 @@ export default function RootLayout(props: RootLayoutProps) {
 			<TabletColumnsLayout.SecondColumn class={classes.second_column}>
 				<div class={classes.middle_title_bar}></div>
 
-				<NoteItemLink />
-				<NoteItemLink />
-				<NoteItemLink />
-				<NoteItemLink />
-				<NoteItemLink />
+				<For each={builtinNoteDocuments}>
+					{(noteDocument) => (
+						<NoteItemLink
+							href={`/notes/${noteDocument.id}`}
+							summary={noteDocument.summary}
+							updatedAt={noteDocument.updatedAt}
+						/>
+					)}
+				</For>
 			</TabletColumnsLayout.SecondColumn>
 
 			<TabletColumnsLayout.SecondDivider class={classes.second_divider} />

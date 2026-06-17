@@ -7,9 +7,7 @@ export default function AppRouter() {
 	return (
 		<MemoryRouter root={RootLayout}>
 			<Route path="/" component={() => <Navigate href="/notes" />} />
-			<Route path="/notes" component={NotesLayout}>
-				{/*<Route path="/:noteId" component={NotesLayout} />*/}
-			</Route>
+			<Route path="/notes/:noteId?" component={NotesLayout} />
 			<Route path="*" component={NotFound} />
 		</MemoryRouter>
 	);
