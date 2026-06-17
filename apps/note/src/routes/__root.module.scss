@@ -20,6 +20,8 @@
 @use "@sos/app-note/resources/extend_btn_clear_search_disabled";
 
 @use "@sos/app-note/resources/extend_folder_icon_all_normal";
+@use "@sos/app-note/resources/extend_folder_icon_normal_normal";
+@use "@sos/app-note/resources/extend_folder_icon_star_normal";
 
 .root {
 	inline-size: 100%;
@@ -39,6 +41,14 @@
 			background: unset;
 			@include extend_title_bar_background_shadow.styles;
 		}
+	}
+
+	.layout__nav_collapsible_header {
+		margin-block-start: dp(6);
+	}
+
+	.layout__nav_collapsible_header ~ .layout__nav_collapsible_header {
+		margin-block-start: dp(12);
 	}
 }
 
@@ -78,4 +88,12 @@
 
 .drawable__extend_folder_icon_all_normal {
 	@include extend_folder_icon_all_normal.styles;
+}
+
+.drawable__extend_folder_icon_normal_normal {
+	@include extend_folder_icon_normal_normal.styles;
+}
+
+.drawable__extend_folder_icon_star_normal {
+	@include extend_folder_icon_star_normal.styles;
 }

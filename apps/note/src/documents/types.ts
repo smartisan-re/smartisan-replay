@@ -9,3 +9,7 @@ export interface BuiltinNoteDocument {
 	updatedAt: string;
 	doc: ProseMirrorDocJSON;
 }
+
+export interface BuiltinNoteFolder {
+	noteIds: string[];
+}
