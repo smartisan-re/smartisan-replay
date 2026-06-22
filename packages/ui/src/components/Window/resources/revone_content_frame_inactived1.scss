@@ -5,11 +5,13 @@
 @use "./revone_content_frame_inactived1@xxhdpi/index.scss" as dpi_xxhdpi;
 @use "./revone_content_frame_inactived1@mdpi/index.scss" as dpi_mdpi;
 
-@mixin style {
+@mixin styles {
+	@include dpi_xxhdpi.metaStyles;
 	@include dpi_xxhdpi.layoutStyles;
 	@include dpi_xxhdpi.paintingStyles;
 
 	@media (resolution < 160dpi) {
+		@include dpi_mdpi.metaStyles;
 		@include dpi_mdpi.layoutStyles;
 		@include dpi_mdpi.paintingStyles;
 	}

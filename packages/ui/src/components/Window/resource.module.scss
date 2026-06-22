@@ -106,18 +106,18 @@ $contentMarginDp: 4;
 	display: flex;
 	align-items: center;
 
-	@include revone_window_mouse_frame_actived_titlebar.style;
+	@include revone_window_mouse_frame_actived_titlebar.styles;
 
 	.resource_window:not(:focus-within) & {
-		@include revone_window_mouse_frame_inactived_titlebar.style;
+		@include revone_window_mouse_frame_inactived_titlebar.styles;
 	}
 
 	.resource_window[data-variant="dark"] & {
-		@include revone_window_mouse_frame_actived_titlebar_dark.style;
+		@include revone_window_mouse_frame_actived_titlebar_dark.styles;
 	}
 
 	.resource_window[data-variant="dark"]:not(:focus-within) & {
-		@include revone_window_mouse_frame_inactived_titlebar_dark.style;
+		@include revone_window_mouse_frame_inactived_titlebar_dark.styles;
 	}
 
 	// 由素材生成的样式有点不对，在下面覆盖
@@ -211,36 +211,36 @@ $contentMarginDp: 4;
 	}
 
 	&:hover::after {
-		@include revone_captionbar_btn_hover.style;
+		@include revone_captionbar_btn_hover.styles;
 	}
 }
 
 .revone_captionbar_mouse_return {
 	@include RevoneCaptionbarMouseButtonComponent(
-		$windowFocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_back_btn_focus),
-		$windowUnfocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_back_btn),
-		$pressedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_back_btn_pressed),
-		$disabledStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_back_btn_disabled),
+		$windowFocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_back_btn_focus),
+		$windowUnfocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_back_btn),
+		$pressedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_back_btn_pressed),
+		$disabledStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_back_btn_disabled),
 		$windowUnfocusedDisabledStyle: null,
 
 		$windowFocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_back_btn_focus_normal_dark
 			),
 		$windowUnfocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_back_btn_unfocus_enable_dark
 			),
 		$pressedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_back_btn_focus_pressed_dark
 			),
 		$disabledDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_back_btn_focus_disable_dark
 			),
 		$windowUnfocusedDisabledDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_back_btn_unfocus_disable_dark
 			)
 	);
@@ -265,27 +265,30 @@ $contentMarginDp: 4;
 .revone_captionbar_mouse_pin {
 	@include RevoneCaptionbarMouseButtonComponent(
 		$windowFocusedStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_pin_btn_not_pined_focus
 			),
-		$windowUnfocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_pin_btn_unfocus),
+		$windowUnfocusedStyle: meta.get-mixin(
+				"styles",
+				$module: revone_captionbar_mouse_pin_btn_unfocus
+			),
 		$pressedStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_pin_btn_not_pined_pressed
 			),
 		$disabledStyle: null,
 		$windowUnfocusedDisabledStyle: null,
 
 		$windowFocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_pin_btn_focus_normal_not_pined_dark
 			),
 		$windowUnfocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_pin_btn_unfocus_enable_dark
 			),
 		$pressedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_pin_btn_focus_pressed_not_pined_dark
 			)
 	);
@@ -293,30 +296,30 @@ $contentMarginDp: 4;
 
 .revone_captionbar_mouse_more {
 	@include RevoneCaptionbarMouseButtonComponent(
-		$windowFocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_more_btn_focus),
-		$windowUnfocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_more_btn),
-		$pressedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_more_btn_pressed),
-		$disabledStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_more_btn_disabled),
+		$windowFocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_more_btn_focus),
+		$windowUnfocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_more_btn),
+		$pressedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_more_btn_pressed),
+		$disabledStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_more_btn_disabled),
 		$windowUnfocusedDisabledStyle: null,
 
 		$windowFocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_more_btn_focus_normal_dark
 			),
 		$windowUnfocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_more_btn_unfocus_enable_dark
 			),
 		$pressedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_more_btn_focus_pressed_dark
 			),
 		$disabledDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_more_btn_focus_disable_dark
 			),
 		$windowUnfocusedDisabledDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_more_btn_unfocus_disable_dark
 			)
 	);
@@ -326,39 +329,39 @@ $contentMarginDp: 4;
 	margin-inline: dp(4);
 	inline-size: dp(1);
 	block-size: dp(7);
-	@include revone_captionbar_mouse_split.style;
+	@include revone_captionbar_mouse_split.styles;
 
 	.resource_window[data-variant="dark"] & {
-		@include revone_captionbar_mouse_split_dark.style;
+		@include revone_captionbar_mouse_split_dark.styles;
 	}
 }
 
 .revone_captionbar_mouse_minimize {
 	@include RevoneCaptionbarMouseButtonComponent(
-		$windowFocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_min_btn_focus),
-		$windowUnfocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_min_btn),
-		$pressedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_min_btn_pressed),
-		$disabledStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_min_btn_disabled),
+		$windowFocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_min_btn_focus),
+		$windowUnfocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_min_btn),
+		$pressedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_min_btn_pressed),
+		$disabledStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_min_btn_disabled),
 		$windowUnfocusedDisabledStyle: null,
 
 		$windowFocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_min_btn_focus_normal_dark
 			),
 		$windowUnfocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_min_btn_unfocus_enable_dark
 			),
 		$pressedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_min_btn_focus_pressed_dark
 			),
 		$disabledDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_min_btn_focus_disable_dark
 			),
 		$windowUnfocusedDisabledDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_min_btn_unfocus_disable_dark
 			)
 	);
@@ -366,30 +369,30 @@ $contentMarginDp: 4;
 
 .revone_captionbar_mouse_maximize {
 	@include RevoneCaptionbarMouseButtonComponent(
-		$windowFocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_max_btn_focus),
-		$windowUnfocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_max_btn),
-		$pressedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_max_btn_pressed),
-		$disabledStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_max_btn_disabled),
+		$windowFocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_max_btn_focus),
+		$windowUnfocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_max_btn),
+		$pressedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_max_btn_pressed),
+		$disabledStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_max_btn_disabled),
 		$windowUnfocusedDisabledStyle: null,
 
 		$windowFocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_max_btn_focus_normal_dark
 			),
 		$windowUnfocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_max_btn_unfocus_enable_dark
 			),
 		$pressedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_max_btn_focus_pressed_dark
 			),
 		$disabledDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_max_btn_focus_disable_dark
 			),
 		$windowUnfocusedDisabledDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_max_btn_unfocus_disable_dark
 			)
 	);
@@ -397,22 +400,22 @@ $contentMarginDp: 4;
 
 .revone_captionbar_mouse_close {
 	@include RevoneCaptionbarMouseButtonComponent(
-		$windowFocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_close_btn_focus),
-		$windowUnfocusedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_close_btn),
-		$pressedStyle: meta.get-mixin("style", $module: revone_captionbar_mouse_close_btn_pressed),
+		$windowFocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_close_btn_focus),
+		$windowUnfocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_close_btn),
+		$pressedStyle: meta.get-mixin("styles", $module: revone_captionbar_mouse_close_btn_pressed),
 		$disabledStyle: null,
 		$windowUnfocusedDisabledStyle: null,
 
 		$windowFocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_close_btn_focus_normal_dark
 			),
 		$windowUnfocusedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_close_btn_unfocus_enable_dark
 			),
 		$pressedDarkStyle: meta.get-mixin(
-				"style",
+				"styles",
 				$module: revone_captionbar_mouse_close_btn_focus_pressed_dark
 			)
 	);
@@ -423,17 +426,17 @@ $contentMarginDp: 4;
 	border-radius: dp($borderRadiusDp);
 	overflow: hidden;
 	border-width: dp($borderWidthDp);
-	@include revone_content_frame_actived1.style;
+	@include revone_content_frame_actived1.styles;
 
 	.resource_window:not(:focus-within) & {
-		@include revone_content_frame_inactived1.style;
+		@include revone_content_frame_inactived1.styles;
 	}
 
 	.resource_window[data-variant="dark"] & {
-		@include revone_content_frame_actived1_dark.style;
+		@include revone_content_frame_actived1_dark.styles;
 	}
 
 	.resource_window[data-variant="dark"]:not(:focus-within) & {
-		@include revone_content_frame_inactived1_dark.style;
+		@include revone_content_frame_inactived1_dark.styles;
 	}
 }
