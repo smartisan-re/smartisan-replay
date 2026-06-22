@@ -37,17 +37,15 @@ export default function RootLayout(props: RootLayoutProps) {
 				<TabletColumnsLayout.Nav.Item
 					data-active={selectedFolderId() === undefined}
 					onClick={() => setSelectedFolderId(undefined)}
-				>
-					<TabletColumnsLayout.Nav.ItemStartIcon
-						class={classes.drawable__extend_folder_icon_all_normal}
-					/>
-					<TabletColumnsLayout.Nav.ItemContent class={classes.content}>
-						全部便签
-					</TabletColumnsLayout.Nav.ItemContent>
-					<TabletColumnsLayout.Nav.ItemSubContent>
-						{builtinNoteDocuments.length}
-					</TabletColumnsLayout.Nav.ItemSubContent>
-				</TabletColumnsLayout.Nav.Item>
+					startIconProps={{
+						class: classes.drawable__extend_folder_icon_all_normal,
+					}}
+					content={"全部便签"}
+					contentProps={{
+						class: classes.content,
+					}}
+					subContent={builtinNoteDocuments.length}
+				/>
 
 				<TabletColumnsLayout.Nav.Header class={classes.layout__nav_collapsible_header}>
 					分类
@@ -56,32 +54,28 @@ export default function RootLayout(props: RootLayoutProps) {
 				<TabletColumnsLayout.Nav.Item
 					data-active={selectedFolderId() === "folder"}
 					onClick={() => setSelectedFolderId("folder")}
-				>
-					<TabletColumnsLayout.Nav.ItemStartIcon
-						class={classes.drawable__extend_folder_icon_normal_normal}
-					/>
-					<TabletColumnsLayout.Nav.ItemContent class={classes.content}>
-						文件夹
-					</TabletColumnsLayout.Nav.ItemContent>
-					<TabletColumnsLayout.Nav.ItemSubContent>
-						{noteFolders.folder.noteIds.length}
-					</TabletColumnsLayout.Nav.ItemSubContent>
-				</TabletColumnsLayout.Nav.Item>
+					startIconProps={{
+						class: classes.drawable__extend_folder_icon_normal_normal,
+					}}
+					content="文件夹"
+					contentProps={{
+						class: classes.content,
+					}}
+					subContent={noteFolders.folder.noteIds.length}
+				/>
 
 				<TabletColumnsLayout.Nav.Item
 					data-active={selectedFolderId() === "starred"}
 					onClick={() => setSelectedFolderId("starred")}
-				>
-					<TabletColumnsLayout.Nav.ItemStartIcon
-						class={classes.drawable__extend_folder_icon_star_normal}
-					/>
-					<TabletColumnsLayout.Nav.ItemContent class={classes.content}>
-						星标
-					</TabletColumnsLayout.Nav.ItemContent>
-					<TabletColumnsLayout.Nav.ItemSubContent>
-						{noteFolders.starred.noteIds.length}
-					</TabletColumnsLayout.Nav.ItemSubContent>
-				</TabletColumnsLayout.Nav.Item>
+					startIconProps={{
+						class: classes.drawable__extend_folder_icon_star_normal,
+					}}
+					content="星标"
+					contentProps={{
+						class: classes.content,
+					}}
+					subContent={noteFolders.starred.noteIds.length}
+				/>
 			</TabletColumnsLayout.FirstColumn>
 
 			<TabletColumnsLayout.FirstDivider class={classes.first_divider} />
