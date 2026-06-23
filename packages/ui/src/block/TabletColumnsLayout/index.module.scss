@@ -1,0 +1,124 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/tablet_columns_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res//app/src/main/res/layout/nav_collapsible_header.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/nav_list_item_layout.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "./resources/search_bar_background_no_bottom_line";
+@use "./resources/title_bar_shadow";
+
+@use "./resources/nav_item_normal";
+@use "./resources/nav_item_pressed";
+@use "./resources/nav_item_activated";
+@use "./resources/nav_item_highlight";
+
+.root {
+	display: flex;
+	align-items: stretch;
+	flex-wrap: nowrap;
+}
+
+.first_column {
+	flex: 0 0 dp(180);
+	background-color: #ebf5ff;
+}
+
+.first_divider {
+	flex: 0 0 dp(0.6);
+	block-size: 100%;
+	background: #dedede;
+}
+
+.second_column {
+	flex: 0 0 dp(270);
+}
+
+.second_divider {
+	flex: 0 0 dp(0.6);
+	block-size: 100%;
+	background: #dedede;
+}
+
+.third_column {
+	flex: 1 0;
+}
+
+.search_bar {
+	position: relative;
+	@include search_bar_background_no_bottom_line.styles;
+	&::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 100%;
+		@include title_bar_shadow.metaStyles;
+		block-size: var(--rsc-block-size);
+		@include title_bar_shadow.paintingStyles;
+		pointer-events: none;
+	}
+}
+
+.navigation_list {
+}
+
+.layout__nav_collapsible_header {
+	padding-inline: dp(12) dp(6);
+	block-size: dp(18);
+	font-size: dp(10);
+	line-height: dp(18);
+	font-weight: bold;
+	color: #00000066;
+}
+
+.layout__nav_list_item_layout {
+	inline-size: 100%;
+	display: flex;
+	align-items: center;
+	text-align: start;
+
+	@include nav_item_normal.styles;
+	padding-inline: dp(12) dp(6);
+	block-size: dp(30);
+
+	&:active {
+		@include nav_item_pressed.styles;
+		padding-inline: dp(12) dp(6);
+		block-size: dp(30);
+	}
+
+	&[data-active="true"] {
+		@include nav_item_activated.styles;
+		padding-inline: dp(12) dp(6);
+		block-size: dp(30);
+	}
+
+	.left_icon {
+		flex-shrink: 0;
+		inline-size: dp(18);
+		block-size: dp(18);
+	}
+
+	.content {
+		flex-grow: 1;
+		margin-inline: dp(6);
+		block-size: dp(30);
+		line-height: dp(30);
+		font-size: sp(13);
+		font-weight: bold;
+		color: #00000099;
+	}
+
+	.sub_content {
+		flex-shrink: 0;
+		margin-inline-end: dp(6);
+		font-size: dp(10);
+		font-weight: bold;
+		color: #00000066;
+	}
+
+	.right_icon {
+		padding-inline-end: dp(6);
+	}
+}
