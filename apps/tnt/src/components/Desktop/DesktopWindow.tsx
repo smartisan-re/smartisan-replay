@@ -1,4 +1,5 @@
 import { Window as UIWindow } from "@sos/ui";
+import { Window853 as UIWindow853 } from "@sos/ui";
 import { type JSX, Show } from "solid-js";
 import { useDesktopRootContext } from "./DesktopRootContext.ts";
 
@@ -31,20 +32,20 @@ export function DesktopWindow(props: DesktopWindowProps): JSX.Element {
 				>
 					<UIWindow.Portal>
 						<UIWindow.Positioner style={{ "z-index": desktopRootContext.getZIndex(props.id) }}>
-							<UIWindow.Popup
+							<UIWindow853.Popup
 								ref={(el) => desktopRootContext.setPopupElement(props.id, el)}
 								variant={windowOptions()?.theme === "dark" ? "dark" : undefined}
 								onFocusIn={() => desktopRootContext.raiseWindow(props.id)}
 							>
-								<UIWindow.Bar.Preset.Regular titleProps={{ children: state().metadata.name }} />
-								<UIWindow.Content>
+								<UIWindow853.Bar titleProps={{ children: state().metadata.name }} />
+								<UIWindow853.Content>
 									{(() => {
 										const Component = state().Component;
 										return <Component />;
 									})()}
-								</UIWindow.Content>
+								</UIWindow853.Content>
 								<UIWindow.Resizer />
-							</UIWindow.Popup>
+							</UIWindow853.Popup>
 						</UIWindow.Positioner>
 					</UIWindow.Portal>
 				</UIWindow.Root>
