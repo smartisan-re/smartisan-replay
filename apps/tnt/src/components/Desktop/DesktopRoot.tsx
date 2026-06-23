@@ -1,5 +1,6 @@
 import * as AppStore from "@sos/app-app-store";
 import * as Browser from "@sos/app-browser";
+import * as Calculator from "@sos/app-calculator";
 import * as Compass from "@sos/app-compass";
 import * as Note from "@sos/app-note";
 import * as Security from "@sos/app-security";
@@ -24,6 +25,7 @@ const REGISTERED_APPS: readonly DesktopAppEntry[] = [
 	{ metadata: Compass.metadata, Component: Compass.App },
 	{ metadata: Browser.metadata, Component: Browser.App },
 	{ metadata: Security.metadata, Component: Security.App },
+	{ metadata: Calculator.metadata, Component: Calculator.App },
 ];
 
 export interface DesktopRootProps {

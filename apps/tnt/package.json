@@ -20,6 +20,7 @@
 		"@solidjs/router": "catalog:",
 		"@sos/app-app-store": "workspace:*",
 		"@sos/app-browser": "workspace:*",
+		"@sos/app-calculator": "workspace:*",
 		"@sos/app-compass": "workspace:*",
 		"@sos/app-note": "workspace:*",
 		"@sos/app-security": "workspace:*",
