@@ -40,7 +40,11 @@ function TabContentRootForActiveTab(props: TabContentRootForActiveTabProps) {
 		createEffect(() => {
 			props.contentContext.setDisplayUrl(
 				getRouteDisplayUrl(
-					parseBrowserRoute(location.pathname, location.query.url as string | undefined),
+					parseBrowserRoute(
+						location.pathname,
+						location.query.url as string | undefined,
+						location.query.pageId as string | undefined,
+					),
 				),
 			);
 		});

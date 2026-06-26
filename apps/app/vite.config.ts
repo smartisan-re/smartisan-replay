@@ -9,6 +9,7 @@ import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 
 export default defineConfig({
+	envDir: path.resolve(__dirname, "../.."),
 	plugins: [
 		solid(),
 		androidResource("@/components/WindowManager/resources"),
