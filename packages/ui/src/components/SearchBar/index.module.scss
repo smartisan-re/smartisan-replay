@@ -1,0 +1,50 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/search_bar.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "./resources/search_field";
+@use "./resources/search_field_disabled";
+
+@use "./resources/search_bar_left_icon";
+@use "./resources/search_bar_left_icon_disabled";
+
+@use "./resources/text_clear_btn";
+@use "./resources/text_clear_btn_pressed";
+@use "./resources/text_clear_btn_disabled";
+
+.root {
+	block-size: dp(48);
+}
+
+.input {
+	margin-inline-start: dp(6);
+	font-size: sp(15);
+	color: #000000cc;
+
+	&::placeholder {
+		color: #00000026;
+	}
+}
+
+.search_bar_edit_layout {
+	margin-inline-start: dp(6);
+	@include search_field.styles;
+}
+
+.input:disabled ~ .search_bar_edit_layout {
+	@include search_field_disabled.styles;
+}
+
+.search_bar_clear_text {
+	@include text_clear_btn.styles;
+
+	&:active {
+		@include text_clear_btn_pressed.styles;
+	}
+}
+
+.input:placeholder-shown ~ .search_bar_clear_text {
+	@include text_clear_btn_disabled.styles;
+}

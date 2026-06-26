@@ -17,6 +17,7 @@
 	},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",
+		"@sos/ui": "workspace:*",
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
 		"@types/node": "catalog:",

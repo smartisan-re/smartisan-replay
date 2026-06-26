@@ -1,6 +1,6 @@
-import { callHandler } from "@sos/ui/utils";
 import clsx from "clsx";
 import { type JSX, splitProps } from "solid-js";
+import { callHandler } from "../../utils/index.ts";
 import classes from "./index.module.scss";
 import dragRegionClasses from "./WindowDragRegion.module.scss";
 import { useWindowRootContext } from "./WindowRootContext.tsx";

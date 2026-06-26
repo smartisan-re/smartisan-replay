@@ -1,0 +1,38 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/NotesSmartisan/NotesSmartisan-jadx/app/src/main/res/layout/extend_list_note_item.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-note/resources/extend_note_list_item_bg_normal";
+@use "@sos/app-note/resources/extend_note_list_item_bg_focus";
+
+.list_item {
+	display: block;
+	padding-inline: dp(8);
+	@include extend_note_list_item_bg_normal.styles;
+
+	&:global(.active) {
+		@include extend_note_list_item_bg_focus.styles;
+	}
+}
+
+.textview_ago {
+	padding-inline: dp(30) dp(12);
+	padding-block-start: dp(7.8);
+	color: #b9a691;
+	font-size: dp(10);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.textview_summary {
+	padding-inline: dp(30) dp(12);
+	padding-block-start: dp(8);
+	color: #6e482f;
+	font-size: dp(12);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

@@ -9,7 +9,6 @@
 		"paths": {
 			"@sos/app/types": ["../../apps/app/src/types/index.ts"],
 
-			"@sos/app-app-store": ["./src/index.tsx"],
 			"@sos/app-app-store/*": ["./src/*"]
 		}
 	},

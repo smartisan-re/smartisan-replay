@@ -1,7 +1,7 @@
 import { SCSS_UTILS_IMPORT_PATH } from "../../../utils/consts.ts";
 import type { ParseNinePatchImageResult, StretchableSegment } from "../parser.ts";
 import { sliceNinePatchImage } from "../slicer.ts";
-import generateDrawableStyle from "./drawable.ts";
+import { generateDrawableMetaStyles } from "./drawable.ts";
 import { convertPhysicalPxToCssPx, getSliceFileName } from "./utils.ts";
 
 export default async function generateFlexComponent(
@@ -27,10 +27,18 @@ export default async function generateFlexComponent(
 		0,
 	);
 
+	const metaStyles = [
+		`--rsc-min-${flexibleAxis === "row" ? "inline-size" : "block-size"}: #{dp(${convertPhysicalPxToCssPx(flexibleAxisMinSize, ninePatchInfo.purposeResolution)})};`,
+		`--rsc-${flexibleAxis === "row" ? "block-size" : "inline-size"}: #{dp(${convertPhysicalPxToCssPx(flexibleAxis === "row" ? height : width, ninePatchInfo.purposeResolution)})};`,
+		...generateDrawableMetaStyles(ninePatchInfo),
+	];
+
 	const layoutStyles = [
-		`min-${flexibleAxis === "row" ? "inline-size" : "block-size"}: dp(${convertPhysicalPxToCssPx(flexibleAxisMinSize, ninePatchInfo.purposeResolution)});`,
-		`${flexibleAxis === "row" ? "block-size" : "inline-size"}: dp(${convertPhysicalPxToCssPx(flexibleAxis === "row" ? height : width, ninePatchInfo.purposeResolution)});`,
-		generateDrawableStyle(ninePatchInfo),
+		...(flexibleAxis === "row"
+			? [`min-inline-size: var(--rsc-min-inline-size);`, `block-size: var(--rsc-block-size);`]
+			: [`min-block-size: var(--rsc-min-block-size);`, `inline-size: var(--rsc-inline-size);`]),
+		`padding-inline: var(--rsc-padding-inline-start) var(--rsc-padding-inline-end);`,
+		`padding-block: var(--rsc-padding-block-start) var(--rsc-padding-block-end);`,
 	];
 
 	const paintingStyles = [
@@ -59,6 +67,10 @@ export default async function generateFlexComponent(
 		`@use "${SCSS_UTILS_IMPORT_PATH}" as *;`,
 		"",
 		`$paintingBoxCount: ${slices.length};`,
+		"",
+		"@mixin metaStyles {",
+		...metaStyles,
+		"}",
 		"",
 		"@mixin layoutStyles {",
 		...layoutStyles,

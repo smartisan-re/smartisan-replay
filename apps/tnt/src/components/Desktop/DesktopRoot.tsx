@@ -1,7 +1,9 @@
 import * as AppStore from "@sos/app-app-store";
 import * as Browser from "@sos/app-browser";
+import * as Calculator from "@sos/app-calculator";
 import * as Compass from "@sos/app-compass";
 import * as Note from "@sos/app-note";
+import * as Security from "@sos/app-security";
 import * as Settings from "@sos/app-settings";
 import baseStyleConfig from "@sos/app-tnt/base.module.scss";
 import { createSignal, type JSX } from "solid-js";
@@ -22,6 +24,8 @@ const REGISTERED_APPS: readonly DesktopAppEntry[] = [
 	{ metadata: AppStore.metadata, Component: AppStore.App },
 	{ metadata: Compass.metadata, Component: Compass.App },
 	{ metadata: Browser.metadata, Component: Browser.App },
+	{ metadata: Security.metadata, Component: Security.App },
+	{ metadata: Calculator.metadata, Component: Calculator.App },
 ];
 
 export interface DesktopRootProps {

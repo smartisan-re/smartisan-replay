@@ -6,7 +6,7 @@ import resourceClasses from "./resource.module.scss";
 import { useWindowRootContext } from "./WindowRootContext.tsx";
 
 export interface WindowPopupProps extends JSX.HTMLAttributes<HTMLDivElement> {
-	variant?: typeof classes.darkVariantAttrName;
+	variant?: typeof classes.darkVariantAttrValue;
 	ref?: (el: HTMLDivElement) => void;
 }
 
