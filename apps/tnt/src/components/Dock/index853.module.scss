@@ -1,0 +1,213 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/SmartisanDesktopSystemUI/app/src/main/res/layout/desktop_view_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/SmartisanDesktopSystemUI/app/src/main/res/layout/desktop_item_quick_use_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/SmartisanDesktopSystemUI/app/src/main/res/layout/desktop_quick_item_view.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "./resources853/dock_bg";
+
+@use "./resources853/search_bg_n";
+@use "./resources853/search_bg_p";
+@use "./resources853/search_bg_hover";
+
+@use "./resources853/dock_quick_bg_n";
+@use "./resources853/dock_quick_bg_hover";
+@use "./resources853/dock_quick_bg_p";
+@use "./resources853/dock_quick_bg_focus";
+
+@use "./resources853/dock_win_multi_icon";
+@use "./resources853/dock_win_multi_icon_focus";
+
+@use "./resources853/dock_quick_ideapills_bg_focus";
+@use "./resources853/dock_ideapills_icon";
+@use "./resources853/dock_ideapills_icon_focus";
+
+@use "./resources853/dock_home_n_bg";
+@use "./resources853/dock_home_hover_bg";
+@use "./resources853/dock_home_p_bg";
+
+@use "./resources853/dock_shadow";
+
+@use "./resources853/app_active_dot";
+
+.search_view {
+	margin-inline: dp(2);
+	position: relative;
+	inline-size: dp(144);
+	font-size: sp(15);
+	color: #ffffff26;
+	text-align: start;
+	padding-inline: dp(40) dp(22);
+
+	&::before {
+		content: "";
+		display: block;
+		position: absolute;
+		inset: 0;
+		margin-block: auto;
+		block-size: dp(44);
+		@include search_bg_n.style;
+	}
+
+	&:hover::before {
+		@include search_bg_hover.style;
+	}
+
+	&:active::before {
+		@include search_bg_p.style;
+	}
+}
+
+.function_tasks_btn,
+.function_showpills_btn {
+	position: relative;
+	inline-size: dp(52);
+
+	&::before {
+		content: "";
+		display: block;
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		inline-size: dp(44);
+		block-size: dp(44);
+		@include dock_quick_bg_n.style;
+	}
+
+	&:hover::before {
+		@include dock_quick_bg_hover.style;
+	}
+
+	&:active::before {
+		@include dock_quick_bg_p.style;
+	}
+
+	&:focus-visible::before {
+		@include dock_quick_bg_focus.style;
+	}
+
+	&::after {
+		content: "";
+		display: block;
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		inline-size: dp(44);
+		block-size: dp(44);
+	}
+}
+
+.function_tasks_btn {
+	&::after {
+		@include dock_win_multi_icon.style;
+	}
+
+	&:active::after,
+	&:focus-visible::after {
+		@include dock_win_multi_icon_focus.style;
+	}
+}
+
+.function_showpills_btn {
+	margin-inline-end: dp(8);
+	&:focus-visible::before {
+		@include dock_quick_ideapills_bg_focus.style;
+	}
+
+	&::after {
+		@include dock_ideapills_icon.style;
+	}
+	&:active::after,
+	&:focus-visible::after {
+		@include dock_ideapills_icon_focus.style;
+	}
+}
+
+.root {
+	height: dp(60);
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+
+	@include dock_bg.style;
+	background-color: rgba(255, 255, 255, 0.26);
+	backdrop-filter: blur(8px);
+}
+
+.function_layout_left_new {
+	display: grid;
+	grid-auto-flow: column;
+	justify-content: start;
+	padding-inline: dp(12) dp(24);
+}
+
+.quick_use_layout {
+	display: grid;
+	grid-auto-flow: column;
+
+	.layout__desktop_quick_item_view {
+		position: relative;
+		inline-size: dp(58);
+
+		&::before {
+			content: "";
+			display: block;
+			position: absolute;
+			inset: 0;
+			inline-size: dp(58);
+			block-size: dp(75);
+			@include dock_shadow.paintingStyles;
+			background-size: contain;
+			background-position: center;
+		}
+
+		.app_icon_layout {
+			position: absolute;
+			inset: 0;
+			margin: auto;
+			inline-size: dp(40);
+			block-size: dp(40);
+
+			transition: transform 120ms cubic-bezier(0.32, 0.94, 0.6, 1);
+		}
+
+		&:hover .app_icon_layout {
+			transform: translateY(dp(-3));
+		}
+
+		.app_dot_container {
+			position: absolute;
+			inset-inline: 0;
+			inset-block-end: dp(0);
+			display: grid;
+			grid-auto-flow: column;
+			justify-content: center;
+
+			div {
+				@include app_active_dot.style;
+			}
+		}
+	}
+}
+
+.function_layout_right_new {
+	display: grid;
+	grid-auto-flow: column;
+	justify-content: end;
+
+	.function_home_btn {
+		inline-size: dp(10);
+		block-size: 100%;
+
+		@include dock_home_n_bg.style;
+
+		&:hover {
+			@include dock_home_hover_bg.style;
+		}
+
+		&:active {
+			@include dock_home_p_bg.style;
+		}
+	}
+}

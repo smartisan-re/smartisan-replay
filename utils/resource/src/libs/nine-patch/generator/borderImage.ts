@@ -1,7 +1,7 @@
 import { SCSS_UTILS_IMPORT_PATH } from "../../../utils/consts.ts";
 import type { ParseNinePatchImageResult } from "../parser.ts";
 import { sliceNinePatchImage } from "../slicer.ts";
-import generateDrawableStyle from "./drawable.ts";
+import { generateDrawableMetaStyles } from "./drawable.ts";
 import { convertPhysicalPxToCssPx, getSliceFileName } from "./utils.ts";
 
 export default async function generateBorderImageComponent(
@@ -31,18 +31,25 @@ export default async function generateBorderImageComponent(
 		0,
 	);
 
-	const layoutStyles = [
+	const metaStyles = [
 		...(minInlineSize
 			? [
-					`min-inline-size: dp(${convertPhysicalPxToCssPx(minInlineSize, ninePatchInfo.purposeResolution)});`,
+					`--rsc-min-inline-size: #{dp(${convertPhysicalPxToCssPx(minInlineSize, ninePatchInfo.purposeResolution)})};`,
 				]
 			: []),
 		...(minBlockSize
 			? [
-					`min-block-size: dp(${convertPhysicalPxToCssPx(minBlockSize, ninePatchInfo.purposeResolution)});`,
+					`--rsc-min-block-size: #{dp(${convertPhysicalPxToCssPx(minBlockSize, ninePatchInfo.purposeResolution)})};`,
 				]
 			: []),
-		generateDrawableStyle(ninePatchInfo),
+		...generateDrawableMetaStyles(ninePatchInfo),
+	];
+
+	const layoutStyles = [
+		...(minInlineSize ? [`min-inline-size: var(--rsc-min-inline-size);`] : []),
+		...(minBlockSize ? [`min-block-size: var(--rsc-min-block-size);`] : []),
+		`padding-inline: var(--rsc-padding-inline-start) var(--rsc-padding-inline-end);`,
+		`padding-block: var(--rsc-padding-block-start) var(--rsc-padding-block-end);`,
 	];
 
 	const inlineStyleNumberValues: {
@@ -151,6 +158,10 @@ export default async function generateBorderImageComponent(
 		" */",
 		"",
 		`@use "${SCSS_UTILS_IMPORT_PATH}" as *;`,
+		"",
+		"@mixin metaStyles {",
+		...metaStyles,
+		"}",
 		"",
 		"@mixin layoutStyles {",
 		...layoutStyles,

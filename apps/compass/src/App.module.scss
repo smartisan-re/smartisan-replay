@@ -1,0 +1,124 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/CompassSmartisan/app/src/main/res/layout/activity_compass.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "./resources/compass_bj.scss";
+@use "./resources/calibration_btns_normal.scss";
+@use "./resources/calibration_btns_pressed.scss";
+@use "./resources/compass_pointer.scss";
+@use "./resources/compass_dial.scss";
+@use "./resources/center.scss";
+@use "./resources/clockx.scss";
+@use "./resources/compass_arabic_rotation.scss";
+@use "./resources/compass_dial_highlight.scss";
+@use "./resources/_line.scss";
+
+.root {
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: auto;
+}
+
+.activity_compass {
+	position: relative;
+	@include compass_bj.style;
+
+	.calibration {
+		position: absolute;
+		inset-block-start: dp(14);
+		inset-inline-end: dp(14);
+
+		inline-size: dp(45);
+		block-size: dp(45);
+
+		@include calibration_btns_normal.style;
+
+		&:active {
+			@include calibration_btns_pressed.style;
+		}
+	}
+
+	.pointer {
+		margin-inline: auto;
+		margin-block: dp(48) dp(103);
+
+		inline-size: dp(36);
+		block-size: dp(36);
+
+		@include compass_pointer.style;
+	}
+
+	.compass_container {
+		margin-inline: auto;
+		position: relative;
+		inline-size: dp(360);
+		block-size: dp(360);
+		overflow: hidden;
+
+		.drawable__compass_dial,
+		.drawable__center,
+		.drawable__clockx,
+		.drawable__compass_arabic_rotation,
+		.drawable__compass_dial_highlight {
+			position: absolute;
+			inset: 0;
+		}
+
+		.drawable__compass_dial {
+			@include compass_dial.style;
+		}
+
+		.drawable__center {
+			@include center.style;
+		}
+
+		.drawable__clockx {
+			@include clockx.style;
+		}
+
+		.drawable__compass_arabic_rotation {
+			@include compass_arabic_rotation.style;
+		}
+
+		.drawable__compass_dial_highlight {
+			@include compass_dial_highlight.style;
+		}
+	}
+
+	.direction {
+		margin-block-start: dp(103);
+		margin-block-end: dp(2);
+		text-align: center;
+		font-size: sp(30);
+		font-weight: bold;
+		color: #616161;
+
+		.style__DirectionValueStyle {
+			font-size: sp(36);
+		}
+	}
+
+	.location {
+		margin-block-end: dp(32);
+		text-align: center;
+		font-size: sp(10);
+		color: #0000004c;
+
+		.loc_text {
+		}
+		.lat_text {
+		}
+		.log_text {
+		}
+
+		.drawable__line {
+			display: inline-block;
+			inline-size: dp(14);
+			block-size: dp(14);
+			vertical-align: middle;
+			@include line.style;
+		}
+	}
+}

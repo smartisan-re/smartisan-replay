@@ -1,7 +1,7 @@
 import type { ParseNinePatchImageResult } from "../parser.ts";
 import { convertPhysicalPxToCssPx, getMergedDrawableArea } from "./utils.ts";
 
-export default function generateDrawableStyle({
+export function generateDrawableMetaStyles({
 	width,
 	height,
 	stretchableX,
@@ -9,7 +9,7 @@ export default function generateDrawableStyle({
 	drawableX,
 	drawableY,
 	purposeResolution,
-}: ParseNinePatchImageResult): string {
+}: ParseNinePatchImageResult): string[] {
 	const mergedDrawableX = getMergedDrawableArea(
 		drawableX.length === 1 && drawableX[0]!.drawable === false
 			? stretchableX.map((segment) => ({ ...segment, drawable: segment.stretchable }))
@@ -39,5 +39,10 @@ export default function generateDrawableStyle({
 		? convertPhysicalPxToCssPx(physicalPaddingInlineEnd, purposeResolution)
 		: physicalPaddingInlineEnd;
 
-	return `padding: dp(${cssPaddingBlockStart}) dp(${cssPaddingInlineEnd}) dp(${cssPaddingBlockEnd}) dp(${cssPaddingInlineStart});`;
+	return [
+		`--rsc-padding-inline-start: #{dp(${cssPaddingInlineStart})};`,
+		`--rsc-padding-inline-end: #{dp(${cssPaddingInlineEnd})};`,
+		`--rsc-padding-block-start: #{dp(${cssPaddingBlockStart})};`,
+		`--rsc-padding-block-end: #{dp(${cssPaddingBlockEnd})};`,
+	];
 }

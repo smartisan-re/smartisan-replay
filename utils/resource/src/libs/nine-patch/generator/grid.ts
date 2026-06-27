@@ -1,7 +1,7 @@
 import { SCSS_UTILS_IMPORT_PATH } from "../../../utils/consts.ts";
 import type { ParseNinePatchImageResult, StretchableSegment } from "../parser.ts";
 import { sliceNinePatchImage } from "../slicer.ts";
-import generateDrawableStyle from "./drawable.ts";
+import { generateDrawableMetaStyles } from "./drawable.ts";
 import { convertPhysicalPxToCssPx, getSliceFileName } from "./utils.ts";
 
 export default async function generateGridComponent(
@@ -20,10 +20,17 @@ export default async function generateGridComponent(
 		0,
 	);
 
-	const drawableStyles = [
-		`min-inline-size: dp(${convertPhysicalPxToCssPx(minXWidth, ninePatchInfo.purposeResolution)});`,
-		`min-block-size: dp(${convertPhysicalPxToCssPx(minYHeight, ninePatchInfo.purposeResolution)});`,
-		generateDrawableStyle(ninePatchInfo),
+	const metaStyles = [
+		`--rsc-min-inline-size: dp(${convertPhysicalPxToCssPx(minXWidth, ninePatchInfo.purposeResolution)});`,
+		`--rsc-min-block-size: dp(${convertPhysicalPxToCssPx(minYHeight, ninePatchInfo.purposeResolution)});`,
+		...generateDrawableMetaStyles(ninePatchInfo),
+	];
+
+	const layoutStyles = [
+		`min-inline-size: var(--rsc-min-inline-size);`,
+		`min-block-size: var(--rsc-min-block-size);`,
+		`padding-inline: var(--rsc-padding-inline-start) var(--rsc-padding-inline-end);`,
+		`padding-block: var(--rsc-padding-block-start) var(--rsc-padding-block-end);`,
 	];
 
 	const paintingStyles = [
@@ -55,8 +62,12 @@ export default async function generateGridComponent(
 		"",
 		`$paintingBoxCount: ${slices.length};`,
 		"",
+		"@mixin metaStyles {",
+		...metaStyles,
+		"}",
+		"",
 		"@mixin layoutStyles {",
-		...drawableStyles,
+		...layoutStyles,
 		"}",
 		"",
 		"@mixin paintingStyles {",

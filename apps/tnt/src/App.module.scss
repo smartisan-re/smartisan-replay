@@ -1,0 +1,43 @@
+@use "./base.module.scss" as base;
+
+.root {
+	position: relative;
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: hidden;
+
+	::-webkit-scrollbar {
+		width: 5px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: rgba(0, 0, 0, 0.07);
+		border-radius: 5px;
+	}
+}
+
+.background {
+	position: absolute;
+	inset: 0;
+}
+
+.wrapper {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-auto-flow: row;
+	grid-template-rows: 1fr auto;
+
+	.windowContainer {
+		position: relative;
+		z-index: base.$window_container_z_index;
+	}
+
+	.dock {
+		z-index: base.$dock_z_index;
+	}
+}

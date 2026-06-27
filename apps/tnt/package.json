@@ -4,9 +4,7 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		".": {
-			"import": "./src/index.tsx"
-		},
+		".": "./src/index.ts",
 		"./vite": {
 			"import": "./vite/index.ts"
 		}
@@ -21,7 +19,11 @@
 		"@solid-primitives/refs": "catalog:",
 		"@solidjs/router": "catalog:",
 		"@sos/app-app-store": "workspace:*",
+		"@sos/app-browser": "workspace:*",
+		"@sos/app-calculator": "workspace:*",
+		"@sos/app-compass": "workspace:*",
 		"@sos/app-note": "workspace:*",
+		"@sos/app-security": "workspace:*",
 		"@sos/app-settings": "workspace:*",
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",

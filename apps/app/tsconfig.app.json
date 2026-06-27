@@ -8,16 +8,23 @@
 		"jsxImportSource": "solid-js",
 		"paths": {
 			"@/*": ["./src/*"],
+			"@sos/app/types": ["./src/types/index.ts"],
 			"@sos/ui": ["../../packages/ui/src/index.ts"],
 			"@sos/ui/*": ["../../packages/ui/src/*"],
-			"@sos/app-tnt": ["../tnt/src/index.tsx"],
-			"@sos/app-tnt/*": ["../tnt/src/*"],
-			"@sos/app-note": ["../note/src/index.tsx"],
-			"@sos/app-note/*": ["../note/src/*"],
-			"@sos/app-settings": ["../settings/src/index.tsx"],
-			"@sos/app-settings/*": ["../settings/src/*"],
-			"@sos/app-app-store": ["../app-store/src/index.tsx"],
-			"@sos/app-app-store/*": ["../app-store/src/*"]
+			"@sos/app-tnt": ["../../apps/tnt/src/index.ts"],
+			"@sos/app-tnt/*": ["../../apps/tnt/src/*"],
+			"@sos/app-note": ["../../apps/note/src/index.ts"],
+			"@sos/app-note/*": ["../../apps/note/src/*"],
+			"@sos/app-settings": ["../../apps/settings/src/index.ts"],
+			"@sos/app-settings/*": ["../../apps/settings/src/*"],
+			"@sos/app-app-store": ["../../apps/app-store/src/index.ts"],
+			"@sos/app-app-store/*": ["../../apps/app-store/src/*"],
+			"@sos/app-browser": ["../../apps/browser/src/index.ts"],
+			"@sos/app-browser/*": ["../../apps/browser/src/*"],
+			"@sos/app-security": ["../../apps/security/src/index.ts"],
+			"@sos/app-security/*": ["../../apps/security/src/*"],
+			"@sos/app-calculator": ["../../apps/calculator/src/index.ts"],
+			"@sos/app-calculator/*": ["../../apps/calculator/src/*"]
 		}
 	},
 	"include": ["src"]

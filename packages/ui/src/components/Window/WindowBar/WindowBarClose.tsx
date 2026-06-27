@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import { type JSX, splitProps } from "solid-js";
-import classes from "../index.module.scss";
+import resourceClasses from "../resource.module.scss";
 import { useWindowRootContext } from "../WindowRootContext.tsx";
 
 export interface WindowBarCloseProps extends JSX.HTMLAttributes<HTMLButtonElement> {}
@@ -11,7 +11,7 @@ export function WindowBarClose(props: WindowBarCloseProps) {
 	const [local, others] = splitProps(props, ["class"]);
 	return (
 		<button
-			class={clsx(classes.revone_captionbar_mouse_close, local.class)}
+			class={clsx(resourceClasses.revone_captionbar_mouse_close, local.class)}
 			on:click={() => windowRootContext.onOpenChange(false)}
 			{...others}
 		/>
