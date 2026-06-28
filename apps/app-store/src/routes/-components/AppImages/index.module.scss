@@ -1,0 +1,44 @@
+/**
+ * 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/fragment_tv_app_detail.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-app-store/resources/screenshot_default";
+
+.root {
+	inline-size: 100%;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: dp(160);
+
+	&::-webkit-scrollbar {
+		width: 5px;
+		height: 5px;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: transparent;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: #dfdfdf;
+		border-radius: 5px;
+	}
+
+	.recycler_view_image {
+		scroll-snap-align: start;
+		padding-inline: dp(12);
+		padding-block-start: dp(24);
+
+		.iv_image {
+			padding-inline: dp(10);
+			block-size: dp(298);
+			border-radius: dp(10);
+
+			@include screenshot_default.style;
+		}
+	}
+}

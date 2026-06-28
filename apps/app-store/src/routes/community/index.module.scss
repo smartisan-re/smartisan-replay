@@ -1,0 +1,15 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.tv_recycler_view {
+	display: grid;
+	grid-template-columns: 1fr;
+	column-gap: dp(24);
+
+	@container (min-width: 540px) {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	@container (min-width: 960px) {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}

@@ -1,3 +1,4 @@
+import AppDetailHeader from "@sos/app-app-store/routes/-components/AppDetailHeader";
 import type { Icon } from "@sos/app-app-store/utils/icon-shared.ts";
 import clsx from "clsx";
 import { For, type JSX, splitProps } from "solid-js";
@@ -27,12 +28,8 @@ export default function IconDetail(props: IconDetailProps) {
 			</div>
 
 			<div class={clsx(classes.detail_panel, local.class)} {...others}>
-				<div class={classes.tv_item_app_detail_header}>
-					<img src={local.icon.src} alt={local.icon.name} class={classes.iv_logo} />
-					<div>
-						<h4 class={classes.tv_name}>{local.icon.name}</h4>
-					</div>
-				</div>
+				<AppDetailHeader icon={local.icon.src} name={local.icon.name} />
+
 				<div class={classes.iconVariantList}>
 					<For each={local.icon.variants}>
 						{(variant) => (

@@ -9,35 +9,6 @@
 @use "@sos/app-app-store/resources/cancel_icon";
 @use "@sos/app-app-store/resources/titlebar_shadow";
 
-.tv_item_app_detail_header {
-	position: relative;
-	background-color: #fff;
-	padding: dp(22) dp(24);
-	display: grid;
-	grid-template-columns: dp(90) 1fr;
-	gap: dp(24);
-
-	.iv_logo {
-		inline-size: dp(90);
-		block-size: dp(90);
-	}
-
-	.tv_name {
-		font-size: #{math.div(17, 16)};
-		font-weight: bold;
-		color: #000000cc;
-	}
-
-	&::after {
-		content: "";
-		display: block;
-		inset: auto dp(24) 0;
-		position: absolute;
-		block-size: dp(1);
-		background-color: #00000014;
-	}
-}
-
 .iconVariantList {
 	padding: dp(24);
 	overflow: auto;

@@ -1,0 +1,99 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/activity_tv_main.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_common_toolbar.xml
+ */
+
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-app-store/resources/lkp_appstore_toolbar_shadow";
+
+.cl_main {
+	display: grid;
+	grid-template-columns: auto 1fr;
+
+	.recycler_view_nav {
+		position: relative;
+		inline-size: dp(180);
+		background-color: #ededed;
+
+		.search_bar {
+			position: relative;
+			border-block-end: dp(0.6700001) solid rgb(102 102 102 / 0.1);
+
+			&::after {
+				content: "";
+				display: block;
+				position: absolute;
+				inset-inline: 0;
+				inset-block-start: 100%;
+				block-size: dp(70);
+				pointer-events: none;
+				z-index: 0;
+				@include lkp_appstore_toolbar_shadow.style;
+			}
+		}
+
+		&::after {
+			content: "";
+			display: block;
+			position: absolute;
+			inset: 0 0 0 auto;
+			inline-size: dp(0.6700001);
+			background-color: rgb(102 102 102 / 0.1);
+		}
+	}
+
+	.fl_container {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		overflow: hidden;
+		background-color: #fafafa;
+
+		.fl_base_header {
+			block-size: dp(48);
+			background-color: #d93c36;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			color: white;
+			font-weight: 500;
+			font-size: sp(18);
+
+			position: relative;
+
+			&::after {
+				content: "";
+				display: block;
+				position: absolute;
+				inset-inline: 0;
+				inset-block-start: 100%;
+				block-size: dp(70);
+				pointer-events: none;
+				z-index: 9;
+
+				@include lkp_appstore_toolbar_shadow.style;
+			}
+		}
+
+		.fl_base_content {
+			position: relative;
+			overflow: auto;
+			container-type: inline-size;
+
+			&::-webkit-scrollbar {
+				width: 5px;
+				height: 5px;
+			}
+
+			&::-webkit-scrollbar-track {
+				background: transparent;
+			}
+
+			&::-webkit-scrollbar-thumb {
+				background: #dfdfdf;
+				border-radius: 5px;
+			}
+		}
+	}
+}

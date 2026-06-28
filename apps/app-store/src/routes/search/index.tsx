@@ -1,10 +1,9 @@
 import { useNavigate, useSearchParams } from "@solidjs/router";
 import IconItem from "@sos/app-app-store/routes/-components/IconItem";
 import { Services } from "@sos/app-app-store/services";
-import clsx from "clsx";
 import { createMemo, createResource, For, Show, Suspense, SuspenseList } from "solid-js";
+import { AppLayout } from "../-components/AppLayout";
 import ContainerLoader from "../-components/ContainerLoader";
-import resourceClasses from "../../resources.module.scss";
 import iconsRouteClasses from "../icons/route.module.scss";
 
 export default function SearchRoute() {
@@ -36,9 +35,9 @@ export default function SearchRoute() {
 	const totalCount = createMemo(() => systemResults().length + thirdPartyResults().length);
 
 	return (
-		<div class={clsx(resourceClasses.fl_container, iconsRouteClasses.panel)}>
-			<div class={resourceClasses.toolbar}>搜索</div>
-			<div class={iconsRouteClasses.panelContent}>
+		<AppLayout.Main>
+			<AppLayout.MainToolbar>搜索</AppLayout.MainToolbar>
+			<AppLayout.MainContent>
 				<Show when={keyword()} fallback={<div style={{ padding: "24px" }}>请输入搜索词</div>}>
 					<div class={iconsRouteClasses.container}>
 						<SuspenseList revealOrder="forwards" tail="collapsed">
@@ -82,7 +81,7 @@ export default function SearchRoute() {
 						</Show>
 					</div>
 				</Show>
-			</div>
-		</div>
+			</AppLayout.MainContent>
+		</AppLayout.Main>
 	);
 }
