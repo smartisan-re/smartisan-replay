@@ -13,19 +13,21 @@ export default function App() {
 				</div>
 			</div>
 			<div class={resourceClasses.third_column}>
-				{["default", "red", "orange", "green", "purple", "share", "time"].map((variant) => (
-					<>
-						<Popup.Root variant={variant}>
-							<Popup.Content></Popup.Content>
-							<Popup.Arrow />
-						</Popup.Root>
+				{(["default", "red", "orange", "green", "purple", "share", "time"] as const).map(
+					(variant) => (
+						<>
+							<Popup.Root variant={variant}>
+								<Popup.Content></Popup.Content>
+								<Popup.Arrow />
+							</Popup.Root>
 
-						<Popup.Root variant={variant} side={"inline-end"}>
-							<Popup.Content></Popup.Content>
-							<Popup.Arrow />
-						</Popup.Root>
-					</>
-				))}
+							<Popup.Root variant={variant} side={"inline-end"}>
+								<Popup.Content></Popup.Content>
+								<Popup.Arrow />
+							</Popup.Root>
+						</>
+					),
+				)}
 			</div>
 		</div>
 	);
