@@ -36,7 +36,7 @@ export default function SearchRoute() {
 
 	return (
 		<AppLayout.Main>
-			<AppLayout.MainToolbar>搜索</AppLayout.MainToolbar>
+			<AppLayout.MainToolbar content="搜索" />
 			<AppLayout.MainContent>
 				<Show when={keyword()} fallback={<div style={{ padding: "24px" }}>请输入搜索词</div>}>
 					<div class={iconsRouteClasses.container}>

@@ -8,30 +8,16 @@
 
 .root {
 	inline-size: 100%;
-	overflow-x: auto;
-	scroll-snap-type: x mandatory;
 	display: grid;
 	grid-auto-flow: column;
 	grid-auto-columns: dp(160);
-
-	&::-webkit-scrollbar {
-		width: 5px;
-		height: 5px;
-	}
-
-	&::-webkit-scrollbar-track {
-		background: transparent;
-	}
-
-	&::-webkit-scrollbar-thumb {
-		background: #dfdfdf;
-		border-radius: 5px;
-	}
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
 
 	.recycler_view_image {
 		scroll-snap-align: start;
-		padding-inline: dp(12);
-		padding-block-start: dp(24);
+		padding-inline-start: dp(24);
 
 		.iv_image {
 			padding-inline: dp(10);
@@ -40,5 +26,9 @@
 
 			@include screenshot_default.style;
 		}
+	}
+
+	.recycler_view_image:last-child {
+		padding-inline-end: dp(24);
 	}
 }

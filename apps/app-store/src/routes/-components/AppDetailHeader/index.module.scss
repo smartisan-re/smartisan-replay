@@ -5,12 +5,17 @@
 @use "sass:math";
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
+@use "@sos/app-app-store/resources/developer_arrow";
+
+@use "@sos/app-app-store/resources/info_btn_install_n";
+@use "@sos/app-app-store/resources/info_btn_install_p";
+
 .root {
 	position: relative;
 	background-color: #fff;
 	padding: dp(22) dp(24);
 	display: grid;
-	grid-template-columns: dp(90) 1fr;
+	grid-template-columns: dp(90) 1fr auto;
 	gap: dp(24);
 
 	.iv_logo {
@@ -19,9 +24,42 @@
 	}
 
 	.tv_name {
-		font-size: #{math.div(17, 16)};
+		font-size: sp(17);
 		font-weight: bold;
 		color: #000000cc;
+	}
+
+	.tv_company {
+		display: block;
+		margin-block-start: dp(1);
+		font-size: sp(12);
+		font-weight: bold;
+		color: #5079d9;
+
+		&::after {
+			content: "";
+			display: inline-block;
+			@include developer_arrow.style();
+			inline-size: dp(5);
+			block-size: dp(7.5);
+			margin-inline-start: 0.5em;
+		}
+	}
+
+	.appStatusLay {
+		@include info_btn_install_n.styles();
+
+		&:active {
+			@include info_btn_install_p.styles();
+		}
+
+		align-self: center;
+		display: grid;
+		place-content: center;
+		inline-size: dp(77);
+		font-size: sp(12.5);
+		font-weight: bold;
+		color: #ffffff;
 	}
 
 	&::after {

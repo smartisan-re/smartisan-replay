@@ -7,9 +7,9 @@ import classes from "./index.module.scss";
 export default function CommunityRoute() {
 	return (
 		<AppLayout.Main>
-			<AppLayout.MainToolbar>社区项目</AppLayout.MainToolbar>
+			<AppLayout.MainToolbar content="社区项目" />
 
-			<AppLayout.MainContent>
+			<AppLayout.MainContent class={classes.root}>
 				<h4 class={commonClasses.tv_category_title}>分类</h4>
 				<div class={commonClasses.tv_pager_title_space} />
 

@@ -12,7 +12,7 @@ export default function IconsLayout(props: IconsLayoutProps) {
 	const location = useLocation();
 	return (
 		<AppLayout.Main>
-			<AppLayout.MainToolbar>Smartisan 图标</AppLayout.MainToolbar>
+			<AppLayout.MainToolbar content="Smartisan 图标" />
 			<AppLayout.MainContent>
 				<Show when={location.pathname.split("/").slice(0, 3).join("/")} keyed>
 					<Suspense fallback={<ContainerLoader />}>{props.children}</Suspense>

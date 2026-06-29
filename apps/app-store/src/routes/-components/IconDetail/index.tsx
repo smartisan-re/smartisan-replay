@@ -28,7 +28,7 @@ export default function IconDetail(props: IconDetailProps) {
 			</div>
 
 			<div class={clsx(classes.detail_panel, local.class)} {...others}>
-				<AppDetailHeader icon={local.icon.src} name={local.icon.name} />
+				<AppDetailHeader app={{ icon: local.icon.src, name: local.icon.name }} />
 
 				<div class={classes.iconVariantList}>
 					<For each={local.icon.variants}>

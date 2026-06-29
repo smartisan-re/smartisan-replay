@@ -45,22 +45,32 @@
 	}
 
 	.fl_container {
+		container-type: inline-size;
 		display: grid;
 		grid-template-rows: auto 1fr;
 		overflow: hidden;
 		background-color: #fafafa;
 
 		.fl_base_header {
+			position: relative;
+			padding-inline: dp(6);
 			block-size: dp(48);
 			background-color: #d93c36;
-			display: flex;
+			display: grid;
+			grid-template-columns: 1fr auto 1fr;
 			justify-content: center;
 			align-items: center;
 			color: white;
 			font-weight: 500;
 			font-size: sp(18);
 
-			position: relative;
+			.startSection {
+				display: grid;
+				grid-auto-flow: column;
+				grid-auto-columns: auto;
+			}
+			.endSection {
+			}
 
 			&::after {
 				content: "";
@@ -79,7 +89,6 @@
 		.fl_base_content {
 			position: relative;
 			overflow: auto;
-			container-type: inline-size;
 
 			&::-webkit-scrollbar {
 				width: 5px;

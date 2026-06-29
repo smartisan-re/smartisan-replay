@@ -6,6 +6,7 @@
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
 .root {
+	margin-block-end: dp(28);
 	padding-inline: dp(24);
 
 	.tv_brief_hint {
@@ -16,7 +17,7 @@
 	}
 
 	.line_view2 {
-		margin-block: dp(8) dp(24);
+		margin-block-start: dp(8);
 		block-size: dp(1);
 		background-color: #0000001a;
 	}

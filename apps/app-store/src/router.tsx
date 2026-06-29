@@ -16,7 +16,7 @@ import { Services } from "./services";
 export default function AppRouter() {
 	return (
 		<MemoryRouter root={RootLayout}>
-			<Route path="/" component={() => <Navigate href="/icons/system" />} />
+			<Route path="/" component={() => <Navigate href="/community" />} />
 
 			<Route path="/icons" component={IconsLayout}>
 				<Route path="/" component={() => <Navigate href="/icons/system" />} />
