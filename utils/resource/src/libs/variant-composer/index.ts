@@ -7,9 +7,11 @@ import { parseImage } from "./parser.ts";
 import type { ParseImageResult } from "./types.ts";
 
 type ListenedItemInfo =
-	| { type: "png"; variantsString: string; fileName: string }
+	| { type: "normalImage"; variantsString: string; fileName: string }
 	| { type: "ninePatch"; variantsString: string; fileName: string }
 	| { type: "ninePatchOutput"; variantsString: string; dirName: string };
+
+const NORMAL_IMAGE_EXTENSIONS = [".png", ".webp"] as const;
 
 export default async function generateVariantComposerComponent(
 	dir: string,
@@ -28,9 +30,12 @@ export default async function generateVariantComposerComponent(
 			if (entry.name.endsWith(".9.png")) {
 				const variantsString = entry.name.slice(prefix.length, -".9.png".length);
 				variants.push({ type: "ninePatch", variantsString, fileName: entry.name });
-			} else if (entry.name.endsWith(".png")) {
-				const variantsString = entry.name.slice(prefix.length, -".png".length);
-				variants.push({ type: "png", variantsString, fileName: entry.name });
+			} else {
+				const extension = NORMAL_IMAGE_EXTENSIONS.find((ext) => entry.name.endsWith(ext));
+				if (extension) {
+					const variantsString = entry.name.slice(prefix.length, -extension.length);
+					variants.push({ type: "normalImage", variantsString, fileName: entry.name });
+				}
 			}
 		} else if (entry.isDirectory()) {
 			// ninePatch 生成的文件夹，如 boo@hdpi/
@@ -46,21 +51,25 @@ export default async function generateVariantComposerComponent(
 
 	let result: { scss: string } | undefined;
 
-	// NOTE: 目前假设同一资源名下不会混合 .png 和 .9.png，
+	// NOTE: 目前假设同一资源名下不会混合普通图片和 .9.png，
 	// 如果未来出现混合情况需要额外处理。
-	if (types.has("png") && !types.has("ninePatch") && !types.has("ninePatchOutput")) {
-		const pngVariants = variants.filter(
-			(v): v is ListenedItemInfo & { type: "png" } => v.type === "png",
+	if (types.has("normalImage") && !types.has("ninePatch") && !types.has("ninePatchOutput")) {
+		const imageVariants = variants.filter(
+			(v): v is ListenedItemInfo & { type: "normalImage" } => v.type === "normalImage",
 		);
-		result = await generateFromPngVariants(dir, resourceName, pngVariants, outDir);
-	} else if (!types.has("png") && (types.has("ninePatch") || types.has("ninePatchOutput"))) {
+		result = await generateFromImageVariants(dir, resourceName, imageVariants, outDir);
+	} else if (
+		!types.has("normalImage") &&
+		(types.has("ninePatch") || types.has("ninePatchOutput"))
+	) {
 		const ninePatchVariants = variants.filter(
-			(v): v is ListenedItemInfo & { type: "ninePatch" | "ninePatchOutput" } => v.type !== "png",
+			(v): v is ListenedItemInfo & { type: "ninePatch" | "ninePatchOutput" } =>
+				v.type !== "normalImage",
 		);
 		result = await generateFromNinePatchVariants(dir, resourceName, ninePatchVariants, outDir);
 	} else {
 		console.warn(
-			`[variant-composer] ${resourceName}: mixed .png and .9.png variants found, skipping`,
+			`[variant-composer] ${resourceName}: mixed normal image and .9.png variants found, skipping`,
 		);
 	}
 
@@ -69,23 +78,23 @@ export default async function generateVariantComposerComponent(
 	}
 }
 
-async function generateFromPngVariants(
+async function generateFromImageVariants(
 	_dir: string,
 	resourceName: string,
-	variants: Array<ListenedItemInfo & { type: "png" }>,
+	variants: Array<ListenedItemInfo & { type: "normalImage" }>,
 	_outDir: string,
 ) {
 	// 解析并校验密度变体
 	const resolved: Array<FileNameInfo & { image: ParseImageResult }> = [];
 
 	for (const v of variants) {
-		const pngFileInfo = parseResourceFilename(v.fileName);
+		const imageFileInfo = parseResourceFilename(v.fileName);
 
 		const imagePath = path.join(_dir, `${v.fileName}`);
 		const buffer = await fs.readFile(imagePath);
 		const imageInfo = await parseImage(buffer);
 
-		resolved.push({ ...pngFileInfo, image: imageInfo });
+		resolved.push({ ...imageFileInfo, image: imageInfo });
 	}
 
 	// 从高密度到低密度排列
