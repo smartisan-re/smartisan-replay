@@ -1,4 +1,5 @@
-import { MemoryRouter, type RouteSectionProps, useLocation } from "@solidjs/router";
+import { type RouteSectionProps, useLocation } from "@solidjs/router";
+import { MemoryRouter } from "@sos/ui";
 import { createEffect, type JSX, Show } from "solid-js";
 import { getRouteDisplayUrl, parseBrowserRoute } from "../browser-routes";
 import { useBrowserRootContext } from "../BrowserRootContext";

@@ -1,6 +1,7 @@
-import { MemoryRouter, Navigate, Route } from "@solidjs/router";
+import { Navigate, Route } from "@solidjs/router";
 import CommunityRoute from "@sos/app-app-store/routes/community/index.tsx";
 import CommunityLayout from "@sos/app-app-store/routes/community/route.tsx";
+import { MemoryRouter } from "@sos/ui";
 import NotFound from "./routes/-components/NotFound";
 import RootLayout from "./routes/__root";
 import AppIdRoute from "./routes/community/$appId.tsx";
