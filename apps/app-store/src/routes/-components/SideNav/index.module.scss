@@ -61,29 +61,29 @@
 }
 
 .systemAppIcon {
-	@include icon_nav_system_app_nor.style;
+	@include icon_nav_system_app_nor.styles;
 	.tv_item_nav_title[aria-current="page"] & {
-		@include icon_nav_system_app_pre.style;
+		@include icon_nav_system_app_pre.styles;
 	}
 }
 
 .systemCommonIcon {
-	@include icon_nav_system_tool_nor.style;
+	@include icon_nav_system_tool_nor.styles;
 	.tv_item_nav_title[aria-current="page"] & {
-		@include icon_nav_system_tool_pre.style;
+		@include icon_nav_system_tool_pre.styles;
 	}
 }
 
 .thirdPartAppIcon {
-	@include icon_nav_my_app_nor.style;
+	@include icon_nav_my_app_nor.styles;
 	.tv_item_nav_title[aria-current="page"] & {
-		@include icon_nav_my_app_pre.style;
+		@include icon_nav_my_app_pre.styles;
 	}
 }
 
 .gameGiftIcon {
-	@include icon_nav_game_gift_nor.style;
+	@include icon_nav_game_gift_nor.styles;
 	.tv_item_nav_title[aria-current="page"] & {
-		@include icon_nav_game_gift_pre.style;
+		@include icon_nav_game_gift_pre.styles;
 	}
 }

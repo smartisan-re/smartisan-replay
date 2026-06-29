@@ -39,10 +39,10 @@
 		&::after {
 			content: "";
 			display: inline-block;
-			@include developer_arrow.style();
+			margin-inline-start: 0.5em;
 			inline-size: dp(5);
 			block-size: dp(7.5);
-			margin-inline-start: 0.5em;
+			@include developer_arrow.paintingStyles;
 		}
 	}
 

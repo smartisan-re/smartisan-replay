@@ -57,14 +57,15 @@
 			content: "";
 			display: block;
 			position: absolute;
-			inset: 100% 0 0 0;
+			inset-block-start: 100%;
+			inset-inline: 0 0;
 			width: 100%;
-			aspect-ratio: 1440/229;
-			@media (resolutiion < 560dpi) {
+			aspect-ratio: 1440 / 229;
+			@media (resolution < 480dpi) {
 				aspect-ratio: 1080/160;
 			}
 
-			@include titlebar_shadow.style;
+			@include titlebar_shadow.paintingStyles;
 		}
 	}
 }

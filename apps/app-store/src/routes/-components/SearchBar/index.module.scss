@@ -42,10 +42,10 @@
 			inline-size: dp(30);
 			block-size: dp(30);
 
-			@include text_clear_btn.style;
+			@include text_clear_btn.paintingStyles;
 
 			&:active {
-				@include text_clear_btn_pressed.style;
+				@include text_clear_btn_pressed.paintingStyles;
 			}
 		}
 
@@ -61,14 +61,11 @@
 		inset-inline-start: dp(12);
 		margin-block: auto;
 
-		inline-size: dp(24);
-		block-size: dp(30);
-
-		@include search_bar_left_icon_unfocus.style;
+		@include search_bar_left_icon_unfocus.styles;
 	}
 
 	.search_bar_edit_text:where(:focus-visible, :not(:placeholder-shown)) ~ .search_bar_left_icon {
-		@include search_bar_left_icon.style;
+		@include search_bar_left_icon.paintingStyles;
 	}
 
 	.drawable__search_bar_edit_bg_selector {
