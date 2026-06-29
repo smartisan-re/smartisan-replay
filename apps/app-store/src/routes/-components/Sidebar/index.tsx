@@ -1,8 +1,8 @@
 import { useLocation, useMatch, useNavigate, useSearchParams } from "@solidjs/router";
+import { Link } from "@sos/ui";
 import clsx from "clsx";
 import { createEffect, createSignal, untrack } from "solid-js";
 import resourceClasses from "../../../resources.module.scss";
-import Link from "../Link.tsx";
 import SearchBar from "../SearchBar";
 import classes from "./index.module.scss";
 

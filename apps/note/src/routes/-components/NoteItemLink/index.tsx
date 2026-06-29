@@ -1,4 +1,4 @@
-import Link from "@sos/app-note/routes/Link.tsx";
+import { Link } from "@sos/ui";
 import { format } from "date-fns";
 import classes from "./index.module.scss";
 

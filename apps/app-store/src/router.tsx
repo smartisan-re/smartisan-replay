@@ -1,4 +1,5 @@
-import { MemoryRouter, Navigate, Route } from "@solidjs/router";
+import { Navigate, Route } from "@solidjs/router";
+import { MemoryRouter } from "@sos/ui";
 import NotFound from "./routes/-components/NotFound";
 import RootLayout from "./routes/__root";
 import CommunityRoute from "./routes/community/index";
