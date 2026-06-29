@@ -26,6 +26,9 @@ export function parseResourceFilename(filename: string): FileNameInfo {
 		case filename.endsWith(".png"):
 			suffix = ".png";
 			break;
+		case filename.endsWith(".webp"):
+			suffix = ".webp";
+			break;
 		case filename.indexOf(".") === -1:
 			suffix = null;
 			break;
