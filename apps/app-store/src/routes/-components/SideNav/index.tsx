@@ -20,7 +20,7 @@ export default function SideNav() {
 					<Link
 						href="/community"
 						class={classes.tv_item_nav_title}
-						data-active={!!communityMatch()}
+						{...(communityMatch() ? { "aria-current": "page" } : {})}
 					>
 						<div class={clsx(classes.iv_nav_dot, classes.gameGiftIcon)} />
 						<span class={classes.tv_nav_title}>社区项目</span>
@@ -36,7 +36,7 @@ export default function SideNav() {
 					<Link
 						href="/icons/system"
 						class={classes.tv_item_nav_title}
-						data-active={!!systemMatch()}
+						{...(systemMatch() ? { "aria-current": "page" } : {})}
 					>
 						<div class={clsx(classes.iv_nav_dot, classes.systemAppIcon)} />
 						<span class={classes.tv_nav_title}>系统图标</span>
@@ -46,7 +46,7 @@ export default function SideNav() {
 					<Link
 						href="/icons/system-common"
 						class={classes.tv_item_nav_title}
-						data-active={!!systemCommonMatch()}
+						{...(systemCommonMatch() ? { "aria-current": "page" } : {})}
 					>
 						<div class={clsx(classes.iv_nav_dot, classes.systemCommonIcon)} />
 						<span class={classes.tv_nav_title}>系统通用图标</span>
@@ -56,7 +56,7 @@ export default function SideNav() {
 					<Link
 						href="/icons/third-party"
 						class={classes.tv_item_nav_title}
-						data-active={!!thirdPartyMatch()}
+						{...(thirdPartyMatch() ? { "aria-current": "page" } : {})}
 					>
 						<div class={clsx(classes.iv_nav_dot, classes.thirdPartAppIcon)} />
 						<span class={classes.tv_nav_title}>三方软件图标</span>

@@ -51,39 +51,39 @@
 		color: #00000099;
 	}
 
-	&[data-active="true"] .tv_nav_title {
+	&[aria-current="page"] .tv_nav_title {
 		color: #cc4b41;
 	}
 
-	&[data-active="true"] {
+	&[aria-current="page"] {
 		@include icon_nav_bg_p.style;
 	}
 }
 
 .systemAppIcon {
 	@include icon_nav_system_app_nor.style;
-	.tv_item_nav_title[data-active="true"] & {
+	.tv_item_nav_title[aria-current="page"] & {
 		@include icon_nav_system_app_pre.style;
 	}
 }
 
 .systemCommonIcon {
 	@include icon_nav_system_tool_nor.style;
-	.tv_item_nav_title[data-active="true"] & {
+	.tv_item_nav_title[aria-current="page"] & {
 		@include icon_nav_system_tool_pre.style;
 	}
 }
 
 .thirdPartAppIcon {
 	@include icon_nav_my_app_nor.style;
-	.tv_item_nav_title[data-active="true"] & {
+	.tv_item_nav_title[aria-current="page"] & {
 		@include icon_nav_my_app_pre.style;
 	}
 }
 
 .gameGiftIcon {
 	@include icon_nav_game_gift_nor.style;
-	.tv_item_nav_title[data-active="true"] & {
+	.tv_item_nav_title[aria-current="page"] & {
 		@include icon_nav_game_gift_pre.style;
 	}
 }
