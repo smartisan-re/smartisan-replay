@@ -78,11 +78,11 @@
 		inset-block: 0;
 		block-size: dp(32);
 		margin-block: auto;
-		@include search_bar_unfocus.style;
+		@include search_bar_unfocus.styles;
 	}
 
 	.search_bar_edit_text:where(:focus-visible, :not(:placeholder-shown))
 		~ .drawable__search_bar_edit_bg_selector {
-		@include search_field.style;
+		@include search_field.styles;
 	}
 }

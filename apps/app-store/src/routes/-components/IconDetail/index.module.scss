@@ -78,6 +78,6 @@
 	.closeButton {
 		inline-size: dp(30);
 		block-size: dp(30);
-		@include cancel_icon.style;
+		@include cancel_icon.paintingStyles;
 	}
 }

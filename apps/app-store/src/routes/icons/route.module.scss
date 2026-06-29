@@ -17,7 +17,7 @@
 
 .tv_pager_title_space {
 	block-size: dp(1);
-	@include line.style;
+	@include line.styles;
 }
 
 .container {

@@ -56,7 +56,7 @@
 	}
 
 	&[aria-current="page"] {
-		@include icon_nav_bg_p.style;
+		@include icon_nav_bg_p.paintingStyles;
 	}
 }
 

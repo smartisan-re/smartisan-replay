@@ -30,7 +30,7 @@
 				block-size: dp(70);
 				pointer-events: none;
 				z-index: 0;
-				@include lkp_appstore_toolbar_shadow.style;
+				@include lkp_appstore_toolbar_shadow.styles;
 			}
 		}
 
@@ -82,7 +82,7 @@
 				pointer-events: none;
 				z-index: 9;
 
-				@include lkp_appstore_toolbar_shadow.style;
+				@include lkp_appstore_toolbar_shadow.styles;
 			}
 		}
 
