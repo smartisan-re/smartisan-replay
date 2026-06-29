@@ -1,4 +1,4 @@
-import Link from "@sos/app-app-store/routes/-components/Link.tsx";
+import { Link } from "@sos/ui";
 import clsx from "clsx";
 import { type JSX, splitProps } from "solid-js";
 import classes from "./index.module.scss";

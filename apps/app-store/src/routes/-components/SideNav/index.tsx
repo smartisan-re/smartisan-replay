@@ -1,6 +1,6 @@
 import { useMatch } from "@solidjs/router";
+import { Link } from "@sos/ui";
 import clsx from "clsx";
-import Link from "../Link.tsx";
 import classes from "./index.module.scss";
 
 export default function SideNav() {
