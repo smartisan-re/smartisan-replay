@@ -1,0 +1,144 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/BrowserChrome/app/src/main/res/layout/home_page_navigation_tablet.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/BrowserChrome/app/src/main/res/layout/home_page_search_bar.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/BrowserChrome/app/src/main/res/layout/item_navigation_website.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-browser/resources/poker_icon";
+@use "@sos/app-browser/resources/mask_top";
+@use "@sos/app-browser/resources/left_search_icon";
+@use "@sos/app-browser/resources/action_cancel";
+@use "@sos/app-browser/resources/action_cancel_pressed";
+@use "@sos/app-browser/resources/action_cancel_disabled";
+
+.root {
+	block-size: 100%;
+	overflow: auto;
+}
+
+.inner {
+	margin-inline: auto;
+	inline-size: 100%;
+	padding-inline: dp(30);
+	max-inline-size: dp(640);
+}
+
+.navHeader {
+	position: sticky;
+	inset-block-start: 0;
+	padding-block: dp(50) dp(6);
+	display: grid;
+	grid-auto-flow: row;
+	grid-auto-rows: auto;
+	justify-items: center;
+	background-color: white;
+
+	.search_engine_icon {
+		margin-block-start: dp(26);
+		inline-size: dp(250);
+		block-size: dp(90);
+
+		@include poker_icon.style;
+	}
+
+	.search_bar_home {
+		margin-block-start: dp(26);
+		inline-size: 100%;
+		position: relative;
+		block-size: dp(48);
+		background-color: white;
+		border: dp(0.6700001) solid #0000001a;
+		border-radius: dp(24);
+
+		&::before {
+			content: "";
+			display: block;
+			position: absolute;
+			inline-size: dp(36);
+			block-size: dp(36);
+			inset-block: 0;
+			margin-block: auto;
+			inset-inline-start: dp(6);
+			@include left_search_icon.style;
+		}
+
+		input {
+			inline-size: 100%;
+			block-size: dp(48);
+			line-height: dp(48);
+			padding-inline-start: dp(42);
+			font-size: sp(16);
+			color: #000000cc;
+			caret-color: #5c89f2;
+
+			&::placeholder {
+				color: #00000026;
+			}
+
+			&::-webkit-search-cancel-button {
+				opacity: 1;
+				appearance: none;
+				margin: auto dp(6) auto auto;
+				inline-size: dp(36);
+				block-size: dp(36);
+
+				@include action_cancel.style;
+
+				&:active {
+					@include action_cancel_pressed.style;
+				}
+			}
+		}
+	}
+
+	&::after {
+		content: "";
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 100%;
+		block-size: dp(24);
+		@include mask_top.style;
+	}
+}
+
+.RecyclerView {
+	padding-block: dp(24);
+	padding-inline: dp(3);
+	text-align: center;
+
+	display: grid;
+	grid-template-columns: repeat(auto-fit, dp(82));
+	gap: dp(12) 0;
+	justify-content: center;
+}
+
+.item_navigation_website {
+	border-radius: dp(8);
+
+	&:hover,
+	&:active {
+		background-color: #0000000c;
+	}
+
+	.ic_container {
+		margin-inline: auto;
+		margin-top: dp(12);
+		inline-size: dp(40);
+		block-size: dp(40);
+		border-radius: dp(30);
+	}
+
+	.title {
+		padding-inline: dp(3);
+		text-align: center;
+		margin-block: dp(16) dp(9);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		font-size: dp(12);
+		font-weight: bold;
+		color: #000000cc;
+	}
+}

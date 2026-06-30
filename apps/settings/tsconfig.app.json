@@ -7,8 +7,10 @@
 		"jsx": "preserve",
 		"jsxImportSource": "solid-js",
 		"paths": {
-			"@sos/app-settings": ["./src/index.tsx"],
-			"@sos/app-settings/*": ["./src/*"]
+			"@sos/app/types": ["../../apps/app/src/types/index.ts"],
+			"@sos/app-settings/*": ["./src/*"],
+			"@sos/ui": ["../../packages/ui/src/index.ts"],
+			"@sos/ui/*": ["../../packages/ui/src/*"]
 		}
 	},
 	"include": ["src"]

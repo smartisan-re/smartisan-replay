@@ -28,4 +28,30 @@ export default defineConfig({
 			},
 		},
 	},
+	build: {
+		assetsInlineLimit: (filePath, content) => {
+			if (filePath.replace(/\\/g, "/").includes("/resources/")) {
+				return content.byteLength <= 1024 * 80;
+			}
+			return undefined;
+		},
+		rollupOptions: {
+			output: {
+				assetFileNames: (assetInfo) => {
+					const sources = assetInfo.originalFileNames.map((src) => src.replace(/\\/g, "/"));
+					const rules: Array<{ marker: string; outDir: string }> = [
+						{ marker: "packages/icons/icons/", outDir: "assets/icons" },
+						{ marker: "/resources/", outDir: "assets/resources" },
+						{ marker: "assets/fonts/", outDir: "assets/fonts" },
+					];
+					for (const { marker, outDir } of rules) {
+						if (sources.some((src) => src.includes(marker))) {
+							return `${outDir}/[name]-[hash][extname]`;
+						}
+					}
+					return "assets/[name]-[hash][extname]";
+				},
+			},
+		},
+	},
 });

@@ -14,7 +14,12 @@
 	"scripts": {
 		"typecheck": "tsc -b --noEmit"
 	},
-	"dependencies": {},
+	"dependencies": {
+		"@solid-primitives/props": "catalog:",
+		"@solid-primitives/refs": "catalog:",
+		"clsx": "catalog:",
+		"solid-js": "catalog:"
+	},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",
@@ -24,8 +29,7 @@
 		"typescript": "catalog:",
 		"vite": "catalog:"
 	},
-	"peerDependencies": {
-		"clsx": "catalog:",
-		"solid-js": "catalog:"
+	"optionalDependencies": {
+		"@solidjs/router": "catalog:"
 	}
 }

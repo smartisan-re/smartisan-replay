@@ -47,7 +47,7 @@ export function WindowDragRegion(props: WindowDragRegionProps) {
 			startY: y,
 		};
 		document.documentElement.dataset.windowDragging = "";
-		windowRootContext.onFocusedChange(true);
+		windowRootContext.popupElement()?.focus({ preventScroll: true });
 	};
 
 	const handlePointerMove: PointerHandler = (event) => {

@@ -139,5 +139,5 @@
 		"builtin": true
 	},
 	"globals": {},
-	"ignorePatterns": ["apps/icons/icons/**"]
+	"ignorePatterns": ["packages/icons/icons/**"]
 }

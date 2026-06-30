@@ -1,0 +1,11 @@
+@use "../../base";
+
+.root {
+	overflow: auto;
+
+	.actionBar {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: base.$editor_action_bar_z_index;
+	}
+}

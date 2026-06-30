@@ -1,0 +1,308 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/BrowserChrome/app/src/main/res/layout/tab_strip_view.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/BrowserChrome/app/src/main/java/org/chromium/chrome/browser/smartisan/striplayout/DividerDecoration.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/BrowserChrome/app/src/main/res/layout/smt_control_container.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/BrowserChrome/app/src/main/res/layout/smt_toolbar_tablet.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/BrowserChrome/app/src/main/res/layout/smt_location_bar.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/BrowserChrome/app/src/main/java/org/chromium/chrome/browser/smartisan/toolbar/a.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-browser/resources/default_website_icon.scss";
+@use "@sos/app-browser/resources/tab_close_icon_normal";
+@use "@sos/app-browser/resources/tab_close_icon_pressed";
+@use "@sos/app-browser/resources/new_tab_icon_normal";
+@use "@sos/app-browser/resources/new_tab_icon_pressed";
+
+@use "@sos/app-browser/resources/previous_page_icon_land";
+@use "@sos/app-browser/resources/previous_page_icon_disabled_land";
+@use "@sos/app-browser/resources/next_page_icon_land";
+@use "@sos/app-browser/resources/next_page_icon_disabled_land";
+@use "@sos/app-browser/resources/toolbar_home";
+@use "@sos/app-browser/resources/toolbar_home_disabled";
+@use "@sos/app-browser/resources/refresh_icon";
+@use "@sos/app-browser/resources/refresh_icon_disable";
+@use "@sos/app-browser/resources/more_icon_land";
+@use "@sos/app-browser/resources/more_icon_disable_land";
+
+@use "@sos/app-browser/resources/search_icon_phone";
+@use "@sos/app-browser/resources/web_information_icon";
+
+$color__bg_tab_strip_background: #f2f2f2;
+$color__bg_tab_strip_background_incognito: #262626;
+$color__bg_tab_strip_foreground: #ffffff;
+$color__bg_tab_strip_foreground_incognito: #2f2f2f;
+$color__bg_tab_strip_hovered: #fafafa;
+$color__bg_tab_strip_outline: #cccccc;
+
+.tabList {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(dp(90), dp(180));
+	overflow-x: auto;
+	scrollbar-width: none;
+	background-color: $color__bg_tab_strip_background;
+}
+
+.tab {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: center;
+	border-start-start-radius: dp(8);
+	border-start-end-radius: dp(8);
+
+	background-color: $color__bg_tab_strip_background;
+
+	&:hover {
+		background-color: $color__bg_tab_strip_hovered;
+	}
+
+	&[data-selected="true"] {
+		z-index: 1;
+		background-color: $color__bg_tab_strip_foreground;
+
+		&::before {
+			position: absolute;
+			content: "";
+			display: block;
+			block-size: dp(4);
+			inset-block-end: 0;
+			inset-inline: dp(-4);
+			background-color: $color__bg_tab_strip_foreground;
+			mask-image:
+				radial-gradient(circle at 0% 0%, transparent dp(4), black dp(4), transparent dp(5.7)),
+				radial-gradient(circle at 100% 0%, transparent dp(4), black dp(4), transparent dp(5.7));
+		}
+	}
+
+	.tabInner {
+		text-align: start;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+
+		.tab_icon {
+			margin-inline-start: dp(8);
+			block-size: dp(12);
+			inline-size: dp(12);
+
+			@include default_website_icon.style;
+		}
+
+		.tab_title {
+			margin-inline-start: dp(8);
+			position: relative;
+			overflow: hidden;
+			padding-block-end: dp(1);
+			white-space: nowrap;
+			font-size: sp(12);
+			font-weight: bold;
+			color: #0000004d;
+
+			&::after {
+				content: "";
+				display: block;
+				position: absolute;
+				inset-block: 0;
+				inset-inline-end: 0;
+				inline-size: dp(16);
+				background-image: linear-gradient(90deg, transparent, $color__bg_tab_strip_background);
+			}
+		}
+	}
+
+	&:hover .tab_title::after {
+		background-image: linear-gradient(90deg, transparent, $color__bg_tab_strip_hovered);
+	}
+
+	&[data-selected="true"] .tab_title::after {
+		background-image: linear-gradient(90deg, transparent, $color__bg_tab_strip_foreground);
+	}
+
+	.end_buttons_container {
+		display: grid;
+		grid-auto-flow: row;
+		grid-auto-columns: auto;
+		align-items: center;
+
+		.tab_close_button {
+			margin-inline-end: dp(4);
+			inline-size: dp(20);
+			block-size: dp(30);
+
+			@include tab_close_icon_normal.style;
+
+			&:active {
+				@include tab_close_icon_pressed.style;
+			}
+		}
+	}
+}
+
+// divider decoration
+.tab + .tab:not([data-selected="true"])::after {
+	content: "";
+	display: block;
+	position: absolute;
+	inset-inline-end: dp(-0.5);
+	inline-size: dp(1);
+	block-size: dp(16);
+	border-radius: dp(0.5);
+	background-color: #00000014;
+}
+
+.newTabButton {
+	margin-inline-start: dp(3);
+	position: relative;
+	inline-size: dp(30);
+
+	&::before {
+		content: "";
+		display: block;
+		position: absolute;
+		inline-size: dp(24);
+		block-size: dp(24);
+		border-radius: dp(6);
+		inset: dp(0);
+		margin: auto;
+	}
+
+	&:hover::before {
+		background-color: #0000000f;
+	}
+
+	&:active::before {
+		background-color: #0000001f;
+	}
+
+	&::after {
+		content: "";
+		display: block;
+		position: absolute;
+		inline-size: dp(30);
+		block-size: dp(30);
+		inset: 0;
+		@include new_tab_icon_normal.style;
+	}
+
+	&:active::after {
+		@include new_tab_icon_pressed.style;
+	}
+}
+
+.fl_base_header {
+	block-size: dp(48);
+	padding-inline: dp(4);
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	gap: dp(8);
+	align-items: center;
+
+	.toolbarButtonGroup {
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-rows: auto;
+		align-items: center;
+		gap: dp(4);
+	}
+
+	.toolbarButton {
+		inline-size: dp(36);
+		block-size: dp(30);
+		border-radius: dp(6);
+
+		&:hover {
+			background-color: #f5f5f5;
+		}
+		&:active {
+			background-color: #ebebeb;
+		}
+	}
+
+	.back_button {
+		@include previous_page_icon_land.style;
+		background-position: center;
+		background-size: dp(44) dp(48);
+		& :disabled {
+			@include previous_page_icon_disabled_land.style;
+		}
+	}
+
+	.forward_button {
+		@include next_page_icon_land.style;
+		background-position: center;
+		background-size: dp(44) dp(48);
+		&:disabled {
+			@include next_page_icon_disabled_land.style;
+		}
+	}
+
+	.home_button {
+		@include toolbar_home.style;
+		background-position: center;
+		background-size: dp(44) dp(48);
+		&:disable d {
+			@include toolbar_home_disabled.style;
+		}
+	}
+
+	.refresh_button {
+		@include refresh_icon.style;
+		background-position: center;
+		background-size: dp(44) dp(48);
+		&:disabled {
+			@include refresh_icon_disable.style;
+		}
+	}
+
+	.menu_button {
+		@include more_icon_land.style;
+		background-position: center;
+		background-size: dp(44) dp(48);
+
+		&:disabled {
+			@include more_icon_disable_land.style;
+		}
+	}
+
+	.location_bar {
+		block-size: dp(30);
+		border-radius: dp(24);
+		border: dp(0.33000004) solid #00000014;
+		background-color: #f5f5f5;
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+
+		&:hover {
+			background-color: #f0f0f0;
+		}
+
+		.location_bar_status_icon {
+			margin-inline-start: dp(6);
+			inline-size: dp(28);
+			@include search_icon_phone.style;
+			background-size: dp(20) dp(20);
+			background-position: center;
+		}
+
+		input {
+			inline-size: 100%;
+			padding-inline: dp(6);
+			line-height: dp(30);
+			font-size: sp(15);
+			color: #000000cc;
+			caret-color: #5c89f2;
+
+			&::placeholder {
+				color: #00000026;
+			}
+		}
+
+		.smt_url_action_container {
+			.delete_button {
+			}
+		}
+	}
+}

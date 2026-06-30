@@ -1,10 +1,5 @@
-import { Schema, type NodeSpec, type MarkSpec, type DOMOutputSpec } from "prosemirror-model";
-
-const pDOM: DOMOutputSpec = ["p", ["span", 0]],
-	blockquoteDOM: DOMOutputSpec = ["blockquote", 0],
-	hrDOM: DOMOutputSpec = ["hr"],
-	preDOM: DOMOutputSpec = ["pre", ["code", 0]],
-	brDOM: DOMOutputSpec = ["br"];
+import { figureNodeSpec } from "@sos/app-note/components/Editor/prosemirror/figure.ts";
+import { Schema, type NodeSpec, type MarkSpec } from "prosemirror-model";
 
 /// [Specs](#model.NodeSpec) for the nodes defined in this schema.
 export const nodes = {
@@ -16,32 +11,33 @@ export const nodes = {
 	/// A plain paragraph textblock. Represented in the DOM
 	/// as a `<p>` element.
 	paragraph: {
+		attrs: { align: { default: null, validate: "string|null" } },
 		content: "inline*",
 		group: "block",
-		parseDOM: [{ tag: "p" }],
-		toDOM() {
-			return pDOM;
+		parseDOM: [
+			{
+				tag: "p",
+				getAttrs(dom: HTMLElement) {
+					const align = dom.style.textAlign || dom.getAttribute("align");
+					return { align: align === "center" ? "center" : null };
+				},
+			},
+		],
+		toDOM(node) {
+			const attrs: Record<string, string> = {};
+			if (node.attrs.align === "center") attrs.style = "text-align: center";
+			return ["p", attrs, ["span", 0]];
 		},
 	} as NodeSpec,
 
 	/// A blockquote (`<blockquote>`) wrapping one or more blocks.
-
 	blockquote: {
 		content: "block+",
 		group: "block",
 		defining: true,
 		parseDOM: [{ tag: "blockquote" }],
 		toDOM() {
-			return blockquoteDOM;
-		},
-	} as NodeSpec,
-
-	/// A horizontal rule (`<hr>`).
-	horizontal_rule: {
-		group: "block",
-		parseDOM: [{ tag: "hr" }],
-		toDOM() {
-			return hrDOM;
+			return ["blockquote", 0];
 		},
 	} as NodeSpec,
 
@@ -49,35 +45,24 @@ export const nodes = {
 	/// should hold the number 1 to 6. Parsed and serialized as `<h1>` to
 	/// `<h6>` elements.
 	heading: {
-		attrs: { level: { default: 1, validate: "number" } },
+		attrs: {
+			level: { default: 1, validate: "number" },
+			align: { default: null, validate: "string|null" },
+		},
 		content: "inline*",
 		group: "block",
 		defining: true,
-		parseDOM: [
-			{ tag: "h1", attrs: { level: 1 } },
-			{ tag: "h2", attrs: { level: 2 } },
-			{ tag: "h3", attrs: { level: 3 } },
-			{ tag: "h4", attrs: { level: 4 } },
-			{ tag: "h5", attrs: { level: 5 } },
-			{ tag: "h6", attrs: { level: 6 } },
-		],
+		parseDOM: ([1, 2, 3, 4, 5, 6] as const).map((level) => ({
+			tag: `h${level}`,
+			getAttrs(dom: HTMLElement) {
+				const align = dom.style.textAlign || dom.getAttribute("align");
+				return { level, align: align === "center" ? "center" : null };
+			},
+		})),
 		toDOM(node) {
-			return ["h" + node.attrs.level, 0];
-		},
-	} as NodeSpec,
-
-	/// A code listing. Disallows marks or non-text inline
-	/// nodes by default. Represented as a `<pre>` element with a
-	/// `<code>` element inside of it.
-	code_block: {
-		content: "text*",
-		marks: "",
-		group: "block",
-		code: true,
-		defining: true,
-		parseDOM: [{ tag: "pre", preserveWhitespace: "full" }],
-		toDOM() {
-			return preDOM;
+			const attrs: Record<string, string> = {};
+			if (node.attrs.align === "center") attrs.style = "text-align: center";
+			return ["h" + node.attrs.level, attrs, 0];
 		},
 	} as NodeSpec,
 
@@ -123,32 +108,36 @@ export const nodes = {
 		selectable: false,
 		parseDOM: [{ tag: "br" }],
 		toDOM() {
-			return brDOM;
+			return ["br"];
 		},
 	} as NodeSpec,
 
-	/// A task list (`<ul class="task-list">`).
+	/// A task list (`<ul data-type="taskList">`).
 	task_list: {
 		content: "task_list_item+",
 		group: "block",
-		parseDOM: [{ tag: "ul.task-list" }],
+		parseDOM: [{ tag: 'ul[data-type="taskList"]' }, { tag: "ul.task-list" }],
 		toDOM() {
-			return ["ul", { class: "task-list" }, 0];
+			return ["ul", { "data-type": "taskList" }, 0];
 		},
 	} as NodeSpec,
 
-	/// A task list item (`<li class="task-list-item">`).
+	/// A task list item (`<li data-checked="true|false">`).
 	task_list_item: {
 		attrs: { checked: { default: false } },
 		content: "inline*",
 		defining: true,
 		parseDOM: [
 			{
+				tag: "li[data-checked]",
+				getAttrs(dom: HTMLElement) {
+					return { checked: dom.getAttribute("data-checked") === "true" };
+				},
+			},
+			{
 				tag: "li.task-list-item",
 				getAttrs(dom: HTMLElement) {
-					const checkbox = dom.querySelector(
-						"input.task-list-item-checkbox",
-					) as HTMLInputElement | null;
+					const checkbox = dom.querySelector('input[type="checkbox"]') as HTMLInputElement | null;
 					return { checked: checkbox?.checked ?? false };
 				},
 			},
@@ -156,28 +145,30 @@ export const nodes = {
 		toDOM(node) {
 			return [
 				"li",
-				{ class: "task-list-item" },
+				{ "data-checked": node.attrs.checked ? "true" : "false" },
 				[
-					"input",
-					{
-						class: "task-list-item-checkbox",
-						type: "checkbox",
-						"aria-label": node.attrs.checked ? "Completed task" : "Incomplete task",
-						...(node.attrs.checked ? { checked: "checked" } : {}),
-					},
+					"label",
+					{ contenteditable: "false" },
+					[
+						"input",
+						{
+							type: "checkbox",
+							...(node.attrs.checked ? { checked: "checked" } : {}),
+						},
+					],
 				],
-				["span", 0],
+				["div", 0],
 			];
 		},
 	} as NodeSpec,
+
+	/// A block-level figure with an image and an editable caption. See
+	/// `figure.ts` for the full spec and its NodeView.
+	figure: figureNodeSpec,
 };
 
-const emDOM: DOMOutputSpec = ["em", 0],
-	strongDOM: DOMOutputSpec = ["strong", 0],
-	codeDOM: DOMOutputSpec = ["code", 0];
-
 /// [Specs](#model.MarkSpec) for the marks in the schema.
-export const marks = {
+export const marks: Record<string, MarkSpec> = {
 	/// A link. Has `href` and `title` attributes. `title`
 	/// defaults to the empty string. Rendered and parsed as an `<a>`
 	/// element.
@@ -201,20 +192,6 @@ export const marks = {
 		},
 	} as MarkSpec,
 
-	/// An emphasis mark. Rendered as an `<em>` element. Has parse rules
-	/// that also match `<i>` and `font-style: italic`.
-	em: {
-		parseDOM: [
-			{ tag: "i" },
-			{ tag: "em" },
-			{ style: "font-style=italic" },
-			{ style: "font-style=normal", clearMark: (m) => m.type.name == "em" },
-		],
-		toDOM() {
-			return emDOM;
-		},
-	} as MarkSpec,
-
 	/// A strong mark. Rendered as `<strong>`, parse rules also match
 	/// `<b>` and `font-weight: bold`.
 	strong: {
@@ -231,18 +208,9 @@ export const marks = {
 			},
 		],
 		toDOM() {
-			return strongDOM;
+			return ["strong", 0];
 		},
-	} as MarkSpec,
-
-	/// Code font mark. Represented as a `<code>` element.
-	code: {
-		code: true,
-		parseDOM: [{ tag: "code" }],
-		toDOM() {
-			return codeDOM;
-		},
-	} as MarkSpec,
+	},
 };
 
 /// This schema roughly corresponds to the document schema used by

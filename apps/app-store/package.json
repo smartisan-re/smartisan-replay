@@ -1,0 +1,33 @@
+{
+	"name": "@sos/app-app-store",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./vite": {
+			"import": "./vite/index.ts"
+		}
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit"
+	},
+	"dependencies": {
+		"@sos/ui": "workspace:*"
+	},
+	"devDependencies": {
+		"@solid-primitives/refs": "catalog:",
+		"@solidjs/router": "catalog:",
+		"@sos/packages-icons": "workspace:*",
+		"@sos/packages-typescript-config": "workspace:*",
+		"@sos/utils": "workspace:*",
+		"@sos/utils-resource": "workspace:*",
+		"@sos/wallpapers": "workspace:*",
+		"@types/node": "catalog:",
+		"clsx": "catalog:",
+		"sass-embedded": "catalog:",
+		"solid-js": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

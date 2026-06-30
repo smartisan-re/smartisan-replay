@@ -1,3 +1,9 @@
+@use "sass:math";
+
 @function dp($dp) {
 	@return calc(#{$dp} * var(--dp));
+}
+
+@function sp($sp) {
+	@return #{math.div($sp, 16)}rem;
 }

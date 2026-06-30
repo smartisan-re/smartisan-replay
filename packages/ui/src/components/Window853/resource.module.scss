@@ -1,0 +1,399 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/layout/revone_extend_screen_decor_caption.xml
+ */
+
+@use "sass:math";
+@use "sass:meta";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "./resources/revone_window_mouse_frame_inactived_titlebar";
+@use "./resources/revone_window_mouse_frame_actived_titlebar";
+@use "./resources/revone_window_mouse_frame_inactived_titlebar_dark";
+@use "./resources/revone_window_mouse_frame_actived_titlebar_dark";
+
+@use "./resources/revone_captionbar_focus_white";
+@use "./resources/revone_captionbar_focus_dark";
+@use "./resources/revone_captionbar_focus_red_white";
+@use "./resources/revone_captionbar_focus_red_dark";
+@use "./resources/revone_captionbar_hover_white";
+@use "./resources/revone_captionbar_hover_dark";
+@use "./resources/revone_captionbar_hover_red_white";
+@use "./resources/revone_captionbar_hover_red_dark";
+@use "./resources/revone_captionbar_pressed_white";
+@use "./resources/revone_captionbar_pressed_dark";
+@use "./resources/revone_captionbar_red_pressed_white";
+@use "./resources/revone_captionbar_red_pressed_dark";
+@use "./resources/revone_captionbar_unfocus_white";
+@use "./resources/revone_captionbar_unfocus_dark";
+
+@use "./resources/revone_captionbar_fullscreen_white";
+@use "./resources/revone_captionbar_fullscreen_dark";
+
+@use "./resources/revone_captionbar_more_hover_white";
+@use "./resources/revone_captionbar_more_pressed_white";
+@use "./resources/revone_captionbar_more_hover_dark";
+@use "./resources/revone_captionbar_more_pressed_dark";
+
+@use "./resources/revone_captionbar_more_white";
+@use "./resources/revone_captionbar_more_dark";
+
+@use "./resources/revone_captionbar_minimize_white";
+@use "./resources/revone_captionbar_minimize_dark";
+
+@use "./resources/revone_captionbar_maximize_white";
+@use "./resources/revone_captionbar_maximize_dark";
+
+@use "./resources/revone_captionbar_close_focus_white";
+@use "./resources/revone_captionbar_close_unfocus_white";
+@use "./resources/revone_captionbar_close_focus_dark";
+@use "./resources/revone_captionbar_close_unfocus_dark";
+
+@use "./resources/revone_content_frame_actived1";
+@use "./resources/revone_content_frame_inactived1";
+@use "./resources/revone_content_frame_actived1_dark";
+@use "./resources/revone_content_frame_inactived1_dark";
+
+.resource_window {
+	$dimen__revone_caption_view_outline_round: 8;
+
+	display: grid;
+	grid-template-rows: auto 1fr;
+	border-radius: dp($dimen__revone_caption_view_outline_round);
+	overflow: hidden;
+	background: #f2f2f2;
+	box-shadow: 0 10px 32px rgba(0, 0, 0, 0.2); // 实际应是一组 skia 阴影参数
+
+	&:not(:focus-within) {
+		background: #ffffff;
+		box-shadow: 0 10px 16px rgba(0, 0, 0, 0.2); // 实际应是一组 skia 阴影参数
+	}
+
+	&[data-variant="dark"] {
+		background: #1f1f1f;
+	}
+
+	&[data-variant="dark"]:not(:focus-within) {
+		background: #292929;
+	}
+}
+
+.revone_captionbar_mouse_layout {
+	display: flex;
+	align-items: center;
+
+	@include revone_window_mouse_frame_actived_titlebar.styles;
+
+	:where(.resource_window:not(:focus-within)) & {
+		@include revone_window_mouse_frame_inactived_titlebar.styles;
+	}
+
+	:where(.resource_window[data-variant="dark"]) & {
+		@include revone_window_mouse_frame_actived_titlebar_dark.styles;
+	}
+
+	:where(.resource_window[data-variant="dark"]:not(:focus-within)) & {
+		@include revone_window_mouse_frame_inactived_titlebar_dark.styles;
+	}
+
+	// 由素材生成的样式有点不对，在下面覆盖
+	:where(
+			.resource_window,
+			.resource_window:not(:focus-within),
+			.resource_window[data-variant="dark"],
+			.resource_window[data-variant="dark"]:not(:focus-within)
+		)
+		& {
+		min-block-size: unset;
+		$dimen__revone_caption_bar_height: 27;
+		block-size: dp($dimen__revone_caption_bar_height);
+		padding: dp(4) dp(3) dp(0);
+	}
+}
+
+@mixin drawable__revone_captionbar_btn_background_selector_white {
+	@include revone_captionbar_focus_white.styles;
+
+	&:hover {
+		@include revone_captionbar_hover_white.styles;
+	}
+
+	&:active {
+		@include revone_captionbar_pressed_white.styles;
+	}
+
+	:where(.resource_window:not(:focus-within)) & {
+		@include revone_captionbar_unfocus_white.styles;
+	}
+
+	:where(.resource_window[data-variant="dark"]) & {
+		@include revone_captionbar_focus_dark.styles;
+
+		&:hover {
+			@include revone_captionbar_hover_dark.styles;
+		}
+
+		&:active {
+			@include revone_captionbar_pressed_dark.styles;
+		}
+	}
+
+	:where(.resource_window[data-variant="dark"]:not(:focus-within)) & {
+		@include revone_captionbar_unfocus_dark.styles;
+	}
+}
+
+@mixin drawable__revone_captionbar_red_background_selector_white {
+	@include revone_captionbar_focus_red_white.styles;
+
+	&:hover {
+		@include revone_captionbar_hover_red_white.styles;
+	}
+
+	&:active {
+		@include revone_captionbar_red_pressed_white.styles;
+	}
+
+	:where(.resource_window:not(:focus-within)) & {
+		@include revone_captionbar_unfocus_white.styles;
+
+		&:hover {
+			@include revone_captionbar_hover_white.styles;
+		}
+	}
+
+	:where(.resource_window[data-variant="dark"]) & {
+		@include revone_captionbar_focus_red_dark.styles;
+
+		&:hover {
+			@include revone_captionbar_hover_red_dark.styles;
+		}
+
+		&:active {
+			@include revone_captionbar_red_pressed_dark.styles;
+		}
+	}
+
+	:where(.resource_window[data-variant="dark"]:not(:focus-within)) & {
+		@include revone_captionbar_unfocus_dark.styles;
+
+		&:hover {
+			@include revone_captionbar_hover_dark.styles;
+		}
+	}
+}
+
+@mixin drawable__revone_captionbar_more_background_selector_white {
+	&:hover {
+		@include revone_captionbar_more_hover_white.styles;
+	}
+
+	&:active {
+		@include revone_captionbar_more_pressed_white.styles;
+	}
+
+	:where(.resource_window[data-variant="dark"]) & {
+		&:hover {
+			@include revone_captionbar_more_hover_dark.styles;
+		}
+
+		&:active {
+			@include revone_captionbar_more_pressed_dark.styles;
+		}
+	}
+}
+
+@mixin RevoneCaptionbarMouseButtonComponent(
+	$normalStyle,
+	$windowUnfocusedStyle: null,
+	$hoverStyle: null,
+	$pressedStyle: null,
+	$disabledStyle: null,
+	$windowUnfocusedDisabledStyle: null,
+
+	$normalDarkStyle,
+	$windowUnfocusedDarkStyle: null,
+	$hoverDarkStyle: null,
+	$pressedDarkStyle: null,
+	$disabledDarkStyle: null,
+	$windowUnfocusedDisabledDarkStyle: null
+) {
+	&::before {
+		@include meta.apply($normalStyle);
+	}
+
+	@if $windowUnfocusedStyle != null {
+		:where(.resource_window:not(:focus-within)) &::before {
+			@include meta.apply($windowUnfocusedStyle);
+			@if $windowUnfocusedDisabledStyle != null {
+				&:disabled {
+					@include meta.apply($windowUnfocusedDisabledStyle);
+				}
+			}
+		}
+	}
+
+	@if $hoverStyle != null {
+		&:active::before {
+			@include meta.apply($hoverStyle);
+		}
+	}
+
+	@if $pressedStyle != null {
+		&:active::before {
+			@include meta.apply($pressedStyle);
+		}
+	}
+
+	@if $disabledStyle != null {
+		&:disabled::before {
+			@include meta.apply($disabledStyle);
+		}
+	}
+
+	// dark styles
+
+	:where(.resource_window[data-variant="dark"]) &::before {
+		@include meta.apply($normalDarkStyle);
+	}
+
+	@if $windowUnfocusedDarkStyle != null {
+		:where(.resource_window[data-variant="dark"]:not(:focus-within)) &::before {
+			@include meta.apply($windowUnfocusedDarkStyle);
+			@if $windowUnfocusedDisabledDarkStyle != null {
+				&:disabled {
+					@include meta.apply($windowUnfocusedDisabledDarkStyle);
+				}
+			}
+		}
+	}
+
+	@if $hoverDarkStyle != null {
+		&:active::before {
+			@include meta.apply($hoverDarkStyle);
+		}
+	}
+
+	@if $pressedDarkStyle != null {
+		:where(.resource_window[data-variant="dark"]) &:active::before {
+			@include meta.apply($pressedDarkStyle);
+		}
+	}
+
+	@if $disabledDarkStyle != null {
+		:where(.resource_window[data-variant="dark"]) &:disabled::before {
+			@include meta.apply($disabledDarkStyle);
+		}
+	}
+}
+
+.revone_captionbar_mouse_fullscreen,
+.revone_captionbar_mouse_minimize,
+.revone_captionbar_mouse_maximize {
+	@include drawable__revone_captionbar_btn_background_selector_white;
+}
+
+.revone_captionbar_mouse_more {
+	@include drawable__revone_captionbar_more_background_selector_white;
+}
+
+.revone_captionbar_mouse_close {
+	@include drawable__revone_captionbar_red_background_selector_white;
+}
+
+.revone_captionbar_mouse_fullscreen,
+.revone_captionbar_mouse_more,
+.revone_captionbar_mouse_minimize,
+.revone_captionbar_mouse_maximize,
+.revone_captionbar_mouse_close {
+	flex-shrink: 0;
+	position: relative;
+
+	inline-size: dp(40);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		margin: auto;
+	}
+}
+
+.revone_captionbar_mouse_fullscreen {
+	@include RevoneCaptionbarMouseButtonComponent(
+		$normalStyle: meta.get-mixin("styles", $module: revone_captionbar_fullscreen_white),
+		$normalDarkStyle: meta.get-mixin("styles", $module: revone_captionbar_fullscreen_dark)
+	);
+}
+
+.revone_captionbar_mouse_title {
+	flex-grow: 1;
+	margin-inline-start: dp(6);
+	font-size: dp(13);
+	font-weight: bold;
+	color: #00000066;
+
+	:where(.resource_window:not(:focus-within)) & {
+		color: #0000004d;
+	}
+
+	:where(.resource_window[data-variant="dark"]) & {
+		color: #ffffffb3;
+	}
+}
+
+.revone_captionbar_mouse_more {
+	@include RevoneCaptionbarMouseButtonComponent(
+		$normalStyle: meta.get-mixin("styles", $module: revone_captionbar_more_white),
+		$normalDarkStyle: meta.get-mixin("styles", $module: revone_captionbar_more_dark)
+	);
+}
+
+.revone_captionbar_mouse_minimize {
+	@include RevoneCaptionbarMouseButtonComponent(
+		$normalStyle: meta.get-mixin("styles", $module: revone_captionbar_minimize_white),
+		$normalDarkStyle: meta.get-mixin("styles", $module: revone_captionbar_minimize_dark)
+	);
+}
+
+.revone_captionbar_mouse_maximize {
+	@include RevoneCaptionbarMouseButtonComponent(
+		$normalStyle: meta.get-mixin("styles", $module: revone_captionbar_maximize_white),
+		$normalDarkStyle: meta.get-mixin("styles", $module: revone_captionbar_maximize_dark)
+	);
+}
+
+.revone_captionbar_mouse_close {
+	@include RevoneCaptionbarMouseButtonComponent(
+		$normalStyle: meta.get-mixin("styles", $module: revone_captionbar_close_focus_white),
+		$windowUnfocusedStyle: meta.get-mixin("styles", $module: revone_captionbar_close_unfocus_white),
+		$normalDarkStyle: meta.get-mixin("styles", $module: revone_captionbar_close_focus_dark),
+		$windowUnfocusedDarkStyle: meta.get-mixin(
+				"styles",
+				$module: revone_captionbar_close_unfocus_dark
+			)
+	);
+}
+
+.revone_captionview_content {
+	$dimen__revone_caption_view_padding: 2;
+	$dimen__revone_caption_view_clip_canvas_round: 7;
+	$borderWidthDp: 0.9;
+
+	margin: dp($dimen__revone_caption_view_padding);
+	border-radius: dp($dimen__revone_caption_view_clip_canvas_round - $borderWidthDp);
+	overflow: hidden;
+	border-width: dp($borderWidthDp);
+	@include revone_content_frame_actived1.styles;
+
+	:where(.resource_window:not(:focus-within)) & {
+		@include revone_content_frame_inactived1.styles;
+	}
+
+	:where(.resource_window[data-variant="dark"]) & {
+		@include revone_content_frame_actived1_dark.styles;
+	}
+
+	:where(.resource_window[data-variant="dark"]:not(:focus-within)) & {
+		@include revone_content_frame_inactived1_dark.styles;
+	}
+}
