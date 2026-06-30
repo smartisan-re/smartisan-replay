@@ -1,0 +1,55 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_item_view_horizontal.xml
+ */
+
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-app-store/resources/app_status_view_bg";
+
+@use "@sos/app-app-store/resources/line";
+
+.root {
+	position: relative;
+	min-block-size: dp(80);
+	padding-block: dp(16);
+
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	gap: dp(12);
+
+	.iv_icon {
+		inline-size: dp(48);
+		block-size: dp(48);
+	}
+
+	.tv_name {
+		font-size: sp(14);
+		font-weight: bold;
+		color: #000000cc;
+	}
+
+	.tv_brief {
+		font-size: sp(10);
+		color: #00000080;
+	}
+
+	.app_status_view {
+		display: grid;
+		place-content: center;
+		text-align: center;
+		font-size: dp(12.5);
+		font-weight: bold;
+		color: #00000099;
+		@include app_status_view_bg.styles;
+		min-block-size: unset;
+	}
+
+	.tv_bottom_space {
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: 0;
+		block-size: dp(1);
+		@include line.styles;
+	}
+}

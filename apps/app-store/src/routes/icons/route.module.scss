@@ -17,7 +17,7 @@
 
 .tv_pager_title_space {
 	block-size: dp(1);
-	@include line.style;
+	@include line.styles;
 }
 
 .container {
@@ -31,28 +31,4 @@
 	grid-template-columns: repeat(auto-fit, minmax(dp(88), 1fr));
 	grid-auto-rows: dp(112);
 	gap: dp(16) dp(8);
-}
-
-.panel {
-	display: grid;
-	grid-template-rows: auto 1fr;
-	overflow: hidden;
-}
-
-.panelContent {
-	position: relative;
-	overflow: auto;
-
-	&::-webkit-scrollbar {
-		width: 5px;
-	}
-
-	&::-webkit-scrollbar-track {
-		background: transparent;
-	}
-
-	&::-webkit-scrollbar-thumb {
-		background: #dfdfdf;
-		border-radius: 5px;
-	}
 }
