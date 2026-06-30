@@ -81,7 +81,16 @@ export default function AppRouter() {
 
 			<Route path="/community" component={CommunityLayout}>
 				<Route path="/" component={CommunityRoute} />
-				<Route path="/:appId" component={AppIdRoute} />
+				<Route
+					path="/:appId"
+					component={AppIdRoute}
+					preload={({ params }) => {
+						if (params.appId)
+							void Services.GetCommunityApp.Query({
+								id: decodeURIComponent(params.appId),
+							});
+					}}
+				/>
 			</Route>
 
 			<Route path="*" component={NotFound} />

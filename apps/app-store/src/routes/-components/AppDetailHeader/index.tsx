@@ -28,7 +28,7 @@ export default function AppDetailHeader(props: AppImagesProps) {
 			</div>
 			<Show when={local.app.url}>
 				<a href={local.app.url} target="_blank" class={classes.appStatusLay}>
-					下载
+					查看
 				</a>
 			</Show>
 		</div>

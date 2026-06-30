@@ -11,7 +11,7 @@
 
 .root {
 	position: relative;
-	block-size: dp(80);
+	min-block-size: dp(80);
 	padding-block: dp(16);
 
 	display: grid;
