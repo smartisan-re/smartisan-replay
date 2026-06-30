@@ -12,7 +12,7 @@
 	padding-inline: dp(8);
 	@include extend_note_list_item_bg_normal.styles;
 
-	&:global(.active) {
+	&[aria-current="page"] {
 		@include extend_note_list_item_bg_focus.styles;
 	}
 }
