@@ -1,4 +1,5 @@
 import { query } from "@solidjs/router";
+import type { CommunityAppsMetadata } from "@sos/app-app-store/community-apps/types.ts";
 import type { Icon } from "@sos/app-app-store/utils/icon-shared";
 
 export namespace GetSystemIcons {
@@ -49,4 +50,21 @@ export const FindIcon = {
 			category === "system" ? await GetSystemIcons.Query() : await GetThirdPartyIcons.Query();
 		return list.find((icon) => icon.name === name);
 	}, "icons:find"),
+};
+
+export namespace GetCommunityApp {
+	export type RequestType = { id: string };
+	export type ResponseType = CommunityAppsMetadata | undefined;
+}
+
+export const GetCommunityApp = {
+	Query: query(
+		async ({ id }: GetCommunityApp.RequestType): Promise<GetCommunityApp.ResponseType> => {
+			const mod = await import("@sos/app-app-store/community-apps");
+			return Object.values(mod.CommunityApps as Record<string, CommunityAppsMetadata>).find(
+				(app) => app.id === id,
+			);
+		},
+		"communityApps:get",
+	),
 };

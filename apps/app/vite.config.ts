@@ -7,13 +7,16 @@ import packageUiPresets from "@sos/ui/vite";
 import androidResource from "@sos/utils-resource/vite";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
+import { iconAssetLogLogger, iconAssetLogPresets } from "./vite";
 
 export default defineConfig({
+	customLogger: iconAssetLogLogger,
 	plugins: [
 		solid(),
 		androidResource("@/components/WindowManager/resources"),
 		packageUiPresets(),
 		appTntPresets(),
+		...iconAssetLogPresets(),
 	],
 	resolve: {
 		alias: {

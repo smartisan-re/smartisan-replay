@@ -483,6 +483,9 @@ importers:
       '@sos/utils-resource':
         specifier: workspace:*
         version: link:../../utils/resource
+      '@sos/wallpapers':
+        specifier: workspace:*
+        version: link:../wallpapers
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4

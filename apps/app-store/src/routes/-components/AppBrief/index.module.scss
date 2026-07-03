@@ -1,0 +1,32 @@
+/**
+ * 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/fragment_tv_app_brief.xml
+ */
+
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.root {
+	margin-block-end: dp(28);
+	padding-inline: dp(24);
+
+	.tv_brief_hint {
+		margin-block: dp(28) dp(8);
+		font-size: sp(15);
+		font-weight: bold;
+		color: #00000099;
+	}
+
+	.line_view2 {
+		margin-block-start: dp(8);
+		block-size: dp(1);
+		background-color: #0000001a;
+	}
+
+	.tv_desc {
+		margin-block-start: dp(24);
+		max-width: 30em;
+		font-size: sp(12);
+		line-height: math.div(22, 12);
+		color: #00000066;
+	}
+}

@@ -1,8 +1,10 @@
 import { Navigate, Route } from "@solidjs/router";
+import CommunityRoute from "@sos/app-app-store/routes/community/index.tsx";
+import CommunityLayout from "@sos/app-app-store/routes/community/route.tsx";
 import { MemoryRouter } from "@sos/ui";
 import NotFound from "./routes/-components/NotFound";
 import RootLayout from "./routes/__root";
-import CommunityRoute from "./routes/community/index";
+import AppIdRoute from "./routes/community/$appId.tsx";
 import IconsLayout from "./routes/icons/route";
 import SystemCommonRoute from "./routes/icons/system-common/index";
 import SystemIconDetailRoute from "./routes/icons/system/$iconId";
@@ -15,7 +17,8 @@ import { Services } from "./services";
 export default function AppRouter() {
 	return (
 		<MemoryRouter root={RootLayout}>
-			<Route path="/" component={() => <Navigate href="/icons/system" />} />
+			<Route path="/" component={() => <Navigate href="/community" />} />
+
 			<Route path="/icons" component={IconsLayout}>
 				<Route path="/" component={() => <Navigate href="/icons/system" />} />
 				<Route
@@ -66,6 +69,7 @@ export default function AppRouter() {
 					/>
 				</Route>
 			</Route>
+
 			<Route
 				path="/search"
 				component={SearchRoute}
@@ -74,7 +78,21 @@ export default function AppRouter() {
 					void Services.GetThirdPartyIcons.Query();
 				}}
 			/>
-			<Route path="/community" component={CommunityRoute} />
+
+			<Route path="/community" component={CommunityLayout}>
+				<Route path="/" component={CommunityRoute} />
+				<Route
+					path="/:appId"
+					component={AppIdRoute}
+					preload={({ params }) => {
+						if (params.appId)
+							void Services.GetCommunityApp.Query({
+								id: decodeURIComponent(params.appId),
+							});
+					}}
+				/>
+			</Route>
+
 			<Route path="*" component={NotFound} />
 		</MemoryRouter>
 	);

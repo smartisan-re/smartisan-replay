@@ -1,7 +1,7 @@
-import clsx from "clsx";
+import SearchBar from "@sos/app-app-store/routes/-components/SearchBar";
 import type { JSX } from "solid-js";
-import resourceClasses from "../resources.module.scss";
-import Sidebar from "./-components/Sidebar";
+import { AppLayout } from "./-components/AppLayout";
+import SideNav from "./-components/SideNav";
 import classes from "./__root.module.scss";
 
 interface RootLayoutProps {
@@ -10,11 +10,14 @@ interface RootLayoutProps {
 
 export default function RootLayout(props: RootLayoutProps) {
 	return (
-		<div class={clsx(resourceClasses.cl_main, classes.root)}>
-			<div class={resourceClasses.recycler_view_nav}>
-				<Sidebar />
-			</div>
+		<AppLayout.Root class={classes.root}>
+			<AppLayout.Aside>
+				<AppLayout.AsideHeader>
+					<SearchBar />
+				</AppLayout.AsideHeader>
+				<SideNav />
+			</AppLayout.Aside>
 			{props.children}
-		</div>
+		</AppLayout.Root>
 	);
 }

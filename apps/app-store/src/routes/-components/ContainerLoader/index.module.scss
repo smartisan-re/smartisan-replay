@@ -12,7 +12,7 @@
 	inline-size: dp(48);
 	block-size: dp(48);
 	animation: rotate 1s infinite linear;
-	@include large_progress_indeterminate.style;
+	@include large_progress_indeterminate.paintingStyles;
 }
 
 @keyframes rotate {
