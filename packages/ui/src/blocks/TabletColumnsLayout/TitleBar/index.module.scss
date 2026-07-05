@@ -1,0 +1,16 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "../resources/title_bar_shadow";
+.root {
+	position: relative;
+
+	&::after {
+		content: "";
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 100%;
+		block-size: dp(14);
+		@include title_bar_shadow.paintingStyles;
+	}
+}

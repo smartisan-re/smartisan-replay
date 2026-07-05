@@ -1,0 +1,13 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-settings/resources/setting_item_icon_about_land";
+
+.root {
+	.layout__nav_collapsible_header:first-child {
+		margin-block-start: dp(6);
+	}
+
+	.drawable__setting_item_icon_about_land {
+		@include setting_item_icon_about_land.styles;
+	}
+}
