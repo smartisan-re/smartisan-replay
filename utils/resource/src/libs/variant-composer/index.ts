@@ -211,6 +211,39 @@ async function generateFromNinePatchVariants(
 				(variants) => `@use "./${variants.filename}/index.scss" as dpi_${variants.variant.name};`,
 			),
 			"",
+			`@mixin metaStyles {`,
+			...resolved.flatMap((variants, index) => [
+				index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : [],
+
+				`@include dpi_${variants.variant.name}.metaStyles;`,
+
+				index !== 0 ? ["}"] : [],
+				"",
+			]),
+			`}`,
+			"",
+			`@mixin layoutStyles {`,
+			...resolved.flatMap((variants, index) => [
+				index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : [],
+
+				`@include dpi_${variants.variant.name}.layoutStyles;`,
+
+				index !== 0 ? ["}"] : [],
+				"",
+			]),
+			`}`,
+			"",
+			`@mixin paintingStyles {`,
+			...resolved.flatMap((variants, index) => [
+				index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : [],
+
+				`@include dpi_${variants.variant.name}.paintingStyles;`,
+
+				index !== 0 ? ["}"] : [],
+				"",
+			]),
+			`}`,
+			"",
 			`@mixin styles {`,
 			...resolved.flatMap((variants, index) => [
 				index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : [],
