@@ -492,6 +492,9 @@ importers:
       '@sos/utils-resource':
         specifier: workspace:*
         version: link:../../utils/resource
+      '@sos/wallpapers':
+        specifier: workspace:*
+        version: link:../wallpapers
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
@@ -518,13 +521,24 @@ importers:
   packages/typescript-config: {}
 
   packages/ui:
-    devDependencies:
+    dependencies:
       '@solid-primitives/props':
         specifier: 'catalog:'
         version: 3.2.3(solid-js@1.9.10)
       '@solid-primitives/refs':
         specifier: 'catalog:'
         version: 1.1.3(solid-js@1.9.10)
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
+    optionalDependencies:
+      '@solidjs/router':
+        specifier: 'catalog:'
+        version: 0.15.4(solid-js@1.9.10)
+    devDependencies:
       '@sos/packages-typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
@@ -537,15 +551,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
-      clsx:
-        specifier: 'catalog:'
-        version: 2.1.1
       sass-embedded:
         specifier: 'catalog:'
         version: 1.97.3
-      solid-js:
-        specifier: 'catalog:'
-        version: 1.9.10
       typescript:
         specifier: 'catalog:'
         version: 5.9.3

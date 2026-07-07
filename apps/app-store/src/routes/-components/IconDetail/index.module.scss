@@ -9,35 +9,6 @@
 @use "@sos/app-app-store/resources/cancel_icon";
 @use "@sos/app-app-store/resources/titlebar_shadow";
 
-.tv_item_app_detail_header {
-	position: relative;
-	background-color: #fff;
-	padding: dp(22) dp(24);
-	display: grid;
-	grid-template-columns: dp(90) 1fr;
-	gap: dp(24);
-
-	.iv_logo {
-		inline-size: dp(90);
-		block-size: dp(90);
-	}
-
-	.tv_name {
-		font-size: #{math.div(17, 16)};
-		font-weight: bold;
-		color: #000000cc;
-	}
-
-	&::after {
-		content: "";
-		display: block;
-		inset: auto dp(24) 0;
-		position: absolute;
-		block-size: dp(1);
-		background-color: #00000014;
-	}
-}
-
 .iconVariantList {
 	padding: dp(24);
 	overflow: auto;
@@ -86,14 +57,15 @@
 			content: "";
 			display: block;
 			position: absolute;
-			inset: 100% 0 0 0;
+			inset-block-start: 100%;
+			inset-inline: 0 0;
 			width: 100%;
-			aspect-ratio: 1440/229;
-			@media (resolutiion < 560dpi) {
+			aspect-ratio: 1440 / 229;
+			@media (resolution < 480dpi) {
 				aspect-ratio: 1080/160;
 			}
 
-			@include titlebar_shadow.style;
+			@include titlebar_shadow.paintingStyles;
 		}
 	}
 }
@@ -107,6 +79,6 @@
 	.closeButton {
 		inline-size: dp(30);
 		block-size: dp(30);
-		@include cancel_icon.style;
+		@include cancel_icon.paintingStyles;
 	}
 }

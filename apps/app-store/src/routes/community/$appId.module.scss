@@ -1,0 +1,37 @@
+/**
+ @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/fragment_tv_app_detail.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-app-store/resources/standard_icon_back_normal_reverse";
+@use "@sos/app-app-store/resources/standard_icon_back_pressed_reverse";
+@use "@sos/app-app-store/resources/standard_icon_back_disabled_reverse";
+
+.toolbar_back {
+	@include standard_icon_back_normal_reverse.styles;
+
+	&:active {
+		@include standard_icon_back_pressed_reverse.paintingStyles;
+	}
+
+	&:disabled {
+		@include standard_icon_back_disabled_reverse.styles;
+	}
+}
+
+.layout__tv_item_app_detail_header {
+	position: sticky;
+	top: 0;
+}
+
+.recycler_view_image {
+	margin-block: dp(24);
+}
+
+.fg_app_detail_line_view1 {
+	margin-inline: dp(24);
+
+	block-size: dp(1);
+	background-color: #00000014;
+}

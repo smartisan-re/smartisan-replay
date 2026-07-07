@@ -1,0 +1,73 @@
+/**
+ * 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_item_app_detail_header.xml
+ */
+
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-app-store/resources/developer_arrow";
+
+@use "@sos/app-app-store/resources/info_btn_install_n";
+@use "@sos/app-app-store/resources/info_btn_install_p";
+
+.root {
+	position: relative;
+	background-color: #fff;
+	padding: dp(22) dp(24);
+	display: grid;
+	grid-template-columns: dp(90) 1fr auto;
+	gap: dp(24);
+
+	.iv_logo {
+		inline-size: dp(90);
+		block-size: dp(90);
+	}
+
+	.tv_name {
+		font-size: sp(17);
+		font-weight: bold;
+		color: #000000cc;
+	}
+
+	.tv_company {
+		display: block;
+		margin-block-start: dp(1);
+		font-size: sp(12);
+		font-weight: bold;
+		color: #5079d9;
+
+		&::after {
+			content: "";
+			display: inline-block;
+			margin-inline-start: 0.5em;
+			inline-size: dp(5);
+			block-size: dp(7.5);
+			@include developer_arrow.paintingStyles;
+		}
+	}
+
+	.appStatusLay {
+		@include info_btn_install_n.styles();
+
+		&:active {
+			@include info_btn_install_p.styles();
+		}
+
+		align-self: center;
+		display: grid;
+		place-content: center;
+		inline-size: dp(77);
+		font-size: sp(12.5);
+		font-weight: bold;
+		color: #ffffff;
+	}
+
+	&::after {
+		content: "";
+		display: block;
+		inset: auto dp(24) 0;
+		position: absolute;
+		block-size: dp(1);
+		background-color: #00000014;
+	}
+}

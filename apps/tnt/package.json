@@ -28,6 +28,7 @@
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
+		"@sos/wallpapers": "workspace:*",
 		"@types/node": "catalog:",
 		"clsx": "catalog:",
 		"sass-embedded": "catalog:",

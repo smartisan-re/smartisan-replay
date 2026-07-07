@@ -169,7 +169,7 @@ function resolveAlias(dir: string, alias: ResolvedConfig["resolve"]["alias"]): s
 	return dir;
 }
 
-// NOTE: 目前假设同一资源名下不会同时存在普通 .png 和 .9.png 文件。
+// NOTE: 目前假设同一资源名下不会同时存在普通图片和 .9.png 文件。
 // 如果未来出现这种情况，variantComposer 需要同时处理两种类型的变体。
 function classifyFile(fileName: string): Array<NinePatchTask | VariantComposerTask | "skip"> {
 	// boo@hdpi.9.png → ninePatch（生成物 boo@hdpi/ 会触发 variantComposer）
@@ -188,10 +188,11 @@ function classifyFile(fileName: string): Array<NinePatchTask | VariantComposerTa
 		return [{ type: "ninePatch", fileNameWithoutSuffix: baseName }];
 	}
 
-	// foo@hdpi.png → variantComposer
-	// 不含 @ 的 .png 忽略
-	if (fileName.endsWith(".png")) {
-		const name = fileName.slice(0, -".png".length);
+	// foo@hdpi.png / foo@hdpi.webp → variantComposer
+	// 不含 @ 的普通图片忽略
+	const normalImageExtension = [".png", ".webp"].find((extension) => fileName.endsWith(extension));
+	if (normalImageExtension) {
+		const name = fileName.slice(0, -normalImageExtension.length);
 		if (!name.includes("@")) return [];
 		const atIndex = name.indexOf("@");
 		return [{ type: "variantComposer", resourceName: name.slice(0, atIndex) }];

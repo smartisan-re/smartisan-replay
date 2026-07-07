@@ -1,8 +1,7 @@
 import { useLocation } from "@solidjs/router";
-import clsx from "clsx";
+import { AppLayout } from "@sos/app-app-store/routes/-components/AppLayout";
 import { type JSX, Show, Suspense } from "solid-js";
 import ContainerLoader from "../-components/ContainerLoader";
-import resourceClasses from "../../resources.module.scss";
 import classes from "./route.module.scss";
 
 interface IconsLayoutProps {
@@ -12,13 +11,13 @@ interface IconsLayoutProps {
 export default function IconsLayout(props: IconsLayoutProps) {
 	const location = useLocation();
 	return (
-		<div class={clsx(resourceClasses.fl_container, classes.panel)}>
-			<div class={resourceClasses.toolbar}>Smartisan 图标</div>
-			<div class={classes.panelContent}>
+		<AppLayout.Main>
+			<AppLayout.MainToolbar content="Smartisan 图标" />
+			<AppLayout.MainContent>
 				<Show when={location.pathname.split("/").slice(0, 3).join("/")} keyed>
 					<Suspense fallback={<ContainerLoader />}>{props.children}</Suspense>
 				</Show>
-			</div>
-		</div>
+			</AppLayout.MainContent>
+		</AppLayout.Main>
 	);
 }

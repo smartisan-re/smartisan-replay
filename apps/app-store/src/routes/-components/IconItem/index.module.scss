@@ -45,5 +45,5 @@
 	inline-size: sp(10);
 	block-size: sp(10);
 
-	@include game_gift_content.style;
+	@include game_gift_content.paintingStyles;
 }
