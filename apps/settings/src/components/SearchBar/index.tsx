@@ -4,6 +4,10 @@ import classes from "./index.module.scss";
 
 interface SearchBarProps extends JSX.HTMLAttributes<HTMLInputElement> {}
 
+/**
+ * @deprecated 迁移到 @sos/ui。
+ */
+
 export default function SearchBar(props: SearchBarProps) {
 	const [local, others] = splitProps(props, ["class"]);
 
