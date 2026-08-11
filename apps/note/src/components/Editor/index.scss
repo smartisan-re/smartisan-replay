@@ -310,14 +310,4 @@ $lineHeightDp: 42;
 .text-autospace {
 	display: inline-block;
 	letter-spacing: 0.1875em;
-
-	position: relative;
-	&::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		block-size: 1em;
-		margin-block: auto;
-		border: 1px dashed rgb(0 0 255 / 0.3);
-	}
 }
