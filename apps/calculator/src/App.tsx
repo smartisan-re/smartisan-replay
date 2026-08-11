@@ -1,5 +1,7 @@
-import { createMemo, createSignal, Match, Switch } from "solid-js";
+import { prepareKeypadSound, releaseKeypadSound } from "@sos/app-calculator/utils/keypadSound";
+import { createMemo, createSignal, Match, onCleanup, onMount, Switch } from "solid-js";
 import classes from "./App.module.scss";
+import KeypadButton from "./components/KeypadButton";
 import {
 	clearControl,
 	clearEntry,
@@ -29,6 +31,9 @@ type Props = {
 };
 
 export default function App(props: Props = {}) {
+	onMount(prepareKeypadSound);
+	onCleanup(releaseKeypadSound);
+
 	const [maxDigits, setMaxDigits] = createSignal<12 | 28>(props.maxDigits === 12 ? 12 : 28);
 	const [core, setCore] = createSignal(initialCoreState());
 	const [memory, setMemory] = createSignal(initialMemoryState());
@@ -101,25 +106,25 @@ export default function App(props: Props = {}) {
 			</div>
 			<div class={classes.bottom}>
 				<div class={classes.basicFunction}>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="清除储存的数据"
 						class={classes.mc}
 						onClick={() => setMemory(memoryClear())}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="计算结果并加上已经储存的数字"
 						class={classes.madd}
 						onClick={() => setMemory((state) => memoryAdd(state, currentNumericValue(core())))}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="计算结果并用已储存的数字减去现在的结果"
 						class={classes.mminus}
 						onClick={() => setMemory((state) => memorySubtract(state, currentNumericValue(core())))}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="读取存储的数据"
 						class={classes.mr}
@@ -129,7 +134,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={clearMode() === "delete"}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="删除"
 								class={classes.del}
@@ -137,7 +142,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={clearMode() === "clear"}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="清除"
 								class={classes.c}
@@ -145,7 +150,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={clearMode() === "allClear"}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="全部清除"
 								class={classes.ac}
@@ -154,57 +159,107 @@ export default function App(props: Props = {}) {
 						</Match>
 					</Switch>
 
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="正数负数"
 						class={classes.neg}
 						onClick={() => operator("negate")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="除"
 						class={classes.div}
 						onClick={() => operator("divide")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="乘"
 						class={classes.mul}
 						onClick={() => operator("multiply")}
 					/>
 
-					<button type="button" aria-label="七" class={classes.digit7} onClick={() => digit("7")} />
-					<button type="button" aria-label="八" class={classes.digit8} onClick={() => digit("8")} />
-					<button type="button" aria-label="九" class={classes.digit9} onClick={() => digit("9")} />
-					<button
+					<KeypadButton
+						type="button"
+						aria-label="七"
+						class={classes.digit7}
+						onClick={() => digit("7")}
+					/>
+					<KeypadButton
+						type="button"
+						aria-label="八"
+						class={classes.digit8}
+						onClick={() => digit("8")}
+					/>
+					<KeypadButton
+						type="button"
+						aria-label="九"
+						class={classes.digit9}
+						onClick={() => digit("9")}
+					/>
+					<KeypadButton
 						type="button"
 						aria-label="减"
 						class={classes.minus}
 						onClick={() => operator("subtract")}
 					/>
 
-					<button type="button" aria-label="四" class={classes.digit4} onClick={() => digit("4")} />
-					<button type="button" aria-label="五" class={classes.digit5} onClick={() => digit("5")} />
-					<button type="button" aria-label="六" class={classes.digit6} onClick={() => digit("6")} />
-					<button
+					<KeypadButton
+						type="button"
+						aria-label="四"
+						class={classes.digit4}
+						onClick={() => digit("4")}
+					/>
+					<KeypadButton
+						type="button"
+						aria-label="五"
+						class={classes.digit5}
+						onClick={() => digit("5")}
+					/>
+					<KeypadButton
+						type="button"
+						aria-label="六"
+						class={classes.digit6}
+						onClick={() => digit("6")}
+					/>
+					<KeypadButton
 						type="button"
 						aria-label="加"
 						class={classes.add}
 						onClick={() => operator("add")}
 					/>
 
-					<button type="button" aria-label="一" class={classes.digit1} onClick={() => digit("1")} />
-					<button type="button" aria-label="二" class={classes.digit2} onClick={() => digit("2")} />
-					<button type="button" aria-label="三" class={classes.digit3} onClick={() => digit("3")} />
-					<button
+					<KeypadButton
+						type="button"
+						aria-label="一"
+						class={classes.digit1}
+						onClick={() => digit("1")}
+					/>
+					<KeypadButton
+						type="button"
+						aria-label="二"
+						class={classes.digit2}
+						onClick={() => digit("2")}
+					/>
+					<KeypadButton
+						type="button"
+						aria-label="三"
+						class={classes.digit3}
+						onClick={() => digit("3")}
+					/>
+					<KeypadButton
 						type="button"
 						aria-label="等于"
 						class={classes.equal}
 						onClick={() => setCore(evaluate)}
 					/>
 
-					<button type="button" aria-label="零" class={classes.digit0} onClick={() => digit("0")} />
-					<button
+					<KeypadButton
+						type="button"
+						aria-label="零"
+						class={classes.digit0}
+						onClick={() => digit("0")}
+					/>
+					<KeypadButton
 						type="button"
 						aria-label="小数点"
 						class={classes.dot}
@@ -213,76 +268,76 @@ export default function App(props: Props = {}) {
 				</div>
 
 				<div class={classes.extendFunction}>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="替代三角函数"
 						class={classes.second}
 						data-active={secondMode()}
 						onClick={() => setSecondMode((value) => !value)}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="左括号"
 						class={classes.leftparen}
 						onClick={() => operator("leftParen")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="右括号"
 						class={classes.rightparen}
 						onClick={() => operator("rightParen")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="百分号"
 						class={classes.mod}
 						onClick={() => operator("mod")}
 					/>
 
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="倒数"
 						class={classes.reci}
 						onClick={() => operator("reciprocal")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="平方"
 						class={classes.x2}
 						onClick={() => operator("square")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="立方"
 						class={classes.x3}
 						onClick={() => operator("cube")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="乘幂"
 						class={classes.yx}
 						onClick={() => operator("power")}
 					/>
 
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="阶乘"
 						class={classes.fac}
 						onClick={() => operator("factorial")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="平方根"
 						class={classes.sqrt}
 						onClick={() => operator("sqrt")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="根"
 						class={classes.x_sqrt_y}
 						onClick={() => operator("root")}
 					/>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="对数"
 						class={classes.log}
@@ -291,7 +346,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={!secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="正弦"
 								class={classes.sin}
@@ -299,7 +354,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="反正弦"
 								class={classes.sin_reci}
@@ -310,7 +365,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={!secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="余弦"
 								class={classes.cos}
@@ -318,7 +373,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="反余弦"
 								class={classes.cos_reci}
@@ -329,7 +384,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={!secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="正切"
 								class={classes.tan}
@@ -337,7 +392,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="反正切"
 								class={classes.tan_reci}
@@ -348,7 +403,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={!secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="自然对数"
 								class={classes.ln}
@@ -356,7 +411,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="以二为底的对数"
 								class={classes.log2x}
@@ -367,7 +422,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={!secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="双曲正弦"
 								class={classes.sinh}
@@ -375,7 +430,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="反双曲正弦"
 								class={classes.sinh_reci}
@@ -386,7 +441,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={!secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="双曲余弦"
 								class={classes.cosh}
@@ -394,7 +449,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="反双曲余弦"
 								class={classes.cosh_reci}
@@ -405,7 +460,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={!secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="双曲正切"
 								class={classes.tanh}
@@ -413,7 +468,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="反双曲正切"
 								class={classes.tanh_reci}
@@ -424,7 +479,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={!secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="指数"
 								class={classes.ex}
@@ -432,7 +487,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={secondMode()}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="二的次方"
 								class={classes.twoc}
@@ -443,7 +498,7 @@ export default function App(props: Props = {}) {
 
 					<Switch>
 						<Match when={core().angleMode === "deg"}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="弧度"
 								class={classes.rad}
@@ -451,7 +506,7 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 						<Match when={core().angleMode === "rad"}>
-							<button
+							<KeypadButton
 								type="button"
 								aria-label="度"
 								class={classes.deg}
@@ -459,14 +514,19 @@ export default function App(props: Props = {}) {
 							/>
 						</Match>
 					</Switch>
-					<button
+					<KeypadButton
 						type="button"
 						aria-label="圆周率"
 						class={classes.pi}
 						onClick={() => variable("pi")}
 					/>
-					<button type="button" aria-label="EE" class={classes.ee} onClick={() => operator("ee")} />
-					<button
+					<KeypadButton
+						type="button"
+						aria-label="EE"
+						class={classes.ee}
+						onClick={() => operator("ee")}
+					/>
+					<KeypadButton
 						type="button"
 						aria-label="随机数"
 						class={classes.rand}
