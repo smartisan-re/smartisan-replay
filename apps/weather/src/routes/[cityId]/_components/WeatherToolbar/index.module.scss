@@ -1,0 +1,492 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_new.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/cirle_button_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable/selector_weather_{c,f,refresh,add_city,list}_{sunny,rain,snow,foggy,haze,sandstorm}.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/{celsuis_*,fahrenheit_*,frame_*,btn_unpressed_*,button_add_*,button_list_*,button_refresh_*}.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/custom/CircleAnimButton.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/util/ThemeUtils.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/util/SmartisanSwitchEx.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-weather/resources/celsuis_focus_sunny";
+@use "@sos/app-weather/resources/celsuis_unfocus_sunny";
+@use "@sos/app-weather/resources/fahrenheit_focus_sunny";
+@use "@sos/app-weather/resources/fahrenheit_unfocus_sunny";
+@use "@sos/app-weather/resources/frame_sunny";
+@use "@sos/app-weather/resources/btn_unpressed_sunny";
+@use "@sos/app-weather/resources/button_refresh_sunny_normal";
+@use "@sos/app-weather/resources/button_refresh_sunny_press";
+@use "@sos/app-weather/resources/button_refresh_icon_sunny";
+@use "@sos/app-weather/resources/button_add_sunny_normal";
+@use "@sos/app-weather/resources/button_add_sunny_press";
+@use "@sos/app-weather/resources/button_list_sunny_normal";
+@use "@sos/app-weather/resources/button_list_sunny_press";
+@use "@sos/app-weather/resources/celsuis_focus_rain";
+@use "@sos/app-weather/resources/celsuis_unfocus_rain";
+@use "@sos/app-weather/resources/fahrenheit_focus_rain";
+@use "@sos/app-weather/resources/fahrenheit_unfocus_rain";
+@use "@sos/app-weather/resources/frame_rain";
+@use "@sos/app-weather/resources/button_refresh_icon_rain";
+@use "@sos/app-weather/resources/button_add_rain_normal";
+@use "@sos/app-weather/resources/button_add_rain_press";
+@use "@sos/app-weather/resources/button_list_rain_normal";
+@use "@sos/app-weather/resources/button_list_rain_press";
+@use "@sos/app-weather/resources/celsuis_focus_snow";
+@use "@sos/app-weather/resources/celsuis_unfocus_snow";
+@use "@sos/app-weather/resources/fahrenheit_focus_snow";
+@use "@sos/app-weather/resources/fahrenheit_unfocus_snow";
+@use "@sos/app-weather/resources/frame_snow";
+@use "@sos/app-weather/resources/btn_unpressed_snow";
+@use "@sos/app-weather/resources/button_refresh_snow_normal";
+@use "@sos/app-weather/resources/button_refresh_snow_press";
+@use "@sos/app-weather/resources/button_refresh_icon_snow";
+@use "@sos/app-weather/resources/button_add_snow_normal";
+@use "@sos/app-weather/resources/button_add_snow_press";
+@use "@sos/app-weather/resources/button_list_snow_normal";
+@use "@sos/app-weather/resources/button_list_snow_press";
+@use "@sos/app-weather/resources/celsuis_focus_foggy";
+@use "@sos/app-weather/resources/celsuis_unfocus_foggy";
+@use "@sos/app-weather/resources/fahrenheit_focus_foggy";
+@use "@sos/app-weather/resources/fahrenheit_unfocus_foggy";
+@use "@sos/app-weather/resources/frame_foggy";
+@use "@sos/app-weather/resources/button_refresh_foggy_press";
+@use "@sos/app-weather/resources/button_refresh_icon_foggy";
+@use "@sos/app-weather/resources/button_add_foggy_normal";
+@use "@sos/app-weather/resources/button_add_foggy_press";
+@use "@sos/app-weather/resources/button_list_foggy_normal";
+@use "@sos/app-weather/resources/button_list_foggy_press";
+@use "@sos/app-weather/resources/celsuis_focus_haze";
+@use "@sos/app-weather/resources/celsuis_unfocus_haze";
+@use "@sos/app-weather/resources/fahrenheit_focus_haze";
+@use "@sos/app-weather/resources/fahrenheit_unfocus_haze";
+@use "@sos/app-weather/resources/frame_haze";
+@use "@sos/app-weather/resources/button_refresh_haze_press";
+@use "@sos/app-weather/resources/button_refresh_icon_haze";
+@use "@sos/app-weather/resources/button_add_haze_normal";
+@use "@sos/app-weather/resources/button_add_haze_press";
+@use "@sos/app-weather/resources/button_list_haze_normal";
+@use "@sos/app-weather/resources/button_list_haze_press";
+@use "@sos/app-weather/resources/celsuis_focus_sandstorm";
+@use "@sos/app-weather/resources/celsuis_unfocus_sandstorm";
+@use "@sos/app-weather/resources/fahrenheit_focus_sandstorm";
+@use "@sos/app-weather/resources/fahrenheit_unfocus_sandstorm";
+@use "@sos/app-weather/resources/frame_sandstorm";
+@use "@sos/app-weather/resources/button_refresh_sandstorm_press";
+@use "@sos/app-weather/resources/button_refresh_icon_sandstorm";
+@use "@sos/app-weather/resources/button_add_sandstorm_normal";
+@use "@sos/app-weather/resources/button_add_sandstorm_press";
+@use "@sos/app-weather/resources/button_list_sandstorm_normal";
+@use "@sos/app-weather/resources/button_list_sandstorm_press";
+
+.layout_info {
+	display: grid;
+	grid-template-columns: repeat(3, max-content) minmax(0, 1fr) repeat(3, max-content);
+	align-items: center;
+	inline-size: 100%;
+	margin-block: dp(9);
+	padding-inline: dp(15) dp(8);
+}
+
+.imageview_centigrade {
+	@include celsuis_unfocus_sunny.styles;
+
+	&[aria-pressed="true"] {
+		@include celsuis_focus_sunny.paintingStyles;
+	}
+}
+
+.smartisan_switch {
+	display: grid;
+	align-items: center;
+	@include frame_sunny.withSize using ($inline-size, $block-size) {
+		inline-size: dp($inline-size);
+		block-size: dp($block-size + 4);
+	}
+	overflow: hidden;
+
+	&::before,
+	&::after {
+		content: "";
+		grid-area: 1 / 1;
+		justify-self: start;
+	}
+
+	&::before {
+		@include frame_sunny.styles;
+	}
+
+	&::after {
+		@include btn_unpressed_sunny.styles;
+		transform: translateX(dp(-39.3333333333));
+		transition: transform 112ms linear;
+	}
+
+	&[aria-checked="true"]::after {
+		transform: translateX(0);
+	}
+}
+
+.imageview_fahrenheit {
+	@include fahrenheit_unfocus_sunny.styles;
+
+	&[aria-pressed="true"] {
+		@include fahrenheit_focus_sunny.paintingStyles;
+	}
+}
+
+.imagebutton_list {
+	grid-column: 7;
+	grid-row: 1;
+	@include button_list_sunny_normal.styles;
+
+	&:active {
+		@include button_list_sunny_press.paintingStyles;
+	}
+}
+
+.imagebutton_add {
+	grid-column: 6;
+	grid-row: 1;
+	@include button_add_sunny_normal.styles;
+
+	&:active {
+		@include button_add_sunny_press.paintingStyles;
+	}
+}
+
+.cirle_layout {
+	display: grid;
+	grid-column: 5;
+	grid-row: 1;
+}
+
+.imagebutton_refresh,
+.imageView_refresh_icon {
+	grid-area: 1 / 1;
+}
+
+.imagebutton_refresh {
+	@include button_refresh_sunny_normal.styles;
+
+	&:active {
+		@include button_refresh_sunny_press.paintingStyles;
+	}
+}
+
+.imageView_refresh_icon {
+	@include button_refresh_icon_sunny.styles;
+	pointer-events: none;
+
+	&[data-refreshing] {
+		animation: refreshCircle 1s linear 101;
+	}
+}
+
+@mixin rainTheme {
+	.imageview_centigrade {
+		@include celsuis_unfocus_rain.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include celsuis_focus_rain.paintingStyles;
+		}
+	}
+
+	.smartisan_switch {
+		&::before {
+			@include frame_rain.paintingStyles;
+		}
+
+		&::after {
+			@include btn_unpressed_snow.paintingStyles;
+		}
+	}
+
+	.imageview_fahrenheit {
+		@include fahrenheit_unfocus_rain.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include fahrenheit_focus_rain.paintingStyles;
+		}
+	}
+
+	.imagebutton_list {
+		@include button_list_rain_normal.paintingStyles;
+
+		&:active {
+			@include button_list_rain_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_add {
+		@include button_add_rain_normal.paintingStyles;
+
+		&:active {
+			@include button_add_rain_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_refresh {
+		@include button_refresh_sunny_normal.paintingStyles;
+
+		&:active {
+			@include button_refresh_foggy_press.paintingStyles;
+		}
+	}
+
+	.imageView_refresh_icon {
+		@include button_refresh_icon_rain.paintingStyles;
+	}
+}
+
+@mixin snowTheme {
+	.imageview_centigrade {
+		@include celsuis_unfocus_snow.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include celsuis_focus_snow.paintingStyles;
+		}
+	}
+
+	.smartisan_switch {
+		&::before {
+			@include frame_snow.paintingStyles;
+		}
+
+		&::after {
+			@include btn_unpressed_snow.paintingStyles;
+		}
+	}
+
+	.imageview_fahrenheit {
+		@include fahrenheit_unfocus_snow.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include fahrenheit_focus_snow.paintingStyles;
+		}
+	}
+
+	.imagebutton_list {
+		@include button_list_snow_normal.paintingStyles;
+
+		&:active {
+			@include button_list_snow_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_add {
+		@include button_add_snow_normal.paintingStyles;
+
+		&:active {
+			@include button_add_snow_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_refresh {
+		@include button_refresh_snow_normal.paintingStyles;
+
+		&:active {
+			@include button_refresh_snow_press.paintingStyles;
+		}
+	}
+
+	.imageView_refresh_icon {
+		@include button_refresh_icon_snow.paintingStyles;
+	}
+}
+
+@mixin foggyTheme {
+	.imageview_centigrade {
+		@include celsuis_unfocus_foggy.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include celsuis_focus_foggy.paintingStyles;
+		}
+	}
+
+	.smartisan_switch {
+		&::before {
+			@include frame_foggy.paintingStyles;
+		}
+
+		&::after {
+			@include btn_unpressed_snow.paintingStyles;
+		}
+	}
+
+	.imageview_fahrenheit {
+		@include fahrenheit_unfocus_foggy.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include fahrenheit_focus_foggy.paintingStyles;
+		}
+	}
+
+	.imagebutton_list {
+		@include button_list_foggy_normal.paintingStyles;
+
+		&:active {
+			@include button_list_foggy_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_add {
+		@include button_add_foggy_normal.paintingStyles;
+
+		&:active {
+			@include button_add_foggy_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_refresh {
+		@include button_refresh_sunny_normal.paintingStyles;
+
+		&:active {
+			@include button_refresh_foggy_press.paintingStyles;
+		}
+	}
+
+	.imageView_refresh_icon {
+		@include button_refresh_icon_foggy.paintingStyles;
+	}
+}
+
+@mixin hazeTheme {
+	.imageview_centigrade {
+		@include celsuis_unfocus_haze.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include celsuis_focus_haze.paintingStyles;
+		}
+	}
+
+	.smartisan_switch {
+		&::before {
+			@include frame_haze.paintingStyles;
+		}
+
+		&::after {
+			@include btn_unpressed_snow.paintingStyles;
+		}
+	}
+
+	.imageview_fahrenheit {
+		@include fahrenheit_unfocus_haze.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include fahrenheit_focus_haze.paintingStyles;
+		}
+	}
+
+	.imagebutton_list {
+		@include button_list_haze_normal.paintingStyles;
+
+		&:active {
+			@include button_list_haze_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_add {
+		@include button_add_haze_normal.paintingStyles;
+
+		&:active {
+			@include button_add_haze_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_refresh {
+		@include button_refresh_snow_normal.paintingStyles;
+
+		&:active {
+			@include button_refresh_haze_press.paintingStyles;
+		}
+	}
+
+	.imageView_refresh_icon {
+		@include button_refresh_icon_haze.paintingStyles;
+	}
+}
+
+@mixin sandstormTheme {
+	.imageview_centigrade {
+		@include celsuis_unfocus_sandstorm.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include celsuis_focus_sandstorm.paintingStyles;
+		}
+	}
+
+	.smartisan_switch {
+		&::before {
+			@include frame_sandstorm.paintingStyles;
+		}
+
+		&::after {
+			@include btn_unpressed_sunny.paintingStyles;
+		}
+	}
+
+	.imageview_fahrenheit {
+		@include fahrenheit_unfocus_sandstorm.paintingStyles;
+
+		&[aria-pressed="true"] {
+			@include fahrenheit_focus_sandstorm.paintingStyles;
+		}
+	}
+
+	.imagebutton_list {
+		@include button_list_sandstorm_normal.paintingStyles;
+
+		&:active {
+			@include button_list_sandstorm_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_add {
+		@include button_add_sandstorm_normal.paintingStyles;
+
+		&:active {
+			@include button_add_sandstorm_press.paintingStyles;
+		}
+	}
+
+	.imagebutton_refresh {
+		@include button_refresh_sunny_normal.paintingStyles;
+
+		&:active {
+			@include button_refresh_sandstorm_press.paintingStyles;
+		}
+	}
+
+	.imageView_refresh_icon {
+		@include button_refresh_icon_sandstorm.paintingStyles;
+	}
+}
+
+:global([data-weather-theme="02"]) .layout_info,
+:global([data-weather-theme="03"]) .layout_info {
+	@include rainTheme;
+}
+
+:global([data-weather-theme="04"]) .layout_info {
+	@include snowTheme;
+}
+
+:global([data-weather-theme="05"]) .layout_info {
+	@include foggyTheme;
+}
+
+:global([data-weather-theme="06"]) .layout_info {
+	@include hazeTheme;
+}
+
+:global([data-weather-theme="07"]) .layout_info {
+	@include sandstormTheme;
+}
+
+@keyframes refreshCircle {
+	to {
+		transform: rotate(360deg);
+	}
+}

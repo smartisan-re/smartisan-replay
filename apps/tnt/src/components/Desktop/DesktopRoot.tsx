@@ -6,6 +6,7 @@ import * as Note from "@sos/app-note";
 import * as Phone from "@sos/app-phone";
 import * as Security from "@sos/app-security";
 import * as Settings from "@sos/app-settings";
+import * as Weather from "@sos/app-weather";
 import * as WhiteBoard from "@sos/app-white-board";
 import { RouterHost } from "@sos/router";
 import { Window } from "@sos/ui/primitive";
@@ -29,6 +30,7 @@ const REGISTERED_APPS: readonly DesktopAppEntry[] = [
 	{ metadata: Calculator.metadata, Component: Calculator.App },
 	{ metadata: Phone.metadata, Component: Phone.App },
 	{ metadata: WhiteBoard.metadata, Component: WhiteBoard.App },
+	{ metadata: Weather.metadata, Component: Weather.App },
 ];
 
 export interface DesktopRootProps {

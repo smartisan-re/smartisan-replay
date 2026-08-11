@@ -1,0 +1,59 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_content_forcast_item.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/colors.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/dimens.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.lv_group {
+	display: grid;
+	grid-auto-flow: row;
+	grid-auto-rows: max-content;
+}
+
+.dailyForecastItem {
+	display: grid;
+	grid-template-columns: 3fr 1fr 1fr 1fr;
+	grid-template-rows: dp(36);
+	align-items: center;
+	block-size: dp(36);
+	margin-inline: dp(24);
+	overflow: visible;
+}
+
+.forecast_day {
+	display: grid;
+	align-items: center;
+	block-size: 100%;
+	color: #0000009a;
+	font-size: sp(13.5);
+	font-weight: bold;
+}
+
+.forecast_img {
+	grid-column: 2;
+	inline-size: 100%;
+	block-size: dp(48);
+}
+
+.forecast_img[data-condition] {
+	background-position: center;
+	background-size: dp(30) dp(48);
+}
+
+.forecast_lowtmpc,
+.forecast_hightmpc {
+	justify-self: end;
+	color: #0000004c;
+	font-size: sp(13.5);
+	font-weight: bold;
+}
+
+.forecast_lowtmpc {
+	grid-column: 3;
+}
+
+.forecast_hightmpc {
+	grid-column: 4;
+}

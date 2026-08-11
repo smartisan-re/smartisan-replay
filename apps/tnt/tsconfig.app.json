@@ -28,7 +28,9 @@
 			"@sos/app-phone": ["../../apps/phone/src/index.ts"],
 			"@sos/app-phone/*": ["../../apps/phone/src/*"],
 			"@sos/app-white-board": ["../../apps/white-board/src/index.ts"],
-			"@sos/app-white-board/*": ["../../apps/white-board/src/*"]
+			"@sos/app-white-board/*": ["../../apps/white-board/src/*"],
+			"@sos/app-weather": ["../../apps/weather/src/index.ts"],
+			"@sos/app-weather/*": ["../../apps/weather/src/*"]
 		}
 	},
 	"include": ["src"]

@@ -1,0 +1,214 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/activity_search_city_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/weather_hot_city_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/framework-smartisanos-res-jadx/app/src/main/res/layout/search_bar.xml
+ */
+
+@use "sass:meta";
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/ui/icons" as icons;
+@use "@sos/app-weather/resources-framework/common_bg";
+@use "@sos/app-weather/resources/bg_hot_city_item_default";
+@use "@sos/app-weather/resources/bg_hot_city_item_press";
+@use "@sos/app-weather/resources/bg_hot_city_item_selected";
+@use "@sos/app-weather/resources/list_item_normal";
+@use "@sos/app-weather/resources/list_pressed_smartisanos_light";
+
+// CSS cubic Bézier curves cannot exactly express Android's
+// DecelerateInterpolator(factor=1.5); this is an ease-out-cubic approximation.
+$search-bar-easing: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+.root {
+	display: grid;
+	grid-template-rows: dp(48) minmax(0, 1fr);
+	inline-size: 100%;
+	block-size: 100%;
+	background: #fff;
+	color: #0009;
+}
+
+.search_bar {
+	position: relative;
+	display: grid;
+	align-items: center;
+	inline-size: 100%;
+	block-size: dp(48);
+	background: #fff;
+}
+
+.search_bar_edit_layout {
+	min-inline-size: 0;
+	inline-size: auto;
+	margin-inline-start: dp(6);
+	margin-inline-end: dp(48);
+	animation: searchBarEditLayoutEnter 300ms $search-bar-easing both;
+}
+
+.search_bar_cancel_button {
+	position: absolute;
+	inset-block-start: dp(6);
+	inset-inline-end: dp(6);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	appearance: none;
+	animation: searchBarCancelButtonEnter 200ms $search-bar-easing 100ms both;
+
+	@include icons.standard-cancel-styles using
+		($layoutStyles, $normalPaintingStyles, $pressedPaintingStyles, $disabledPaintingStyles) {
+		@include meta.apply($layoutStyles);
+		@include meta.apply($normalPaintingStyles);
+
+		&:active {
+			@include meta.apply($pressedPaintingStyles);
+		}
+
+		&:disabled {
+			@include meta.apply($disabledPaintingStyles);
+		}
+	}
+}
+
+@keyframes searchBarEditLayoutEnter {
+	from {
+		margin-inline-end: dp(6);
+	}
+}
+
+@keyframes searchBarCancelButtonEnter {
+	from {
+		opacity: 0;
+		transform: translateX(dp(10));
+	}
+}
+
+.group_search_result {
+	min-block-size: 0;
+	overflow: hidden;
+
+	@include common_bg.withBackgroundImage using ($background-image) {
+		background: 0 0 / dp(90) dp(90) repeat $background-image;
+	}
+}
+
+.hot_city_group {
+	block-size: 100%;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.hotCitiesTitle {
+	margin: dp(24) dp(24) 0;
+	color: #0000004d;
+	font-size: sp(14);
+	font-weight: 700;
+}
+
+.flow_parent {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	margin: dp(6) dp(14) 0;
+}
+
+.tv_city_name {
+	margin: 0;
+	border: 0;
+	appearance: none;
+	color: #0009;
+	font-size: sp(13);
+	font-weight: 700;
+	white-space: nowrap;
+
+	@include bg_hot_city_item_default.layoutStyles;
+	@include bg_hot_city_item_default.paintingStyles;
+
+	&:disabled {
+		color: #0000004d;
+		@include bg_hot_city_item_selected.paintingStyles;
+	}
+
+	&:enabled:active {
+		@include bg_hot_city_item_press.paintingStyles;
+	}
+}
+
+.searchResults {
+	position: relative;
+	block-size: 100%;
+	overflow: hidden;
+}
+
+.empty_group {
+	display: grid;
+	place-items: center;
+	inline-size: 100%;
+	block-size: 100%;
+}
+
+.error_info_tv1,
+.error_info_tv2 {
+	margin: 0;
+	text-align: center;
+}
+
+.error_info_tv1 {
+	color: #00000033;
+	font-size: sp(19);
+	font-weight: 700;
+}
+
+.error_info_tv2 {
+	margin-block-start: dp(3);
+	color: #0000001f;
+	font-size: sp(15);
+}
+
+.rv_content {
+	block-size: 100%;
+	margin: 0;
+	padding: 0 0 dp(24);
+	overflow: auto;
+	overscroll-behavior: contain;
+	list-style: none;
+}
+
+.searchResultItem {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	align-items: center;
+	inline-size: 100%;
+	block-size: dp(60);
+	margin: 0;
+	padding: 0 dp(13) 0 dp(18);
+	overflow: hidden;
+	border: 0;
+	appearance: none;
+	color: #000000cc;
+	font-size: sp(18);
+	white-space: nowrap;
+	text-align: start;
+
+	@include list_item_normal.paintingStyles;
+
+	&:enabled:active {
+		color: #fff;
+		@include list_pressed_smartisanos_light.paintingStyles;
+	}
+
+	&:disabled {
+		color: #00000062;
+	}
+
+	mark {
+		color: #e65c53;
+		background: transparent;
+	}
+}
+
+.added_text_view {
+	padding-inline-start: dp(0.67);
+	color: #00000062;
+}

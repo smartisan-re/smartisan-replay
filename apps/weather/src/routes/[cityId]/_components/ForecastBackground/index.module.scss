@@ -1,0 +1,53 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/activity_main.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable/drawable_weather_bg_{sunny,rain,snow,foggy,haze,sandstorm}.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/WeatherGroupContainer.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/util/ThemeUtils.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/framework/framework-jadx/app/src/main/java/android/graphics/drawable/TransitionDrawable.java
+ */
+
+.group_forecast_bg {
+	display: grid;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.forecastBackgroundLayer {
+	grid-area: 1 / 1;
+	background: linear-gradient(to top left, #e8eefc, #f6faff);
+
+	&[data-theme="02"],
+	&[data-theme="03"] {
+		background: linear-gradient(to top left, #e9ecf1, #f4f6fa);
+	}
+
+	&[data-theme="04"] {
+		background: linear-gradient(to top left, #e7eefc, #f3faff);
+	}
+
+	&[data-theme="05"] {
+		background: linear-gradient(to top left, #edeff3, #f6f8fa);
+	}
+
+	&[data-theme="06"] {
+		background: linear-gradient(to top left, #ebebed, #f6f6f7);
+	}
+
+	&[data-theme="07"] {
+		background: linear-gradient(to top left, #f8f6f2, #fbf9f7);
+	}
+
+	&[data-entering] {
+		animation: weatherBackgroundTransition 400ms 100ms linear both;
+	}
+}
+
+@keyframes weatherBackgroundTransition {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}

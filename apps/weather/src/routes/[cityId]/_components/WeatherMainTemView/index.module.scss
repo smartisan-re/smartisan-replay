@@ -1,0 +1,306 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_new.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/weather_main_temp_anim_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_temp_scroll_num.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/{anim_c,anim_f,num_0..9,num_minus,num_0..9_1,num_0..9_2,num_minus_1,num_minus_2,mohuzhong_1,mohuzhong_2,mohuzhong_3}.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/WeatherContentViewUtil.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/custom/{SmartisanScrollView,WeatherMainTemView}.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-weather/resources/anim_c";
+@use "@sos/app-weather/resources/anim_f";
+@use "@sos/app-weather/resources/mohuzhong_1";
+@use "@sos/app-weather/resources/mohuzhong_2";
+@use "@sos/app-weather/resources/mohuzhong_3";
+@use "@sos/app-weather/resources/num_0";
+@use "@sos/app-weather/resources/num_0_1";
+@use "@sos/app-weather/resources/num_0_2";
+@use "@sos/app-weather/resources/num_1";
+@use "@sos/app-weather/resources/num_1_1";
+@use "@sos/app-weather/resources/num_1_2";
+@use "@sos/app-weather/resources/num_2";
+@use "@sos/app-weather/resources/num_2_1";
+@use "@sos/app-weather/resources/num_2_2";
+@use "@sos/app-weather/resources/num_3";
+@use "@sos/app-weather/resources/num_3_1";
+@use "@sos/app-weather/resources/num_3_2";
+@use "@sos/app-weather/resources/num_4";
+@use "@sos/app-weather/resources/num_4_1";
+@use "@sos/app-weather/resources/num_4_2";
+@use "@sos/app-weather/resources/num_5";
+@use "@sos/app-weather/resources/num_5_1";
+@use "@sos/app-weather/resources/num_5_2";
+@use "@sos/app-weather/resources/num_6";
+@use "@sos/app-weather/resources/num_6_1";
+@use "@sos/app-weather/resources/num_6_2";
+@use "@sos/app-weather/resources/num_7";
+@use "@sos/app-weather/resources/num_7_1";
+@use "@sos/app-weather/resources/num_7_2";
+@use "@sos/app-weather/resources/num_8";
+@use "@sos/app-weather/resources/num_8_1";
+@use "@sos/app-weather/resources/num_8_2";
+@use "@sos/app-weather/resources/num_9";
+@use "@sos/app-weather/resources/num_9_1";
+@use "@sos/app-weather/resources/num_9_2";
+@use "@sos/app-weather/resources/num_minus";
+@use "@sos/app-weather/resources/num_minus_1";
+@use "@sos/app-weather/resources/num_minus_2";
+
+@mixin normalDigitPainting {
+	&[data-digit="0"] {
+		@include num_0.paintingStyles;
+	}
+	&[data-digit="1"] {
+		@include num_1.paintingStyles;
+	}
+	&[data-digit="2"] {
+		@include num_2.paintingStyles;
+	}
+	&[data-digit="3"] {
+		@include num_3.paintingStyles;
+	}
+	&[data-digit="4"] {
+		@include num_4.paintingStyles;
+	}
+	&[data-digit="5"] {
+		@include num_5.paintingStyles;
+	}
+	&[data-digit="6"] {
+		@include num_6.paintingStyles;
+	}
+	&[data-digit="7"] {
+		@include num_7.paintingStyles;
+	}
+	&[data-digit="8"] {
+		@include num_8.paintingStyles;
+	}
+	&[data-digit="9"] {
+		@include num_9.paintingStyles;
+	}
+}
+
+@mixin blurredDigitPainting($level) {
+	&[data-digit="0"] {
+		@if $level == 1 {
+			@include num_0_1.paintingStyles;
+		} @else {
+			@include num_0_2.paintingStyles;
+		}
+	}
+	&[data-digit="1"] {
+		@if $level == 1 {
+			@include num_1_1.paintingStyles;
+		} @else {
+			@include num_1_2.paintingStyles;
+		}
+	}
+	&[data-digit="2"] {
+		@if $level == 1 {
+			@include num_2_1.paintingStyles;
+		} @else {
+			@include num_2_2.paintingStyles;
+		}
+	}
+	&[data-digit="3"] {
+		@if $level == 1 {
+			@include num_3_1.paintingStyles;
+		} @else {
+			@include num_3_2.paintingStyles;
+		}
+	}
+	&[data-digit="4"] {
+		@if $level == 1 {
+			@include num_4_1.paintingStyles;
+		} @else {
+			@include num_4_2.paintingStyles;
+		}
+	}
+	&[data-digit="5"] {
+		@if $level == 1 {
+			@include num_5_1.paintingStyles;
+		} @else {
+			@include num_5_2.paintingStyles;
+		}
+	}
+	&[data-digit="6"] {
+		@if $level == 1 {
+			@include num_6_1.paintingStyles;
+		} @else {
+			@include num_6_2.paintingStyles;
+		}
+	}
+	&[data-digit="7"] {
+		@if $level == 1 {
+			@include num_7_1.paintingStyles;
+		} @else {
+			@include num_7_2.paintingStyles;
+		}
+	}
+	&[data-digit="8"] {
+		@if $level == 1 {
+			@include num_8_1.paintingStyles;
+		} @else {
+			@include num_8_2.paintingStyles;
+		}
+	}
+	&[data-digit="9"] {
+		@if $level == 1 {
+			@include num_9_1.paintingStyles;
+		} @else {
+			@include num_9_2.paintingStyles;
+		}
+	}
+}
+
+.weather_temp_anim {
+	display: grid;
+	inline-size: fit-content;
+	block-size: dp(75);
+	margin-block-start: dp(20);
+	margin-inline-start: dp(22);
+}
+
+.weather_temp_anim > .real_temp_view_group,
+.weather_temp_anim > .linearlayout_temp_value {
+	grid-area: 1 / 1;
+}
+
+.real_temp_view_group,
+.itemTempScrollNum {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	inline-size: fit-content;
+	block-size: dp(75);
+}
+
+.real_sign {
+	@include num_minus.styles;
+}
+
+.real_num_1,
+.real_num_2,
+.real_num_3,
+.imageView_temptype,
+.imageview_temp_scroll_num1,
+.imageview_temp_scroll_num2,
+.imageview_temp_scroll_num3 {
+	margin-inline-start: dp(-2);
+}
+
+.real_num_1,
+.real_num_2,
+.real_num_3 {
+	@include normalDigitPainting;
+	inline-size: dp(36);
+	block-size: dp(75);
+}
+
+.imageView_temptype {
+	@include anim_c.styles;
+	opacity: 1;
+	transition: opacity 300ms cubic-bezier(0.333333, 0.666667, 0.666667, 1);
+
+	&[data-unit="f"] {
+		@include anim_f.paintingStyles;
+	}
+
+	&[data-spacer] {
+		visibility: hidden;
+	}
+}
+
+.weather_temp_anim[data-animating] > .real_temp_view_group > .imageView_temptype {
+	opacity: 0;
+	transition-duration: 50ms;
+}
+
+.real_temp_view_group[data-reel-hidden] > :not(.imageView_temptype) {
+	visibility: hidden;
+}
+
+.linearlayout_temp_value {
+	visibility: hidden;
+	inline-size: max-content;
+	block-size: dp(75);
+	overflow: hidden;
+	mask-image: linear-gradient(
+		to bottom,
+		transparent,
+		#000 dp(20),
+		#000 calc(100% - dp(20)),
+		transparent
+	);
+
+	&[data-animating] {
+		visibility: visible;
+	}
+}
+
+.temperatureTrack {
+	display: grid;
+	grid-auto-flow: row;
+	grid-auto-rows: max-content;
+	inline-size: max-content;
+	transform: translateY(0);
+	transition: transform 1400ms cubic-bezier(0.333333, 1.166667, 0.666667, 1);
+}
+
+.temperatureTrack[data-target-unit="f"] {
+	transform: translateY(dp(-1525));
+}
+
+.linearlayout_temp_value[data-animating] .temperatureTrack {
+	will-change: transform;
+}
+
+.imageview_temp_scroll_num1,
+.imageview_temp_scroll_num2,
+.imageview_temp_scroll_num3 {
+	inline-size: dp(36);
+	block-size: dp(75);
+
+	&[data-blur-level="1"] {
+		@include blurredDigitPainting(1);
+	}
+
+	&[data-blur-level="2"] {
+		@include blurredDigitPainting(2);
+	}
+}
+
+.textview_temp_sign {
+	inline-size: dp(22);
+	block-size: dp(75);
+
+	&[data-blur-level="1"] {
+		@include num_minus_1.paintingStyles;
+	}
+
+	&[data-blur-level="2"] {
+		@include num_minus_2.paintingStyles;
+	}
+}
+
+.blurryTemperature {
+	display: block;
+	block-size: dp(575);
+
+	&[data-digit-count="0"] {
+		inline-size: 0;
+	}
+
+	&[data-digit-count="1"] {
+		@include mohuzhong_1.styles;
+	}
+
+	&[data-digit-count="2"] {
+		@include mohuzhong_2.styles;
+	}
+
+	&[data-digit-count="3"] {
+		@include mohuzhong_3.styles;
+	}
+}

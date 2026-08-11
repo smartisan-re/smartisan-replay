@@ -1,0 +1,57 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_new.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/bg_forecast_{sunny,rain,snow,foggy,haze,sandstorm}.9.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/WeatherContentViewUtil.java
+ */
+
+@use "@sos/app-weather/resources/bg_forecast_sunny";
+@use "@sos/app-weather/resources/bg_forecast_rain";
+@use "@sos/app-weather/resources/bg_forecast_snow";
+@use "@sos/app-weather/resources/bg_forecast_foggy";
+@use "@sos/app-weather/resources/bg_forecast_haze";
+@use "@sos/app-weather/resources/bg_forecast_sandstorm";
+
+.group_bottom {
+	display: grid;
+	pointer-events: none;
+}
+
+.weatherDetailsBackgroundLayer {
+	grid-area: 1 / 1;
+	@include bg_forecast_sunny.paintingStyles;
+
+	&[data-theme="02"],
+	&[data-theme="03"] {
+		@include bg_forecast_rain.paintingStyles;
+	}
+
+	&[data-theme="04"] {
+		@include bg_forecast_snow.paintingStyles;
+	}
+
+	&[data-theme="05"] {
+		@include bg_forecast_foggy.paintingStyles;
+	}
+
+	&[data-theme="06"] {
+		@include bg_forecast_haze.paintingStyles;
+	}
+
+	&[data-theme="07"] {
+		@include bg_forecast_sandstorm.paintingStyles;
+	}
+
+	&[data-entering] {
+		animation: weatherDetailsBackgroundTransition 200ms ease-in-out both;
+	}
+}
+
+@keyframes weatherDetailsBackgroundTransition {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}

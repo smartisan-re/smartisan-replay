@@ -1,0 +1,72 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/custom/WeatherTempAnimView.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/anim/weather_temp_{in,out}_{c2f,f2c}.xml
+ */
+
+.weatherTempAnimView {
+	position: relative;
+	display: inline-grid;
+	justify-items: end;
+	overflow: hidden;
+}
+
+// Web 无障碍文本不参与布局；读法立即更新，不跟随视觉动画。
+.accessibleText {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.temperatureLayer {
+	grid-area: 1 / 1;
+	visibility: hidden;
+}
+
+.weatherTempAnimView[data-displayed-unit="c"] > .temperatureLayer[data-temperature-unit="c"],
+.weatherTempAnimView[data-displayed-unit="f"] > .temperatureLayer[data-temperature-unit="f"],
+.weatherTempAnimView[data-transition] > .temperatureLayer {
+	visibility: visible;
+}
+
+.weatherTempAnimView[data-transition="c2f"] > .temperatureLayer[data-temperature-unit="c"] {
+	animation: weatherTempOutC2f 400ms ease-in-out;
+}
+
+.weatherTempAnimView[data-transition="c2f"] > .temperatureLayer[data-temperature-unit="f"] {
+	animation: weatherTempInC2f 400ms ease-in-out;
+}
+
+.weatherTempAnimView[data-transition="f2c"] > .temperatureLayer[data-temperature-unit="f"] {
+	animation: weatherTempOutF2c 400ms ease-in-out;
+}
+
+.weatherTempAnimView[data-transition="f2c"] > .temperatureLayer[data-temperature-unit="c"] {
+	animation: weatherTempInF2c 400ms ease-in-out;
+}
+
+@keyframes weatherTempInC2f {
+	from {
+		transform: translateY(100%);
+	}
+}
+
+@keyframes weatherTempOutC2f {
+	to {
+		transform: translateY(-100%);
+	}
+}
+
+@keyframes weatherTempInF2c {
+	from {
+		transform: translateY(-100%);
+	}
+}
+
+@keyframes weatherTempOutF2c {
+	to {
+		transform: translateY(100%);
+	}
+}

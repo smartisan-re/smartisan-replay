@@ -8,6 +8,7 @@ import * as Security from "@sos/app-security";
 import * as Settings from "@sos/app-settings";
 import { DockIcon } from "@sos/app-tnt/components/Dock/DockIcon.tsx";
 import { DockIconImage } from "@sos/app-tnt/components/Dock/DockIconImage.tsx";
+import * as Weather from "@sos/app-weather";
 import * as WhiteBoard from "@sos/app-white-board";
 import type { AppType } from "@sos/app/types";
 import { For, type JSX } from "solid-js";
@@ -24,6 +25,7 @@ const PINNED_APPS: readonly AppType.Metadata[] = [
 	Calculator.metadata,
 	Phone.metadata,
 	WhiteBoard.metadata,
+	Weather.metadata,
 ];
 
 export function DockWindowTriggerList(): JSX.Element {

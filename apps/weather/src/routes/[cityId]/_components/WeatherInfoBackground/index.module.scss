@@ -1,0 +1,73 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_new.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/bg_weather_info_{sunny,cloud,overcast,rain,snow,foggy,haze,sandstorm,error}.9.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/WeatherContentViewUtil.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/util/ThemeUtils.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/framework/framework-jadx/app/src/main/java/android/graphics/drawable/TransitionDrawable.java
+ */
+
+@use "@sos/app-weather/resources/bg_weather_info_sunny";
+@use "@sos/app-weather/resources/bg_weather_info_cloud";
+@use "@sos/app-weather/resources/bg_weather_info_overcast";
+@use "@sos/app-weather/resources/bg_weather_info_rain";
+@use "@sos/app-weather/resources/bg_weather_info_snow";
+@use "@sos/app-weather/resources/bg_weather_info_foggy";
+@use "@sos/app-weather/resources/bg_weather_info_haze";
+@use "@sos/app-weather/resources/bg_weather_info_sandstorm";
+@use "@sos/app-weather/resources/bg_weather_info_error";
+
+.viewgroup_topbox_bg {
+	display: grid;
+	pointer-events: none;
+}
+
+.weatherInfoBackgroundLayer {
+	grid-area: 1 / 1;
+	@include bg_weather_info_sunny.paintingStyles;
+
+	&[data-theme="000"] {
+		@include bg_weather_info_error.paintingStyles;
+	}
+
+	&[data-theme="01"] {
+		@include bg_weather_info_cloud.paintingStyles;
+	}
+
+	&[data-theme="02"] {
+		@include bg_weather_info_overcast.paintingStyles;
+	}
+
+	&[data-theme="03"] {
+		@include bg_weather_info_rain.paintingStyles;
+	}
+
+	&[data-theme="04"] {
+		@include bg_weather_info_snow.paintingStyles;
+	}
+
+	&[data-theme="05"] {
+		@include bg_weather_info_foggy.paintingStyles;
+	}
+
+	&[data-theme="06"] {
+		@include bg_weather_info_haze.paintingStyles;
+	}
+
+	&[data-theme="07"] {
+		@include bg_weather_info_sandstorm.paintingStyles;
+	}
+
+	&[data-entering] {
+		animation: weatherInfoBackgroundTransition 200ms ease-in-out both;
+	}
+}
+
+@keyframes weatherInfoBackgroundTransition {
+	from {
+		opacity: 0;
+	}
+
+	to {
+		opacity: 1;
+	}
+}

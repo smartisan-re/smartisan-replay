@@ -27,6 +27,7 @@
 		"@sos/app-phone": "workspace:*",
 		"@sos/app-security": "workspace:*",
 		"@sos/app-settings": "workspace:*",
+		"@sos/app-weather": "workspace:*",
 		"@sos/app-white-board": "workspace:*",
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",

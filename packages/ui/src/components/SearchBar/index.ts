@@ -1,1 +1,1 @@
-export * as SearchBar from "./index.parts.ts";
+export { SearchBar } from "./SearchBar.tsx";

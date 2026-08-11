@@ -1,0 +1,68 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_content_item_view.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/colors.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/dimens.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.hourForecastSection {
+	margin-block: dp(15);
+}
+
+.hourForecastDivider {
+	block-size: dp(0.6700001);
+	margin-inline: dp(24);
+	background: #0000000f;
+}
+
+.content_forecast_hour_parent_view {
+	inline-size: 100%;
+	min-inline-size: 0;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.content_forecast_hour_recycler_view {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(dp(48), max-content);
+	inline-size: max-content;
+	min-inline-size: 100%;
+}
+
+.hourForecastItem {
+	display: grid;
+	grid-auto-flow: row;
+	grid-auto-rows: max-content;
+	align-content: center;
+	justify-items: center;
+	min-inline-size: dp(48);
+	block-size: dp(108);
+
+	&:first-child {
+		margin-inline-start: dp(15);
+	}
+
+	&:last-child {
+		margin-inline-end: dp(15);
+	}
+}
+
+.item_view_time,
+.item_view_tmpc {
+	color: #0000004c;
+	font-size: sp(12);
+	font-weight: bold;
+}
+
+.item_view_time {
+	display: grid;
+	align-items: center;
+	block-size: dp(20);
+}
+
+.item_view_img {
+	inline-size: dp(30);
+	block-size: dp(48);
+}

@@ -1,0 +1,34 @@
+{
+	"name": "@sos/app-weather",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./vite": {
+			"import": "./vite/index.ts"
+		}
+	},
+	"scripts": {
+		"test": "vitest run",
+		"typecheck": "tsc -b --noEmit"
+	},
+	"dependencies": {
+		"@sos/china-regions": "workspace:*",
+		"@sos/router": "workspace:*",
+		"@sos/ui": "workspace:*",
+		"@sos/world-cities": "workspace:*",
+		"solid-js": "catalog:"
+	},
+	"devDependencies": {
+		"@solidjs/router": "catalog:",
+		"@sos/packages-typescript-config": "workspace:*",
+		"@sos/utils": "workspace:*",
+		"@sos/utils-resource": "workspace:*",
+		"@types/node": "catalog:",
+		"sass-embedded": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vitest": "catalog:"
+	}
+}

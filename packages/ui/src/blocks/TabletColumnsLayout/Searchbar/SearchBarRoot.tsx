@@ -1,11 +1,14 @@
 import clsx from "clsx";
-import { type JSX, splitProps } from "solid-js";
-import { SearchBarRoot as SearchBarRootSos } from "../../../components/SearchBar/SearchBarRoot.tsx";
+import { splitProps } from "solid-js";
+import {
+	SearchBar as SearchBarSos,
+	type SearchBarProps,
+} from "../../../components/SearchBar/SearchBar.tsx";
 import classes from "../index.module.scss";
 
-interface SearchBarProps extends JSX.HTMLAttributes<HTMLDivElement> {}
+interface TabletColumnsSearchBarProps extends SearchBarProps {}
 
-export function SearchBarRoot(props: SearchBarProps) {
+export function SearchBarRoot(props: TabletColumnsSearchBarProps) {
 	const [local, others] = splitProps(props, ["class"]);
-	return <SearchBarRootSos class={clsx(classes.search_bar, local.class)} {...others} />;
+	return <SearchBarSos class={clsx(classes.search_bar, local.class)} {...others} />;
 }

@@ -32,6 +32,10 @@ import {
 	scssImportersPresets as appSettingsImportersPresets,
 } from "@sos/app-settings/vite";
 import {
+	vitePresets as appWeatherPresets,
+	scssImportersPresets as appWeatherImportersPresets,
+} from "@sos/app-weather/vite";
+import {
 	vitePresets as appWhiteBoardPresets,
 	scssImportersPresets as appWhiteBoardImportersPresets,
 } from "@sos/app-white-board/vite";
@@ -56,6 +60,7 @@ export function vitePresets(): Plugin[] {
 		...appSecurityPresets(),
 		...appCalculatorPresets(),
 		...appWhiteBoardPresets(),
+		...appWeatherPresets(),
 
 		packageSrcAliasPlugin({
 			name: "@sos/app-tnt:alias",
@@ -83,6 +88,7 @@ export function scssImportersPresets() {
 		...appSecurityImportersPresets(),
 		...appCalculatorImportersPresets(),
 		...appWhiteBoardImportersPresets(),
+		...appWeatherImportersPresets(),
 
 		packageSrcSassImporter({ packageName: "@sos/app-tnt", srcPath: SRC_PATH }),
 	];
