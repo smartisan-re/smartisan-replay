@@ -415,9 +415,9 @@ importers:
 
   apps/settings:
     dependencies:
-      '@solidjs/router':
-        specifier: 'catalog:'
-        version: 0.15.4(solid-js@1.9.10)
+      '@sos/router':
+        specifier: workspace:*
+        version: link:../../packages/router
       '@sos/ui':
         specifier: workspace:*
         version: link:../../packages/ui

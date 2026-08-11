@@ -1,5 +1,14 @@
+import { defineRoute } from "@sos/router";
 import { ListContentItem, TabletColumnsLayout } from "@sos/ui";
 import classes from "./index.module.scss";
+
+export const route = defineRoute("/about");
+
+declare module "@sos/app-settings/router.api.ts" {
+	interface SettingsRouteRegistry {
+		about: typeof route;
+	}
+}
 
 export default function AboutRoute() {
 	// @ts-ignore

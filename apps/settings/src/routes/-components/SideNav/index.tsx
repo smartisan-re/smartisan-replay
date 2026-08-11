@@ -1,4 +1,4 @@
-import { useMatch, useNavigate } from "@solidjs/router";
+import { useMatch, useNavigate } from "@sos/app-settings/router.api.ts";
 import { TabletColumnsLayout } from "@sos/ui";
 import classes from "./index.module.scss";
 
@@ -17,9 +17,10 @@ export default function SideNav() {
 				}}
 				content="关于"
 				onClick={() => {
-					navigate("/about");
+					navigate({ to: "/about" });
 				}}
-				{...(aboutMatch() ? { "aria-current": "page", "data-active": "true" } : {})}
+				aria-current={aboutMatch() ? "page" : undefined}
+				data-active={aboutMatch() ? "true" : undefined}
 			/>
 		</nav>
 	);
