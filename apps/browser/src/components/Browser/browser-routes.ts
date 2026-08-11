@@ -1,3 +1,4 @@
+import { getArchivePage } from "../../utils/archive";
 import {
 	TabContentComponentEnum,
 	TabContentKindEnum,
@@ -7,6 +8,7 @@ import {
 
 const LOCAL_PATH_PREFIX = "/local/";
 const IFRAME_PATH = "/iframe";
+const ARCHIVE_WEB_PATH = "/archive-web";
 
 export function createNewTabContent(): TabContentType {
 	return {
@@ -22,8 +24,17 @@ export function createIframeTabContent(url: string): TabContentType {
 	};
 }
 
+export function createArchiveWebTabContent(pageId: string): TabContentType {
+	return {
+		kind: TabContentKindEnum.archive_web,
+		pageId,
+	};
+}
+
 export function getInitialRouterPath(tabContent: TabContentType): string {
 	switch (tabContent.kind) {
+		case TabContentKindEnum.archive_web:
+			return `${ARCHIVE_WEB_PATH}?pageId=${encodeURIComponent(tabContent.pageId)}`;
 		case TabContentKindEnum.component:
 			return `${LOCAL_PATH_PREFIX}${tabContent.component}`;
 		case TabContentKindEnum.iframe:
@@ -34,6 +45,7 @@ export function getInitialRouterPath(tabContent: TabContentType): string {
 export function parseBrowserRoute(
 	routerPathname: string,
 	iframeUrlParam: string | undefined,
+	archivePageIdParam: string | undefined,
 ): TabContentType {
 	if (routerPathname.startsWith(LOCAL_PATH_PREFIX)) {
 		const componentKey = routerPathname.slice(
@@ -42,6 +54,8 @@ export function parseBrowserRoute(
 		return { kind: TabContentKindEnum.component, component: componentKey };
 	} else if (routerPathname === IFRAME_PATH) {
 		return { kind: TabContentKindEnum.iframe, url: iframeUrlParam ?? "" };
+	} else if (routerPathname === ARCHIVE_WEB_PATH) {
+		return { kind: TabContentKindEnum.archive_web, pageId: archivePageIdParam ?? "" };
 	} else {
 		throw new Error(`Unrecognized browser route: ${routerPathname}`);
 	}
@@ -49,6 +63,8 @@ export function parseBrowserRoute(
 
 export function getRouteDisplayUrl(route: TabContentType): string {
 	switch (route.kind) {
+		case TabContentKindEnum.archive_web:
+			return getArchivePage(route.pageId)?.url ?? `archive-web://${route.pageId}`;
 		case TabContentKindEnum.component:
 			return `browser://${route.component}`;
 		case TabContentKindEnum.iframe:

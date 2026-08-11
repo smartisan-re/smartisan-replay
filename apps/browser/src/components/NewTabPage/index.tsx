@@ -1,6 +1,7 @@
 import iconSmartisanCom from "@sos/app-browser/assets/smartisan_com.png?url";
+import { archivePages } from "@sos/app-browser/utils/archive";
 import { createEffect, For } from "solid-js";
-import { createIframeTabContent } from "../Browser/browser-routes";
+import { createArchiveWebTabContent, createIframeTabContent } from "../Browser/browser-routes";
 import { useTabContentRootContext } from "../Browser/TabContent/TabContentRootContext";
 import classes from "./index.module.scss";
 
@@ -23,15 +24,13 @@ export function NewTabPage() {
 				</div>
 
 				<div class={classes.RecyclerView}>
-					<For each={Array.from({ length: 20 })}>
-						{() => (
+					<For each={archivePages}>
+						{(archivePage) => (
 							<button
 								type="button"
 								class={classes.item_navigation_website}
 								onClick={() =>
-									tabContentRootContext.navigate(
-										createIframeTabContent("https://smartisandict.youdao.com/dict?q=坚果"),
-									)
+									tabContentRootContext.navigate(createArchiveWebTabContent(archivePage.id))
 								}
 							>
 								<div
@@ -41,10 +40,28 @@ export function NewTabPage() {
 									}}
 								/>
 
-								<div class={classes.title}>锤子商城</div>
+								<div class={classes.title}>{archivePage.title}</div>
 							</button>
 						)}
 					</For>
+					<button
+						type="button"
+						class={classes.item_navigation_website}
+						onClick={() =>
+							tabContentRootContext.navigate(
+								createIframeTabContent("https://smartisandict.youdao.com/dict?q=坚果"),
+							)
+						}
+					>
+						<div
+							class={classes.ic_container}
+							style={{
+								background: `center / cover no-repeat url(${iconSmartisanCom})`,
+							}}
+						/>
+
+						<div class={classes.title}>在线词典</div>
+					</button>
 				</div>
 			</div>
 		</div>

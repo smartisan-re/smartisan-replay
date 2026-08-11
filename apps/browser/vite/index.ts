@@ -6,11 +6,13 @@ import {
 	packageSrcScssTransform,
 } from "@sos/utils/vite";
 import type { Plugin } from "vite";
+import { replayWebpageAssetsPlugin } from "./replay-webpage-assets.ts";
 
 const SRC_PATH = path.resolve(import.meta.dirname, "../src");
 
 export function vitePresets(): Plugin[] {
 	return [
+		replayWebpageAssetsPlugin(),
 		packageSrcAliasPlugin({
 			name: "@sos/app-browser:alias",
 			packageName: "@sos/app-browser",

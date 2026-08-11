@@ -1,0 +1,16 @@
+{
+	"extends": "@sos/packages-typescript-config/base.json",
+	"compilerOptions": {
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+		"target": "ES2023",
+		"lib": ["ES2023", "DOM", "DOM.Iterable"],
+		"types": ["node", "vite/client"],
+		"jsx": "preserve",
+		"jsxImportSource": "solid-js",
+		"paths": {
+			"@sos/router": ["./src/index.ts"],
+			"@sos/router/*": ["./src/*"]
+		}
+	},
+	"include": ["src/test"]
+}

@@ -13,20 +13,21 @@
 		"typecheck": "tsc -b --noEmit"
 	},
 	"dependencies": {
-		"@sos/ui": "workspace:*"
+		"@solidjs/router": "catalog:",
+		"@sos/ui": "workspace:*",
+		"clsx": "catalog:",
+		"replaywebpage": "^2.4.6",
+		"solid-js": "catalog:"
 	},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
 		"@types/node": "catalog:",
+		"@types/send": "^0.17.5",
 		"sass-embedded": "catalog:",
+		"send": "^1.2.0",
 		"typescript": "catalog:",
 		"vite": "catalog:"
-	},
-	"peerDependencies": {
-		"@solidjs/router": "catalog:",
-		"clsx": "catalog:",
-		"solid-js": "catalog:"
 	}
 }

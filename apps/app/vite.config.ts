@@ -10,6 +10,7 @@ import solid from "vite-plugin-solid";
 import { iconAssetLogLogger, iconAssetLogPresets } from "./vite";
 
 export default defineConfig({
+	envDir: path.resolve(__dirname, "../.."),
 	customLogger: iconAssetLogLogger,
 	plugins: [
 		solid(),
