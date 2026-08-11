@@ -16,6 +16,7 @@
 	"dependencies": {
 		"@solid-primitives/refs": "catalog:",
 		"@solidjs/router": "catalog:",
+		"@sos/router": "workspace:*",
 		"@sos/ui": "workspace:*",
 		"clsx": "catalog:",
 		"date-fns": "catalog:",
