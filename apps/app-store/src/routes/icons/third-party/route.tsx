@@ -1,8 +1,17 @@
-import { useNavigate } from "@solidjs/router";
+import { useNavigate } from "@sos/app-app-store/router.api.ts";
 import IconItem from "@sos/app-app-store/routes/-components/IconItem";
 import { Services } from "@sos/app-app-store/services";
+import { defineRoute } from "@sos/router";
 import { createResource, For, type JSX } from "solid-js";
 import classes from "../route.module.scss";
+
+export const route = defineRoute({ path: "/third-party", to: "/icons/third-party" });
+
+declare module "@sos/app-app-store/router.api.ts" {
+	interface AppStoreRouteRegistry {
+		thirdParty: typeof route;
+	}
+}
 
 interface ThirdPartyLayoutProps {
 	children?: JSX.Element;
@@ -19,7 +28,9 @@ export default function ThirdPartyLayout(props: ThirdPartyLayoutProps) {
 					{(icon) => (
 						<IconItem
 							icon={icon}
-							onClick={() => navigate(`/icons/third-party/${encodeURIComponent(icon.name)}`)}
+							onClick={() =>
+								navigate({ to: "/icons/third-party/:iconId", params: { iconId: icon.name } })
+							}
 						/>
 					)}
 				</For>

@@ -2,7 +2,16 @@ import { CommunityApps } from "@sos/app-app-store/community-apps";
 import { AppLayout } from "@sos/app-app-store/routes/-components/AppLayout";
 import AppItem from "@sos/app-app-store/routes/community/-components/AppItem";
 import commonClasses from "@sos/app-app-store/routes/icons/route.module.scss";
+import { defineRoute } from "@sos/router";
 import classes from "./index.module.scss";
+
+export const route = defineRoute({ path: "/", to: "/community" });
+
+declare module "@sos/app-app-store/router.api.ts" {
+	interface AppStoreRouteRegistry {
+		communityIndex: typeof route;
+	}
+}
 
 export default function CommunityRoute() {
 	return (

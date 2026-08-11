@@ -1,13 +1,24 @@
-import { useNavigate, useSearchParams } from "@solidjs/router";
+import { useNavigate, useSearchParams } from "@sos/app-app-store/router.api.ts";
 import IconItem from "@sos/app-app-store/routes/-components/IconItem";
 import { Services } from "@sos/app-app-store/services";
+import { defineRoute } from "@sos/router";
 import { createMemo, createResource, For, Show, Suspense, SuspenseList } from "solid-js";
 import { AppLayout } from "../-components/AppLayout";
 import ContainerLoader from "../-components/ContainerLoader";
 import iconsRouteClasses from "../icons/route.module.scss";
 
+export const route = defineRoute("/search").withTypes<{
+	search: { query?: string };
+}>();
+
+declare module "@sos/app-app-store/router.api.ts" {
+	interface AppStoreRouteRegistry {
+		search: typeof route;
+	}
+}
+
 export default function SearchRoute() {
-	const [searchParams] = useSearchParams<{ query?: string }>();
+	const [searchParams] = useSearchParams("/search");
 	const navigate = useNavigate();
 
 	const keyword = createMemo(() => searchParams.query?.trim().toLowerCase() ?? "");
@@ -50,7 +61,12 @@ export default function SearchRoute() {
 											{(icon) => (
 												<IconItem
 													icon={icon}
-													onClick={() => navigate(`/icons/system/${encodeURIComponent(icon.name)}`)}
+													onClick={() =>
+														navigate({
+															to: "/icons/system/:iconId",
+															params: { iconId: icon.name },
+														})
+													}
 												/>
 											)}
 										</For>
@@ -67,7 +83,10 @@ export default function SearchRoute() {
 												<IconItem
 													icon={icon}
 													onClick={() =>
-														navigate(`/icons/third-party/${encodeURIComponent(icon.name)}`)
+														navigate({
+															to: "/icons/third-party/:iconId",
+															params: { iconId: icon.name },
+														})
 													}
 												/>
 											)}

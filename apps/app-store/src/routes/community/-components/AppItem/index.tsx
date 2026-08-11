@@ -1,4 +1,4 @@
-import { Link } from "@sos/ui";
+import { Link } from "@sos/app-app-store/router.api.ts";
 import clsx from "clsx";
 import { type JSX, splitProps } from "solid-js";
 import classes from "./index.module.scss";
@@ -17,7 +17,7 @@ export default function AppItem(props: AppItemProps) {
 
 	return (
 		<Link
-			href={`/community/${encodeURIComponent(local.app.id)}`}
+			href={{ to: "/community/:appId", params: { appId: local.app.id } }}
 			class={clsx(classes.root, local.class)}
 			{...others}
 		>

@@ -121,6 +121,9 @@ importers:
 
   apps/app-store:
     dependencies:
+      '@sos/router':
+        specifier: workspace:*
+        version: link:../../packages/router
       '@sos/ui':
         specifier: workspace:*
         version: link:../../packages/ui

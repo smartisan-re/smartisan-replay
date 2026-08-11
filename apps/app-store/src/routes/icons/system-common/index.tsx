@@ -1,7 +1,16 @@
 import { Services } from "@sos/app-app-store/services";
+import { defineRoute } from "@sos/router";
 import { createResource, For } from "solid-js";
 import commonClasses from "../route.module.scss";
 import classes from "./index.module.scss";
+
+export const route = defineRoute("/icons/system-common");
+
+declare module "@sos/app-app-store/router.api.ts" {
+	interface AppStoreRouteRegistry {
+		systemCommon: typeof route;
+	}
+}
 
 export default function SystemCommonRoute() {
 	const [iconGroups] = createResource(() => Services.GetSystemCommonIconGroups.Query(), {

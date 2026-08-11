@@ -1,8 +1,17 @@
-import { useNavigate } from "@solidjs/router";
+import { useNavigate } from "@sos/app-app-store/router.api.ts";
 import IconItem from "@sos/app-app-store/routes/-components/IconItem";
 import { Services } from "@sos/app-app-store/services";
+import { defineRoute } from "@sos/router";
 import { createResource, For, type JSX } from "solid-js";
 import classes from "../route.module.scss";
+
+export const route = defineRoute({ path: "/system", to: "/icons/system" });
+
+declare module "@sos/app-app-store/router.api.ts" {
+	interface AppStoreRouteRegistry {
+		system: typeof route;
+	}
+}
 
 interface SystemLayoutProps {
 	children?: JSX.Element;
@@ -19,7 +28,9 @@ export default function SystemLayout(props: SystemLayoutProps) {
 					{(icon) => (
 						<IconItem
 							icon={icon}
-							onClick={() => navigate(`/icons/system/${encodeURIComponent(icon.name)}`)}
+							onClick={() =>
+								navigate({ to: "/icons/system/:iconId", params: { iconId: icon.name } })
+							}
 						/>
 					)}
 				</For>

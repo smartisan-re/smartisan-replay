@@ -1,15 +1,24 @@
-import { useNavigate, useParams } from "@solidjs/router";
+import { useNavigate, useParams } from "@sos/app-app-store/router.api.ts";
 import AppBrief from "@sos/app-app-store/routes/-components/AppBrief";
 import AppDetailHeader from "@sos/app-app-store/routes/-components/AppDetailHeader";
 import AppImages from "@sos/app-app-store/routes/-components/AppImages";
 import { AppLayout } from "@sos/app-app-store/routes/-components/AppLayout";
 import NotFound from "@sos/app-app-store/routes/-components/NotFound";
 import { Services } from "@sos/app-app-store/services";
+import { defineRoute } from "@sos/router";
 import { createResource, Show } from "solid-js";
 import classes from "./$appId.module.scss";
 
+export const route = defineRoute({ path: "/:appId", to: "/community/:appId" });
+
+declare module "@sos/app-app-store/router.api.ts" {
+	interface AppStoreRouteRegistry {
+		communityApp: typeof route;
+	}
+}
+
 export default function AppIdRoute() {
-	const params = useParams<{ appId: string }>();
+	const params = useParams("/community/:appId");
 	const navigate = useNavigate();
 
 	const [app] = createResource(
@@ -28,7 +37,7 @@ export default function AppIdRoute() {
 								type="button"
 								aria-label="返回"
 								class={classes.toolbar_back}
-								onClick={() => navigate("/community")}
+								onClick={() => navigate({ to: "/community" })}
 							/>
 						}
 					/>
