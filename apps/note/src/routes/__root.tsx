@@ -86,7 +86,7 @@ export default function RootLayout(props: RootLayoutProps) {
 				<For each={visibleNoteDocuments()}>
 					{(noteDocument) => (
 						<NoteItemLink
-							href={`/notes/${noteDocument.id}`}
+							noteId={noteDocument.id}
 							summary={noteDocument.summary}
 							updatedAt={noteDocument.updatedAt}
 						/>
