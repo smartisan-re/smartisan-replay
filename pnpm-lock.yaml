@@ -518,6 +518,28 @@ importers:
 
   packages/icons: {}
 
+  packages/router:
+    dependencies:
+      '@solidjs/router':
+        specifier: 'catalog:'
+        version: 0.15.4(solid-js@1.9.10)
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
+    devDependencies:
+      '@sos/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.10.4
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
+
   packages/typescript-config: {}
 
   packages/ui:
@@ -534,10 +556,6 @@ importers:
       solid-js:
         specifier: 'catalog:'
         version: 1.9.10
-    optionalDependencies:
-      '@solidjs/router':
-        specifier: 'catalog:'
-        version: 0.15.4(solid-js@1.9.10)
     devDependencies:
       '@sos/packages-typescript-config':
         specifier: workspace:*

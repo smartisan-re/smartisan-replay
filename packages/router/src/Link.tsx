@@ -1,19 +1,41 @@
 import { A, type AnchorProps, useNavigate } from "@solidjs/router";
-import { callHandler } from "@sos/ui/utils";
-import { splitProps } from "solid-js";
+import { createMemo, splitProps, type JSX } from "solid-js";
+import type { AnyRouteContract, RouteDestination, RouteState } from "./types.ts";
+import { buildHref, type SerializableRouteTarget } from "./utils/buildHref.ts";
+import { callHandler } from "./utils/callHandler.ts";
+
+export type LinkProps<Route extends AnyRouteContract> = Omit<AnchorProps, "href" | "state"> & {
+	route: Route;
+	href: RouteDestination<Route>;
+	state?: RouteState<Route>;
+};
 
 /**
  * 保留 Solid Router 的 <A> 渲染和激活态逻辑,但在组件本地完成导航,
  * 避免同级 MemoryRouter 也消费同一次点击事件。
  */
-export function Link(props: AnchorProps) {
+export function Link<const Route extends AnyRouteContract>(props: LinkProps<Route>): JSX.Element;
+export function Link(
+	props: Omit<AnchorProps, "href"> & {
+		href: SerializableRouteTarget;
+		route?: AnyRouteContract;
+	},
+) {
 	const navigate = useNavigate();
-	const [local, others] = splitProps(props, ["href", "noScroll", "onClick", "replace", "state"]);
+	const [local, others] = splitProps(props, [
+		"route",
+		"href",
+		"noScroll",
+		"onClick",
+		"replace",
+		"state",
+	]);
+	const href = createMemo(() => buildHref(local.href));
 
 	return (
 		<A
 			{...others}
-			href={local.href}
+			href={href()}
 			noScroll={local.noScroll}
 			replace={local.replace}
 			state={local.state}
