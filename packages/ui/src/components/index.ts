@@ -1,4 +1,4 @@
-export * from "./AlertDialog";
+export * from "./Dialog";
 export * from "./Window";
 export * from "./Window853";
 export * from "./Popup";
