@@ -108,12 +108,12 @@ async function generateFromImageVariants(
 		"",
 		`@use "${SCSS_UTILS_IMPORT_PATH}" as *;`,
 		"",
-		`$inline-size: dp(${convertPhysicalPxToDp(highest.image.width, highest.variant.dpi)});`,
-		`$block-size: dp(${convertPhysicalPxToDp(highest.image.height, highest.variant.dpi)});`,
+		`$inline-size: ${convertPhysicalPxToDp(highest.image.width, highest.variant.dpi)};`,
+		`$block-size: ${convertPhysicalPxToDp(highest.image.height, highest.variant.dpi)};`,
 		...(resolved.length > 1
 			? resolved.flatMap((variant) => [
-					`$${variant.variant.type}_${variant.variant.name}_inline-size: dp(${convertPhysicalPxToDp(variant.image.width, variant.variant.dpi)});`,
-					`$${variant.variant.type}_${variant.variant.name}_block-size: dp(${convertPhysicalPxToDp(variant.image.height, variant.variant.dpi)});`,
+					`$${variant.variant.type}_${variant.variant.name}_inline-size: ${convertPhysicalPxToDp(variant.image.width, variant.variant.dpi)};`,
+					`$${variant.variant.type}_${variant.variant.name}_block-size: ${convertPhysicalPxToDp(variant.image.height, variant.variant.dpi)};`,
 				])
 			: []),
 		"",
@@ -129,14 +129,14 @@ async function generateFromImageVariants(
 		"}",
 		"",
 		`@mixin layoutStyles {`,
-		`inline-size: $inline-size;`,
-		`block-size: $block-size;`,
+		`inline-size: dp($inline-size);`,
+		`block-size: dp($block-size);`,
 		...resolved
 			.slice(1)
 			.flatMap((variant) => [
 				`@media (resolution < ${variant.variant.dpi}dpi) {`,
-				`inline-size: $${variant.variant.type}_${variant.variant.name}_inline-size;`,
-				`block-size: $${variant.variant.type}_${variant.variant.name}_block-size;`,
+				`inline-size: dp($${variant.variant.type}_${variant.variant.name}_inline-size);`,
+				`block-size: dp($${variant.variant.type}_${variant.variant.name}_block-size);`,
 				`}`,
 			]),
 		"}",

@@ -40,9 +40,9 @@ export function generateDrawableVariables({
 		: physicalPaddingInlineEnd;
 
 	return [
-		`$padding-inline-start: dp(${cssPaddingInlineStart});`,
-		`$padding-inline-end: dp(${cssPaddingInlineEnd});`,
-		`$padding-block-start: dp(${cssPaddingBlockStart});`,
-		`$padding-block-end: dp(${cssPaddingBlockEnd});`,
+		`$padding-inline-start: ${cssPaddingInlineStart};`,
+		`$padding-inline-end: ${cssPaddingInlineEnd};`,
+		`$padding-block-start: ${cssPaddingBlockStart};`,
+		`$padding-block-end: ${cssPaddingBlockEnd};`,
 	];
 }

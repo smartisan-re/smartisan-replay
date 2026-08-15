@@ -31,17 +31,13 @@ describe("generate nine patch component", () => {
 				].join(""),
 			);
 
-			const expectMetaCssRegExp1 = new RegExp(
-				`\\$padding-inline-start: dp\\(${stretchableXStart}\\);`,
-			);
+			const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: ${stretchableXStart};`);
 			const expectMetaCssRegExp2 = new RegExp(
-				`\\$padding-inline-end: dp\\(${imageWidth - stretchableXEnd}\\);`,
+				`\\$padding-inline-end: ${imageWidth - stretchableXEnd};`,
 			);
-			const expectMetaCssRegExp3 = new RegExp(
-				`\\$padding-block-start: dp\\(${stretchableYStart}\\);`,
-			);
+			const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: ${stretchableYStart};`);
 			const expectMetaCssRegExp4 = new RegExp(
-				`\\$padding-block-end: dp\\(${imageHeight - stretchableYEnd}\\);`,
+				`\\$padding-block-end: ${imageHeight - stretchableYEnd};`,
 			);
 
 			expect(result.scss).toMatch(expectCssRegExp);
@@ -106,17 +102,13 @@ describe("generate nine patch component", () => {
 				].join(""),
 			);
 
-			const expectMetaCssRegExp1 = new RegExp(
-				`\\$padding-inline-start: dp\\(${stretchableXStart}\\);`,
-			);
+			const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: ${stretchableXStart};`);
 			const expectMetaCssRegExp2 = new RegExp(
-				`\\$padding-inline-end: dp\\(${imageWidth - stretchableXEnd}\\);`,
+				`\\$padding-inline-end: ${imageWidth - stretchableXEnd};`,
 			);
-			const expectMetaCssRegExp3 = new RegExp(
-				`\\$padding-block-start: dp\\(${stretchableYStart}\\);`,
-			);
+			const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: ${stretchableYStart};`);
 			const expectMetaCssRegExp4 = new RegExp(
-				`\\$padding-block-end: dp\\(${imageHeight - stretchableYEnd}\\);`,
+				`\\$padding-block-end: ${imageHeight - stretchableYEnd};`,
 			);
 
 			expect(result.scss).toMatch(expectCssRegExp);
@@ -157,16 +149,16 @@ describe("generate nine patch component", () => {
 			);
 
 			const expectMetaCssRegExp1 = new RegExp(
-				`\\$padding-inline-start: dp\\(${stretchableXStart / scale}\\);`,
+				`\\$padding-inline-start: ${stretchableXStart / scale};`,
 			);
 			const expectMetaCssRegExp2 = new RegExp(
-				`\\$padding-inline-end: dp\\(${(imageWidth - stretchableXEnd) / scale}\\);`,
+				`\\$padding-inline-end: ${(imageWidth - stretchableXEnd) / scale};`,
 			);
 			const expectMetaCssRegExp3 = new RegExp(
-				`\\$padding-block-start: dp\\(${stretchableYStart / scale}\\);`,
+				`\\$padding-block-start: ${stretchableYStart / scale};`,
 			);
 			const expectMetaCssRegExp4 = new RegExp(
-				`\\$padding-block-end: dp\\(${(imageHeight - stretchableYEnd) / scale}\\);`,
+				`\\$padding-block-end: ${(imageHeight - stretchableYEnd) / scale};`,
 			);
 
 			expect(result.scss).toMatch(expectCssRegExp);
@@ -209,10 +201,10 @@ describe("generate nine patch component", () => {
 				"s",
 			);
 
-			const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: dp\\(0\\);`);
-			const expectMetaCssRegExp2 = new RegExp(`\\$padding-inline-end: dp\\(0\\);`);
-			const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: dp\\(0\\);`);
-			const expectMetaCssRegExp4 = new RegExp(`\\$padding-block-end: dp\\(25\\);`);
+			const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: 0;`);
+			const expectMetaCssRegExp2 = new RegExp(`\\$padding-inline-end: 0;`);
+			const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: 0;`);
+			const expectMetaCssRegExp4 = new RegExp(`\\$padding-block-end: 25;`);
 
 			expect(result.scss).toMatch(expectCssRegExp);
 			expect(result.scss).toMatch(expectMetaCssRegExp1);
@@ -253,10 +245,10 @@ describe("generate nine patch component", () => {
 				"s",
 			);
 
-			const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: dp\\(0\\);`);
-			const expectMetaCssRegExp2 = new RegExp(`\\$padding-inline-end: dp\\(25\\);`);
-			const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: dp\\(0\\);`);
-			const expectMetaCssRegExp4 = new RegExp(`\\$padding-block-end: dp\\(0\\);`);
+			const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: 0;`);
+			const expectMetaCssRegExp2 = new RegExp(`\\$padding-inline-end: 25;`);
+			const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: 0;`);
+			const expectMetaCssRegExp4 = new RegExp(`\\$padding-block-end: 0;`);
 
 			expect(result.scss).toMatch(expectCssRegExp);
 			expect(result.scss).toMatch(expectMetaCssRegExp1);
@@ -303,10 +295,10 @@ describe("generate nine patch component", () => {
 				"s",
 			);
 
-			const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: dp\\(0\\);`);
-			const expectMetaCssRegExp2 = new RegExp(`\\$padding-inline-end: dp\\(25\\);`);
-			const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: dp\\(25\\);`);
-			const expectMetaCssRegExp4 = new RegExp(`\\$padding-block-end: dp\\(0\\);`);
+			const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: 0;`);
+			const expectMetaCssRegExp2 = new RegExp(`\\$padding-inline-end: 25;`);
+			const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: 25;`);
+			const expectMetaCssRegExp4 = new RegExp(`\\$padding-block-end: 0;`);
 
 			expect(result.scss).toMatch(expectCssRegExp);
 			expect(result.scss).toMatch(expectMetaCssRegExp1);
@@ -354,10 +346,10 @@ describe("generate nine patch component", () => {
 					"s",
 				);
 
-				const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: dp\\(0\\);`);
-				const expectMetaCssRegExp2 = new RegExp(`\\$padding-inline-end: dp\\(25\\);`);
-				const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: dp\\(25\\);`);
-				const expectMetaCssRegExp4 = new RegExp(`\\$padding-block-end: dp\\(0\\);`);
+				const expectMetaCssRegExp1 = new RegExp(`\\$padding-inline-start: 0;`);
+				const expectMetaCssRegExp2 = new RegExp(`\\$padding-inline-end: 25;`);
+				const expectMetaCssRegExp3 = new RegExp(`\\$padding-block-start: 25;`);
+				const expectMetaCssRegExp4 = new RegExp(`\\$padding-block-end: 0;`);
 
 				expect(result.scss).toMatch(expectCssRegExp);
 				expect(result.scss).toMatch(expectMetaCssRegExp1);

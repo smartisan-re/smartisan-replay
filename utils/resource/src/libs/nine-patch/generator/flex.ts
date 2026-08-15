@@ -28,17 +28,17 @@ export default async function generateFlexComponent(
 	);
 
 	const metaVariables = [
-		`$min-${flexibleAxis === "row" ? "inline-size" : "block-size"}: dp(${convertPhysicalPxToCssPx(flexibleAxisMinSize, ninePatchInfo.purposeResolution)});`,
-		`$${flexibleAxis === "row" ? "block-size" : "inline-size"}: dp(${convertPhysicalPxToCssPx(flexibleAxis === "row" ? height : width, ninePatchInfo.purposeResolution)});`,
+		`$min-${flexibleAxis === "row" ? "inline-size" : "block-size"}: ${convertPhysicalPxToCssPx(flexibleAxisMinSize, ninePatchInfo.purposeResolution)};`,
+		`$${flexibleAxis === "row" ? "block-size" : "inline-size"}: ${convertPhysicalPxToCssPx(flexibleAxis === "row" ? height : width, ninePatchInfo.purposeResolution)};`,
 		...generateDrawableVariables(ninePatchInfo),
 	];
 
 	const layoutStyles = [
 		...(flexibleAxis === "row"
-			? [`min-inline-size: $min-inline-size;`, `block-size: $block-size;`]
-			: [`min-block-size: $min-block-size;`, `inline-size: $inline-size;`]),
-		`padding-inline: $padding-inline-start $padding-inline-end;`,
-		`padding-block: $padding-block-start $padding-block-end;`,
+			? [`min-inline-size: dp($min-inline-size);`, `block-size: dp($block-size);`]
+			: [`min-block-size: dp($min-block-size);`, `inline-size: dp($inline-size);`]),
+		`padding-inline: dp($padding-inline-start) dp($padding-inline-end);`,
+		`padding-block: dp($padding-block-start) dp($padding-block-end);`,
 	];
 
 	const paintingStyles = [

@@ -34,22 +34,22 @@ export default async function generateBorderImageComponent(
 	const metaVariables = [
 		...(minInlineSize
 			? [
-					`$min-inline-size: dp(${convertPhysicalPxToCssPx(minInlineSize, ninePatchInfo.purposeResolution)});`,
+					`$min-inline-size: ${convertPhysicalPxToCssPx(minInlineSize, ninePatchInfo.purposeResolution)};`,
 				]
 			: []),
 		...(minBlockSize
 			? [
-					`$min-block-size: dp(${convertPhysicalPxToCssPx(minBlockSize, ninePatchInfo.purposeResolution)});`,
+					`$min-block-size: ${convertPhysicalPxToCssPx(minBlockSize, ninePatchInfo.purposeResolution)};`,
 				]
 			: []),
 		...generateDrawableVariables(ninePatchInfo),
 	];
 
 	const layoutStyles = [
-		...(minInlineSize ? [`min-inline-size: $min-inline-size;`] : []),
-		...(minBlockSize ? [`min-block-size: $min-block-size;`] : []),
-		`padding-inline: $padding-inline-start $padding-inline-end;`,
-		`padding-block: $padding-block-start $padding-block-end;`,
+		...(minInlineSize ? [`min-inline-size: dp($min-inline-size);`] : []),
+		...(minBlockSize ? [`min-block-size: dp($min-block-size);`] : []),
+		`padding-inline: dp($padding-inline-start) dp($padding-inline-end);`,
+		`padding-block: dp($padding-block-start) dp($padding-block-end);`,
 	];
 
 	const inlineStyleNumberValues: {

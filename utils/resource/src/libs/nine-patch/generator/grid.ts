@@ -21,16 +21,16 @@ export default async function generateGridComponent(
 	);
 
 	const metaVariables = [
-		`$min-inline-size: dp(${convertPhysicalPxToCssPx(minXWidth, ninePatchInfo.purposeResolution)});`,
-		`$min-block-size: dp(${convertPhysicalPxToCssPx(minYHeight, ninePatchInfo.purposeResolution)});`,
+		`$min-inline-size: ${convertPhysicalPxToCssPx(minXWidth, ninePatchInfo.purposeResolution)};`,
+		`$min-block-size: ${convertPhysicalPxToCssPx(minYHeight, ninePatchInfo.purposeResolution)};`,
 		...generateDrawableVariables(ninePatchInfo),
 	];
 
 	const layoutStyles = [
-		`min-inline-size: $min-inline-size;`,
-		`min-block-size: $min-block-size;`,
-		`padding-inline: $padding-inline-start $padding-inline-end;`,
-		`padding-block: $padding-block-start $padding-block-end;`,
+		`min-inline-size: dp($min-inline-size);`,
+		`min-block-size: dp($min-block-size);`,
+		`padding-inline: dp($padding-inline-start) dp($padding-inline-end);`,
+		`padding-block: dp($padding-block-start) dp($padding-block-end);`,
 	];
 
 	const paintingStyles = [
