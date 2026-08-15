@@ -1,4 +1,4 @@
-import { Window } from "@sos/ui";
+import { Window } from "@sos/ui/primitive";
 import { type JSX, Show, splitProps } from "solid-js";
 import { useDesktopRootContext } from "./DesktopRootContext.ts";
 
@@ -9,13 +9,13 @@ export function DesktopWindowsContainer(props: DesktopWindowsContainerProps): JS
 	const [local, others] = splitProps(props, ["children"]);
 
 	return (
-		<div ref={desktopRootContext.setContainerElement} {...others}>
+		<Window.WorkArea ref={desktopRootContext.setContainerElement} {...others}>
 			<Show when={desktopRootContext.containerElement()}>
-				{(containerAccessor) => (
-					<Window.Config portal={containerAccessor()}>{local.children}</Window.Config>
+				{(workArea) => (
+					<Window.MountScope container={workArea()}>{local.children}</Window.MountScope>
 				)}
 			</Show>
-		</div>
+		</Window.WorkArea>
 	);
 }
 

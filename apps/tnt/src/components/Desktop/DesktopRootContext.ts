@@ -31,16 +31,12 @@ export interface DesktopRootContextProps {
 	windowInstances: Record<string, DesktopWindowState>;
 	setWindowInstances: SetStoreFunction<Record<string, DesktopWindowState>>;
 	creationOrder: Accessor<string[]>;
-	stackOrder: Accessor<string[]>;
 	containerElement: Accessor<HTMLElement | undefined>;
 	setContainerElement: (el: HTMLElement | undefined) => void;
 	openWindow: (id: string) => void;
 	closeWindow: (id: string) => void;
-	raiseWindow: (id: string) => void;
 	updateWindowSize: (id: string, size: WindowSize) => void;
 	updateWindowPosition: (id: string, position: WindowPosition) => void;
-	getZIndex: (id: string) => number;
-	setPopupElement: (id: string, el: HTMLElement | undefined) => void;
 }
 
 export const DesktopRootContext = createContext<DesktopRootContextProps | null>(null);

@@ -1,1 +1,1 @@
-export * as Window853 from "./index.parts.ts";
+export { Window853 } from "./Window853.tsx";

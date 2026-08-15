@@ -1,29 +1,20 @@
-import { mergeRefs } from "@solid-primitives/refs";
 import clsx from "clsx";
 import { type JSX, splitProps } from "solid-js";
+import { WindowPopup as WindowPopupPrimitive } from "../../primitives/Window/WindowPopup.tsx";
 import classes from "./index.module.scss";
 import resourceClasses from "./resource.module.scss";
-import { useWindowRootContext } from "./WindowRootContext.tsx";
 
-export interface WindowPopupProps extends JSX.HTMLAttributes<HTMLDivElement> {
-	variant?: typeof classes.darkVariantAttrValue;
-	ref?: (el: HTMLDivElement) => void;
+export interface WindowPopupProps extends WindowPopupPrimitive.Props {
+	variant?: "dark";
 }
 
-export function WindowPopup(props: WindowPopupProps) {
-	const windowRootContext = useWindowRootContext();
-
-	const [local, others] = splitProps(props, ["variant", "class", "ref"]);
-
+export function WindowPopup(props: WindowPopupProps): JSX.Element {
+	const [local, others] = splitProps(props, ["variant", "class"]);
 	return (
-		<div
-			ref={mergeRefs(windowRootContext.setPopupElement, local.ref)}
-			tabindex="-1"
-			class={clsx(resourceClasses.resource_window, classes.popup, local.class)}
-			{...{
-				[`data-${classes.darkVariantAttrName}`]: local.variant,
-			}}
+		<WindowPopupPrimitive
 			{...others}
+			class={clsx(resourceClasses.resource_window, classes.popup, local.class)}
+			data-variant={local.variant}
 		/>
 	);
 }

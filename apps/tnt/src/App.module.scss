@@ -35,6 +35,10 @@
 	.windowContainer {
 		position: relative;
 		z-index: base.$window_container_z_index;
+
+		&[data-window-has-fullscreen] {
+			z-index: base.$dock_z_index + 1;
+		}
 	}
 
 	.dock {

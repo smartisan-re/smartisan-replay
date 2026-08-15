@@ -63,7 +63,7 @@
 	background: #f2f2f2;
 	box-shadow: 0 10px 32px rgba(0, 0, 0, 0.2); // 实际应是一组 skia 阴影参数
 
-	&:not(:focus-within) {
+	&:not([data-active]) {
 		background: #ffffff;
 		box-shadow: 0 10px 16px rgba(0, 0, 0, 0.2); // 实际应是一组 skia 阴影参数
 	}
@@ -72,7 +72,7 @@
 		background: #1f1f1f;
 	}
 
-	&[data-variant="dark"]:not(:focus-within) {
+	&[data-variant="dark"]:not([data-active]) {
 		background: #292929;
 	}
 }
@@ -83,7 +83,7 @@
 
 	@include revone_window_mouse_frame_actived_titlebar.styles;
 
-	:where(.resource_window:not(:focus-within)) & {
+	:where(.resource_window:not([data-active])) & {
 		@include revone_window_mouse_frame_inactived_titlebar.styles;
 	}
 
@@ -91,16 +91,16 @@
 		@include revone_window_mouse_frame_actived_titlebar_dark.styles;
 	}
 
-	:where(.resource_window[data-variant="dark"]:not(:focus-within)) & {
+	:where(.resource_window[data-variant="dark"]:not([data-active])) & {
 		@include revone_window_mouse_frame_inactived_titlebar_dark.styles;
 	}
 
 	// 由素材生成的样式有点不对，在下面覆盖
 	:where(
 			.resource_window,
-			.resource_window:not(:focus-within),
+			.resource_window:not([data-active]),
 			.resource_window[data-variant="dark"],
-			.resource_window[data-variant="dark"]:not(:focus-within)
+			.resource_window[data-variant="dark"]:not([data-active])
 		)
 		& {
 		min-block-size: unset;
@@ -121,7 +121,7 @@
 		@include revone_captionbar_pressed_white.styles;
 	}
 
-	:where(.resource_window:not(:focus-within)) & {
+	:where(.resource_window:not([data-active])) & {
 		@include revone_captionbar_unfocus_white.styles;
 	}
 
@@ -137,7 +137,7 @@
 		}
 	}
 
-	:where(.resource_window[data-variant="dark"]:not(:focus-within)) & {
+	:where(.resource_window[data-variant="dark"]:not([data-active])) & {
 		@include revone_captionbar_unfocus_dark.styles;
 	}
 }
@@ -153,7 +153,7 @@
 		@include revone_captionbar_red_pressed_white.styles;
 	}
 
-	:where(.resource_window:not(:focus-within)) & {
+	:where(.resource_window:not([data-active])) & {
 		@include revone_captionbar_unfocus_white.styles;
 
 		&:hover {
@@ -173,7 +173,7 @@
 		}
 	}
 
-	:where(.resource_window[data-variant="dark"]:not(:focus-within)) & {
+	:where(.resource_window[data-variant="dark"]:not([data-active])) & {
 		@include revone_captionbar_unfocus_dark.styles;
 
 		&:hover {
@@ -222,7 +222,7 @@
 	}
 
 	@if $windowUnfocusedStyle != null {
-		:where(.resource_window:not(:focus-within)) &::before {
+		:where(.resource_window:not([data-active])) &::before {
 			@include meta.apply($windowUnfocusedStyle);
 			@if $windowUnfocusedDisabledStyle != null {
 				&:disabled {
@@ -257,7 +257,7 @@
 	}
 
 	@if $windowUnfocusedDarkStyle != null {
-		:where(.resource_window[data-variant="dark"]:not(:focus-within)) &::before {
+		:where(.resource_window[data-variant="dark"]:not([data-active])) &::before {
 			@include meta.apply($windowUnfocusedDarkStyle);
 			@if $windowUnfocusedDisabledDarkStyle != null {
 				&:disabled {
@@ -294,6 +294,9 @@
 
 .revone_captionbar_mouse_more {
 	@include drawable__revone_captionbar_more_background_selector_white;
+
+	// More 的图标素材只有图标尺寸，无法提供按钮高度；此值取自其他标题栏按钮的参数。
+	block-size: dp(23.3333333333);
 }
 
 .revone_captionbar_mouse_close {
@@ -332,7 +335,7 @@
 	font-weight: bold;
 	color: #00000066;
 
-	:where(.resource_window:not(:focus-within)) & {
+	:where(.resource_window:not([data-active])) & {
 		color: #0000004d;
 	}
 
@@ -385,7 +388,7 @@
 	border-width: dp($borderWidthDp);
 	@include revone_content_frame_actived1.styles;
 
-	:where(.resource_window:not(:focus-within)) & {
+	:where(.resource_window:not([data-active])) & {
 		@include revone_content_frame_inactived1.styles;
 	}
 
@@ -393,7 +396,7 @@
 		@include revone_content_frame_actived1_dark.styles;
 	}
 
-	:where(.resource_window[data-variant="dark"]:not(:focus-within)) & {
+	:where(.resource_window[data-variant="dark"]:not([data-active])) & {
 		@include revone_content_frame_inactived1_dark.styles;
 	}
 }
