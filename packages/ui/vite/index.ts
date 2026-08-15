@@ -13,6 +13,14 @@ export default function vitePresets(): Plugin[] {
 			srcPath: SRC_PATH,
 			entry: "index.ts",
 		}),
+		// Vite prepends aliases returned by later config hooks, so the specific
+		// public subpath must be registered after the package-wide alias.
+		packageSrcAliasPlugin({
+			name: "@sos/ui/primitive:alias",
+			packageName: "@sos/ui/primitive",
+			srcPath: path.resolve(SRC_PATH, "primitives"),
+			entry: "index.ts",
+		}),
 		androidResource(path.resolve(SRC_PATH, "resources")),
 	];
 }

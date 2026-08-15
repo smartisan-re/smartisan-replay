@@ -547,6 +547,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@floating-ui/dom':
+        specifier: ^1.7.6
+        version: 1.7.6
       '@solid-primitives/props':
         specifier: 'catalog:'
         version: 3.2.3(solid-js@1.9.10)
@@ -559,6 +562,9 @@ importers:
       solid-js:
         specifier: 'catalog:'
         version: 1.9.10
+      tabbable:
+        specifier: ^6.4.0
+        version: 6.5.0
     devDependencies:
       '@sos/packages-typescript-config':
         specifier: workspace:*
@@ -572,6 +578,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
+      happy-dom:
+        specifier: ^20.9.0
+        version: 20.9.0
       sass-embedded:
         specifier: 'catalog:'
         version: 1.97.3
@@ -581,6 +590,12 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
+      vite-plugin-solid:
+        specifier: 'catalog:'
+        version: 2.11.10(solid-js@1.9.10)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.0(@types/node@24.10.4)(happy-dom@20.9.0)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
 
   utils/resource:
     dependencies:
@@ -2705,6 +2720,9 @@ packages:
   sync-message-port@1.2.0:
     resolution: {integrity: sha512-gAQ9qrUN/UCypHtGFbbe7Rc/f9bzO88IwrG8TDo/aMKAApKyD6E3W4Cm0EfhfBb6Z6SKt59tTCTfD+n1xmAvMg==}
     engines: {node: '>=16.0.0'}
+
+  tabbable@6.5.0:
+    resolution: {integrity: sha512-wieBHXygIm7OyQOu5hQlkk62/WyCFYGlWg7L6/ZCUZwx0o398Zkn4pVmMyfYhfMG8kGrj/Krt8eIk6UKC6VzwA==}
 
   tapable@2.3.3:
     resolution: {integrity: sha512-uxc/zpqFg6x7C8vOE7lh6Lbda8eEL9zmVm/PLeTPBRhh1xCgdWaQ+J1CUieGpIfm2HdtsUpRv+HshiasBMcc6A==}
@@ -4983,6 +5001,8 @@ snapshots:
       sync-message-port: 1.2.0
 
   sync-message-port@1.2.0: {}
+
+  tabbable@6.5.0: {}
 
   tapable@2.3.3: {}
 

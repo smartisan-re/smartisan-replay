@@ -20,6 +20,10 @@ export type ElementOf<Tag extends IntrinsicTag> = Tag extends keyof HTMLElementT
 
 type AnyProps = Record<string, any>;
 
+type DataAttributes = {
+	[Name in `data-${string}`]?: string | number | boolean | null | undefined;
+};
+
 const combineProps = solidCombineProps as (...sources: any[]) => any;
 
 export type RenderFunction<Tag extends IntrinsicTag> = (props: PropsOf<Tag>) => JSX.Element;
@@ -120,11 +124,12 @@ export namespace useRender {
 		children?: JSX.Element | ((...args: any[]) => JSX.Element);
 	}
 
-	export type ComponentProps<Tag extends IntrinsicTag> = Omit<PropsOf<Tag>, "ref" | "children"> & {
-		render?: RenderProp<Tag>;
-		ref?: Ref<ElementOf<Tag>>;
-		children?: JSX.Element | ((...args: any[]) => JSX.Element);
-	};
+	export type ComponentProps<Tag extends IntrinsicTag> = Omit<PropsOf<Tag>, "ref" | "children"> &
+		DataAttributes & {
+			render?: RenderProp<Tag>;
+			ref?: Ref<ElementOf<Tag>>;
+			children?: JSX.Element | ((...args: any[]) => JSX.Element);
+		};
 
 	export type ReturnValue<Tag extends IntrinsicTag, Enabled extends boolean | undefined> = (
 		props?: PropsOf<Tag>,
