@@ -15,6 +15,9 @@
 @use "./resources/compass_dial_highlight.scss";
 @use "./resources/_line.scss";
 
+@use "./resources/box_bj.scss";
+@use "./resources/mobile_phone_calibration.scss";
+
 .root {
 	inline-size: 100%;
 	block-size: 100%;
@@ -120,5 +123,33 @@
 			vertical-align: middle;
 			@include line.style;
 		}
+	}
+}
+
+.calibration_layout {
+	.mipmap__box_bj {
+		@include box_bj.layoutStyles;
+		@include box_bj.paintingStyles;
+
+		position: relative;
+		margin-inline: dp(18);
+		margin-block-start: dp(18);
+		block-size: dp(177);
+
+		.mipmap__mobile_phone_calibration {
+			position: absolute;
+			inset-inline: 0;
+			inset-block: 0;
+			margin: auto;
+			max-width: 100%;
+
+			@include mobile_phone_calibration.styles;
+		}
+	}
+
+	.style__CalibrationTips {
+		margin-inline: dp(18);
+		margin-block: dp(12);
+		color: #0000009a;
 	}
 }

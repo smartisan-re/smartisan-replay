@@ -1,6 +1,6 @@
-import { SearchBarRoot as SearchBarRootSos } from "@sos/ui/components/SearchBar/SearchBarRoot.tsx";
 import clsx from "clsx";
 import { type JSX, splitProps } from "solid-js";
+import { SearchBarRoot as SearchBarRootSos } from "../../../components/SearchBar/SearchBarRoot.tsx";
 import classes from "../index.module.scss";
 
 interface SearchBarProps extends JSX.HTMLAttributes<HTMLDivElement> {}
