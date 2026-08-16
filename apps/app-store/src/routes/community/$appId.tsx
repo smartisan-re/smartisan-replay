@@ -43,7 +43,7 @@ export default function AppIdRoute() {
 					/>
 					<AppLayout.MainContent>
 						<AppDetailHeader app={value()} class={classes.layout__tv_item_app_detail_header} />
-						<Show when={value().images?.length ? value().images : undefined}>
+						<Show when={value().images}>
 							{(images) => (
 								<>
 									<AppImages images={images()} class={classes.recycler_view_image} />
@@ -52,7 +52,11 @@ export default function AppIdRoute() {
 							)}
 						</Show>
 
-						<AppBrief class={classes.recycler_view_image} content={value().description} />
+						<Show when={value().description}>
+							{(description) => (
+								<AppBrief class={classes.recycler_view_image} content={description()} />
+							)}
+						</Show>
 					</AppLayout.MainContent>
 				</AppLayout.Main>
 			)}

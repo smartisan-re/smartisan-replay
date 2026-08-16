@@ -4,7 +4,7 @@ import { createResource, For } from "solid-js";
 import commonClasses from "../route.module.scss";
 import classes from "./index.module.scss";
 
-export const route = defineRoute("/icons/system-common");
+export const route = defineRoute({ path: "/system-common", to: "/icons/system-common" });
 
 declare module "@sos/app-app-store/router.api.ts" {
 	interface AppStoreRouteRegistry {

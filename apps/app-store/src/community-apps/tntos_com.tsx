@@ -8,6 +8,6 @@ export const tntos_com: CommunityAppsMetadata = {
 	authorUrl: "https://github.com/smartisan-re",
 	url: "https://github.com/smartisan-re/smartisan-replay",
 	icon: iconUrl,
-	brief: "在浏览器重现TNT操作系统。",
-	description: "在浏览器重现TNT操作系统。",
+	brief: "在浏览器重现 TNT 操作系统。",
+	description: "在浏览器重现 TNT 操作系统。",
 };

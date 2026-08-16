@@ -19,8 +19,6 @@
 	gap: dp(12);
 
 	.iv_icon {
-		inline-size: dp(48);
-		block-size: dp(48);
 	}
 
 	.tv_name {
@@ -43,6 +41,7 @@
 		color: #00000099;
 		@include app_status_view_bg.styles;
 		min-block-size: unset;
+		block-size: dp(48);
 	}
 
 	.tv_bottom_space {
@@ -51,5 +50,34 @@
 		inset-block-end: 0;
 		block-size: dp(1);
 		@include line.styles;
+	}
+}
+
+.iconContainer {
+	position: relative;
+	inline-size: dp(48);
+	block-size: dp(48);
+
+	.iv_icon {
+		position: absolute;
+		inset: 0;
+	}
+
+	&.iconWithAuthor .iv_icon {
+		position: absolute;
+		inset-inline: 0 auto;
+		inset-block: 0 auto;
+		inline-size: dp(42);
+		block-size: dp(42);
+	}
+
+	.authorPhoto {
+		position: absolute;
+		inset-inline: auto 0;
+		inset-block: auto 0;
+		inline-size: dp(24);
+		block-size: dp(24);
+		border-radius: dp(16);
+		box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.2);
 	}
 }
