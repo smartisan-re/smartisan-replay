@@ -8,12 +8,13 @@ import {
 	useResolvedPath,
 	useSearchParams,
 } from "../hooks/index.ts";
-// Compile-only contract test. `@ts-expect-error` cases ensure invalid route calls stay rejected.
 import { Link } from "../Link.tsx";
 import { MemoryRouter } from "../MemoryRouter.tsx";
 import { redirect } from "../redirect.ts";
 import type { RouterApi } from "../registry.ts";
 import { Route, type RouteProps } from "../Route.tsx";
+// Compile-only contract test. `@ts-expect-error` cases ensure invalid route calls stay rejected.
+import { RouterHost } from "../RouterHost/index.ts";
 
 const DetailRoute = defineRoute({
 	path: "/:itemId?",
@@ -48,6 +49,9 @@ const legacyRouteDefinitionProps: Parameters<typeof MemoryRouter>[0] = {
 const legacyStringLink = Link({ route: SettingsRoute, href: "/settings" });
 
 function Typecheck() {
+	const routerHostRootProps = {
+		activeScopeId: "note-window",
+	} satisfies RouterHost.Root.Props;
 	const params = useParams(DetailRoute);
 	const [searchParams, setSearchParams] = useSearchParams(DetailRoute);
 	const hash = useHash(DetailRoute);
@@ -255,6 +259,14 @@ function Typecheck() {
 
 	return (
 		<>
+			<RouterHost.Root
+				{...routerHostRootProps}
+				onRequestOpen={(scopeKey) => scopeKey satisfies string}
+			>
+				<RouterHost.Scope scopeId="note-window" scopeKey="note">
+					<MemoryRouter />
+				</RouterHost.Scope>
+			</RouterHost.Root>
 			<Route
 				route={DetailRoute}
 				preload={({ params: preloadParams }) => preloadParams.groupId}

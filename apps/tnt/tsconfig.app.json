@@ -9,6 +9,8 @@
 		"paths": {
 			"@sos/app/types": ["../../apps/app/src/types/index.ts"],
 			"@sos/app-tnt/*": ["./src/*"],
+			"@sos/router": ["../../packages/router/src/index.ts"],
+			"@sos/router/*": ["../../packages/router/src/*"],
 			"@sos/ui": ["../../packages/ui/src/index.ts"],
 			"@sos/ui/*": ["../../packages/ui/src/*"],
 			"@sos/app-note": ["../../apps/note/src/index.ts"],

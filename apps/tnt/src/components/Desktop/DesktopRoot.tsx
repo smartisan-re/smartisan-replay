@@ -5,6 +5,7 @@ import * as Compass from "@sos/app-compass";
 import * as Note from "@sos/app-note";
 import * as Security from "@sos/app-security";
 import * as Settings from "@sos/app-settings";
+import { RouterHost } from "@sos/router";
 import { Window } from "@sos/ui/primitive";
 import { createSignal, type JSX } from "solid-js";
 import { createStore, produce } from "solid-js/store";
@@ -37,6 +38,7 @@ export function DesktopRoot(props: DesktopRootProps): JSX.Element {
 
 	const [windowInstances, setWindowInstances] = createStore<Record<string, DesktopWindowState>>({});
 	const [creationOrder, setCreationOrder] = createSignal<string[]>([]);
+	const [activeWindowId, setActiveWindowId] = createSignal<string>();
 	const [containerElement, setContainerElement] = createSignal<HTMLElement | undefined>(undefined);
 
 	const computeCenteredPosition = (size: WindowSize): WindowPosition => {
@@ -86,6 +88,15 @@ export function DesktopRoot(props: DesktopRootProps): JSX.Element {
 		ensureWindow(id);
 	};
 
+	const openApp = (appKey: string) => {
+		const entry = REGISTERED_APPS.find((entry) => entry.metadata.appKey === appKey);
+		if (!entry) {
+			console.warn(`Desktop: unknown app key "${appKey}"`);
+			return;
+		}
+		openWindow(entry.metadata.id);
+	};
+
 	const closeWindow = (id: string) => {
 		if (!windowInstances[id]) return;
 		setCreationOrder((current) => current.filter((entryId) => entryId !== id));
@@ -107,24 +118,26 @@ export function DesktopRoot(props: DesktopRootProps): JSX.Element {
 	};
 
 	return (
-		<Window.Manager>
-			<DesktopRootContext.Provider
-				value={{
-					registry,
-					windowInstances,
-					setWindowInstances,
-					creationOrder,
-					containerElement,
-					setContainerElement,
-					openWindow,
-					closeWindow,
-					updateWindowSize,
-					updateWindowPosition,
-				}}
-			>
-				{props.children}
-			</DesktopRootContext.Provider>
-		</Window.Manager>
+		<RouterHost.Root activeScopeId={activeWindowId()} onRequestOpen={openApp}>
+			<Window.Manager onActiveWindowChange={setActiveWindowId}>
+				<DesktopRootContext.Provider
+					value={{
+						registry,
+						windowInstances,
+						setWindowInstances,
+						creationOrder,
+						containerElement,
+						setContainerElement,
+						openWindow,
+						closeWindow,
+						updateWindowSize,
+						updateWindowPosition,
+					}}
+				>
+					{props.children}
+				</DesktopRootContext.Provider>
+			</Window.Manager>
+		</RouterHost.Root>
 	);
 }
 

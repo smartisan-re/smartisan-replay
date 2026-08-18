@@ -13,6 +13,7 @@
 		"typecheck": "tsc -b --noEmit"
 	},
 	"dependencies": {
+		"@sos/router": "workspace:*",
 		"@sos/ui": "workspace:*"
 	},
 	"devDependencies": {

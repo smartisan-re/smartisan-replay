@@ -1,4 +1,4 @@
-import { createSignal, type JSX } from "solid-js";
+import { createEffect, createSignal, on, type JSX } from "solid-js";
 import {
 	WindowManagerContext,
 	type WindowBoundaryRect,
@@ -13,6 +13,8 @@ export interface WindowManagerProps {
 	fullscreenLayer?: number;
 	/** Called whenever the manager enters or leaves application fullscreen. */
 	onFullscreenChange?: (fullscreen: boolean) => void;
+	/** Called when the topmost available window changes. */
+	onActiveWindowChange?: (id: string | undefined) => void;
 	children?: JSX.Element;
 }
 
@@ -49,6 +51,8 @@ export function WindowManager(props: WindowManagerProps): JSX.Element {
 		}
 		return undefined;
 	};
+
+	createEffect(on(activeWindowId, (id) => props.onActiveWindowChange?.(id)));
 
 	const focusTopWindow = () => {
 		const id = activeWindowId();

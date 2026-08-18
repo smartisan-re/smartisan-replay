@@ -124,9 +124,11 @@ function mountWindow() {
 
 describe("Window", () => {
 	it("owns activation and layer ordering for managed windows", async () => {
+		const [unrelatedValue, setUnrelatedValue] = createSignal(0);
+		const activeWindowChanges = vi.fn(() => unrelatedValue());
 		dispose = render(
 			() => (
-				<Window.Manager baseLayer={10}>
+				<Window.Manager baseLayer={10} onActiveWindowChange={activeWindowChanges}>
 					<Window.Stage>
 						<Window.Root
 							id="first"
@@ -174,6 +176,7 @@ describe("Window", () => {
 		expect(container.querySelector("[data-testid=second-popup]")?.hasAttribute("data-active")).toBe(
 			true,
 		);
+		expect(activeWindowChanges).toHaveBeenLastCalledWith("second");
 
 		container
 			.querySelector<HTMLElement>("[data-testid=first-popup]")
@@ -184,6 +187,12 @@ describe("Window", () => {
 		expect(container.querySelector("[data-testid=first-popup]")?.hasAttribute("data-active")).toBe(
 			true,
 		);
+		expect(activeWindowChanges).toHaveBeenLastCalledWith("first");
+
+		const callCount = activeWindowChanges.mock.calls.length;
+		setUnrelatedValue(1);
+		await Promise.resolve();
+		expect(activeWindowChanges).toHaveBeenCalledTimes(callCount);
 	});
 
 	it("keeps the active window on its layer while it minimizes", async () => {

@@ -14,7 +14,6 @@
 	},
 	"dependencies": {
 		"@solid-primitives/refs": "catalog:",
-		"@solidjs/router": "catalog:",
 		"@sos/app-tnt": "workspace:*",
 		"clsx": "catalog:",
 		"solid-js": "catalog:"
