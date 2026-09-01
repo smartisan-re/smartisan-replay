@@ -244,6 +244,21 @@ Dialog is a modal surface rather than an anchored surface.
 `DialogRootImpl` is intentionally the policy seam shared with AlertDialog. Keep
 the reusable modal machinery here rather than copying Dialog parts.
 
+### Drawer
+
+Drawer is a swipe-dismissible modal variant built on the shared Dialog parts.
+Its Root adds swipe direction and Provider reporting, Viewport arbitrates
+pointer/touch dragging against controls and scrollable content, Popup publishes
+swipe state and exit height variables, and Content excludes non-touch swipe
+starts. Provider, Indent, and IndentBackground coordinate application-level
+background indentation while any descendant Drawer is open.
+
+Unlike Base UI's Drawer-specific Backdrop, this library's Drawer.Backdrop
+intentionally inherits Dialog.Backdrop behavior and does not add
+`pointer-events: none` while `open` is false but an exit transition remains
+present. This is a known compatibility difference shared with the local Dialog
+architecture; keep it documented unless the common Backdrop policy is changed.
+
 ### AlertDialog
 
 AlertDialog is a Dialog policy variant for decisions requiring an explicit

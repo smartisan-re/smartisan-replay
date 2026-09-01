@@ -26,6 +26,8 @@ export interface CreateFocusScopeOptions {
 	initialFocus?: Accessor<FocusTarget>;
 	/** Element to focus when the scope deactivates. `false` disables restoration. */
 	returnFocus?: Accessor<FocusTarget>;
+	/** Whether an explicit return target should override focus moved outside during exit. */
+	forceReturnFocus?: Accessor<boolean>;
 	/** Optional logical environment that limits trapping to one window or overlay region. */
 	scope?: Accessor<OverlayScopeContextValue | undefined>;
 }
@@ -309,6 +311,7 @@ export function createFocusScope(options: CreateFocusScopeOptions): void {
 			const activeElement = ownerDocument.activeElement;
 			const requestedTarget = options.returnFocus?.();
 			if (requestedTarget === false) return;
+			const forceReturnFocus = options.forceReturnFocus?.() ?? false;
 			const resolveReturnTarget = () => {
 				// An explicit target is component policy (for example, a nested Popover's
 				// Trigger) and remains authoritative as long as it is still connected.
@@ -320,6 +323,7 @@ export function createFocusScope(options: CreateFocusScopeOptions): void {
 			// outside this scope while its exit transition was still present.
 			const containers = getScopeContainers(container, options.branches);
 			if (
+				!forceReturnFocus &&
 				activeElement &&
 				activeElement !== ownerDocument.body &&
 				!containsFocusTarget(containers, activeElement)

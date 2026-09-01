@@ -166,6 +166,109 @@ describe("Dialog", () => {
 		expect(onOpenChange).toHaveBeenLastCalledWith(false);
 	});
 
+	it("supports ref-only initial and final focus targets", async () => {
+		let initialTarget: HTMLButtonElement | undefined;
+		let finalTarget: HTMLButtonElement | undefined;
+		dispose = render(
+			() => (
+				<div>
+					<button ref={(element) => (finalTarget = element)}>Final target</button>
+					<Dialog.Root>
+						<Dialog.Trigger>Open focused dialog</Dialog.Trigger>
+						<Dialog.Portal>
+							<Dialog.Popup initialFocus={() => initialTarget} finalFocus={() => finalTarget}>
+								<button type="button">First action</button>
+								<button ref={(element) => (initialTarget = element)}>Initial target</button>
+								<Dialog.Close>Close focused dialog</Dialog.Close>
+							</Dialog.Popup>
+						</Dialog.Portal>
+					</Dialog.Root>
+				</div>
+			),
+			container,
+		);
+
+		buttonWithText("Open focused dialog")?.click();
+		await vi.waitFor(() => expect(document.activeElement).toBe(initialTarget));
+
+		buttonWithText("Close focused dialog")?.click();
+		await flushMicrotasks();
+		expect(document.activeElement).toBe(finalTarget);
+	});
+
+	it("allows automatic initial and final focus to be disabled", async () => {
+		dispose = render(
+			() => (
+				<Dialog.Root>
+					<Dialog.Trigger>Open unmanaged dialog</Dialog.Trigger>
+					<Dialog.Portal>
+						<Dialog.Popup initialFocus={false} finalFocus={false}>
+							<button type="button">Action</button>
+							<Dialog.Close>Close unmanaged dialog</Dialog.Close>
+						</Dialog.Popup>
+					</Dialog.Portal>
+				</Dialog.Root>
+			),
+			container,
+		);
+
+		const trigger = buttonWithText("Open unmanaged dialog");
+		trigger?.focus();
+		trigger?.click();
+		await flushMicrotasks();
+		expect(document.activeElement).toBe(trigger);
+
+		const closeButton = buttonWithText("Close unmanaged dialog");
+		closeButton?.focus();
+		expect(document.activeElement).toBe(closeButton);
+		closeButton?.click();
+		await flushMicrotasks();
+		expect(document.activeElement).not.toBe(trigger);
+	});
+
+	it("applies explicit final focus after the exit transition completes", async () => {
+		const runAnimationFrame = installControlledAnimationFrames();
+		const [open, setOpen] = createSignal(true);
+		let finalTarget: HTMLButtonElement | undefined;
+		let currentTransition: ReturnType<typeof createPendingTransition> | undefined;
+		dispose = render(
+			() => (
+				<div>
+					<button ref={(element) => (finalTarget = element)}>Animated final target</button>
+					<Dialog.Root open={open()}>
+						<Dialog.Portal>
+							<Dialog.Popup
+								aria-label="Animated focused dialog"
+								finalFocus={() => finalTarget}
+								ref={(element) => {
+									element.getAnimations = () =>
+										currentTransition ? [currentTransition.animation] : [];
+								}}
+							/>
+						</Dialog.Portal>
+					</Dialog.Root>
+				</div>
+			),
+			container,
+		);
+
+		runAnimationFrame();
+		await vi.waitFor(() =>
+			expect(document.activeElement).toBe(
+				document.querySelector('[aria-label="Animated focused dialog"]'),
+			),
+		);
+
+		currentTransition = createPendingTransition();
+		setOpen(false);
+		await flushMicrotasks();
+		expect(document.activeElement).not.toBe(finalTarget);
+
+		runAnimationFrame();
+		currentTransition.finish();
+		await vi.waitFor(() => expect(document.activeElement).toBe(finalTarget));
+	});
+
 	it("closes on Escape and an intentional backdrop click, restoring trigger focus", async () => {
 		const trigger = mountDialog();
 		trigger.click();

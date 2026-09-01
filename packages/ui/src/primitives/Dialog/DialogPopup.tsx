@@ -1,6 +1,7 @@
 import { mergeRefs } from "@solid-primitives/refs";
-import { createSignal, type JSX, mergeProps, onCleanup, splitProps } from "solid-js";
+import { type Accessor, createSignal, type JSX, mergeProps, onCleanup, splitProps } from "solid-js";
 import { useRender } from "../../hooks/useRender.tsx";
+import { callHandler } from "../../utils/callHandler.ts";
 import { createFocusScope } from "../internal/focus/createFocusScope.ts";
 import {
 	getOverlayPortalDescendants,
@@ -10,10 +11,28 @@ import {
 import { getOpenTransitionStateProps } from "../internal/transition/getOpenTransitionStateProps.ts";
 import { useDialogRootContext } from "./DialogRootContext.tsx";
 
-export interface DialogPopupProps extends useRender.ComponentProps<"div"> {}
+type DialogPopupFocusRef = Accessor<HTMLElement | null | undefined>;
+
+const COMPOSITE_KEYS = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"]);
+
+export interface DialogPopupProps extends useRender.ComponentProps<"div"> {
+	/** Element to focus when the popup opens. `false` disables initial focus. */
+	initialFocus?: DialogPopupFocusRef | false;
+	/** Element to focus after the popup closes. `false` disables focus restoration. */
+	finalFocus?: DialogPopupFocusRef | false;
+}
+
+interface DialogPopupImplProps extends DialogPopupProps {
+	defaultInitialFocus: "first-tabbable" | "popup";
+}
 
 /** The accessible container for the dialog contents. */
 export function DialogPopup(props: DialogPopupProps): JSX.Element {
+	return <DialogPopupImpl {...props} defaultInitialFocus="first-tabbable" />;
+}
+
+/** Shared implementation used by Dialog.Popup and Drawer.Popup. */
+export function DialogPopupImpl(props: DialogPopupImplProps): JSX.Element {
 	const context = useDialogRootContext();
 	const [local, others] = splitProps(props, [
 		"children",
@@ -25,11 +44,15 @@ export function DialogPopup(props: DialogPopupProps): JSX.Element {
 		"tabIndex",
 		"aria-labelledby",
 		"aria-describedby",
+		"onKeyDown",
 		"hidden",
 		"data-open",
 		"data-closed",
 		"data-starting-style",
 		"data-ending-style",
+		"initialFocus",
+		"finalFocus",
+		"defaultInitialFocus",
 	]);
 	const [popupElement, setPopupElement] = createSignal<HTMLElement>();
 	const overlayScope = useOverlayPortalScope();
@@ -41,7 +64,18 @@ export function DialogPopup(props: DialogPopupProps): JSX.Element {
 		container: popupElement,
 		branches: () => getOverlayPortalDescendants(portalNode),
 		trapped: () => true,
-		returnFocus: () => (context.restoreFocus() ? context.triggerElement() : false),
+		initialFocus: () => {
+			if (local.initialFocus === false) return false;
+			return (
+				local.initialFocus?.() ??
+				(local.defaultInitialFocus === "popup" ? popupElement() : undefined)
+			);
+		},
+		returnFocus: () => {
+			if (!context.restoreFocus() || local.finalFocus === false) return false;
+			return local.finalFocus?.() ?? context.triggerElement();
+		},
+		forceReturnFocus: () => local.finalFocus !== undefined && local.finalFocus !== false,
 		scope: () => overlayScope,
 	});
 
@@ -49,6 +83,11 @@ export function DialogPopup(props: DialogPopupProps): JSX.Element {
 		const element = popupElement();
 		if (context.popupElement() === element) context.setPopupElement(undefined);
 	});
+
+	const handleKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (event) => {
+		if (callHandler(event, local.onKeyDown)) return;
+		if (COMPOSITE_KEYS.has(event.key)) event.stopPropagation();
+	};
 
 	const element = useRender({
 		get render() {
@@ -88,6 +127,7 @@ export function DialogPopup(props: DialogPopupProps): JSX.Element {
 				get ["aria-describedby"]() {
 					return local["aria-describedby"] ?? context.descriptionId();
 				},
+				onKeyDown: handleKeyDown,
 			},
 		),
 	});

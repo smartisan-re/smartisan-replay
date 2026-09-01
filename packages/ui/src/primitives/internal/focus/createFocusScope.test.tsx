@@ -23,6 +23,7 @@ interface FocusScopeHarnessProps {
 	initialFocusActive?: Accessor<boolean>;
 	trapped?: Accessor<boolean>;
 	returnFocus?: Accessor<FocusTarget>;
+	forceReturnFocus?: Accessor<boolean>;
 }
 
 function FocusScopeHarness(props: FocusScopeHarnessProps) {
@@ -33,6 +34,7 @@ function FocusScopeHarness(props: FocusScopeHarnessProps) {
 		container: scopeElement,
 		trapped: props.trapped,
 		returnFocus: props.returnFocus,
+		forceReturnFocus: props.forceReturnFocus,
 	});
 
 	return (
@@ -169,6 +171,33 @@ describe("createFocusScope", () => {
 
 		expect(document.activeElement).toBe(outside);
 		trigger.remove();
+		outside.remove();
+	});
+
+	it("honors a forced return target after focus moves outside the scope", async () => {
+		const target = document.createElement("button");
+		const outside = document.createElement("button");
+		document.body.append(target, outside);
+		target.focus();
+		const [active, setActive] = createSignal(true);
+		dispose = render(
+			() => (
+				<FocusScopeHarness
+					active={active}
+					returnFocus={() => target}
+					forceReturnFocus={() => true}
+				/>
+			),
+			container,
+		);
+		await vi.waitFor(() => expect(document.activeElement?.textContent).toBe("First"));
+
+		outside.focus();
+		setActive(false);
+		await Promise.resolve();
+
+		expect(document.activeElement).toBe(target);
+		target.remove();
 		outside.remove();
 	});
 
