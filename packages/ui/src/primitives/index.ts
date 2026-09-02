@@ -3,6 +3,7 @@ export * from "./ContextMenu";
 export * from "./Dialog";
 export * from "./Drawer";
 export * from "./Menu";
+export * from "./Pagination";
 export * from "./Popover";
 export * from "./Radio";
 export * from "./RadioGroup";
