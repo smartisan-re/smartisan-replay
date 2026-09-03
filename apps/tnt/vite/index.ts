@@ -20,6 +20,10 @@ import {
 	scssImportersPresets as appNoteImportersPresets,
 } from "@sos/app-note/vite";
 import {
+	vitePresets as appPhonePresets,
+	scssImportersPresets as appPhoneImportersPresets,
+} from "@sos/app-phone/vite";
+import {
 	vitePresets as appSecurityPresets,
 	scssImportersPresets as appSecurityImportersPresets,
 } from "@sos/app-security/vite";
@@ -47,6 +51,7 @@ export function vitePresets(): Plugin[] {
 		...appSettingsPresets(),
 		...appIconGalleryPresets(),
 		...appCompassPresets(),
+		...appPhonePresets(),
 		...appBrowserPresets(),
 		...appSecurityPresets(),
 		...appCalculatorPresets(),
@@ -73,6 +78,7 @@ export function scssImportersPresets() {
 		...appSettingsImportersPresets(),
 		...appIconGalleryImportersPresets(),
 		...appCompassImportersPresets(),
+		...appPhoneImportersPresets(),
 		...appBrowserImportersPresets(),
 		...appSecurityImportersPresets(),
 		...appCalculatorImportersPresets(),

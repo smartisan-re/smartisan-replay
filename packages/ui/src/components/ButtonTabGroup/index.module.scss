@@ -1,0 +1,60 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos-jadx/app/src/main/java/smartisanos/widget/BarsHelper.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos-jadx/app/src/main/java/smartisanos/widget/ButtonTabGroup.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "resources/filter_btn_left";
+@use "resources/filter_btn_left_pressed";
+@use "resources/filter_btn_middle";
+@use "resources/filter_btn_middle_pressed";
+@use "resources/filter_btn_right";
+@use "resources/filter_btn_right_pressed";
+
+.root {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: auto;
+	align-items: stretch;
+	block-size: dp(48);
+}
+
+.item {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	inline-size: dp(80);
+	font-size: sp(13.5);
+	font-weight: 700;
+	white-space: nowrap;
+	appearance: none;
+	color: rgb(0 0 0 / 60%);
+	@include filter_btn_middle.paintingStyles;
+
+	&[data-activated="true"],
+	&:active {
+		color: #fff;
+		text-shadow: 0 dp(-2) dp(0.1) rgb(0 0 0 / 15%);
+
+		@include filter_btn_middle_pressed.paintingStyles;
+	}
+}
+
+.item:first-child {
+	@include filter_btn_left.paintingStyles;
+
+	&[data-activated="true"],
+	&:active {
+		@include filter_btn_left_pressed.paintingStyles;
+	}
+}
+
+.item:last-child {
+	@include filter_btn_right.paintingStyles;
+
+	&[data-activated="true"],
+	&:active {
+		@include filter_btn_right_pressed.paintingStyles;
+	}
+}

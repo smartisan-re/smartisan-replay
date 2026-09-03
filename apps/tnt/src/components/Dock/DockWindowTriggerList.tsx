@@ -3,6 +3,7 @@ import * as Browser from "@sos/app-browser";
 import * as Calculator from "@sos/app-calculator";
 import * as Compass from "@sos/app-compass";
 import * as Note from "@sos/app-note";
+import * as Phone from "@sos/app-phone";
 import * as Security from "@sos/app-security";
 import * as Settings from "@sos/app-settings";
 import { DockIcon } from "@sos/app-tnt/components/Dock/DockIcon.tsx";
@@ -21,6 +22,7 @@ const PINNED_APPS: readonly AppType.Metadata[] = [
 	Browser.metadata,
 	Security.metadata,
 	Calculator.metadata,
+	Phone.metadata,
 	WhiteBoard.metadata,
 ];
 

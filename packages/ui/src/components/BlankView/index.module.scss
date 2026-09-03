@@ -1,0 +1,39 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/blank_view.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.root {
+	display: grid;
+	grid-auto-flow: row;
+	grid-auto-columns: auto;
+	justify-items: center;
+}
+
+.empty_image {
+	inline-size: dp(120);
+	block-size: dp(120);
+}
+
+.root[data-size="small"] .empty_image {
+	inline-size: dp(60);
+	block-size: dp(60);
+}
+
+.empty_primary_hint {
+	margin-block-start: dp(18);
+	margin-inline: dp(60);
+	color: #00000026;
+	font-size: sp(20);
+	font-weight: 700;
+	text-align: center;
+}
+
+.empty_secondary_hint {
+	margin-block: dp(5) dp(40);
+	margin-inline: dp(60);
+	color: #00000026;
+	font-size: sp(13.5);
+	text-align: center;
+}

@@ -24,6 +24,7 @@
 		"@sos/app-calculator": "workspace:*",
 		"@sos/app-compass": "workspace:*",
 		"@sos/app-note": "workspace:*",
+		"@sos/app-phone": "workspace:*",
 		"@sos/app-security": "workspace:*",
 		"@sos/app-settings": "workspace:*",
 		"@sos/app-white-board": "workspace:*",

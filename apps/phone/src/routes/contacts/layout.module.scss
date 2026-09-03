@@ -1,0 +1,21 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/contact_city_fragment.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.contacts_frame_view {
+	block-size: 100%;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+}
+
+.sct_contact_titlebar {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	background-color: #fff;
+}
+
+.outletContainer {
+}

@@ -1,0 +1,48 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/contact_city_fragment.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-phone/resources-framework/divider_bg";
+@use "@sos/app-phone/resources-framework/title_bar_shadow";
+
+.contacts_body {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	block-size: 100%;
+}
+
+.search_or_option_bar {
+	position: relative;
+
+	&::before {
+		content: "";
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 100%;
+
+		@include divider_bg.styles;
+		inline-size: 100%;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	&::after {
+		content: "";
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 100%;
+
+		@include title_bar_shadow.styles;
+		inline-size: 100%;
+		z-index: 1;
+		pointer-events: none;
+	}
+}
+
+.main_list {
+	overflow: auto;
+}

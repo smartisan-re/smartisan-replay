@@ -1,0 +1,38 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-phone/resources/roundphotobg";
+
+@font-face {
+	font-family: "__contacts_avatar";
+	font-weight: 900;
+	font-style: normal;
+	src: url("@sos/app-phone/assets/fonts/Gotham-Ultra.otf") format("opentype");
+}
+
+@font-face {
+	font-family: "__contacts_avatar";
+	font-weight: 900;
+	font-style: normal;
+	src: url("@sos/app-phone/assets/fonts/FZCCHK.TTF") format("truetype");
+}
+
+.root {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	overflow: hidden;
+	@include roundphotobg.styles;
+}
+
+.textAvatarContent {
+	font-family: "__contacts_avatar", system-ui;
+	font-weight: 900;
+	color: white;
+	white-space: nowrap;
+	text-transform: uppercase;
+	font-size: dp(32);
+	line-height: 1;
+	position: relative;
+	top: 0.1em;
+}
