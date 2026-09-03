@@ -27,6 +27,10 @@ import {
 	vitePresets as appSettingsPresets,
 	scssImportersPresets as appSettingsImportersPresets,
 } from "@sos/app-settings/vite";
+import {
+	vitePresets as appWhiteBoardPresets,
+	scssImportersPresets as appWhiteBoardImportersPresets,
+} from "@sos/app-white-board/vite";
 import androidResource from "@sos/utils-resource/vite";
 import {
 	packageSrcAliasPlugin,
@@ -46,6 +50,7 @@ export function vitePresets(): Plugin[] {
 		...appBrowserPresets(),
 		...appSecurityPresets(),
 		...appCalculatorPresets(),
+		...appWhiteBoardPresets(),
 
 		packageSrcAliasPlugin({
 			name: "@sos/app-tnt:alias",
@@ -71,6 +76,7 @@ export function scssImportersPresets() {
 		...appBrowserImportersPresets(),
 		...appSecurityImportersPresets(),
 		...appCalculatorImportersPresets(),
+		...appWhiteBoardImportersPresets(),
 
 		packageSrcSassImporter({ packageName: "@sos/app-tnt", srcPath: SRC_PATH }),
 	];

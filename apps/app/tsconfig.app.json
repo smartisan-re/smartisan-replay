@@ -24,7 +24,9 @@
 			"@sos/app-security": ["../../apps/security/src/index.ts"],
 			"@sos/app-security/*": ["../../apps/security/src/*"],
 			"@sos/app-calculator": ["../../apps/calculator/src/index.ts"],
-			"@sos/app-calculator/*": ["../../apps/calculator/src/*"]
+			"@sos/app-calculator/*": ["../../apps/calculator/src/*"],
+			"@sos/app-white-board": ["../../apps/white-board/src/index.ts"],
+			"@sos/app-white-board/*": ["../../apps/white-board/src/*"]
 		}
 	},
 	"include": ["src"]

@@ -5,6 +5,7 @@ import * as Compass from "@sos/app-compass";
 import * as Note from "@sos/app-note";
 import * as Security from "@sos/app-security";
 import * as Settings from "@sos/app-settings";
+import * as WhiteBoard from "@sos/app-white-board";
 import { RouterHost } from "@sos/router";
 import { Window } from "@sos/ui/primitive";
 import { createSignal, type JSX } from "solid-js";
@@ -25,6 +26,7 @@ const REGISTERED_APPS: readonly DesktopAppEntry[] = [
 	{ metadata: Browser.metadata, Component: Browser.App },
 	{ metadata: Security.metadata, Component: Security.App },
 	{ metadata: Calculator.metadata, Component: Calculator.App },
+	{ metadata: WhiteBoard.metadata, Component: WhiteBoard.App },
 ];
 
 export interface DesktopRootProps {

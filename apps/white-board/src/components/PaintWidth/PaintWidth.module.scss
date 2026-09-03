@@ -1,0 +1,400 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/layout_checkable_paint.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-white-board/resources/stroke_round_width0_color0.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color1.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color2.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color3.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color4.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color5.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color6.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color7.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color8.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color9.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color10.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color11.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color12.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color13.scss";
+@use "@sos/app-white-board/resources/stroke_round_width0_color14.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color0.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color1.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color2.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color3.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color4.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color5.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color6.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color7.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color8.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color9.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color10.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color11.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color12.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color13.scss";
+@use "@sos/app-white-board/resources/stroke_round_width1_color14.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color0.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color1.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color2.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color3.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color4.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color5.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color6.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color7.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color8.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color9.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color10.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color11.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color12.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color13.scss";
+@use "@sos/app-white-board/resources/stroke_round_width2_color14.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color0.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color1.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color2.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color3.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color4.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color5.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color6.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color7.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color8.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color9.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color10.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color11.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color12.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color13.scss";
+@use "@sos/app-white-board/resources/stroke_round_width3_color14.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color0.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color1.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color2.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color3.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color4.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color5.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color6.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color7.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color8.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color9.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color10.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color11.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color12.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color13.scss";
+@use "@sos/app-white-board/resources/stroke_round_width4_color14.scss";
+
+.iv_paint_width[data-width="0"] {
+	inline-size: dp(2);
+}
+
+.iv_paint_width[data-width="1"] {
+	inline-size: dp(3.3333333333333335);
+}
+
+.iv_paint_width[data-width="2"] {
+	inline-size: dp(4.333333333333333);
+}
+
+.iv_paint_width[data-width="3"] {
+	inline-size: dp(5.333333333333333);
+}
+
+.iv_paint_width[data-width="4"] {
+	inline-size: dp(6.666666666666667);
+}
+
+.iv_paint_width[data-width="0"][data-color="0"] {
+	@include stroke_round_width0_color0.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="1"] {
+	@include stroke_round_width0_color1.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="2"] {
+	@include stroke_round_width0_color2.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="3"] {
+	@include stroke_round_width0_color3.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="4"] {
+	@include stroke_round_width0_color4.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="5"] {
+	@include stroke_round_width0_color5.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="6"] {
+	@include stroke_round_width0_color6.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="7"] {
+	@include stroke_round_width0_color7.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="8"] {
+	@include stroke_round_width0_color8.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="9"] {
+	@include stroke_round_width0_color9.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="10"] {
+	@include stroke_round_width0_color10.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="11"] {
+	@include stroke_round_width0_color11.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="12"] {
+	@include stroke_round_width0_color12.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="13"] {
+	@include stroke_round_width0_color13.paintingStyles;
+}
+
+.iv_paint_width[data-width="0"][data-color="14"] {
+	@include stroke_round_width0_color14.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="0"] {
+	@include stroke_round_width1_color0.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="1"] {
+	@include stroke_round_width1_color1.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="2"] {
+	@include stroke_round_width1_color2.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="3"] {
+	@include stroke_round_width1_color3.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="4"] {
+	@include stroke_round_width1_color4.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="5"] {
+	@include stroke_round_width1_color5.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="6"] {
+	@include stroke_round_width1_color6.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="7"] {
+	@include stroke_round_width1_color7.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="8"] {
+	@include stroke_round_width1_color8.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="9"] {
+	@include stroke_round_width1_color9.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="10"] {
+	@include stroke_round_width1_color10.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="11"] {
+	@include stroke_round_width1_color11.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="12"] {
+	@include stroke_round_width1_color12.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="13"] {
+	@include stroke_round_width1_color13.paintingStyles;
+}
+
+.iv_paint_width[data-width="1"][data-color="14"] {
+	@include stroke_round_width1_color14.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="0"] {
+	@include stroke_round_width2_color0.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="1"] {
+	@include stroke_round_width2_color1.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="2"] {
+	@include stroke_round_width2_color2.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="3"] {
+	@include stroke_round_width2_color3.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="4"] {
+	@include stroke_round_width2_color4.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="5"] {
+	@include stroke_round_width2_color5.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="6"] {
+	@include stroke_round_width2_color6.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="7"] {
+	@include stroke_round_width2_color7.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="8"] {
+	@include stroke_round_width2_color8.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="9"] {
+	@include stroke_round_width2_color9.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="10"] {
+	@include stroke_round_width2_color10.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="11"] {
+	@include stroke_round_width2_color11.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="12"] {
+	@include stroke_round_width2_color12.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="13"] {
+	@include stroke_round_width2_color13.paintingStyles;
+}
+
+.iv_paint_width[data-width="2"][data-color="14"] {
+	@include stroke_round_width2_color14.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="0"] {
+	@include stroke_round_width3_color0.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="1"] {
+	@include stroke_round_width3_color1.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="2"] {
+	@include stroke_round_width3_color2.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="3"] {
+	@include stroke_round_width3_color3.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="4"] {
+	@include stroke_round_width3_color4.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="5"] {
+	@include stroke_round_width3_color5.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="6"] {
+	@include stroke_round_width3_color6.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="7"] {
+	@include stroke_round_width3_color7.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="8"] {
+	@include stroke_round_width3_color8.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="9"] {
+	@include stroke_round_width3_color9.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="10"] {
+	@include stroke_round_width3_color10.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="11"] {
+	@include stroke_round_width3_color11.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="12"] {
+	@include stroke_round_width3_color12.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="13"] {
+	@include stroke_round_width3_color13.paintingStyles;
+}
+
+.iv_paint_width[data-width="3"][data-color="14"] {
+	@include stroke_round_width3_color14.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="0"] {
+	@include stroke_round_width4_color0.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="1"] {
+	@include stroke_round_width4_color1.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="2"] {
+	@include stroke_round_width4_color2.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="3"] {
+	@include stroke_round_width4_color3.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="4"] {
+	@include stroke_round_width4_color4.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="5"] {
+	@include stroke_round_width4_color5.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="6"] {
+	@include stroke_round_width4_color6.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="7"] {
+	@include stroke_round_width4_color7.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="8"] {
+	@include stroke_round_width4_color8.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="9"] {
+	@include stroke_round_width4_color9.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="10"] {
+	@include stroke_round_width4_color10.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="11"] {
+	@include stroke_round_width4_color11.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="12"] {
+	@include stroke_round_width4_color12.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="13"] {
+	@include stroke_round_width4_color13.paintingStyles;
+}
+
+.iv_paint_width[data-width="4"][data-color="14"] {
+	@include stroke_round_width4_color14.paintingStyles;
+}

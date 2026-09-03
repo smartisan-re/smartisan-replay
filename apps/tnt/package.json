@@ -26,6 +26,7 @@
 		"@sos/app-note": "workspace:*",
 		"@sos/app-security": "workspace:*",
 		"@sos/app-settings": "workspace:*",
+		"@sos/app-white-board": "workspace:*",
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",

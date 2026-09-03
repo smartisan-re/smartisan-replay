@@ -486,6 +486,9 @@ importers:
       '@sos/app-settings':
         specifier: workspace:*
         version: link:../settings
+      '@sos/app-white-board':
+        specifier: workspace:*
+        version: link:../white-board
       '@sos/packages-typescript-config':
         specifier: workspace:*
         version: link:../../packages/typescript-config
@@ -518,6 +521,49 @@ importers:
         version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
 
   apps/wallpapers: {}
+
+  apps/white-board:
+    dependencies:
+      '@sos/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
+      konva:
+        specifier: ^10.3.0
+        version: 10.3.0
+      pako:
+        specifier: ^3.0.1
+        version: 3.0.1
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
+    devDependencies:
+      '@sos/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
+      '@sos/utils':
+        specifier: workspace:*
+        version: link:../../utils/utils
+      '@sos/utils-resource':
+        specifier: workspace:*
+        version: link:../../utils/resource
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.10.4
+      sass-embedded:
+        specifier: 'catalog:'
+        version: 1.97.3
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.0(@types/node@24.10.4)(happy-dom@20.9.0)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
 
   packages/icons: {}
 
@@ -2104,6 +2150,9 @@ packages:
   keyword-mark-element@0.2.0:
     resolution: {integrity: sha512-Q8eFQVMaa4I+aCmi5DYJWMiQ+JyPUT8CiM/qbcQ4AeGQeiKjYwUik2SViLVfE+bPRVOuu/a5kjDFxGAAHKgeOw==}
 
+  konva@10.3.0:
+    resolution: {integrity: sha512-gt19K2gzY4lHbnkvsku7eSmB+A9PTS2jG4F9coBMsdjM1UKfJNxJbDbXVpeCW1wjEGRwBD3nBamcHnqJhAeKlg==}
+
   lazy-val@1.0.5:
     resolution: {integrity: sha512-0/BnGCCfyUMkBpeDgWihanIAF9JmZhHBgUhEqzvf+adhNGLoP6TaiI5oF8oyb3I45P+PcnrqihSf01M0l0G5+Q==}
 
@@ -2353,6 +2402,9 @@ packages:
 
   pako@1.0.11:
     resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
+
+  pako@3.0.1:
+    resolution: {integrity: sha512-GupotUUI0mlhugKjUs4bjOwLt3nrehy9Ys2dxC0GtgVef5cnKggkDMmf2bq2poCCuVXopWPmqsc9VDT2iJUy+w==}
 
   parse5-html-rewriting-stream@7.1.0:
     resolution: {integrity: sha512-2ifK6Jb+ONoqOy5f+cYHsqvx1obHQdvIk13Jmt/5ezxP0U9p+fqd+R6O73KblGswyuzBYfetmsfK9ThMgnuPPg==}
@@ -4217,6 +4269,8 @@ snapshots:
 
   keyword-mark-element@0.2.0: {}
 
+  konva@10.3.0: {}
+
   lazy-val@1.0.5: {}
 
   lightningcss-android-arm64@1.30.2:
@@ -4554,6 +4608,8 @@ snapshots:
       oxlint-tsgolint: 0.13.0
 
   pako@1.0.11: {}
+
+  pako@3.0.1: {}
 
   parse5-html-rewriting-stream@7.1.0:
     dependencies:

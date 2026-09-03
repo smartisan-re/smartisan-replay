@@ -1,0 +1,572 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/activity_main.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/layout_paint_tools.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/layout_checkable_paint.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/layout_checkable_tool.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/layout_popup_window_eraser.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/layout_popup_window_horizontal.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/popup_item_image.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/java/c/e/a/a0/d.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/java/c/e/a/c0/c.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-white-board/resources/bg_scale_percentage.scss";
+@use "@sos/app-white-board/resources/eraser_large_n.scss";
+@use "@sos/app-white-board/resources/eraser_large_p.scss";
+@use "@sos/app-white-board/resources/eraser_medium_n.scss";
+@use "@sos/app-white-board/resources/eraser_medium_p.scss";
+@use "@sos/app-white-board/resources/eraser_small_n.scss";
+@use "@sos/app-white-board/resources/eraser_small_p.scss";
+@use "@sos/app-white-board/resources/icon_album_d.scss";
+@use "@sos/app-white-board/resources/icon_album_n.scss";
+@use "@sos/app-white-board/resources/icon_album_p.scss";
+@use "@sos/app-white-board/resources/icon_canvas_bg.scss";
+@use "@sos/app-white-board/resources/icon_clear_d.scss";
+@use "@sos/app-white-board/resources/icon_clear_n.scss";
+@use "@sos/app-white-board/resources/icon_clear_p.scss";
+@use "@sos/app-white-board/resources/icon_crop.scss";
+@use "@sos/app-white-board/resources/icon_erase.scss";
+@use "@sos/app-white-board/resources/icon_new_d.scss";
+@use "@sos/app-white-board/resources/icon_new_n.scss";
+@use "@sos/app-white-board/resources/icon_new_p.scss";
+@use "@sos/app-white-board/resources/icon_redo_d.scss";
+@use "@sos/app-white-board/resources/icon_redo_n.scss";
+@use "@sos/app-white-board/resources/icon_redo_p.scss";
+@use "@sos/app-white-board/resources/icon_save_d.scss";
+@use "@sos/app-white-board/resources/icon_save_n.scss";
+@use "@sos/app-white-board/resources/icon_save_p.scss";
+@use "@sos/app-white-board/resources/icon_share_d.scss";
+@use "@sos/app-white-board/resources/icon_share_n.scss";
+@use "@sos/app-white-board/resources/icon_share_p.scss";
+@use "@sos/app-white-board/resources/icon_undo_d.scss";
+@use "@sos/app-white-board/resources/icon_undo_n.scss";
+@use "@sos/app-white-board/resources/icon_undo_p.scss";
+@use "@sos/app-white-board/resources/mask_round_rect.scss";
+@use "@sos/app-white-board/resources/menu_bg.scss";
+@use "@sos/app-white-board/resources/paint_holder_mark.scss";
+@use "@sos/app-white-board/resources/paint_holder_pencil.scss";
+@use "@sos/app-white-board/resources/paint_holder_whiteboard.scss";
+@use "@sos/app-white-board/resources/paper_dot.scss";
+@use "@sos/app-white-board/resources/paper_line.scss";
+@use "@sos/app-white-board/resources/paper_note.scss";
+@use "@sos/app-white-board/resources/paper_selected.scss";
+@use "@sos/app-white-board/resources/paper_white.scss";
+@use "@sos/app-white-board/resources/shadow_crop.scss";
+@use "@sos/app-white-board/resources/shadow_eraser.scss";
+@use "@sos/app-white-board/resources/shadow_mark.scss";
+@use "@sos/app-white-board/resources/shadow_paper.scss";
+@use "@sos/app-white-board/resources/shadow_pencil.scss";
+@use "@sos/app-white-board/resources/shadow_whiteboard.scss";
+
+// Original checked animation: 418ms with c.e.a.v.a(1.507), where
+// f(t) = sin((t - 1.507 / 4) * 2π / 1.507) * 2^(-10t) + 1 for 0 < t < 1.
+// TODO: Replace these handwritten samples with an SCSS function generated from that formula.
+$checkable-tool-transition: transform 418ms
+	linear(
+		0,
+		0.16367,
+		0.3082,
+		0.43423,
+		0.54283,
+		0.63537,
+		0.71336,
+		0.77839,
+		0.832,
+		0.87569,
+		0.91087,
+		0.93881,
+		0.96068,
+		0.9775,
+		0.99016,
+		0.99946,
+		1.00605,
+		1.0105,
+		1.01329,
+		1.0148,
+		1.01536,
+		1.01523,
+		1.01461,
+		1.01367,
+		1.01253,
+		1.0113,
+		1.01004,
+		1.0088,
+		1.00762,
+		1.00652,
+		1.00552,
+		1.00463,
+		1.00383,
+		1.00314,
+		1.00254,
+		1.00203,
+		1.0016,
+		1.00124,
+		1.00094,
+		1.0007,
+		1
+	);
+// Original hover animation: 180ms with PathInterpolator(0.32, 0.94, 0.6, 1).
+$checkable-tool-hover-transition: transform 180ms cubic-bezier(0.32, 0.94, 0.6, 1);
+
+.root {
+	position: relative;
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: hidden;
+}
+
+.dpMeasure {
+	position: absolute;
+	inline-size: dp(100);
+	block-size: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+.painting_view {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	background-color: #ebebeb;
+	touch-action: none;
+	user-select: none;
+}
+
+.iv_board_new,
+.iv_board_album,
+.iv_clear,
+.iv_undo,
+.iv_redo,
+.iv_save,
+.iv_share {
+	position: absolute;
+}
+
+.iv_board_new,
+.iv_board_album {
+	inset-block-start: dp(9);
+}
+
+.iv_board_new {
+	@include icon_new_n.styles;
+	inset-inline-start: dp(6);
+
+	&:active {
+		@include icon_new_p.paintingStyles;
+	}
+
+	&:disabled {
+		@include icon_new_d.paintingStyles;
+	}
+}
+
+.iv_board_album {
+	@include icon_album_n.styles;
+	inset-inline-start: dp(6);
+
+	&:active {
+		@include icon_album_p.paintingStyles;
+	}
+
+	&:disabled {
+		@include icon_album_d.paintingStyles;
+	}
+}
+
+.iv_clear,
+.iv_undo,
+.iv_redo,
+.iv_save,
+.iv_share {
+	inset-block-end: 0;
+}
+
+.iv_clear {
+	@include icon_clear_n.styles;
+	inset-inline-start: dp(6);
+
+	&:active {
+		@include icon_clear_p.paintingStyles;
+	}
+
+	&:disabled {
+		@include icon_clear_d.paintingStyles;
+	}
+}
+
+.iv_undo {
+	@include icon_undo_n.styles;
+	inset-inline-start: dp(6);
+
+	&:active {
+		@include icon_undo_p.paintingStyles;
+	}
+
+	&:disabled {
+		@include icon_undo_d.paintingStyles;
+	}
+}
+
+.iv_redo {
+	@include icon_redo_n.styles;
+	inset-inline-start: dp(60);
+
+	&:active {
+		@include icon_redo_p.paintingStyles;
+	}
+
+	&:disabled {
+		@include icon_redo_d.paintingStyles;
+	}
+}
+
+.iv_save {
+	@include icon_save_n.styles;
+	inset-inline-end: dp(6);
+
+	&:active {
+		@include icon_save_p.paintingStyles;
+	}
+
+	&:disabled {
+		@include icon_save_d.paintingStyles;
+	}
+}
+
+.iv_share {
+	@include icon_share_n.styles;
+
+	inset-inline-end: dp(60);
+
+	&:active {
+		@include icon_share_p.paintingStyles;
+	}
+
+	&:disabled {
+		@include icon_share_d.paintingStyles;
+	}
+}
+
+.iv_paint_white_board,
+.iv_paint_pencil,
+.iv_paint_mark,
+.iv_mode_erase,
+.iv_crop,
+.iv_selector_bg {
+	position: absolute;
+	inset-block-end: 0;
+	overflow: hidden;
+}
+
+.iv_paint_white_board {
+	@include shadow_whiteboard.layoutStyles;
+
+	inset-inline-start: calc(50% - #{dp(192.33333333333334)});
+}
+
+.iv_paint_pencil {
+	@include shadow_pencil.layoutStyles;
+
+	inset-inline-start: calc(50% - #{dp(143.33333333333334)});
+}
+
+.iv_paint_mark {
+	@include shadow_mark.layoutStyles;
+
+	inset-inline-start: calc(50% - #{dp(94.66666666666667)});
+}
+
+.iv_mode_erase {
+	@include shadow_eraser.layoutStyles;
+
+	inset-inline-start: calc(50% - #{dp(31)});
+}
+
+.iv_crop {
+	@include shadow_crop.layoutStyles;
+
+	inset-inline-start: calc(50% + #{dp(45.333333333333336)});
+}
+
+.iv_selector_bg {
+	@include shadow_paper.layoutStyles;
+
+	inset-inline-start: calc(50% + #{dp(104.33333333333333)});
+}
+
+.layout_bg {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+
+.iv_paint_white_board .layout_bg,
+.iv_paint_pencil .layout_bg,
+.iv_paint_mark .layout_bg {
+	transform: translateY(dp(20));
+	transition: $checkable-tool-transition;
+}
+
+.iv_paint_white_board[aria-pressed="true"] .layout_bg,
+.iv_paint_pencil[aria-pressed="true"] .layout_bg,
+.iv_paint_mark[aria-pressed="true"] .layout_bg {
+	transform: none;
+}
+
+.iv_paint_white_board .layout_bg {
+	@include shadow_whiteboard.paintingStyles;
+}
+
+.iv_paint_pencil .layout_bg {
+	@include shadow_pencil.paintingStyles;
+}
+
+.iv_paint_mark .layout_bg {
+	@include shadow_mark.paintingStyles;
+}
+
+.iv_paint_holder,
+.iv_paint_brush,
+.iv_paint_width {
+	position: absolute;
+	inset-inline: 0;
+	display: block;
+	margin-inline: auto;
+}
+
+.iv_paint_holder,
+.iv_paint_brush {
+	inset-block-start: dp(20);
+}
+
+.iv_paint_width {
+	inset-block-end: 0;
+	block-size: dp(33);
+}
+
+.iv_paint_white_board .iv_paint_holder {
+	@include paint_holder_whiteboard.styles;
+}
+
+.iv_paint_pencil .iv_paint_holder {
+	@include paint_holder_pencil.styles;
+}
+
+.iv_paint_mark .iv_paint_holder {
+	@include paint_holder_mark.styles;
+}
+
+.layout_shadow {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+
+.image {
+	position: absolute;
+	inset-inline-start: 50%;
+	inset-block-end: 0;
+	display: block;
+}
+
+.iv_mode_erase .layout_shadow,
+.iv_crop .layout_shadow,
+.iv_selector_bg .layout_shadow {
+	transform: translateY(dp(20));
+	transition: $checkable-tool-transition;
+}
+
+.iv_mode_erase .image,
+.iv_crop .image,
+.iv_selector_bg .image {
+	transform: translateX(-50%) translateY(dp(20));
+	transition: $checkable-tool-transition;
+}
+
+.iv_mode_erase[aria-pressed="true"] .layout_shadow,
+.iv_crop[aria-pressed="true"] .layout_shadow,
+.iv_selector_bg[aria-pressed="true"] .layout_shadow {
+	transform: none;
+}
+
+.iv_mode_erase[aria-pressed="true"] .image,
+.iv_crop[aria-pressed="true"] .image,
+.iv_selector_bg[aria-pressed="true"] .image {
+	transform: translateX(-50%);
+}
+
+@media (hover: hover) {
+	.iv_paint_white_board[aria-pressed="false"]:hover .layout_bg,
+	.iv_paint_pencil[aria-pressed="false"]:hover .layout_bg,
+	.iv_paint_mark[aria-pressed="false"]:hover .layout_bg,
+	.iv_mode_erase[aria-pressed="false"]:hover .layout_shadow,
+	.iv_crop[aria-pressed="false"]:hover .layout_shadow,
+	.iv_selector_bg[aria-pressed="false"]:hover .layout_shadow {
+		transform: translateY(dp(15));
+		transition: $checkable-tool-hover-transition;
+	}
+
+	.iv_mode_erase[aria-pressed="false"]:hover .image,
+	.iv_crop[aria-pressed="false"]:hover .image,
+	.iv_selector_bg[aria-pressed="false"]:hover .image {
+		transform: translateX(-50%) translateY(dp(15));
+		transition: $checkable-tool-hover-transition;
+	}
+}
+
+.iv_mode_erase .layout_shadow {
+	@include shadow_eraser.paintingStyles;
+}
+
+.iv_crop .layout_shadow {
+	@include shadow_crop.paintingStyles;
+}
+
+.iv_selector_bg .layout_shadow {
+	@include shadow_paper.paintingStyles;
+}
+
+.iv_mode_erase .image {
+	@include icon_erase.styles;
+}
+
+.iv_crop .image {
+	@include icon_crop.styles;
+}
+
+.iv_selector_bg .image {
+	@include icon_canvas_bg.styles;
+}
+
+.radio_container {
+	@include menu_bg.styles;
+
+	box-sizing: content-box;
+	display: flex;
+	align-items: center;
+	inline-size: max-content;
+	padding: dp(12) dp(24);
+}
+
+.eraser_first,
+.eraser_second,
+.eraser_third {
+	@include mask_round_rect.layoutStyles;
+
+	position: relative;
+	display: block;
+	flex: none;
+	margin-inline: dp(8);
+	outline: 0;
+	background-color: #fff;
+	cursor: pointer;
+
+	&::before,
+	&::after {
+		position: absolute;
+		inset: 0;
+		display: block;
+		content: "";
+		pointer-events: none;
+	}
+
+	&::before {
+		@include mask_round_rect.styles;
+	}
+
+	&[data-checked] {
+		background-color: #4d4d4d;
+	}
+}
+
+.eraser_first::after {
+	@include eraser_small_n.styles;
+}
+
+.eraser_first[data-checked]::after {
+	@include eraser_small_p.paintingStyles;
+}
+
+.eraser_second::after {
+	@include eraser_medium_n.styles;
+}
+
+.eraser_second[data-checked]::after {
+	@include eraser_medium_p.paintingStyles;
+}
+
+.eraser_third::after {
+	@include eraser_large_n.styles;
+}
+
+.eraser_third[data-checked]::after {
+	@include eraser_large_p.paintingStyles;
+}
+
+.list_container {
+	@include menu_bg.styles;
+
+	box-sizing: content-box;
+	padding-inline: dp(16);
+}
+
+.popup_list {
+	display: flex;
+	align-items: center;
+	inline-size: max-content;
+	block-size: max-content;
+}
+
+.iv_item_image {
+	position: relative;
+	display: block;
+	flex: none;
+	margin-block: dp(10);
+	outline: 0;
+	cursor: pointer;
+
+	&[data-background="white"] {
+		@include paper_white.styles;
+	}
+
+	&[data-background="line"] {
+		@include paper_line.styles;
+	}
+
+	&[data-background="dot"] {
+		@include paper_dot.styles;
+	}
+
+	&[data-background="note"] {
+		@include paper_note.styles;
+	}
+}
+
+.iv_check {
+	@include paper_selected.styles;
+
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 50%;
+	display: block;
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.tv_scale_percentage {
+	@include bg_scale_percentage.layoutStyles;
+	@include bg_scale_percentage.paintingStyles;
+
+	position: absolute;
+	inset-inline-end: 0;
+	inset-block-start: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #00000099;
+	font-size: sp(15);
+	font-weight: 700;
+	line-height: 1;
+	white-space: nowrap;
+}
