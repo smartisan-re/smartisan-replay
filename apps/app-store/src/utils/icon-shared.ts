@@ -27,22 +27,3 @@ export interface Icon {
 export function basename(path: string) {
 	return path.split("/").pop() ?? path;
 }
-
-export function buildFlatUrlMap(modules: Record<string, string>) {
-	return new Map(
-		Object.entries(modules).map(([filePath, url]) => [filePath.split("/").pop()!, url]),
-	);
-}
-
-export function buildScopedUrlMap(modules: Record<string, string>, rootSegment: string) {
-	const map = new Map<string, string>();
-	for (const [filePath, url] of Object.entries(modules)) {
-		const idx = filePath.indexOf(`/${rootSegment}/`);
-		if (idx === -1) continue;
-		const rel = filePath.slice(idx + rootSegment.length + 2);
-		map.set(rel, url);
-		const base = filePath.split("/").pop()!;
-		if (!map.has(base)) map.set(base, url);
-	}
-	return map;
-}

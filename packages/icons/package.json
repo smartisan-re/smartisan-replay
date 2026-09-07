@@ -5,5 +5,16 @@
 	"type": "module",
 	"exports": {
 		"./*": "./icons/*"
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit",
+		"build": "vite build --config vite/config.ts",
+		"upload": "node --env-file-if-exists=../../.env --experimental-strip-types scripts/upload.ts"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
 	}
 }

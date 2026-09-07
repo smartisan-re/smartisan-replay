@@ -6,11 +6,13 @@ import {
 	packageSrcScssTransform,
 } from "@sos/utils/vite";
 import type { Plugin } from "vite";
+import { iconAssetSourcePlugin } from "./icon-assets.ts";
 
 const SRC_PATH = path.resolve(import.meta.dirname, "../src");
 
 export function vitePresets(): Plugin[] {
 	return [
+		iconAssetSourcePlugin(),
 		packageSrcAliasPlugin({
 			name: "@sos/app-app-store:alias",
 			packageName: "@sos/app-app-store",

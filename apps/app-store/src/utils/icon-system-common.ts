@@ -1,18 +1,11 @@
 import systemCommonIconList from "@sos/packages-icons/os_common_icon.json";
-import { basename, buildFlatUrlMap } from "./icon-shared";
+import { resolveIconUrl } from "./icon-assets";
+import { basename } from "./icon-shared";
 
 interface CommonIconInfo {
 	name: Record<string, string>;
 	logo: string[];
 }
-
-// TODO
-const systemCommonIconModules = import.meta.glob<string>(
-	"../../../../packages/icons/icons/os_common_icon/*.png",
-	{ eager: true, import: "default", query: "?url" },
-);
-
-const systemCommonIconUrlMap = buildFlatUrlMap(systemCommonIconModules);
 
 export function getSystemCommonIconItems() {
 	return Object.entries(systemCommonIconList as Record<string, CommonIconInfo>).map(
@@ -22,7 +15,7 @@ export function getSystemCommonIconItems() {
 			const icons: { src: string }[] = [];
 
 			group.logo.forEach((url) => {
-				const iconSrc = systemCommonIconUrlMap.get(basename(url));
+				const iconSrc = resolveIconUrl(`os_common_icon/${basename(url)}`);
 
 				if (iconSrc) {
 					icons.push({

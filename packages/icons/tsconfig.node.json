@@ -1,0 +1,10 @@
+{
+	"extends": "@sos/packages-typescript-config/base.json",
+	"compilerOptions": {
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+		"target": "ES2023",
+		"lib": ["ES2023"],
+		"types": ["node"]
+	},
+	"include": ["scripts/**/*.ts", "vite/config.ts"]
+}
