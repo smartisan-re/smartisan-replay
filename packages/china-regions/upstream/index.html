@@ -1,0 +1,204 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="shortcut icon" type="image/png" href="assets/icon.png">
+
+<title>最新2026年省市区县乡镇街道行政区划数据可导入mysql sql server数据库可三级四级多级联动，坐标边界范围矢量数据支持shp geojson arcgis arcmap qgis mapinfo gis地理围栏 - AreaCity-JsSpider-StatsGov</title>
+<script>var PageIsRootIndex=true;</script>
+</head>
+
+<body>
+<style>
+body{
+	word-wrap: break-word;
+	background:#f5f5f5 center top no-repeat;
+	background-size: auto 680px;
+	
+	font-size:16px;
+}
+.main{
+	margin:0 auto;
+	padding:0 50px 80px;
+}
+pre{
+	white-space:pre-wrap;
+}
+
+.main .AreaFormat {
+	position: relative;
+	top:0;left:0;width:100%;
+	margin-top:20px;
+}
+
+
+a{
+	text-decoration: none;
+	color:#06c;
+}
+a:hover{
+	color:#f00;
+}
+p{
+	text-indent: 32px;
+}
+img{
+	max-width:90%;
+}
+
+.Center{
+	text-align: center;
+}
+
+
+.mainBox{
+	margin-top:12px;
+	padding: 12px;
+	border-radius: 6px;
+	background: #fff;
+	--border: 1px solid #f60;
+	box-shadow: 2px 2px 3px #aaa;
+}
+
+.lb{
+	display:inline-block;
+	vertical-align: middle;
+	background:#00940e;
+	color:#fff;
+	font-size:14px;
+	padding:2px 8px;
+	border-radius: 99px;
+}
+
+.pd{
+	padding:0 0 6px 0;
+}
+.del{
+	text-decoration: line-through;
+}
+.b{
+	font-weight: bold;
+	font-style: normal;
+}
+.i{
+	padding: 2px 4px;
+	background-color: #f6f6f6;
+	vertical-align: middle;
+	color: #c7254e;
+	font-size: 12px;
+	white-space: pre-wrap;
+	border-radius: 3px;
+	font-style: normal;
+}
+</style>
+
+
+<div class="main">
+	<div class="mainBox">
+		<span style="font-size:32px;color:#0B0;">AreaCity 省市区县乡镇街道行政区划数据 + 坐标边界范围矢量数据</span>
+		首页 |
+		<a href="https://github.com/xiangyuecn/AreaCity-JsSpider-StatsGov">GitHub >></a> |
+		<a href="https://gitee.com/xiangyuecn/AreaCity-JsSpider-StatsGov">Gitee >></a>
+	</div>
+
+	<div class="mainBox">
+		<div style="font-size: 24px;font-weight: bold;padding-bottom:10px">数据版本</div>
+		<div class="geoVerDateView"></div>
+		<script src="assets/csv-ver-date.js"></script>
+		<script>
+			document.querySelector(".geoVerDateView").innerHTML=CsvPubDate.TableHTML({level4:true,geo:true,geo4:true});
+			document.querySelector(".GeoPubDate_Level4_Row1").innerHTML='<div style="color:#0b0">在本页面底下可以进行三级、四级联动测试，往下拖拖看</div>';
+			document.querySelector(".GeoPubDate_Geo_Row1").innerHTML='<div style="color:#0b0">右下角可直接体验，单击地图进入下一级(可到乡镇)</div>';
+		</script>
+	</div>
+
+	
+	
+	<div class="lowB" style="font-size: 50px;text-align: center;color: #f60;">本工具未支持low b浏览器，换个吧&#x1f644;</div><script>document.querySelector(".lowB").innerHTML=``;</script>
+	<a name="tools"></a>
+	<script>var AreaFormatBoxElem=document.querySelector(".main")</script>
+	<script src="测试和WEB数据格式转换工具.js"></script>
+	<script>
+		var elem=document.querySelector(".AreaFormat");
+		elem.className="AreaFormat mainBox";
+		elem.style.padding="0";
+	</script>
+	
+	<div class="mainBox DonateLogs"></div>
+</div>
+
+<script>
+function el(cls){
+	return document.querySelector(cls);
+};
+
+if(/^file:/.test(location.href)){
+	FormatLog("浏览器直接打开的html文件，不加载演示数据，请手动操作",1);
+}else{
+	var html=['<select class="AreaFormatFromSelect" onchange="swapFrom()">'];
+	for(var i=0;i<AllowAccessFiles.length;i++){
+		html.push('<option value="'+(i+1)+'">'+AllowAccessFolder+'/'+AllowAccessFiles[i]+'</option>');
+	}
+	html.push('<\/select>');
+	el(".AreaFormatFrom").innerHTML=html.join("\n");
+	var swapFrom=function(){
+		var from=+el(".AreaFormatFromSelect").value-1;
+		var path=AllowAccessFolder+"/"+AllowAccessFiles[from];
+		FormatLog("【"+path+"】数据加载中...请稍后");
+		var ajax=new XMLHttpRequest();
+		ajax.open("GET",path.replace(/\(.+\)/,""));
+		ajax.onreadystatechange=function(){
+			if(ajax.readyState==4){
+				if(ajax.status==200){
+					var input=el(".AreaFormatInput");
+					input.value=ajax.responseText;
+					
+					TestReView("成功加载【"+path+"】数据");
+				}else{
+					FormatLog("【"+path+"】数据加载失败");
+				}
+			}
+		}
+		ajax.send();
+	};
+	swapFrom();
+};
+</script>
+
+
+<div style="width:0;height:0;overflow:hidden;">
+	<img src="https://ia.51.la/go1?id=20807127&pvFlag=1">
+</div>
+
+<!-- 加载echarts map测试挂件 -->
+<script src="assets/geo-echarts.js"></script>
+<div class="GeoEChartsView"></div>
+<script>
+GeoECharts.CreateWidget({
+	mobElem:document.querySelector(".GeoEChartsView")
+});
+</script>
+
+<!-- 加载打赏挂件 -->
+<div class="DonateView"></div>
+<script>
+(function(){
+var BaseUrl="https://xiangyuecn.github.io/Recorder/";
+if(/gitee\.io/.test(location.host)){ //2024-05-01 pages无通知下线
+	BaseUrl="https://xiangyuecn.gitee.io/recorder/";
+};
+var elem=document.createElement("script");
+elem.setAttribute("type","text/javascript");
+elem.setAttribute("src",BaseUrl+"assets/zdemo.widget.donate.js");
+document.body.appendChild(elem);
+elem.onload=function(){
+	DonateWidget({
+		log:function(msg){var div=document.createElement("div");div.innerHTML=msg;document.querySelector(".DonateLogs").appendChild(div)}
+		,mobElem:document.querySelector(".DonateView")
+	});
+};
+})();
+</script>
+
+</body>
+</html>
