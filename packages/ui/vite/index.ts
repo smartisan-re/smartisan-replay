@@ -22,5 +22,6 @@ export default function vitePresets(): Plugin[] {
 			entry: "index.ts",
 		}),
 		androidResource(path.resolve(SRC_PATH, "resources")),
+		androidResource(path.resolve(SRC_PATH, "icons/resources")),
 	];
 }

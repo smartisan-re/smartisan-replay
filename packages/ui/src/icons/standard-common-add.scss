@@ -1,0 +1,14 @@
+@use "sass:meta";
+
+@use "./resources/standard_icon_common_add" as normal;
+@use "./resources/standard_icon_common_add_pressed" as pressed;
+@use "./resources/standard_icon_common_add_disabled" as disabled;
+
+@mixin styles {
+	@content (
+		meta.get-mixin("layoutStyles", "normal"),
+		meta.get-mixin("paintingStyles", "normal"),
+		meta.get-mixin("paintingStyles", "pressed"),
+		meta.get-mixin("paintingStyles", "disabled")
+	);
+}

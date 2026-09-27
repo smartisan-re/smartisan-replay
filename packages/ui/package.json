@@ -10,6 +10,7 @@
 		"./primitive": {
 			"import": "./src/primitives/index.ts"
 		},
+		"./icons": "./src/icons/index.scss",
 		"./vite": {
 			"import": "./vite/index.ts"
 		}
