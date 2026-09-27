@@ -15,5 +15,9 @@
 		],
 		"newlinesBetween": false,
 	},
-	"ignorePatterns": ["packages/icons/icons/**"],
+	"ignorePatterns": [
+		"packages/icons/icons/**",
+		"packages/china-regions/src/generated/**",
+		"packages/china-regions/upstream/**",
+	],
 }

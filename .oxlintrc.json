@@ -139,5 +139,5 @@
 		"builtin": true
 	},
 	"globals": {},
-	"ignorePatterns": ["packages/icons/icons/**"]
+	"ignorePatterns": ["packages/icons/icons/**", "packages/china-regions/upstream/**"]
 }
