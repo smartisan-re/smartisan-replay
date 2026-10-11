@@ -1,4 +1,4 @@
-export * from "./Dialog";
+export * from "./Prompt";
 export * from "./Drawer";
 export * from "./Window";
 export * from "./Window853";

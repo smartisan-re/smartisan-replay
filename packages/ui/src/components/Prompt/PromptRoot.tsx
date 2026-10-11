@@ -11,26 +11,26 @@ type DataAttributes = {
 
 type WithoutChildren<Props> = Omit<Props, "children"> & DataAttributes;
 
-type DialogHeaderProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> &
+type PromptHeaderProps = Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> &
 	DataAttributes & {
-		/** Creates context-dependent primitive parts after Dialog.Root provides its context. */
+		/** Creates context-dependent primitive parts after Prompt.Root provides its context. */
 		children: () => JSX.Element;
 	};
 
-export type DialogActionProps = Omit<useRender.ComponentProps<"button">, "children"> &
+export type PromptActionProps = Omit<useRender.ComponentProps<"button">, "children"> &
 	DataAttributes;
 
-export interface DialogAction {
-	props?: DialogActionProps;
+export interface PromptAction {
+	props?: PromptActionProps;
 	children: JSX.Element;
 }
 
-export type DialogActions =
-	| readonly [DialogAction]
-	| readonly [DialogAction, DialogAction]
-	| readonly [DialogAction, DialogAction, DialogAction];
+export type PromptActions =
+	| readonly [PromptAction]
+	| readonly [PromptAction, PromptAction]
+	| readonly [PromptAction, PromptAction, PromptAction];
 
-interface DialogRootCommonProps extends Omit<PrimitiveDialog.Root.Props, "children"> {
+interface PromptRootCommonProps extends Omit<PrimitiveDialog.Root.Props, "children"> {
 	children?: JSX.Element;
 
 	portalProps?: WithoutChildren<PrimitiveDialog.Portal.Props>;
@@ -41,26 +41,26 @@ interface DialogRootCommonProps extends Omit<PrimitiveDialog.Root.Props, "childr
 	actionsProps?: WithoutChildren<JSX.HTMLAttributes<HTMLDivElement>>;
 }
 
-interface DialogRootWithChromeProps {
+interface PromptRootWithChromeProps {
 	withChrome: true;
-	headerProps: DialogHeaderProps;
-	actions: DialogActions;
+	headerProps: PromptHeaderProps;
+	actions: PromptActions;
 }
 
-interface DialogRootWithoutChromeProps {
+interface PromptRootWithoutChromeProps {
 	withChrome?: false;
 	headerProps?: never;
 	actions?: never;
 }
 
-export type DialogRootProps = DialogRootCommonProps &
-	(DialogRootWithChromeProps | DialogRootWithoutChromeProps);
+export type PromptRootProps = PromptRootCommonProps &
+	(PromptRootWithChromeProps | PromptRootWithoutChromeProps);
 
-interface DialogActionButtonProps {
-	action: DialogAction;
+interface PromptActionButtonProps {
+	action: PromptAction;
 }
 
-function DialogActionButton(props: DialogActionButtonProps): JSX.Element {
+function PromptActionButton(props: PromptActionButtonProps): JSX.Element {
 	const forwardedProps = createForwardedProps(() => props.action.props ?? {});
 	const [local, others] = splitProps(forwardedProps, ["class", "ref", "render"]);
 
@@ -91,17 +91,17 @@ function DialogActionButton(props: DialogActionButtonProps): JSX.Element {
 	return <>{element()}</>;
 }
 
-/** A fixed, styled dialog composition built on the unstyled Dialog primitive. */
-export function DialogRoot(props: DialogRootProps): JSX.Element {
+/** A fixed, styled prompt composition built on the unstyled Dialog primitive. */
+export function PromptRoot(props: PromptRootProps): JSX.Element {
 	const merged = mergeProps(
 		{
-			portalProps: {} as NonNullable<DialogRootProps["portalProps"]>,
-			backdropProps: {} as NonNullable<DialogRootProps["backdropProps"]>,
-			viewportProps: {} as NonNullable<DialogRootProps["viewportProps"]>,
-			popupProps: {} as NonNullable<DialogRootProps["popupProps"]>,
-			headerProps: {} as NonNullable<DialogRootProps["headerProps"]>,
-			bodyProps: {} as NonNullable<DialogRootProps["bodyProps"]>,
-			actionsProps: {} as NonNullable<DialogRootProps["actionsProps"]>,
+			portalProps: {} as NonNullable<PromptRootProps["portalProps"]>,
+			backdropProps: {} as NonNullable<PromptRootProps["backdropProps"]>,
+			viewportProps: {} as NonNullable<PromptRootProps["viewportProps"]>,
+			popupProps: {} as NonNullable<PromptRootProps["popupProps"]>,
+			headerProps: {} as NonNullable<PromptRootProps["headerProps"]>,
+			bodyProps: {} as NonNullable<PromptRootProps["bodyProps"]>,
+			actionsProps: {} as NonNullable<PromptRootProps["actionsProps"]>,
 		},
 		props,
 	);
@@ -165,7 +165,7 @@ export function DialogRoot(props: DialogRootProps): JSX.Element {
 
 							<Show when={local.withChrome}>
 								<div {...actionsOthers} class={clsx(classes.actions, actionsLocal.class)}>
-									<For each={actions()}>{(action) => <DialogActionButton action={action} />}</For>
+									<For each={actions()}>{(action) => <PromptActionButton action={action} />}</For>
 								</div>
 							</Show>
 						</div>
@@ -176,8 +176,8 @@ export function DialogRoot(props: DialogRootProps): JSX.Element {
 	);
 }
 
-export namespace DialogRoot {
-	export type Props = DialogRootProps;
-	export type Action = DialogAction;
-	export type Actions = DialogActions;
+export namespace PromptRoot {
+	export type Props = PromptRootProps;
+	export type Action = PromptAction;
+	export type Actions = PromptActions;
 }

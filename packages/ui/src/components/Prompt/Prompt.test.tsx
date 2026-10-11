@@ -1,6 +1,6 @@
 import { render } from "solid-js/web";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { Dialog } from "./index.ts";
+import { Prompt } from "./index.ts";
 
 let container: HTMLDivElement;
 let dispose: (() => void) | undefined;
@@ -18,22 +18,22 @@ afterEach(() => {
 
 function popup(): HTMLElement {
 	const element = document.querySelector<HTMLElement>("[role=dialog]");
-	if (!element) throw new Error("Dialog popup did not render");
+	if (!element) throw new Error("Prompt popup did not render");
 	return element;
 }
 
-describe("styled Dialog", () => {
+describe("styled Prompt", () => {
 	it("composes a labelled dialog with default button actions", () => {
 		dispose = render(
 			() => (
-				<Dialog.Root
+				<Prompt.Root
 					defaultOpen
 					withChrome
-					headerProps={{ children: () => <Dialog.Title>校准指南针</Dialog.Title> }}
+					headerProps={{ children: () => <Prompt.Title>校准指南针</Prompt.Title> }}
 					actions={[{ children: "确定" }]}
 				>
 					<p>请按图示移动设备</p>
-				</Dialog.Root>
+				</Prompt.Root>
 			),
 			container,
 		);
@@ -52,7 +52,7 @@ describe("styled Dialog", () => {
 	});
 
 	it("renders content without chrome by default", () => {
-		dispose = render(() => <Dialog.Root defaultOpen>Body</Dialog.Root>, container);
+		dispose = render(() => <Prompt.Root defaultOpen>Body</Prompt.Root>, container);
 
 		const dialog = popup();
 		expect(dialog.hasAttribute("data-dialog-with-chrome")).toBe(false);
@@ -65,7 +65,7 @@ describe("styled Dialog", () => {
 		const onBodyClick = vi.fn();
 		dispose = render(
 			() => (
-				<Dialog.Root
+				<Prompt.Root
 					defaultOpen
 					withChrome
 					actions={[
@@ -80,13 +80,13 @@ describe("styled Dialog", () => {
 					popupProps={{ "data-testid": "popup", class: "custom-popup" }}
 					headerProps={{
 						"data-testid": "header",
-						children: () => <Dialog.Title data-testid="title">Title</Dialog.Title>,
+						children: () => <Prompt.Title data-testid="title">Title</Prompt.Title>,
 					}}
 					bodyProps={{ "data-testid": "body", onClick: onBodyClick }}
 					actionsProps={{ "data-testid": "actions" }}
 				>
 					Body
-				</Dialog.Root>
+				</Prompt.Root>
 			),
 			container,
 		);
@@ -117,22 +117,22 @@ describe("styled Dialog", () => {
 		const onOpenChange = vi.fn();
 		dispose = render(
 			() => (
-				<Dialog.Root
+				<Prompt.Root
 					defaultOpen
 					withChrome
-					headerProps={{ children: () => <Dialog.Title>Title</Dialog.Title> }}
+					headerProps={{ children: () => <Prompt.Title>Title</Prompt.Title> }}
 					onOpenChange={onOpenChange}
 					actions={[
 						{
 							props: {
-								render: (props) => <Dialog.Close {...props} data-testid="close" />,
+								render: (props) => <Prompt.Close {...props} data-testid="close" />,
 							},
 							children: <span>确定关闭</span>,
 						},
 					]}
 				>
 					Body
-				</Dialog.Root>
+				</Prompt.Root>
 			),
 			container,
 		);
@@ -149,14 +149,14 @@ describe("styled Dialog", () => {
 	it("renders one to three actions without encoding their positions in markup", () => {
 		dispose = render(
 			() => (
-				<Dialog.Root
+				<Prompt.Root
 					defaultOpen
 					withChrome
-					headerProps={{ children: () => <Dialog.Title>Title</Dialog.Title> }}
+					headerProps={{ children: () => <Prompt.Title>Title</Prompt.Title> }}
 					actions={[{ children: "One" }, { children: "Two" }, { children: "Three" }]}
 				>
 					Body
-				</Dialog.Root>
+				</Prompt.Root>
 			),
 			container,
 		);

@@ -1,4 +1,4 @@
-import { Dialog } from "@sos/ui";
+import { Prompt } from "@sos/ui";
 import clsx from "clsx";
 import { createSignal, For } from "solid-js";
 import classes from "./App.module.scss";
@@ -16,17 +16,17 @@ export default function App() {
 				onClick={() => setIsCalibrationDialogOpen(true)}
 			/>
 
-			<Dialog.Root
+			<Prompt.Root
 				open={isCalibrationDialogOpen()}
 				onOpenChange={setIsCalibrationDialogOpen}
 				withChrome
 				headerProps={{
-					children: () => <Dialog.Title>校准指南针</Dialog.Title>,
+					children: () => <Prompt.Title>校准指南针</Prompt.Title>,
 				}}
 				actions={[
 					{
 						props: {
-							render: (props) => <Dialog.Close {...props} />,
+							render: (props) => <Prompt.Close {...props} />,
 						},
 						children: "确定",
 					},
@@ -39,7 +39,7 @@ export default function App() {
 					</div>
 					<p class={classes.style__CalibrationTips}>使用鼠标位置模拟地理方位。</p>
 				</div>
-			</Dialog.Root>
+			</Prompt.Root>
 
 			<div class={classes.pointer} />
 			<div ref={compass.bindCenter} class={classes.compass_container}>
