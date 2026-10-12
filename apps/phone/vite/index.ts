@@ -23,7 +23,7 @@ export function vitePresets(): Plugin[] {
 			srcPath: SRC_PATH,
 		}),
 		androidResource(path.resolve(SRC_PATH, "resources")),
-		androidResource(path.resolve(SRC_PATH, "resources-framework")),
+		androidResource(path.resolve(SRC_PATH, "resources-os-framework")),
 	];
 }
 

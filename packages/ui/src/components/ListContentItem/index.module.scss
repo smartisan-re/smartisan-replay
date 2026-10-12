@@ -7,22 +7,22 @@
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@use "./resources/list_arrow";
-@use "./resources/list_arrow_highlight";
+@use "./resources-os-framework/list_arrow";
+@use "./resources-os-framework/list_arrow_highlight";
 
-@use "./resources/group_list_single";
-@use "./resources/group_list_single_pressed";
-@use "./resources/group_list_top";
-@use "./resources/group_list_top_pressed";
-@use "./resources/group_list_mid";
-@use "./resources/group_list_mid_pressed";
-@use "./resources/group_list_bottom";
-@use "./resources/group_list_bottom_pressed";
+@use "./resources-os-framework/group_list_single";
+@use "./resources-os-framework/group_list_single_pressed";
+@use "./resources-os-framework/group_list_top";
+@use "./resources-os-framework/group_list_top_pressed";
+@use "./resources-os-framework/group_list_mid";
+@use "./resources-os-framework/group_list_mid_pressed";
+@use "./resources-os-framework/group_list_bottom";
+@use "./resources-os-framework/group_list_bottom_pressed";
 
-@use "./resources/list_content_item_single_shadow";
-@use "./resources/list_content_item_top_shadow";
-@use "./resources/list_content_item_middle_shadow";
-@use "./resources/list_content_item_bottom_shadow";
+@use "./resources-os-framework/list_content_item_single_shadow";
+@use "./resources-os-framework/list_content_item_top_shadow";
+@use "./resources-os-framework/list_content_item_middle_shadow";
+@use "./resources-os-framework/list_content_item_bottom_shadow";
 
 .layout__list_content_item_layout {
 	min-block-size: dp(60);

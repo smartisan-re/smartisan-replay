@@ -1,15 +1,15 @@
 /**
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/framework-smartisanos-res-jadx/app/src/main/res/layout/search_bar.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/search_bar.xml
  */
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
-@use "./resources/search_field";
-@use "./resources/search_field_disabled";
-@use "./resources/search_bar_left_icon";
-@use "./resources/search_bar_left_icon_disabled";
-@use "./resources/text_clear_btn";
-@use "./resources/text_clear_btn_pressed";
-@use "./resources/text_clear_btn_disabled";
+@use "./resources-os-framework/search_field";
+@use "./resources-os-framework/search_field_disabled";
+@use "./resources-os-framework/search_bar_left_icon";
+@use "./resources-os-framework/search_bar_left_icon_disabled";
+@use "./resources-os-framework/text_clear_btn";
+@use "./resources-os-framework/text_clear_btn_pressed";
+@use "./resources-os-framework/text_clear_btn_disabled";
 
 .search_bar_edit_layout {
 	position: relative;

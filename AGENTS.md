@@ -26,6 +26,18 @@
 - 使用生成资源时，通过 SCSS `@use` 引入，并根据生成文件实际暴露的 mixin 使用 `metaStyles`、`layoutStyles`、`paintingStyles` 或 `styles`。仓库中的旧式 `style`、JPG 等历史产物不作为新增代码的规范依据。
 - 从 Android selector 整理状态资源时，只复制源工程中实际存在的状态和密度变体，不得伪造缺失变体。状态组合样式可以手写，但必须引用生成的单项资源 SCSS。
 
+### 素材来源与目录
+
+- App 包：`resources` 放自身 APK 素材，`resources-framework` 放 `framework-res.apk` 素材，`resources-os-framework` 放 `framework-smartisanos-res.apk` 素材。
+- UI 包：`framework-res.apk` 是默认来源，放 `resources`；`framework-smartisanos-res.apk` 素材放 `resources-os-framework`。
+- 保留来源记录；不同 APK 的同名素材不得直接合并或覆盖。
+
+### 通用图标
+
+- 系统通用操作图标放 `packages/ui/src/icons`，按来源选择上述素材目录；组件专用素材放对应组件目录，应用专用图标留在应用内。
+- 沿用现有 SCSS mixin 接口，由 `icons/index.scss` 导出，调用方通过 `@sos/ui/icons` 使用。
+- 记录源 APK、selector 和密度，只提供原版实际存在的状态。
+
 ### DP 单位与 JavaScript 尺寸换算
 
 - Android UI 中以 dp 表达的尺寸，在 SCSS 中必须使用 `@sos/utils-resource/styles/utils.scss` 暴露的 `dp()` 函数，不得直接改写为固定 `px`。

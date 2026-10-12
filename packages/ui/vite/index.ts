@@ -23,5 +23,13 @@ export default function vitePresets(): Plugin[] {
 		}),
 		androidResource(path.resolve(SRC_PATH, "resources")),
 		androidResource(path.resolve(SRC_PATH, "icons/resources")),
+		androidResource(path.resolve(SRC_PATH, "blocks/TabletColumnsLayout/resources-os-framework")),
+		androidResource(path.resolve(SRC_PATH, "components/ButtonTabGroup/resources-os-framework")),
+		androidResource(path.resolve(SRC_PATH, "components/ListContentItem/resources-os-framework")),
+		androidResource(path.resolve(SRC_PATH, "components/SearchBar/resources-os-framework")),
+		androidResource(path.resolve(SRC_PATH, "components/Popup/resources")),
+		androidResource(path.resolve(SRC_PATH, "components/Prompt/resources")),
+		androidResource(path.resolve(SRC_PATH, "components/Window/resources")),
+		androidResource(path.resolve(SRC_PATH, "components/Window853/resources")),
 	];
 }

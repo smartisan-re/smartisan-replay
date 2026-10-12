@@ -1,16 +1,16 @@
 /**
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos-jadx/app/src/main/java/smartisanos/widget/BarsHelper.java
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos-jadx/app/src/main/java/smartisanos/widget/ButtonTabGroup.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/BarsHelper.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/ButtonTabGroup.java
  */
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
-@use "resources/filter_btn_left";
-@use "resources/filter_btn_left_pressed";
-@use "resources/filter_btn_middle";
-@use "resources/filter_btn_middle_pressed";
-@use "resources/filter_btn_right";
-@use "resources/filter_btn_right_pressed";
+@use "resources-os-framework/filter_btn_left";
+@use "resources-os-framework/filter_btn_left_pressed";
+@use "resources-os-framework/filter_btn_middle";
+@use "resources-os-framework/filter_btn_middle_pressed";
+@use "resources-os-framework/filter_btn_right";
+@use "resources-os-framework/filter_btn_right_pressed";
 
 .root {
 	display: grid;
