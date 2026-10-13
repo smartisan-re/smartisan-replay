@@ -110,12 +110,22 @@ async function generateFromImageVariants(
 		"",
 		`$inline-size: ${convertPhysicalPxToDp(highest.image.width, highest.variant.dpi)};`,
 		`$block-size: ${convertPhysicalPxToDp(highest.image.height, highest.variant.dpi)};`,
+		"$background-image: image-set(",
+		...resolved.map(
+			(variant, index) =>
+				`url("./${variant.filename}") ${variant.variant.dpi / 160}x${index < resolved.length - 1 ? "," : ""}`,
+		),
+		");",
 		...(resolved.length > 1
 			? resolved.flatMap((variant) => [
 					`$${variant.variant.type}_${variant.variant.name}_inline-size: ${convertPhysicalPxToDp(variant.image.width, variant.variant.dpi)};`,
 					`$${variant.variant.type}_${variant.variant.name}_block-size: ${convertPhysicalPxToDp(variant.image.height, variant.variant.dpi)};`,
 				])
 			: []),
+		"",
+		"@mixin withBackgroundImage {",
+		"@content($background-image);",
+		"}",
 		"",
 		`@mixin withSize {`,
 		`@content($inline-size, $block-size);`,
@@ -142,11 +152,7 @@ async function generateFromImageVariants(
 		"}",
 		"",
 		`@mixin paintingStyles {`,
-		"background: 0 0 /  100% 100% no-repeat image-set(",
-		...resolved.flatMap((variants, index, array) => [
-			`url("./${variants.filename}") ${variants.variant.dpi / 160}x${array.length > 1 && index < array.length - 1 ? "," : ""}`,
-		]),
-		`)`,
+		"background: 0 0 / 100% 100% no-repeat $background-image;",
 		"}",
 		"",
 		`@mixin styles {`,
