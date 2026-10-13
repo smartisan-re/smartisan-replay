@@ -66,17 +66,7 @@ function PromptActionButton(props: PromptActionButtonProps): JSX.Element {
 
 	const element = useRender<"button">({
 		get render() {
-			const render = local.render;
-			if (typeof render !== "function") return render ?? "button";
-
-			return (renderProps: JSX.ButtonHTMLAttributes<HTMLButtonElement>) =>
-				render(
-					mergeProps(renderProps, {
-						get children() {
-							return props.action.children;
-						},
-					}),
-				);
+			return local.render ?? "button";
 		},
 		get class() {
 			return clsx(classes.action, local.class);

@@ -41,9 +41,6 @@ export function BottomBarItem(props: BottomBarItemProps): JSX.Element {
 		},
 		props: mergeProps(
 			{
-				get children() {
-					return content();
-				},
 				get "data-active"() {
 					return local.selected ? "true" : undefined;
 				},

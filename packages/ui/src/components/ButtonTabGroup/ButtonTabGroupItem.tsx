@@ -23,9 +23,6 @@ export function ButtonTabGroupItem(props: ButtonTabGroupItemProps): JSX.Element 
 		},
 		props: mergeProps(
 			{
-				get children() {
-					return local.children as JSX.Element;
-				},
 				get "data-activated"() {
 					return local.selected ? "true" : undefined;
 				},
