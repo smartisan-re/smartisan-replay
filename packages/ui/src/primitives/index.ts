@@ -7,4 +7,5 @@ export * from "./Pagination";
 export * from "./Popover";
 export * from "./Radio";
 export * from "./RadioGroup";
+export * from "./Switch";
 export * from "./Window";

@@ -493,6 +493,24 @@ Styled Window components may compose this structure internally, but must not
 collapse the semantic distinction between Manager, Stage, WorkArea, MountScope,
 the whole-window Portal, OverlayScope, and Viewport.
 
+### Switch
+
+Switch is intentionally a smaller API than Base UI's form-oriented switch.
+
+- `Switch.Root`: renders a native button with `role="switch"`, owns controlled
+  or uncontrolled checked state, and reports `onCheckedChange(checked)`.
+  Custom `render` functions must preserve the native button. Keyboard
+  activation and focus follow the browser; user `onClick` handlers can cancel
+  the default toggle with `preventDefault()`.
+- `Switch.Thumb`: always-mounted, presentation-only indicator. Root and Thumb
+  expose checked, unchecked, disabled, and readonly data attributes.
+- `readOnly` prevents toggling while retaining focus and the normal appearance;
+  `disabled` uses the native button's disabled behavior.
+- There is no hidden input, native form submission, field validation, label
+  discovery, or drag gesture. Consumers supply an accessible name explicitly.
+- Styling, bitmap masking, pressed visuals, and transitions belong entirely in
+  `components/Switch`, not in these primitives.
+
 ## Change checklist
 
 When changing or adding a primitive:

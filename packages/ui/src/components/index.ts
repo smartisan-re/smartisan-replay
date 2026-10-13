@@ -1,6 +1,7 @@
 export * from "./Dialog";
 export * from "./Prompt";
 export * from "./Sheet";
+export * from "./Switch";
 export * from "./Drawer";
 export * from "./Window";
 export * from "./Window853";
