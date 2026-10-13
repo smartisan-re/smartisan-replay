@@ -337,7 +337,6 @@ export function DrawerViewport(props: DrawerViewportProps): JSX.Element {
 
 	onCleanup(() => {
 		drawer.setSwipeVisualStateGetter(undefined);
-		provider?.visualState.set({ swipeProgress: 0, frontmostHeight: 0 });
 		setSwipingAttribute(false);
 		setSwipeProgress(0);
 	});

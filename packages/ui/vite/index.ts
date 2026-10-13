@@ -31,5 +31,6 @@ export default function vitePresets(): Plugin[] {
 		androidResource(path.resolve(SRC_PATH, "components/Prompt/resources")),
 		androidResource(path.resolve(SRC_PATH, "components/Window/resources")),
 		androidResource(path.resolve(SRC_PATH, "components/Window853/resources")),
+		androidResource(path.resolve(SRC_PATH, "components/Dialog/resources")),
 	];
 }
