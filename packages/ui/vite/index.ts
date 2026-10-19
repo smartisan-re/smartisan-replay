@@ -23,6 +23,7 @@ export default function vitePresets(): Plugin[] {
 		}),
 		androidResource(path.resolve(SRC_PATH, "resources")),
 		androidResource(path.resolve(SRC_PATH, "icons/resources")),
+		androidResource(path.resolve(SRC_PATH, "icons/resources-os-framework")),
 		androidResource(path.resolve(SRC_PATH, "blocks/TabletColumnsLayout/resources-os-framework")),
 		androidResource(path.resolve(SRC_PATH, "components/ButtonTabGroup/resources-os-framework")),
 		androidResource(path.resolve(SRC_PATH, "components/ListContentItem/resources-os-framework")),

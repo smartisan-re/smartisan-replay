@@ -1,0 +1,18 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable/standard_icon_multi_select_selector.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable-xxhdpi/standard_icon_multi_select*.png
+ */
+@use "sass:meta";
+
+@use "./resources-os-framework/standard_icon_multi_select" as normal;
+@use "./resources-os-framework/standard_icon_multi_select_pressed" as pressed;
+@use "./resources-os-framework/standard_icon_multi_select_disabled" as disabled;
+
+@mixin styles {
+	@content (
+		meta.get-mixin("layoutStyles", "normal"),
+		meta.get-mixin("paintingStyles", "normal"),
+		meta.get-mixin("paintingStyles", "pressed"),
+		meta.get-mixin("paintingStyles", "disabled")
+	);
+}

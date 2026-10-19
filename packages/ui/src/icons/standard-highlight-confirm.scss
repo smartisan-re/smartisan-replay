@@ -1,0 +1,17 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/drawable/standard_icon_hignlight_confirm_selector.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/drawable-xxhdpi/standard_icon_hignlight_confirm*.png
+ */
+@use "sass:meta";
+@use "./resources/standard_icon_hignlight_confirm" as normal;
+@use "./resources/standard_icon_hignlight_confirm_pressed" as pressed;
+@use "./resources/standard_icon_hignlight_confirm_disabled" as disabled;
+
+@mixin styles {
+	@content (
+		meta.get-mixin("layoutStyles", "normal"),
+		meta.get-mixin("paintingStyles", "normal"),
+		meta.get-mixin("paintingStyles", "pressed"),
+		meta.get-mixin("paintingStyles", "disabled")
+	);
+}
