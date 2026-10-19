@@ -2,6 +2,7 @@ import { mergeRefs } from "@solid-primitives/refs";
 import { type JSX, mergeProps, onCleanup, splitProps } from "solid-js";
 import { useRender } from "../../hooks/useRender.tsx";
 import { callHandler } from "../../utils/callHandler.ts";
+import { createMenuItemInteraction } from "./createMenuItemInteraction.ts";
 import { registerMenuItemLabel } from "./MenuItemMetadata.ts";
 import { useMenuRootContext } from "./MenuRootContext.tsx";
 
@@ -28,10 +29,14 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
 		"label",
 		"onClick",
 		"onFocus",
+		"onBlur",
 		"onMouseUp",
 		"onPointerMove",
+		"onPointerLeave",
+		"data-highlighted",
 	]);
 	let itemElement: HTMLElement | undefined;
+	const interaction = createMenuItemInteraction(context, () => itemElement);
 	let unregisterLabel: (() => void) | undefined;
 	onCleanup(() => unregisterLabel?.());
 
@@ -46,13 +51,24 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
 
 	const handlePointerMove: JSX.EventHandler<HTMLDivElement, PointerEvent> = (event) => {
 		if (callHandler(event, local.onPointerMove)) return;
+		if (!interaction.pointerMove(event)) return;
 		context.closeSubmenu(false);
-		event.currentTarget.focus({ preventScroll: true });
 	};
 
 	const handleFocus: JSX.EventHandler<HTMLDivElement, FocusEvent> = (event) => {
 		if (callHandler(event, local.onFocus)) return;
+		interaction.focus(event);
 		context.closeSubmenu(false);
+	};
+
+	const handleBlur: JSX.EventHandler<HTMLDivElement, FocusEvent> = (event) => {
+		if (callHandler(event, local.onBlur)) return;
+		interaction.blur();
+	};
+
+	const handlePointerLeave: JSX.EventHandler<HTMLDivElement, PointerEvent> = (event) => {
+		if (callHandler(event, local.onPointerLeave)) return;
+		interaction.pointerLeave(event);
 	};
 
 	const handleMouseUp: JSX.EventHandler<HTMLDivElement, MouseEvent> = (event) => {
@@ -80,15 +96,20 @@ export function MenuItem(props: MenuItemProps): JSX.Element {
 				return local.role ?? "menuitem";
 			},
 			get tabIndex() {
-				return local.tabIndex ?? -1;
+				return local.tabIndex ?? (context.open() && interaction.highlighted() ? 0 : -1);
+			},
+			get ["data-highlighted"]() {
+				return interaction.highlighted() ? "" : undefined;
 			},
 			get ["aria-disabled"]() {
 				return local.disabled || undefined;
 			},
 			onClick: handleClick,
 			onFocus: handleFocus,
+			onBlur: handleBlur,
 			onMouseUp: handleMouseUp,
 			onPointerMove: handlePointerMove,
+			onPointerLeave: handlePointerLeave,
 		}),
 	});
 

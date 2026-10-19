@@ -1,5 +1,5 @@
 import { mergeRefs } from "@solid-primitives/refs";
-import { createSignal, type JSX, mergeProps, onCleanup, splitProps } from "solid-js";
+import { createEffect, createSignal, type JSX, mergeProps, onCleanup, splitProps } from "solid-js";
 import { useRender } from "../../hooks/useRender.tsx";
 import { callHandler } from "../../utils/callHandler.ts";
 import { createFocusScope } from "../internal/focus/createFocusScope.ts";
@@ -76,6 +76,7 @@ export function MenuPopup(props: MenuPopupProps): JSX.Element {
 		"aria-orientation",
 		"onKeyDown",
 		"onPointerEnter",
+		"onPointerMove",
 		"onPointerLeave",
 		"hidden",
 		"data-open",
@@ -115,16 +116,32 @@ export function MenuPopup(props: MenuPopupProps): JSX.Element {
 		scope: () => overlayScope,
 	});
 
+	createEffect(() => {
+		if (!context.open()) return;
+		const popup = popupElement();
+		if (!popup) return;
+		// Reversing an exit can retain DOM focus without firing another focus event.
+		const focusedElement = popup.ownerDocument.activeElement;
+		context.setActiveItem(
+			getNavigableMenuItems(popup).find((item) => item.contains(focusedElement)) ?? null,
+		);
+	});
+
 	onCleanup(() => {
 		if (typeaheadResetTimer !== undefined) {
 			popupElement()?.ownerDocument.defaultView?.clearTimeout(typeaheadResetTimer);
 		}
 		const element = popupElement();
-		if (context.popupElement() === element) context.setPopupElement(undefined);
+		if (context.popupElement() === element) {
+			context.setActiveItem(null);
+			context.setPopupElement(undefined);
+		}
 	});
 
 	const handleKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (event) => {
 		if (callHandler(event, local.onKeyDown)) return;
+		if (!context.open()) return;
+		context.setPointerNavigation(false);
 		const items = getNavigableMenuItems(popupElement());
 		if (
 			event.key.length === 1 &&
@@ -141,7 +158,7 @@ export function MenuPopup(props: MenuPopupProps): JSX.Element {
 			const repeatedCharacter = typeaheadQuery === key.repeat(typeaheadCharacterCount);
 			focusTypeaheadMatch(
 				items,
-				event.target as Element,
+				context.activeItem(),
 				repeatedCharacter ? key : typeaheadQuery,
 				repeatedCharacter,
 			);
@@ -155,11 +172,11 @@ export function MenuPopup(props: MenuPopupProps): JSX.Element {
 		switch (event.key) {
 			case "ArrowDown":
 				event.preventDefault();
-				focusRelativeItem(items, event.target as Element, 1, context.loopFocus());
+				focusRelativeItem(items, context.activeItem(), 1, context.loopFocus());
 				break;
 			case "ArrowUp":
 				event.preventDefault();
-				focusRelativeItem(items, event.target as Element, -1, context.loopFocus());
+				focusRelativeItem(items, context.activeItem(), -1, context.loopFocus());
 				break;
 			case "Home":
 				event.preventDefault();
@@ -196,6 +213,11 @@ export function MenuPopup(props: MenuPopupProps): JSX.Element {
 	const handlePointerLeave: JSX.EventHandler<HTMLDivElement, PointerEvent> = (event) => {
 		if (callHandler(event, local.onPointerLeave)) return;
 		if (context.isSubmenu) context.scheduleClose();
+	};
+
+	const handlePointerMove: JSX.EventHandler<HTMLDivElement, PointerEvent> = (event) => {
+		if (callHandler(event, local.onPointerMove) || event.pointerType === "touch") return;
+		context.setPointerNavigation(true);
 	};
 
 	const element = useRender({
@@ -243,6 +265,7 @@ export function MenuPopup(props: MenuPopupProps): JSX.Element {
 				},
 				onKeyDown: handleKeyDown,
 				onPointerEnter: handlePointerEnter,
+				onPointerMove: handlePointerMove,
 				onPointerLeave: handlePointerLeave,
 			},
 		),

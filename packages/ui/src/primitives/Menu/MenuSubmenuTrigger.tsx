@@ -2,6 +2,7 @@ import { mergeRefs } from "@solid-primitives/refs";
 import { type JSX, mergeProps, onCleanup, splitProps } from "solid-js";
 import { useRender } from "../../hooks/useRender.tsx";
 import { callHandler } from "../../utils/callHandler.ts";
+import { createMenuItemInteraction } from "./createMenuItemInteraction.ts";
 import { registerMenuItemLabel } from "./MenuItemMetadata.ts";
 import { useMenuRootContext } from "./MenuRootContext.tsx";
 
@@ -17,6 +18,7 @@ export function MenuSubmenuTrigger(props: MenuSubmenuTriggerProps): JSX.Element 
 	if (!context.parent) {
 		throw new Error("<Menu.SubmenuTrigger> must be placed inside <Menu.SubmenuRoot>.");
 	}
+	const parent = context.parent;
 
 	const [local, others] = splitProps(props, [
 		"children",
@@ -30,11 +32,15 @@ export function MenuSubmenuTrigger(props: MenuSubmenuTriggerProps): JSX.Element 
 		"label",
 		"onClick",
 		"onFocus",
+		"onBlur",
 		"onKeyDown",
 		"onPointerMove",
 		"onPointerLeave",
+		"data-highlighted",
+		"data-open",
 	]);
 	let triggerElement: HTMLElement | undefined;
+	const interaction = createMenuItemInteraction(parent, () => triggerElement);
 	let unregisterLabel: (() => void) | undefined;
 
 	onCleanup(() => {
@@ -60,12 +66,20 @@ export function MenuSubmenuTrigger(props: MenuSubmenuTriggerProps): JSX.Element 
 	};
 
 	const handleFocus: JSX.EventHandler<HTMLDivElement, FocusEvent> = (event) => {
-		if (callHandler(event, local.onFocus) || context.open()) return;
-		context.parent?.closeSubmenu(false);
+		if (callHandler(event, local.onFocus)) return;
+		interaction.focus(event);
+		if (!context.open()) parent.closeSubmenu(false);
+	};
+
+	const handleBlur: JSX.EventHandler<HTMLDivElement, FocusEvent> = (event) => {
+		if (callHandler(event, local.onBlur)) return;
+		interaction.blur();
 	};
 
 	const handleKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (event) => {
 		if (local.disabled || context.disabled() || callHandler(event, local.onKeyDown)) return;
+		parent.setPointerNavigation(false);
+		context.setPointerNavigation(false);
 		if (!["ArrowRight", "Enter", " "].includes(event.key)) return;
 		event.preventDefault();
 		if (context.open()) context.focusItem("first");
@@ -74,21 +88,23 @@ export function MenuSubmenuTrigger(props: MenuSubmenuTriggerProps): JSX.Element 
 
 	const handlePointerMove: JSX.EventHandler<HTMLDivElement, PointerEvent> = (event) => {
 		if (callHandler(event, local.onPointerMove)) return;
-		event.currentTarget.focus({ preventScroll: true });
+		if (!interaction.pointerMove(event)) return;
 		if (local.disabled || context.disabled()) {
 			context.cancelHoverTimers();
-			context.parent?.closeSubmenu(false);
+			parent.closeSubmenu(false);
 			return;
 		}
 		context.cancelHoverTimers();
 		if (!context.open()) {
-			context.parent?.closeSubmenu(false);
+			parent.closeSubmenu(false);
 			context.scheduleOpen(false);
 		}
 	};
 
 	const handlePointerLeave: JSX.EventHandler<HTMLDivElement, PointerEvent> = (event) => {
 		if (callHandler(event, local.onPointerLeave)) return;
+		interaction.pointerLeave(event);
+		if (event.pointerType === "touch") return;
 		context.scheduleClose();
 	};
 
@@ -118,7 +134,13 @@ export function MenuSubmenuTrigger(props: MenuSubmenuTriggerProps): JSX.Element 
 				return local.role ?? "menuitem";
 			},
 			get tabIndex() {
-				return local.tabIndex ?? -1;
+				return local.tabIndex ?? (context.open() || interaction.highlighted() ? 0 : -1);
+			},
+			get ["data-highlighted"]() {
+				return interaction.highlighted() ? "" : undefined;
+			},
+			get ["data-open"]() {
+				return context.open() ? "" : undefined;
 			},
 			get ["aria-disabled"]() {
 				return local.disabled || context.disabled() || undefined;
@@ -132,6 +154,7 @@ export function MenuSubmenuTrigger(props: MenuSubmenuTriggerProps): JSX.Element 
 			"aria-haspopup": "menu" as const,
 			onClick: handleClick,
 			onFocus: handleFocus,
+			onBlur: handleBlur,
 			onKeyDown: handleKeyDown,
 			onPointerMove: handlePointerMove,
 			onPointerLeave: handlePointerLeave,

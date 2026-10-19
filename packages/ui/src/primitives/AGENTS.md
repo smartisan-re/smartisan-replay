@@ -149,8 +149,9 @@ one family. Do not import it from application or styled component code.
 - A Popup keeps its focus scope active while `present`, but passes `open` as
   `initialFocusActive`. This prevents a queued initial-focus frame from pulling
   focus into a closing Popup and re-arms initial focus when an exit reverses.
-- Dialog Popup uses a trapped scope. Popover and Menu Popups use an untrapped
-  scope but still receive initial focus and optionally restore it.
+- Dialog and root ContextMenu Popups use a trapped scope. Popover, ordinary
+  Menu, and submenu Popups use an untrapped scope but still receive initial
+  focus and optionally restore it.
 - Only the last trapped focus scope for the relevant environment may trap
   focus; a later untrapped logical child does not disable its ancestor trap.
   Trapped scopes include their logical descendant portal containers. Focus in
@@ -275,7 +276,9 @@ response.
 Menu is an anchored, keyboard-navigable action/selection tree.
 
 - `Menu.Root`: root open/disabled/loop state, anchor and return-focus targets,
-  dismissal, root scroll lock, and the open-submenu tree. It remains non-modal.
+  dismissal, root scroll lock, and the open-submenu tree. It also stores the
+  active item and pointer/keyboard navigation mode. An ordinary Menu remains
+  non-modal.
 - `Menu.Trigger`: opens from primary-button mousedown, virtual click, Enter,
   Space, ArrowDown, or ArrowUp and chooses first/last initial item focus. A
   physical mouse press opens without initially focusing an item; keyboard and
@@ -297,8 +300,8 @@ Menu is an anchored, keyboard-navigable action/selection tree.
   optional looping, typeahead, item activation, Tab closure, and submenu
   ArrowLeft behavior. Nested Popups do not move focus merely because controlled
   state mounts them; their Trigger interaction explicitly chooses item focus.
-  Its focus scope is not trapped, and its own CSS transitions are the lifecycle
-  anchor.
+  Only a root ContextMenu traps focus. The Popup's own CSS transitions are the
+  lifecycle anchor.
 - `Menu.Item`: action item; disabled items remain focusable and navigable but
   cannot activate, while enabled items close the whole tree by default.
 - `Menu.LinkItem`: anchor variant participating in menu navigation; it stays
@@ -323,11 +326,24 @@ Menu is an anchored, keyboard-navigable action/selection tree.
 `MenuItemMetadata` is a private WeakMap that supplies explicit or derived item
 labels to typeahead without exposing styling state in the DOM.
 
+`createMenuItemInteraction` coordinates item focus, pointer navigation, and
+`data-highlighted`. In pointer-navigation mode, leaving an item without entering
+another item clears the active item. Focus returns to the Popup only when it is
+still inside that Popup; it must not be stolen from a portalled child overlay.
+Submenu `data-open` is independent of highlight.
+Keep this behavior shared by all item variants, not in styled components.
+Item, LinkItem, and SubmenuTrigger use this helper; CheckboxItem and RadioItem
+inherit it through Item. Ordinary and link items default to `tabIndex=0` only
+while open and highlighted; otherwise they default to `-1`.
+
 ### ContextMenu
 
 ContextMenu is Menu with a different root trigger and anchor source.
 
 - `ContextMenu.Root`: delegates to `Menu.Root`.
+- `ContextMenu.Trigger.Props<Tag>` defaults to `div`; `li` requires an explicit
+  `render`. Native attributes, event targets, render callbacks, and refs follow
+  the chosen tag rather than a union of both element types.
 - `ContextMenu.Trigger`: renders a region without adding tabIndex, suppresses
   the native context menu before mounting the custom menu, and opens at a
   virtual point anchor on right click or single-finger long press. While open,

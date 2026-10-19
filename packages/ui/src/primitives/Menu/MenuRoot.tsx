@@ -84,6 +84,8 @@ function createMenuRoot(
 	const [portalElement, setPortalElement] = createSignal<HTMLElement>();
 	const [popupElement, setPopupElement] = createSignal<HTMLElement>();
 	const [openSubmenu, setOpenSubmenu] = createSignal<MenuRootContextValue>();
+	const [activeItem, setActiveItem] = createSignal<HTMLElement | null>(null);
+	const [pointerNavigation, setPointerNavigation] = createSignal(true);
 	const open = createMemo(() => props.open ?? uncontrolledOpen());
 	const disabled = createMemo(() => props.disabled ?? false);
 	const loopFocus = createMemo(() => props.loopFocus ?? true);
@@ -281,6 +283,10 @@ function createMenuRoot(
 		transitionStatus: transition.status,
 		disabled,
 		loopFocus,
+		activeItem,
+		setActiveItem,
+		pointerNavigation,
+		setPointerNavigation,
 		restoreFocus,
 		initialFocus,
 		kind,
@@ -319,6 +325,10 @@ function createMenuRoot(
 
 	createEffect(() => {
 		if (open()) setRestoreFocus(true);
+		else {
+			setActiveItem(null);
+			setPointerNavigation(true);
+		}
 	});
 
 	createEffect(() => {

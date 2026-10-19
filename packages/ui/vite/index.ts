@@ -37,5 +37,6 @@ export default function vitePresets(): Plugin[] {
 		androidResource(path.resolve(SRC_PATH, "components/Switch/resources-os-framework")),
 		androidResource(path.resolve(SRC_PATH, "components/AlphabetIndex/resources-os-framework")),
 		androidResource(path.resolve(SRC_PATH, "components/TitleBar/resources-os-framework")),
+		androidResource(path.resolve(SRC_PATH, "components/Menu/resources-os-framework")),
 	];
 }

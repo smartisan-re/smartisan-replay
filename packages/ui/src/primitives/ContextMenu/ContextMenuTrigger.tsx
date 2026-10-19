@@ -1,13 +1,29 @@
 import type { VirtualElement } from "@floating-ui/dom";
 import { mergeRefs } from "@solid-primitives/refs";
 import { type JSX, mergeProps, onCleanup, onMount, splitProps } from "solid-js";
-import { useRender } from "../../hooks/useRender.tsx";
+import {
+	useRender,
+	type ElementOf,
+	type PropsOf,
+	type RenderProp,
+} from "../../hooks/useRender.tsx";
 import { callHandler } from "../../utils/callHandler.ts";
 import { useMenuRootContext } from "../Menu/MenuRootContext.tsx";
 
-export interface ContextMenuTriggerProps extends useRender.ComponentProps<"div"> {
-	disabled?: boolean;
-}
+type TriggerTag = "div" | "li";
+// Keep shared DOM props concrete while Tag still selects the native attributes and ref.
+type TriggerAttributes<Tag extends TriggerTag> = Omit<
+	JSX.HTMLAttributes<ElementOf<Tag>>,
+	"children" | "ref"
+>;
+
+export type ContextMenuTriggerProps<Tag extends TriggerTag = "div"> = Omit<
+	useRender.ComponentProps<Tag>,
+	keyof TriggerAttributes<Tag>
+> &
+	TriggerAttributes<Tag> & { disabled?: boolean } & (Tag extends "li"
+		? { render: RenderProp<Tag> }
+		: {});
 
 const LONG_PRESS_DELAY = 500;
 const LONG_PRESS_MOVE_THRESHOLD = 10;
@@ -20,7 +36,11 @@ function createPointAnchor(element: HTMLElement, x: number, y: number, size = 0)
 }
 
 /** A region that opens the menu at the pointer on right click. */
-export function ContextMenuTrigger(props: ContextMenuTriggerProps): JSX.Element {
+export function ContextMenuTrigger(props: ContextMenuTriggerProps<"div">): JSX.Element;
+export function ContextMenuTrigger(props: ContextMenuTriggerProps<"li">): JSX.Element;
+export function ContextMenuTrigger<Tag extends TriggerTag = "div">(
+	props: ContextMenuTriggerProps<Tag>,
+): JSX.Element {
 	const context = useMenuRootContext();
 	const [local, others] = splitProps(props, [
 		"children",
@@ -94,7 +114,7 @@ export function ContextMenuTrigger(props: ContextMenuTriggerProps): JSX.Element 
 		onCleanup(() => ownerDocument.removeEventListener("contextmenu", handleDocumentContextMenu));
 	});
 
-	const handleTouchStart: JSX.EventHandler<HTMLDivElement, TouchEvent> = (event) => {
+	const handleTouchStart: JSX.EventHandler<ElementOf<Tag>, TouchEvent> = (event) => {
 		if (
 			local.disabled ||
 			context.disabled() ||
@@ -116,7 +136,7 @@ export function ContextMenuTrigger(props: ContextMenuTriggerProps): JSX.Element 
 		}, LONG_PRESS_DELAY);
 	};
 
-	const handleTouchMove: JSX.EventHandler<HTMLDivElement, TouchEvent> = (event) => {
+	const handleTouchMove: JSX.EventHandler<ElementOf<Tag>, TouchEvent> = (event) => {
 		if (callHandler(event, local.onTouchMove)) return;
 		if (event.touches.length !== 1 || !touchStart) {
 			clearLongPress();
@@ -132,22 +152,22 @@ export function ContextMenuTrigger(props: ContextMenuTriggerProps): JSX.Element 
 		}
 	};
 
-	const handleTouchEnd: JSX.EventHandler<HTMLDivElement, TouchEvent> = (event) => {
+	const handleTouchEnd: JSX.EventHandler<ElementOf<Tag>, TouchEvent> = (event) => {
 		if (callHandler(event, local.onTouchEnd)) return;
 		clearLongPress();
 	};
 
-	const handleTouchCancel: JSX.EventHandler<HTMLDivElement, TouchEvent> = (event) => {
+	const handleTouchCancel: JSX.EventHandler<ElementOf<Tag>, TouchEvent> = (event) => {
 		if (callHandler(event, local.onTouchCancel)) return;
 		clearLongPress();
 	};
 
-	const handleContextMenu: JSX.EventHandler<HTMLDivElement, PointerEvent> = (event) => {
+	const handleContextMenu: JSX.EventHandler<ElementOf<Tag>, PointerEvent> = (event) => {
 		if (local.disabled || context.disabled() || callHandler(event, local.onContextMenu)) return;
 		handleContextMenuTriggerEvent(event);
 	};
 
-	const handleKeyDown: JSX.EventHandler<HTMLDivElement, KeyboardEvent> = (event) => {
+	const handleKeyDown: JSX.EventHandler<ElementOf<Tag>, KeyboardEvent> = (event) => {
 		if (local.disabled || context.disabled() || callHandler(event, local.onKeyDown)) return;
 		if (event.key !== "ContextMenu" && !(event.key === "F10" && event.shiftKey)) return;
 		event.preventDefault();
@@ -155,14 +175,15 @@ export function ContextMenuTrigger(props: ContextMenuTriggerProps): JSX.Element 
 		openAt(rect.left, rect.bottom);
 	};
 
-	const element = useRender({
+	const element = useRender<Tag>({
 		get render() {
-			return local.render ?? "div";
+			// A non-default tag requires render; only div can reach this fallback.
+			return local.render ?? ("div" as Tag);
 		},
 		get class() {
 			return local.class;
 		},
-		ref: mergeRefs((element: HTMLDivElement) => {
+		ref: mergeRefs((element: ElementOf<Tag>) => {
 			triggerElement = element;
 			context.setTriggerElement(element);
 		}, local.ref),
@@ -201,12 +222,12 @@ export function ContextMenuTrigger(props: ContextMenuTriggerProps): JSX.Element 
 			get ["aria-disabled"]() {
 				return local.disabled || context.disabled() || undefined;
 			},
-		}),
+		}) as PropsOf<Tag>,
 	});
 
 	return <>{element()}</>;
 }
 
 export namespace ContextMenuTrigger {
-	export type Props = ContextMenuTriggerProps;
+	export type Props<Tag extends TriggerTag = "div"> = ContextMenuTriggerProps<Tag>;
 }

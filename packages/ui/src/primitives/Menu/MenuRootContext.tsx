@@ -17,6 +17,10 @@ export interface MenuRootContextValue {
 	transitionStatus: Accessor<OpenTransitionStatus>;
 	disabled: Accessor<boolean>;
 	loopFocus: Accessor<boolean>;
+	activeItem: Accessor<HTMLElement | null>;
+	setActiveItem: (item: HTMLElement | null) => void;
+	pointerNavigation: Accessor<boolean>;
+	setPointerNavigation: (pointer: boolean) => void;
 	restoreFocus: Accessor<boolean>;
 	initialFocus: Accessor<MenuInitialFocus>;
 	kind: MenuRootKind;

@@ -805,7 +805,8 @@ describe("Menu", () => {
 		await new Promise((resolve) => setTimeout(resolve, 40));
 
 		expect(document.querySelectorAll('[role="menu"]')).toHaveLength(2);
-		expect(document.activeElement).toBe(submenuTrigger);
+		expect(document.activeElement).toBe(document.querySelector('[role="menu"]'));
+		expect(submenuTrigger.hasAttribute("data-highlighted")).toBe(false);
 	});
 
 	it("keeps ancestor submenus open while crossing into a deeper portalled popup", async () => {
@@ -820,12 +821,14 @@ describe("Menu", () => {
 		moreTrigger.dispatchEvent(new PointerEvent("pointermove", { bubbles: true }));
 		await vi.waitFor(() => expect(document.querySelectorAll('[role="menu"]')).toHaveLength(3));
 		const menus = Array.from(document.querySelectorAll<HTMLElement>('[role="menu"]'));
+		moreTrigger.dispatchEvent(new PointerEvent("pointerleave"));
 		menus[1]?.dispatchEvent(new PointerEvent("pointerleave"));
 		menus[2]?.dispatchEvent(new PointerEvent("pointerenter"));
 		await new Promise((resolve) => setTimeout(resolve, 40));
 
 		expect(document.querySelectorAll('[role="menu"]')).toHaveLength(3);
-		expect(document.activeElement).toBe(moreTrigger);
+		expect(document.activeElement).toBe(menus[1]);
+		expect(moreTrigger.hasAttribute("data-highlighted")).toBe(false);
 	});
 
 	it("toggles uncontrolled checkbox items without closing by default", async () => {

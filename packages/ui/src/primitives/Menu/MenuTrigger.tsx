@@ -29,6 +29,7 @@ export function MenuTrigger(props: MenuTriggerProps): JSX.Element {
 
 	const prepareToOpen = (focus: "first" | "last" | false) => {
 		if (!triggerElement) return;
+		context.setPointerNavigation(focus === false);
 		context.setAnchorElement(triggerElement);
 		context.setReturnFocusElement(triggerElement);
 		context.setOpen(true, { focus, restoreFocus: false });
@@ -68,6 +69,7 @@ export function MenuTrigger(props: MenuTriggerProps): JSX.Element {
 		const focus = event.key === "ArrowUp" ? "last" : "first";
 		if (!["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key)) return;
 		event.preventDefault();
+		context.setPointerNavigation(false);
 		if (context.open()) {
 			context.focusItem(focus);
 		} else {
