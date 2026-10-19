@@ -14,6 +14,14 @@
 
 本章节适用于素材整理、SCSS、布局尺寸以及 JavaScript 中与视觉尺寸有关的实现。
 
+### CSS 样式偏好
+
+#### 布局
+
+- 优先使用自然文档流。默认的自上而下排列已满足需求时，不额外引入布局机制。
+- 需要显式排列但没有内容伸缩需求时，优先使用 Grid；可通过 `grid-auto-flow`、`grid-auto-columns` 和 `grid-auto-rows` 按内容尺寸组织排列。
+- Flex 应用于确实需要内容伸缩或弹性空间分配的场景，不作为横向排列、纵向排列或对齐的默认选择。
+
 ### Android 素材与 `@sos/utils-resource`
 
 - Android 工程中的素材必须通过 `@sos/utils-resource` 提供的 Vite 插件转换为前端素材和 SCSS；不要绕过该流程自行改写生成结果。
