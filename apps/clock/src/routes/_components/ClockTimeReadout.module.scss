@@ -1,0 +1,31 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/fragment_stopwatch.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/fragment_timer.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/graphics/SmartisanosTypeface.java — CLOCK_LIGHT
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/assets/SmartisanClock-Light.otf
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@font-face {
+	font-family: "Smartisan Clock";
+	font-weight: 300;
+	font-style: normal;
+	src: url("../../assets/fonts/SmartisanClock-Light.otf") format("opentype");
+}
+
+.root {
+	// 按选定的 xxhdpi 尺寸方案，这两个未覆盖的尺寸沿用 values。
+	// 数字从窗口顶部 420dp 开始，底部区域从 475.29688dp 开始。
+	block-size: dp(475.29688 - 420);
+	text-align: center;
+}
+
+.time {
+	display: block;
+	font-family: "Smartisan Clock", sans-serif;
+	font-size: sp(36);
+	font-weight: 300;
+	color: #d44d44;
+	white-space: nowrap;
+}

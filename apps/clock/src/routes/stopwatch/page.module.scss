@@ -1,0 +1,48 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/fragment_stopwatch.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable/cutting_devider_bg.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable/light_off_selector.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable/light_on_selector.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/tittlebar_btn_brightness_p.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/fragment/StopwatchFragment.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/TitleBar.java
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/cutting_devider";
+@use "@sos/app-clock/resources/tittlebar_btn_brightness_n";
+@use "@sos/app-clock/resources/tittlebar_btn_brightness_p";
+@use "@sos/app-clock/resources/tittlebar_btn_brightness_pressed";
+
+.light {
+	@include tittlebar_btn_brightness_n.styles;
+
+	&[aria-pressed="true"] {
+		@include tittlebar_btn_brightness_p.paintingStyles;
+	}
+
+	&:active {
+		@include tittlebar_btn_brightness_pressed.paintingStyles;
+	}
+}
+
+.records {
+	// 原版 bottom_control_margin_top_separate；短列表不改变按钮的位置。
+	min-block-size: dp(110);
+}
+
+.separator {
+	// 原版分隔线覆盖记录区域的顶边，不额外占据列表高度。
+	position: absolute;
+	inset-block-start: 100%;
+	inset-inline: 0;
+	inline-size: dp(80);
+	block-size: dp(cutting_devider.$block-size);
+	margin-inline: auto;
+	@include cutting_devider.paintingStyles;
+	@include cutting_devider.withSize using ($width, $height) {
+		background-size: dp($width) dp($height);
+	}
+	background-repeat: repeat;
+	pointer-events: none;
+}

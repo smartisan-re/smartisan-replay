@@ -1,0 +1,38 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/fragment/WorldClockFragment.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/TitleBar.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable/standard_icon_multi_select_selector.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable/standard_icon_common_add_selector.xml
+ */
+@use "sass:meta";
+@use "@sos/ui/icons" as icons;
+
+.edit {
+	@include icons.standard-multi-select-styles using ($layout, $normal, $pressed, $disabled) {
+		@include meta.apply($layout);
+		@include meta.apply($normal);
+
+		&:active {
+			@include meta.apply($pressed);
+		}
+
+		&:disabled {
+			@include meta.apply($disabled);
+		}
+	}
+}
+
+.add {
+	@include icons.standard-common-add-styles using ($layout, $normal, $pressed, $disabled) {
+		@include meta.apply($layout);
+		@include meta.apply($normal);
+
+		&:active {
+			@include meta.apply($pressed);
+		}
+
+		&:disabled {
+			@include meta.apply($disabled);
+		}
+	}
+}

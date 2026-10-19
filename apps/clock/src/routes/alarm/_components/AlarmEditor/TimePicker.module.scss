@@ -1,0 +1,41 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/time_picker.xml — equally sized columns
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/view/SmartisanTimePicker.java — timepicker_2 / timepicker_3
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/timepicker_*.9.png
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/timepicker_2";
+@use "@sos/app-clock/resources/timepicker_3";
+
+// 多块 Nine-patch 的节点数量由生成结果提供。
+:export {
+	paintingBoxCount2: timepicker_2.$paintingBoxCount;
+	paintingBoxCount3: timepicker_3.$paintingBoxCount;
+}
+
+.root {
+	position: relative;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(0, 1fr);
+	@include timepicker_3.withMinSize using ($width, $height) {
+		min-inline-size: dp($width);
+	}
+
+	&[data-hour12="false"] {
+		@include timepicker_2.withMinSize using ($width, $height) {
+			min-inline-size: dp($width);
+		}
+	}
+}
+
+.background {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	@include timepicker_3.paintingStyles;
+
+	.root[data-hour12="false"] & {
+		@include timepicker_2.paintingStyles;
+	}
+}

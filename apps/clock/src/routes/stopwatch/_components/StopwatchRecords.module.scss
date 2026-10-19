@@ -1,0 +1,55 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/stopwatch_list_item.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values-xxhdpi/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable/cutting_devider_bg.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/view/StopwatchListView.java
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/cutting_devider";
+
+.root {
+	// xxhdpi 未覆盖 tape_item_width，沿用 values 的 160dp。
+	inline-size: dp(160);
+	margin: 0 auto;
+	padding: 0;
+	list-style: none;
+}
+
+.row {
+	position: relative;
+	display: grid;
+	grid-template-columns: dp(22) dp(70) minmax(0, 1fr);
+	align-items: center;
+	box-sizing: border-box;
+	block-size: dp(29.329987 + cutting_devider.$block-size);
+	padding-inline: dp(2);
+	padding-block-end: dp(cutting_devider.$block-size);
+	font-size: sp(10);
+	font-weight: 300;
+	color: #00000066;
+	white-space: nowrap;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: 0;
+		block-size: dp(cutting_devider.$block-size);
+		@include cutting_devider.paintingStyles;
+		@include cutting_devider.withSize using ($width, $height) {
+			background-size: dp($width) dp($height);
+		}
+		background-repeat: repeat;
+		pointer-events: none;
+	}
+}
+
+.time {
+	font-size: sp(14);
+	color: #00000099;
+}
+
+.difference {
+	text-align: end;
+}

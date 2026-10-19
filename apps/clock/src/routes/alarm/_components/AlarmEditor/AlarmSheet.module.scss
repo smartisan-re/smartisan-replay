@@ -1,0 +1,46 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml — dialog_fragment_width, dialog_decor_view_padding_top
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/view/util/DialogUtils.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/layout_convert_dialog_fragment.xml
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/dialog_fragment_bg";
+
+.viewport {
+	// Dialog 的网格轨道受窗口高度约束；Drawer 使用 Flex，不受此声明影响。
+	grid-template-rows: minmax(0, 1fr);
+}
+
+.popup:not([data-swipe-direction]) {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+	inline-size: min(dp(536), 100%);
+	// 原版 DecorView 上下各留 60dp，不使用未被引用的 592dp 高度。
+	max-block-size: calc(100% - #{dp(60 * 2)});
+	min-inline-size: 0;
+	min-block-size: 0;
+	overflow: hidden;
+	// 使用 Clock 的编辑窗口框架，不叠加普通提示框的背景和留白。
+	padding: 0;
+	border-image: none;
+	background: transparent;
+}
+
+.dialogFrame {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+	min-block-size: 0;
+
+	.popup:not([data-swipe-direction]) > & {
+		position: relative;
+		padding: dp(2);
+
+		&::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+			@include dialog_fragment_bg.paintingStyles;
+		}
+	}
+}

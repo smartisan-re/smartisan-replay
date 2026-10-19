@@ -1,0 +1,22 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/fragment_timer.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable/separate_line.xml
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/cutting_line";
+
+.separator {
+	position: absolute;
+	inset-block-start: 100%;
+	inset-inline: 0;
+	inline-size: dp(80);
+	block-size: dp(cutting_line.$block-size);
+	margin-inline: auto;
+	@include cutting_line.paintingStyles;
+	@include cutting_line.withSize using ($width, $height) {
+		background-size: dp($width) dp($height);
+	}
+	background-repeat: repeat;
+	pointer-events: none;
+}

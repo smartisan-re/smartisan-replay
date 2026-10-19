@@ -1,0 +1,21 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable/small_delete.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/delete_icon_normal.png
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/delete_icon_normal";
+
+.delete {
+	position: relative;
+	padding-inline-start: dp(36);
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 0;
+		inset-block: 0;
+		margin-block: auto;
+		@include delete_icon_normal.styles;
+		pointer-events: none;
+	}
+}

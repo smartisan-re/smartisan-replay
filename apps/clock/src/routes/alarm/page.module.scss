@@ -1,0 +1,60 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/fragment_alarm.xml — label
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values-xxhdpi/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/fragment/AlarmFragment.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/TitleBar.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable/standard_icon_multi_select_selector.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable/standard_icon_common_add_selector.xml
+ */
+@use "sass:meta";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/ui/icons" as icons;
+
+.edit {
+	@include icons.standard-multi-select-styles using ($layout, $normal, $pressed, $disabled) {
+		@include meta.apply($layout);
+		@include meta.apply($normal);
+
+		&:active {
+			@include meta.apply($pressed);
+		}
+
+		&:disabled {
+			@include meta.apply($disabled);
+		}
+	}
+}
+
+.hidden {
+	visibility: hidden;
+}
+
+.add {
+	@include icons.standard-common-add-styles using ($layout, $normal, $pressed, $disabled) {
+		@include meta.apply($layout);
+		@include meta.apply($normal);
+
+		&:active {
+			@include meta.apply($pressed);
+		}
+	}
+}
+
+.alarmLabel {
+	// text_holder_height 扣除 alarm_clock_label_margin_top。
+	block-size: dp(427 - 376);
+	margin: 0;
+	font-size: sp(18);
+	font-weight: bold;
+	color: #000000b3;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}

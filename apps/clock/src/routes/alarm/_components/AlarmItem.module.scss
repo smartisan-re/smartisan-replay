@@ -1,0 +1,99 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/layout_for_small_alarm_clock.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/view/SmallAlarmClockViewGroup.java
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/list_devider_bg";
+@use "@sos/app-clock/resources/switch_ex_bottom_green";
+
+.root {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) max-content;
+	align-items: center;
+	box-sizing: border-box;
+	block-size: dp(60);
+	padding-inline: dp(24) dp(8);
+	border: 0 solid transparent;
+	@include list_devider_bg.paintingStyles;
+}
+
+.timeRow,
+.details {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	justify-content: start;
+	align-items: center;
+}
+
+.edit {
+	display: grid;
+	align-content: center;
+	align-self: stretch;
+	min-inline-size: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	appearance: none;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.time,
+.amPm {
+	font-weight: bold;
+	color: #00000066;
+
+	.root[data-checked] & {
+		color: #d5544b;
+	}
+}
+
+.time {
+	font-size: sp(20);
+}
+
+.amPm {
+	align-self: start;
+	margin-block-start: dp(3);
+	padding-inline-start: dp(4);
+	font-size: sp(12);
+}
+
+.remaining {
+	padding-inline-start: dp(10);
+	font-size: sp(12);
+	font-weight: bold;
+	color: #00000099;
+	visibility: hidden;
+
+	.root[data-checked] & {
+		visibility: visible;
+	}
+}
+
+.details {
+	font-size: sp(12);
+	color: #00000066;
+	white-space: nowrap;
+}
+
+.label {
+	max-inline-size: 7em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.separator {
+	inline-size: dp(0.67);
+	block-size: dp(10);
+	margin-inline: dp(5);
+	background: #0000001a;
+}
+
+.switch {
+	@include switch_ex_bottom_green.withBackgroundImage using ($image) {
+		--switch-bottom-image: #{$image};
+	}
+}

@@ -1,0 +1,46 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/layout_for_middle_clock.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/icon_start.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/icon_pause.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/icon_dot.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/icon_reset.png
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/icon_start";
+@use "@sos/app-clock/resources/icon_pause";
+@use "@sos/app-clock/resources/icon_dot";
+@use "@sos/app-clock/resources/icon_reset";
+
+.root {
+	@include icon_start.styles;
+	position: absolute;
+	inset-block-start: dp(144);
+	inset-inline: 0;
+	margin-inline: auto;
+	pointer-events: none;
+	// 简化为操作后淡入 100ms、淡出 900ms，不复刻按压与缩放阶段。
+	animation: feedback 1s cubic-bezier(0.333333, 1, 0.666667, 1) both;
+
+	&[data-icon="pause"] {
+		@include icon_pause.paintingStyles;
+	}
+
+	&[data-icon="dot"] {
+		@include icon_dot.paintingStyles;
+	}
+
+	&[data-icon="reset"] {
+		@include icon_reset.paintingStyles;
+	}
+}
+
+@keyframes feedback {
+	from,
+	to {
+		opacity: 0;
+	}
+	10% {
+		opacity: 1;
+	}
+}

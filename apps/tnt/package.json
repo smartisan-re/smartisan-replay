@@ -22,6 +22,7 @@
 		"@sos/app-app-store": "workspace:*",
 		"@sos/app-browser": "workspace:*",
 		"@sos/app-calculator": "workspace:*",
+		"@sos/app-clock": "workspace:*",
 		"@sos/app-compass": "workspace:*",
 		"@sos/app-note": "workspace:*",
 		"@sos/app-phone": "workspace:*",

@@ -1,0 +1,155 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/layout_for_small_world_clock.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/view/SmallWorldClockImageView.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/bomb_logo_white_small.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/bomb_logo_black_small.png
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/small_blank_clock";
+@use "@sos/app-clock/resources/small_blank_clock_black";
+@use "@sos/app-clock/resources/small_hour_hand";
+@use "@sos/app-clock/resources/small_hour_hand_black";
+@use "@sos/app-clock/resources/small_hour_hand_shadow";
+@use "@sos/app-clock/resources/small_minute_hand";
+@use "@sos/app-clock/resources/small_minute_hand_black";
+@use "@sos/app-clock/resources/small_minute_hand_shadow";
+@use "@sos/app-clock/resources/small_sec_hand";
+@use "@sos/app-clock/resources/small_sec_hand_shadow";
+@use "@sos/app-clock/resources/small_hand_center";
+@use "@sos/app-clock/resources/small_hand_center_black";
+@use "@sos/app-clock/resources/small_hand_center_middle";
+@use "@sos/app-clock/resources/bomb_logo_white_small";
+@use "@sos/app-clock/resources/bomb_logo_black_small";
+
+.root {
+	position: relative;
+	inline-size: dp(60);
+	block-size: dp(60);
+	pointer-events: none;
+}
+
+.face {
+	@include small_blank_clock.styles;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+
+	.root[data-variant="dark"] & {
+		@include small_blank_clock_black.paintingStyles;
+	}
+
+	.root[data-bomb] &::after {
+		content: "";
+		@include bomb_logo_white_small.styles;
+		position: absolute;
+		inset-inline: 0;
+		// 小表盘内独立定位，不沿用超出 60dp 表盘的原版 margin-top。
+		inset-block-start: dp(10);
+		margin-inline: auto;
+	}
+
+	.root[data-bomb][data-variant="dark"] &::after {
+		@include bomb_logo_black_small.paintingStyles;
+	}
+}
+
+@mixin hand($width, $height, $pivot, $angle) {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	translate: -50% ($pivot * -100%);
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0 auto auto 0;
+		// 阴影较窄，但沿用指针的左边缘和轴心，不单独居中。
+		transform-origin: dp($width * 0.5) dp($height * $pivot);
+		rotate: $angle;
+	}
+
+	&::before {
+		// xxhdpi 的阴影参数为 9 Android px；Canvas 最终向下偏移其一半。
+		translate: 0 dp(1.5);
+	}
+}
+
+.hourHand {
+	@include small_hour_hand.layoutStyles;
+	@include small_hour_hand.withSize using ($width, $height) {
+		@include hand($width, $height, 0.8375, var(--hour-hand-angle));
+	}
+
+	&::before {
+		@include small_hour_hand_shadow.styles;
+	}
+
+	&::after {
+		@include small_hour_hand.styles;
+
+		.root[data-variant="dark"] & {
+			@include small_hour_hand_black.paintingStyles;
+		}
+	}
+}
+
+.minuteHand {
+	@include small_minute_hand.layoutStyles;
+	@include small_minute_hand.withSize using ($width, $height) {
+		@include hand($width, $height, 0.9, var(--minute-hand-angle));
+	}
+
+	&::before {
+		@include small_minute_hand_shadow.styles;
+	}
+
+	&::after {
+		@include small_minute_hand.styles;
+
+		.root[data-variant="dark"] & {
+			@include small_minute_hand_black.paintingStyles;
+		}
+	}
+}
+
+.center {
+	@include small_hand_center.styles;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+
+	.root[data-variant="dark"] & {
+		@include small_hand_center_black.paintingStyles;
+	}
+}
+
+.secondHand {
+	@include small_sec_hand.layoutStyles;
+	@include small_sec_hand.withSize using ($width, $height) {
+		@include hand($width, $height, 0.8125, var(--sec-hand-angle));
+	}
+
+	&::before,
+	&::after {
+		.root[data-second-motion="step"] & {
+			// 与大钟相同的走秒回弹，近似原版 0.9°、100ms 的离散跳动。
+			transition: rotate 100ms cubic-bezier(0, 1.7214, 0.2, 1);
+		}
+	}
+
+	&::before {
+		@include small_sec_hand_shadow.styles;
+	}
+
+	&::after {
+		@include small_sec_hand.styles;
+	}
+}
+
+.centerCap {
+	@include small_hand_center_middle.styles;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+}

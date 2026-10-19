@@ -1,6 +1,7 @@
 import * as AppStore from "@sos/app-app-store";
 import * as Browser from "@sos/app-browser";
 import * as Calculator from "@sos/app-calculator";
+import * as Clock from "@sos/app-clock";
 import * as Compass from "@sos/app-compass";
 import * as Note from "@sos/app-note";
 import * as Phone from "@sos/app-phone";
@@ -26,6 +27,7 @@ const PINNED_APPS: readonly AppType.Metadata[] = [
 	Phone.metadata,
 	WhiteBoard.metadata,
 	Weather.metadata,
+	Clock.metadata,
 ];
 
 export function DockWindowTriggerList(): JSX.Element {

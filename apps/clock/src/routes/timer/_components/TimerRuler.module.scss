@@ -1,0 +1,203 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/view/HorizontalRulerView.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable-xxhdpi/timer_*.png
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/timer_caliper_bg1";
+@use "@sos/app-clock/resources/timer_caliper_bg3";
+@use "@sos/app-clock/resources/timer_caliper_bg2_normal";
+@use "@sos/app-clock/resources/timer_caliper_bg2_disable";
+@use "@sos/app-clock/resources/timer_scale_normal";
+@use "@sos/app-clock/resources/timer_scale_disable";
+@use "@sos/app-clock/resources/timer_blank";
+
+$minute-width: timer_scale_normal.$inline-size;
+
+.root {
+	position: relative;
+	min-inline-size: 0;
+	block-size: dp(48);
+	border-radius: dp(6);
+	overflow: clip;
+}
+
+.scroller {
+	position: relative;
+	block-size: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	// 滚动内容始终保留整分钟锚点，倒计时只移动独立的画层。
+	scroll-snap-type: x mandatory;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	user-select: none;
+	touch-action: pan-x;
+	cursor: grab;
+
+	.root[data-dragging] & {
+		scroll-snap-type: none;
+		cursor: grabbing;
+	}
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.snapAnchors,
+.tape {
+	box-sizing: content-box;
+	inline-size: max-content;
+	block-size: dp(48);
+	// 百分比相对于滚动视口；首尾节点都能居中，不需要测量 DOM。
+	padding-inline: calc(50% - #{dp($minute-width * 0.5)});
+}
+
+.snapAnchors {
+	display: grid;
+	grid-template-columns: repeat(61, dp($minute-width));
+}
+
+.snapAnchor {
+	// 保持静态，让 offsetParent、scrollLeft 与原生 snap 使用同一个坐标系。
+	block-size: dp(48);
+	scroll-snap-align: center;
+}
+
+@keyframes ruler-countdown {
+	from {
+		translate: dp(-60 * $minute-width) 0;
+	}
+	to {
+		translate: 0 0;
+	}
+}
+
+.tape {
+	position: absolute;
+	inset-inline-start: 0;
+	inset-block-start: 0;
+	pointer-events: none;
+	@include timer_caliper_bg3.paintingStyles;
+	// transform 抵消整分钟滚动，translate 独立绘制连续剩余时间；校准无需重启动画。
+	transform: translateX(calc(var(--ruler-anchor-minute) * #{dp($minute-width)}));
+	translate: 0 0;
+
+	.root[data-status="running"] &,
+	.root[data-status="paused"] & {
+		// 一小时的线性画层运动；正延迟保持满刻度，负延迟按剩余时间定位。
+		animation: ruler-countdown 3600s linear 1 both;
+		animation-delay: calc(var(--ruler-motion-remaining) - 3600s);
+	}
+
+	.root[data-status="paused"] & {
+		animation-play-state: paused;
+	}
+
+	.root[data-status="adjusting"] & {
+		transform: none;
+		translate: none;
+	}
+
+	.root[data-reset-motion] & {
+		translate: calc((var(--ruler-reset-progress) - 1) * #{dp(60 * $minute-width)}) 0;
+	}
+
+	.root[data-reset-motion="reset"] & {
+		// Web 视觉增强：原版 clear() 直接归零；这里使用独立的复位过渡。
+		translate: 0 0;
+		transition: translate 300ms ease-out;
+	}
+}
+
+.background {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) dp(60 * $minute-width) minmax(0, 1fr);
+	pointer-events: none;
+}
+
+.outside {
+	@include timer_scale_disable.withBackgroundImage using ($scale) {
+		@include timer_caliper_bg2_disable.withBackgroundImage using ($fill) {
+			background-image: $scale, $fill;
+		}
+	}
+	background-size:
+		dp($minute-width) dp(timer_scale_disable.$block-size),
+		100% 100%;
+	background-repeat: repeat-x, no-repeat;
+	background-position:
+		left top,
+		0 0;
+
+	&:first-child {
+		background-position:
+			right top,
+			0 0;
+	}
+}
+
+.range {
+	@include timer_caliper_bg2_normal.paintingStyles;
+}
+
+.minutes {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(61, dp($minute-width));
+}
+
+.minute {
+	position: relative;
+	block-size: dp(48);
+
+	// 图片的一整段从当前整分钟延伸到下一分钟；60 分钟之后是灰色区。
+	&:not(:last-of-type)::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: 50%;
+		inset-block-start: 0;
+		@include timer_scale_normal.styles;
+		pointer-events: none;
+	}
+}
+
+.number {
+	position: absolute;
+	inset-inline-start: 50%;
+	inset-block-start: dp(16.5);
+	translate: -50% -100%;
+	font-size: sp(8);
+	line-height: 1;
+	color: #739973;
+}
+
+.blank {
+	position: absolute;
+	// 原版灰色区域的短横线位于 0 刻度之前三分钟的位置。
+	inset-inline-start: dp((0.5 - 3) * $minute-width);
+	inset-block-start: 50%;
+	translate: 0 -50%;
+	@include timer_blank.styles;
+	pointer-events: none;
+}
+
+.indicator {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 50%;
+	inline-size: dp(0.6600001);
+	translate: -50% 0;
+	background: #e63f3c;
+	pointer-events: none;
+}
+
+.frame {
+	position: absolute;
+	inset: 0;
+	@include timer_caliper_bg1.paintingStyles;
+	pointer-events: none;
+}
