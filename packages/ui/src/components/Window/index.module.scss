@@ -108,13 +108,14 @@
 	position: relative;
 	min-inline-size: 0;
 	min-block-size: 0;
-	transform: translateZ(0); // position reference for inside window fixed element.
+	contain: layout; // Establish the containing block for fixed elements inside the window.
 }
 
 .viewport {
 	position: absolute;
 	inset: 0;
 	container-type: size;
+	isolation: isolate;
 }
 
 .dragRegion {
