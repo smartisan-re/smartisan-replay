@@ -1,0 +1,42 @@
+/** @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/letters/LettersBar.java */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "./resources-os-framework/letters_bar_background";
+@use "./resources-os-framework/letters_bar_highlight_icon";
+
+.root {
+	display: grid;
+	grid-auto-rows: minmax(0, 1fr);
+	@include letters_bar_background.withMinSize using ($width, $height) {
+		inline-size: dp($width);
+	}
+	touch-action: none;
+	user-select: none;
+	&[data-dragging] {
+		@include letters_bar_background.paintingStyles;
+	}
+}
+
+.letter {
+	position: relative;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	appearance: none;
+	color: #9a9a9a;
+	font-size: dp(10);
+	font-weight: 700;
+	background: transparent;
+	&[data-active],
+	&:focus-visible {
+		color: #fff;
+		&::before {
+			position: absolute;
+			z-index: -1;
+			inset-block-start: 50%;
+			inset-inline-start: 50%;
+			content: "";
+			transform: translate(-50%, -50%);
+			@include letters_bar_highlight_icon.styles;
+		}
+	}
+}

@@ -1,4 +1,5 @@
 export * from "./Dialog";
+export * from "./AlphabetIndex";
 export * from "./Prompt";
 export * from "./Sheet";
 export * from "./Switch";
