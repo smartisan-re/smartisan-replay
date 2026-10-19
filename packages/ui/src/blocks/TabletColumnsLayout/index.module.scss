@@ -71,6 +71,13 @@
 	line-height: dp(18);
 	font-weight: bold;
 	color: #00000066;
+
+	&:first-child {
+		// nav_list_header_padding_top: simplify the leading list spacer into header padding.
+		box-sizing: border-box;
+		padding-block-start: dp(6);
+		block-size: dp(24);
+	}
 }
 
 .layout__nav_list_item_layout {
