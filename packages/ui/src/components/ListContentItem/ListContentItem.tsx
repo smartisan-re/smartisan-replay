@@ -1,9 +1,10 @@
 import clsx from "clsx";
 import { type JSX, mergeProps, Show, splitProps } from "solid-js";
-import { useRender } from "../../hooks/useRender.tsx";
+import { useRender, type PropsOf, type RenderProp } from "../../hooks/useRender.tsx";
 import classes from "./index.module.scss";
 
-interface ListContentItemProps extends Omit<useRender.ComponentProps<"div">, "title" | "children"> {
+interface ListContentItemOwnProps {
+	class?: string;
 	startSection?: JSX.Element;
 	defaultContent?: Omit<JSX.HTMLAttributes<HTMLDivElement>, "children"> & {
 		title: JSX.Element;
@@ -16,43 +17,49 @@ interface ListContentItemProps extends Omit<useRender.ComponentProps<"div">, "ti
 	endSection?: JSX.Element;
 }
 
-export function ListContentItem(props: ListContentItemProps) {
-	const merged = mergeProps(
-		{
-			defaultContent: {} as NonNullable<ListContentItemProps["defaultContent"]>,
-			defaultEndSection: {} as NonNullable<ListContentItemProps["defaultEndSection"]>,
-		},
-		props,
-	);
+export type ListContentItemProps<Tag extends "div" | "button" = "div"> = ListContentItemOwnProps &
+	Omit<useRender.ComponentProps<Tag>, "title" | "children" | keyof ListContentItemOwnProps> &
+	(Tag extends "button" ? { render: RenderProp<Tag> } : {});
 
-	const [local, others] = splitProps(merged, [
+export function ListContentItem<Tag extends "div" | "button" = "div">(
+	props: ListContentItemProps<Tag>,
+) {
+	const [local, others] = splitProps(props, [
 		"startSection",
 		"defaultContent",
 		"content",
 		"defaultEndSection",
 		"endSection",
 		"class",
-
 		"render",
 		"ref",
 	]);
-	const [defaultContent, defaultContentProps] = splitProps(local.defaultContent, [
-		"title",
-		"summary",
-	]);
-	const [defaultEndSection, defaultEndSectionProps] = splitProps(local.defaultEndSection, [
-		"subtitle",
-	]);
+	const [defaultContent, defaultContentProps] = splitProps(
+		mergeProps(
+			{ title: undefined },
+			(): ListContentItemOwnProps["defaultContent"] => local.defaultContent,
+		),
+		["title", "summary"],
+	);
+	const [defaultEndSection, defaultEndSectionProps] = splitProps(
+		mergeProps(
+			{ subtitle: undefined },
+			(): ListContentItemOwnProps["defaultEndSection"] => local.defaultEndSection,
+		),
+		["subtitle"],
+	);
 
-	const element = useRender({
+	const element = useRender<Tag>({
 		get render() {
-			return local.render ?? "div";
+			// Button props require render; only the default div can reach this fallback.
+			return local.render ?? ("div" as Tag);
 		},
 		get class() {
 			return clsx(classes.layout__list_content_item_layout, local.class);
 		},
 		ref: local.ref,
-		props: others,
+		// splitProps removes only component-owned props; native attributes still belong to Tag.
+		props: others as PropsOf<Tag>,
 		children: (
 			<>
 				<Show when={local.startSection}>
@@ -64,12 +71,12 @@ export function ListContentItem(props: ListContentItemProps) {
 					when={local.content}
 					fallback={
 						<div
+							{...defaultContentProps}
 							class={clsx(
 								classes.mid_container,
 								classes.layout__list_content_mid_primary_2line,
 								defaultContentProps.class,
 							)}
-							{...defaultContentProps}
 						>
 							<div class={classes.item_title}>{defaultContent.title}</div>
 							<Show when={defaultContent.summary}>
@@ -84,12 +91,12 @@ export function ListContentItem(props: ListContentItemProps) {
 					when={local.endSection}
 					fallback={
 						<div
+							{...defaultEndSectionProps}
 							class={clsx(
 								classes.right_container,
 								classes.layout__list_content_right_subtitle_arrow,
 								defaultEndSectionProps.class,
 							)}
-							{...defaultEndSectionProps}
 						>
 							<div class={classes.subtitle}>{defaultEndSection.subtitle}</div>
 							<div class={classes.arrow}></div>
@@ -103,4 +110,8 @@ export function ListContentItem(props: ListContentItemProps) {
 	});
 
 	return <>{element()}</>;
+}
+
+export namespace ListContentItem {
+	export type Props<Tag extends "div" | "button" = "div"> = ListContentItemProps<Tag>;
 }

@@ -140,7 +140,7 @@
 		//  max line 1
 	}
 
-	.layout__list_content_item_layout:active & .item_title {
+	.layout__list_content_item_layout:where(a, button):active & .item_title {
 		color: #ffffff;
 	}
 
@@ -151,7 +151,7 @@
 		//  max line 1
 	}
 
-	.layout__list_content_item_layout:active & .item_summary {
+	.layout__list_content_item_layout:where(a, button):active & .item_summary {
 		color: #ffffff;
 	}
 }
@@ -171,7 +171,7 @@
 		//  max line 1
 	}
 
-	.layout__list_content_item_layout:active & .subtitle {
+	.layout__list_content_item_layout:where(a, button):active & .subtitle {
 		color: #ffffff;
 	}
 
@@ -179,7 +179,7 @@
 		@include list_arrow.styles;
 	}
 
-	.layout__list_content_item_layout:active & .arrow {
+	.layout__list_content_item_layout:where(a, button):active & .arrow {
 		@include list_arrow_highlight.styles;
 	}
 }
