@@ -14,7 +14,7 @@ export default defineConfig({
 	customLogger: iconAssetLogLogger,
 	plugins: [
 		solid(),
-		androidResource("@/components/WindowManager/resources"),
+		androidResource("@/resources"),
 		packageUiPresets(),
 		appTntPresets(),
 		...iconAssetLogPresets(),
@@ -46,7 +46,7 @@ export default defineConfig({
 					const rules: Array<{ marker: string; outDir: string }> = [
 						{ marker: "packages/icons/icons/", outDir: "assets/icons" },
 						{ marker: "/resources/", outDir: "assets/resources" },
-						{ marker: "assets/fonts/", outDir: "assets/fonts" },
+						{ marker: "/android-resource/fonts/", outDir: "assets/fonts" },
 					];
 					for (const { marker, outDir } of rules) {
 						if (sources.some((src) => src.includes(marker))) {

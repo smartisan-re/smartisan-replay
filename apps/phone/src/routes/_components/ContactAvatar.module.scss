@@ -1,20 +1,11 @@
 @use "@sos/utils-resource/styles/utils.scss" as *;
 
 @use "@sos/app-phone/resources/roundphotobg";
+@use "@sos/app-phone/resources/Gotham-Ultra";
+@use "@sos/app-phone/resources/FZCCHK";
 
-@font-face {
-	font-family: "__contacts_avatar";
-	font-weight: 900;
-	font-style: normal;
-	src: url("@sos/app-phone/assets/fonts/Gotham-Ultra.otf") format("opentype");
-}
-
-@font-face {
-	font-family: "__contacts_avatar";
-	font-weight: 900;
-	font-style: normal;
-	src: url("@sos/app-phone/assets/fonts/FZCCHK.TTF") format("truetype");
-}
+@include Gotham-Ultra.styles;
+@include FZCCHK.styles;
 
 .root {
 	display: flex;
@@ -26,7 +17,9 @@
 }
 
 .textAvatarContent {
-	font-family: "__contacts_avatar", system-ui;
+	@include withFontFallback using ($fallback) {
+		font-family: "Contacts Gotham", "Contacts FZCCHK", $fallback;
+	}
 	font-weight: 900;
 	color: white;
 	white-space: nowrap;

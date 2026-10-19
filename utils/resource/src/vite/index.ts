@@ -1,27 +1,49 @@
 import fs from "fs/promises";
 import path from "path";
 import { Batcher } from "@tanstack/pacer";
-import type { Plugin, ResolvedConfig } from "vite";
+import { normalizePath, type Plugin, type ResolvedConfig } from "vite";
 import { generateNinePatchComponent } from "../libs/nine-patch/generator/index.ts";
 import type { NinePatchConfig } from "../libs/nine-patch/types.ts";
 import generateVariantComposerComponent from "../libs/variant-composer/index.ts";
 import { setModuleLoader } from "../utils/loadConfig.ts";
+import { resolveAlias } from "../utils/resolveAlias.ts";
 import { parseResourceFilename } from "../utils/variantParser.ts";
+import { fontResources } from "./fonts.ts";
 
 type NinePatchTask = { type: "ninePatch"; fileNameWithoutSuffix: string };
 type VariantComposerTask = { type: "variantComposer"; resourceName: string };
 
 export default function androidResource(dir: string): Plugin {
 	let resolvedDir: string;
+	const fonts = fontResources();
 
 	return {
 		name: "android-resource-next",
+		config: fonts.config,
+		buildStart() {
+			fonts.setWatchFile((file) => this.addWatchFile(file));
+		},
 
 		configResolved(config: ResolvedConfig) {
 			resolvedDir = resolveAlias(dir, config.resolve.alias);
+			fonts.configResolved(config, resolvedDir);
+		},
+
+		hotUpdate({ file, modules }) {
+			const affected = new Set(modules);
+			for (const scss of fonts.invalidate(file)) {
+				// Vite records Sass loadedUrls as dependencies of the consuming styles.
+				for (const module of this.environment.moduleGraph.getModulesByFile(normalizePath(scss)) ??
+					[]) {
+					affected.add(module);
+				}
+			}
+
+			return [...affected];
 		},
 
 		configureServer(server) {
+			fonts.configureServer(server);
 			setModuleLoader((p) => server.ssrLoadModule(p));
 
 			const batcher = new Batcher<string>(
@@ -154,19 +176,6 @@ async function processVariantComposer(
 ): Promise<void> {
 	await generateVariantComposerComponent(dir, resourceName, path.join(dir, `${resourceName}`));
 	console.log(`[android-resource] variantComposer: ${resourceName} → ${resourceName}/index.scss`);
-}
-
-function resolveAlias(dir: string, alias: ResolvedConfig["resolve"]["alias"]): string {
-	for (const { find, replacement } of alias) {
-		if (typeof find === "string") {
-			if (dir === find || dir.startsWith(find + "/")) {
-				return replacement + dir.slice(find.length);
-			}
-		} else if (find.test(dir)) {
-			return dir.replace(find, replacement);
-		}
-	}
-	return dir;
 }
 
 // NOTE: 目前假设同一资源名下不会同时存在普通图片和 .9.png 文件。

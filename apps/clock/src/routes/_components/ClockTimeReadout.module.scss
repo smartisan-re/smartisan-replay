@@ -6,13 +6,9 @@
  * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/assets/SmartisanClock-Light.otf
  */
 @use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/SmartisanClock-Light";
 
-@font-face {
-	font-family: "Smartisan Clock";
-	font-weight: 300;
-	font-style: normal;
-	src: url("../../assets/fonts/SmartisanClock-Light.otf") format("opentype");
-}
+@include SmartisanClock-Light.styles;
 
 .root {
 	// 按选定的 xxhdpi 尺寸方案，这两个未覆盖的尺寸沿用 values。
@@ -23,7 +19,9 @@
 
 .time {
 	display: block;
-	font-family: "Smartisan Clock", sans-serif;
+	@include withFontFallback using ($fallback) {
+		font-family: "Smartisan Clock", $fallback;
+	}
 	font-size: sp(36);
 	font-weight: 300;
 	color: #d44d44;

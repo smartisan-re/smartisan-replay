@@ -1,14 +1,17 @@
 @use "@sos/utils-resource/styles/utils.scss" as *;
 @use "@sos/utils-resource/styles/base.scss" as Resource;
+@use "@/resources/Smartisan_Compact";
 
 @layer properties, base, components;
 
 @import "./styles/reset.css";
-@import "@/assets/fonts/Smartisan_Compact.css";
-@import "@/assets/fonts/Smartisan_Compact_CNT.css";
+
+@include Smartisan_Compact.styles;
 
 :root {
-	font-family: "Smartisan Compact CNS", system-ui;
+	@include withFontFallback using ($fallback) {
+		font-family: "Smartisan Compact CNS", $fallback;
+	}
 	background: black;
 
 	--device-ppi: 320;

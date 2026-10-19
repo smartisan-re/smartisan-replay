@@ -4,6 +4,7 @@
  */
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-security/resources/Smartisan_Compact_CNT";
 
 @use "@sos/app-security/resources/common_bg";
 @use "@sos/app-security/resources/title_bar_bg_blue_securitycenter";
@@ -25,6 +26,8 @@
 @use "@sos/app-security/resources/icon_advanced_setting";
 
 @use "@sos/app-security/resources/cleanup_point_red";
+
+@include Smartisan_Compact_CNT.styles;
 
 .root {
 	inline-size: 100%;
@@ -178,7 +181,9 @@
 			padding-inline: dp(7);
 			font-size: dp(35);
 			font-weight: bold;
-			font-family: "Smartisan Compact CNT", system-ui;
+			@include withFontFallback using ($fallback) {
+				font-family: "Smartisan Compact CNT", $fallback;
+			}
 			line-height: 1;
 
 			&[data-value="100"] {
@@ -215,7 +220,9 @@
 			padding-inline: dp(7);
 			font-size: dp(36);
 			font-weight: bold;
-			font-family: "Smartisan Compact CNT", system-ui;
+			@include withFontFallback using ($fallback) {
+				font-family: "Smartisan Compact CNT", $fallback;
+			}
 			line-height: 1;
 
 			&[data-value="100"] {

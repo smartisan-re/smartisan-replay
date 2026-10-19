@@ -2,6 +2,7 @@
 	"name": "smartisan-replay",
 	"private": true,
 	"scripts": {
+		"postinstall": "node utils/resource/scripts/setup-font.ts",
 		"prepare": "husky",
 		"typecheck": "pnpm -r --parallel --if-present typecheck",
 		"lint": "oxlint --type-aware",
@@ -29,7 +30,12 @@
 		]
 	},
 	"engines": {
-		"node": ">=24"
+		"node": ">=24",
+		"pnpm": ">=9.15.0"
 	},
-	"packageManager": "pnpm@9.15.0"
+	"pnpm": {
+		"overrides": {
+			"cn-font-split@7.4.3>koffi": "2.16.3"
+		}
+	}
 }

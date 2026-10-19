@@ -1,0 +1,15 @@
+@use "./Smartisan_Compact-Thin";
+@use "./Smartisan_Compact-Light";
+@use "./Smartisan_Compact-Regular";
+@use "./Smartisan_Compact-Medium";
+@use "./Smartisan_Compact-Bold";
+@use "./Smartisan_Compact-Heavy";
+
+@mixin styles {
+	@include Smartisan_Compact-Thin.styles;
+	@include Smartisan_Compact-Light.styles;
+	@include Smartisan_Compact-Regular.styles;
+	@include Smartisan_Compact-Medium.styles;
+	@include Smartisan_Compact-Bold.styles;
+	@include Smartisan_Compact-Heavy.styles;
+}
