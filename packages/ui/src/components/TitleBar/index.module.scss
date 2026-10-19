@@ -1,0 +1,62 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/TitleBar.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/BarsHelper.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/values/dimens.xml
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "./resources-os-framework/title_bar_shadow";
+
+.root {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(dp(36), 1fr) minmax(0, max-content) minmax(dp(36), 1fr);
+	align-items: center;
+	block-size: dp(48);
+	padding-inline: dp(6);
+	background: #fff;
+
+	&:not([data-shadow="false"])::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 100%;
+		block-size: dp(14);
+		@include title_bar_shadow.paintingStyles;
+		pointer-events: none;
+	}
+}
+
+.title {
+	min-inline-size: 0;
+	margin: 0;
+	font-size: sp(18);
+	font-weight: normal;
+	color: #00000099;
+	text-align: center;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.section {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	align-items: center;
+	gap: dp(12);
+
+	> button {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		appearance: none;
+	}
+}
+
+.start_section {
+	justify-self: start;
+}
+
+.end_section {
+	justify-self: end;
+}

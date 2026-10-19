@@ -11,3 +11,4 @@ export * from "./ListContentItem/ListContentItem.tsx";
 export * from "./BottomBar";
 export * from "./BlankView";
 export * from "./ButtonTabGroup";
+export * from "./TitleBar";
