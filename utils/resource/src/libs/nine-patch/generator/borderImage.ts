@@ -150,6 +150,11 @@ export default async function generateBorderImageComponent(
 			`0`,
 			`stretch;`,
 		].join(" "),
+		"",
+		// Chromium 的 border-image 在小数位置可能出现透明接缝，经过测试可以使用 will-change: transform / opacity 避开。
+		"@supports (-webkit-app-region: drag) {",
+		"will-change: transform;",
+		"}",
 	];
 
 	const scss = [
