@@ -18,7 +18,7 @@
 
 @use "./resources/dialog_line_smartisanos.scss";
 
-@mixin withSosDialogResource($styles, $withPadding) {
+@mixin withSosDialogResource($paintingStyles, $withPadding) {
 	position: relative;
 
 	&::before {
@@ -33,7 +33,7 @@
 			inset-inline: dp(-1 * $padding-inline-start) dp(-1 * $padding-inline-end);
 			inset-block: dp(-1 * $padding-block-start) dp(-1 * $padding-block-end);
 		}
-		@include meta.apply($styles);
+		@include meta.apply($paintingStyles);
 	}
 }
 
@@ -96,7 +96,6 @@ $decelerate-cubic: cubic-bezier(0.33, 1, 0.68, 1);
 	display: grid;
 	place-content: center;
 	min-block-size: dp(48);
-	overflow: hidden;
 	color: rgb(0 0 0 / 60%);
 	font-size: dp(18);
 	font-weight: 700;
@@ -105,7 +104,7 @@ $decelerate-cubic: cubic-bezier(0.33, 1, 0.68, 1);
 	@at-root .popup[data-dialog-with-chrome] & {
 		inline-size: 100%;
 		@include withSosDialogResource(
-			meta.get-mixin("styles", $module: dialog_top_smartisanos_light),
+			meta.get-mixin("paintingStyles", $module: dialog_top_smartisanos_light),
 			meta.get-mixin("withPadding", $module: dialog_top_smartisanos_light)
 		);
 	}
@@ -123,7 +122,7 @@ $decelerate-cubic: cubic-bezier(0.33, 1, 0.68, 1);
 	@at-root .popup[data-dialog-with-chrome] & {
 		inline-size: 100%;
 		@include withSosDialogResource(
-			meta.get-mixin("styles", $module: dialog_middle_smartisanos_light),
+			meta.get-mixin("paintingStyles", $module: dialog_middle_smartisanos_light),
 			meta.get-mixin("withPadding", $module: dialog_middle_smartisanos_light)
 		);
 	}
@@ -190,7 +189,7 @@ $decelerate-cubic: cubic-bezier(0.33, 1, 0.68, 1);
 	@at-root .popup[data-dialog-with-chrome] & {
 		inline-size: 100%;
 		@include withSosDialogResource(
-			meta.get-mixin("styles", $module: dialog_bottom_smartisanos_light),
+			meta.get-mixin("paintingStyles", $module: dialog_bottom_smartisanos_light),
 			meta.get-mixin("withPadding", $module: dialog_bottom_smartisanos_light)
 		);
 	}
