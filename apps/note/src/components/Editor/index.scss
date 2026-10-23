@@ -82,6 +82,16 @@
 
 $lineHeightDp: 42;
 
+.note-paper-line-probe {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	inline-size: 0;
+	block-size: dp($lineHeightDp);
+	visibility: hidden;
+	pointer-events: none;
+}
+
 .ProseMirror {
 	color: #6e482f;
 	caret-color: #ab8a72;
@@ -90,10 +100,8 @@ $lineHeightDp: 42;
 
 	--line-height: #{dp($lineHeightDp)};
 	line-height: var(--line-height);
-	--fill-lines-count: max(
-		0,
-		calc(round(up, (100cqh - 100%) / var(--line-height)) - 3)
-	); // TODO: 兼容性
+	// Updated by createPaperLayout; keep the footer below the text before measurement.
+	--fill-height: 0px;
 
 	@include extend_mixed_view_item_bg.styles;
 	padding-block: 0;
@@ -109,18 +117,19 @@ $lineHeightDp: 42;
 		content: "";
 		display: block;
 		position: absolute;
-		//pointer-events: none;
+		pointer-events: none;
 	}
 
 	&::after {
 		inset-block: 100% auto;
 		inset-inline: 0;
-		block-size: calc(var(--fill-lines-count) * var(--line-height));
+		block-size: var(--fill-height);
 		@include extend_mixed_view_item_bg.styles;
+		min-block-size: 0;
 	}
 
 	&::before {
-		inset-block: calc(100% + calc(var(--fill-lines-count) * var(--line-height))) auto;
+		inset-block: calc(100% + var(--fill-height)) auto;
 		inset-inline: 0;
 		block-size: dp($lineHeightDp);
 		@include extend_mixed_view_footer_bg.styles;
@@ -202,6 +211,11 @@ $lineHeightDp: 42;
 
 .ProseMirror strong {
 	font-weight: bold;
+}
+
+.ProseMirror a {
+	// framework-res.apk: values/colors.xml → smartisanos_blue_light
+	color: #5e80d0;
 }
 
 .ProseMirror .figure-container {

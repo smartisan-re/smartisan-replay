@@ -8,6 +8,7 @@ import {
 } from "@sos/app-note/components/Editor/prosemirror/figure.ts";
 import { createInputRulesPlugin } from "@sos/app-note/components/Editor/prosemirror/input-rules.ts";
 import { createKeymapPlugins } from "@sos/app-note/components/Editor/prosemirror/keymap.ts";
+import { createOpenLinkPlugin } from "@sos/app-note/components/Editor/prosemirror/open-link.ts";
 import { createQuickBarCommands } from "@sos/app-note/components/Editor/prosemirror/quickbar-commands.ts";
 import {
 	mySchema,
@@ -28,6 +29,7 @@ import { EditorState, type Transaction } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import styleStringProsemirror from "prosemirror-view/style/prosemirror.css?inline";
 import { createEffect, createSignal, type JSX, onCleanup, onMount, splitProps } from "solid-js";
+import { createPaperLayout } from "./createPaperLayout";
 import classes from "./index.module.scss";
 import styleStringEditor from "./index.scss?inline";
 
@@ -40,6 +42,9 @@ export function Editor(
 	const [local, divProps] = splitProps(props, ["initialDoc", "onReady"]);
 	let containerElement: HTMLDivElement | undefined;
 	let contentElement: HTMLDivElement | undefined;
+	let viewportElement: HTMLDivElement | undefined;
+	let toolbarElement: HTMLDivElement | undefined;
+	let lineProbeElement: HTMLDivElement | undefined;
 
 	const [editorState, setEditorState] = createSignal<EditorState | undefined>();
 	let viewRef: EditorView | undefined;
@@ -50,7 +55,14 @@ export function Editor(
 	);
 
 	onMount(() => {
-		if (!containerElement || !contentElement) return;
+		if (
+			!containerElement ||
+			!contentElement ||
+			!viewportElement ||
+			!toolbarElement ||
+			!lineProbeElement
+		)
+			return;
 		const initialContentElement = contentElement;
 
 		const taskListDeps = {
@@ -69,6 +81,7 @@ export function Editor(
 			EditorState.create({
 				doc: createInitialDoc(),
 				plugins: [
+					createOpenLinkPlugin(),
 					createInputRulesPlugin(),
 					...createKeymapPlugins({
 						commands,
@@ -103,6 +116,12 @@ export function Editor(
 			},
 		});
 		viewRef = view;
+		const disposePaperLayout = createPaperLayout({
+			viewport: viewportElement,
+			toolbar: toolbarElement,
+			content: view.dom,
+			lineProbe: lineProbeElement,
+		});
 
 		let lastInitialDoc = local.initialDoc;
 		createEffect(() => {
@@ -122,16 +141,18 @@ export function Editor(
 			},
 		});
 		onCleanup(() => {
+			disposePaperLayout();
 			view.destroy();
 			viewRef = undefined;
 		});
 	});
 
 	return (
-		<div class={classes.root}>
+		<div class={classes.root} ref={(el) => (viewportElement = el)}>
 			<style>{styleStringEditor}</style>
 			<style>{styleStringProsemirror}</style>
-			<QuickBar commands={commands} class={classes.actionBar} />
+			<div class="note-paper-line-probe" aria-hidden="true" ref={(el) => (lineProbeElement = el)} />
+			<QuickBar commands={commands} class={classes.actionBar} ref={(el) => (toolbarElement = el)} />
 			<div ref={(el) => (containerElement = el)} {...divProps}>
 				<div ref={(el) => (contentElement = el)}></div>
 			</div>

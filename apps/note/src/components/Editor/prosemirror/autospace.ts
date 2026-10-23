@@ -1,5 +1,6 @@
 import { type Node } from "prosemirror-model";
-import { Plugin, PluginKey } from "prosemirror-state";
+import { Plugin, PluginKey, type Transaction } from "prosemirror-state";
+import { AddMarkStep, RemoveMarkStep } from "prosemirror-transform";
 import { Decoration, DecorationSet } from "prosemirror-view";
 
 const pluginKey = new PluginKey<DecorationSet>("autospace");
@@ -48,43 +49,73 @@ const MojikumiSet: Array<[RegExp, RegExp, number]> = [
 	],
 ];
 
-function decorationsForRange(doc: Node, from: number, to: number): Decoration[] {
+interface Range {
+	from: number;
+	to: number;
+}
+
+function decorationsForTextblock(node: Node, pos: number): Decoration[] {
 	const decos: Decoration[] = [];
-	doc.nodesBetween(from, to, (node, pos) => {
-		if (!node.isText) return;
-		const text = node.text!;
-		for (let i = 0; i < text.length - 1; i++) {
-			const char = text[i]!;
-			const nextChar = text[i + 1]!;
-			// If any Mojikumi rule matches (prev matches re1, next matches re2),
-			// add autospace to the prev character.
-			const matched = MojikumiSet.some(
-				([previousClass, nextClass]) => previousClass.test(char) && nextClass.test(nextChar),
-			);
-			if (matched) {
-				decos.push(Decoration.inline(pos + i, pos + i + 1, { class: "text-autospace" }));
+	let previous: (Range & { char: string }) | undefined;
+	node.forEach((child, offset) => {
+		if (!child.isText) {
+			previous = undefined;
+			return;
+		}
+		let from = pos + 1 + offset;
+		// Iterate code points, but keep ProseMirror positions in UTF-16 code units.
+		for (const char of child.text!) {
+			const prev = previous;
+			if (
+				prev &&
+				MojikumiSet.some(
+					([previousClass, nextClass]) => previousClass.test(prev.char) && nextClass.test(char),
+				)
+			) {
+				decos.push(Decoration.inline(prev.from, prev.to, { class: "text-autospace" }));
 			}
+			previous = { char, from, to: from + char.length };
+			from += char.length;
 		}
 	});
 	return decos;
 }
 
-function buildIncrementalDecoSet(
-	oldSet: DecorationSet,
-	doc: Node,
-	mapping: { mapResult(pos: number): { pos: number } } & { map(pos: number): number },
-	steps: Array<{ from: number; to: number }>,
-): DecorationSet {
-	let newSet = oldSet.map(mapping as any, doc);
-	for (const step of steps) {
-		const from = Math.max(0, step.from - 2);
-		const to = Math.min(doc.content.size, step.to + 2);
-		const stale = newSet.find(from, to);
-		if (stale.length > 0) newSet = newSet.remove(stale);
-		const fresh = decorationsForRange(doc, from, to);
-		if (fresh.length > 0) newSet = newSet.add(doc, fresh);
+function refreshTextblocks(set: DecorationSet, doc: Node, ranges: Range[]): DecorationSet {
+	const blocks = new Map<number, Node>();
+	for (const range of ranges) {
+		// Include both sides of insertions, deletions and block boundaries.
+		const from = Math.max(0, Math.min(range.from, range.to) - 1);
+		const to = Math.min(doc.content.size, Math.max(range.from, range.to) + 1);
+		doc.nodesBetween(from, to, (node, pos) => {
+			if (!node.isTextblock) return;
+			blocks.set(pos, node);
+			return false;
+		});
 	}
-	return newSet;
+	for (const [pos, node] of blocks) {
+		set = set.remove(set.find(pos, pos + node.nodeSize));
+		set = set.add(doc, decorationsForTextblock(node, pos));
+	}
+	return set;
+}
+
+function changedRanges(tr: Transaction): Range[] {
+	const ranges: Range[] = [];
+	tr.steps.forEach((step, index) => {
+		const remaining = tr.mapping.slice(index + 1);
+		const addRange = (from: number, to: number) => {
+			ranges.push({ from: remaining.map(from, -1), to: remaining.map(to, 1) });
+		};
+		step.getMap().forEach((_oldFrom, _oldTo, newFrom, newTo) => {
+			addRange(newFrom, newTo);
+		});
+		// Mark steps split/merge text nodes without reporting position changes.
+		if (step instanceof AddMarkStep || step instanceof RemoveMarkStep) {
+			addRange(step.from, step.to);
+		}
+	});
+	return ranges;
 }
 
 const COMPOSITION_META = "autospace-composition";
@@ -93,31 +124,14 @@ export const autospacePlugin = new Plugin<DecorationSet>({
 	key: pluginKey,
 	state: {
 		init(_, { doc }) {
-			return DecorationSet.create(doc, decorationsForRange(doc, 0, doc.content.size));
+			return refreshTextblocks(DecorationSet.empty, doc, [{ from: 0, to: doc.content.size }]);
 		},
 		apply(tr, oldSet) {
-			const compositionRange = tr.getMeta(COMPOSITION_META) as
-				| { from: number; to: number }
-				| undefined;
-			if (compositionRange) {
-				const stale = oldSet.find(compositionRange.from, compositionRange.to);
-				let newSet = stale.length > 0 ? oldSet.remove(stale) : oldSet;
-				const fresh = decorationsForRange(tr.doc, compositionRange.from, compositionRange.to);
-				return fresh.length > 0 ? newSet.add(tr.doc, fresh) : newSet;
-			}
-			if (!tr.docChanged) return oldSet;
-			const steps: Array<{ from: number; to: number }> = [];
-			for (const step of tr.steps) {
-				const stepMap = (step as any).getMap?.();
-				if (stepMap) {
-					stepMap.forEach((oldFrom: number, oldTo: number) => {
-						steps.push({ from: tr.mapping.map(oldFrom), to: tr.mapping.map(oldTo) });
-					});
-				} else {
-					steps.push({ from: 0, to: tr.doc.content.size });
-				}
-			}
-			return buildIncrementalDecoSet(oldSet, tr.doc, tr.mapping, steps);
+			const compositionRange = tr.getMeta(COMPOSITION_META) as Range | undefined;
+			if (!tr.docChanged && !compositionRange) return oldSet;
+			const ranges = changedRanges(tr);
+			if (compositionRange) ranges.push(compositionRange);
+			return refreshTextblocks(oldSet.map(tr.mapping, tr.doc), tr.doc, ranges);
 		},
 	},
 	props: {
@@ -129,15 +143,8 @@ export const autospacePlugin = new Plugin<DecorationSet>({
 			compositionend(view) {
 				requestAnimationFrame(() => {
 					if (view.isDestroyed) return;
-					const { $from } = view.state.selection;
-					const blockStart = $from.start($from.depth);
-					const blockEnd = $from.end($from.depth);
-					view.dispatch(
-						view.state.tr.setMeta(COMPOSITION_META, {
-							from: Math.max(0, blockStart - 1),
-							to: Math.min(view.state.doc.content.size, blockEnd + 1),
-						}),
-					);
+					const { from, to } = view.state.selection;
+					view.dispatch(view.state.tr.setMeta(COMPOSITION_META, { from, to }));
 				});
 				return false;
 			},
