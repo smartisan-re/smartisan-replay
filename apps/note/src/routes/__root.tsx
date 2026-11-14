@@ -16,6 +16,7 @@ type NoteFolderId = keyof typeof noteFolders;
 
 export default function RootLayout(props: RootLayoutProps) {
 	const [local, others] = splitProps(props, ["children"]);
+	const [query, setQuery] = createSignal("");
 	const [selectedFolderId, setSelectedFolderId] = createSignal<NoteFolderId | undefined>();
 	const visibleNoteDocuments = createMemo(() => {
 		const folderId = selectedFolderId();
@@ -28,7 +29,15 @@ export default function RootLayout(props: RootLayoutProps) {
 	return (
 		<TabletColumnsLayout.Root class={classes.root} {...others}>
 			<TabletColumnsLayout.FirstColumn class={classes.first_column}>
-				<TabletColumnsLayout.SearchBar.Root class={classes.search_bar} />
+				<TabletColumnsLayout.SearchBar.Root
+					class={classes.search_bar}
+					inputProps={{
+						class: classes.search_field,
+						value: query(),
+						onInput: (event) => setQuery(event.currentTarget.value),
+					}}
+					clearButtonProps={{ class: classes.search_clear, onClick: () => setQuery("") }}
+				/>
 
 				<TabletColumnsLayout.Nav.Header class={classes.layout__nav_collapsible_header}>
 					文件

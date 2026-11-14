@@ -1,7 +1,10 @@
 /**
  * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/java/com/smartisanos/notes/extend/ExtendFragment.java
  * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/java/com/smartisanos/notes/extend/ExtendNoteSearchBarImpl.java
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/NotesSmartisan/NotesSmartisan-jadx/app/src/main/res/layout/extend_middle_column_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/layout/extend_middle_column_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/drawable-xxhdpi/extend_search_normal.9.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/drawable/extend_icon_clear_search_selector.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/drawable-xxhdpi/extend_btn_clear_search_*.png
  */
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
@@ -15,6 +18,7 @@
 
 @use "@sos/app-note/resources/note_background_middle";
 
+@use "@sos/app-note/resources/extend_search_normal";
 @use "@sos/app-note/resources/extend_btn_clear_search_normal";
 @use "@sos/app-note/resources/extend_btn_clear_search_pressed";
 @use "@sos/app-note/resources/extend_btn_clear_search_disabled";
@@ -49,6 +53,42 @@
 
 	.layout__nav_collapsible_header ~ .layout__nav_collapsible_header {
 		margin-block-start: dp(12);
+	}
+}
+
+.search_bar {
+	.search_field {
+		align-self: start;
+		color: #fff;
+		@include extend_search_normal.layoutStyles;
+		// Web text alignment: move text down without changing the total padding.
+		@include extend_search_normal.withPadding using
+			($inline-start, $inline-end, $block-start, $block-end) {
+			padding-block: dp($block-start + 1) dp($block-end - 1);
+		}
+		@include extend_search_normal.withMinSize using ($inline-size, $block-size) {
+			block-size: dp($block-size);
+		}
+		@include extend_search_normal.paintingStyles;
+		padding-inline-end: dp(30);
+
+		&::placeholder {
+			color: #ffffff4c;
+		}
+	}
+
+	.search_clear {
+		inset-block-start: dp(8);
+		transform: none;
+		@include extend_btn_clear_search_normal.styles;
+
+		&:active {
+			@include extend_btn_clear_search_pressed.paintingStyles;
+		}
+
+		&:disabled {
+			@include extend_btn_clear_search_disabled.paintingStyles;
+		}
 	}
 }
 
