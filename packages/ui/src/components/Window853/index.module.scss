@@ -1,0 +1,11 @@
+.moreMenuPortal {
+	position: fixed;
+	inset: 0;
+	// 与 Dialog、Drawer、Prompt 的全局弹层保持同层级；同层按 DOM 顺序叠放。
+	z-index: 1000;
+	pointer-events: none;
+}
+
+.moreMenuPositioner {
+	pointer-events: auto;
+}
