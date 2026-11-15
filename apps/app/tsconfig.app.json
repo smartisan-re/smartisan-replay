@@ -9,6 +9,8 @@
 		"paths": {
 			"@/*": ["./src/*"],
 			"@sos/app/types": ["./src/types/index.ts"],
+			"@sos/app-launcher": ["../../apps/launcher/src/index.ts"],
+			"@sos/app-launcher/*": ["../../apps/launcher/src/*"],
 			"@sos/ui": ["../../packages/ui/src/index.ts"],
 			"@sos/ui/*": ["../../packages/ui/src/*"],
 			"@sos/app-tnt": ["../../apps/tnt/src/index.ts"],

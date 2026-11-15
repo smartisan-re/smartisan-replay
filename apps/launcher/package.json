@@ -1,0 +1,36 @@
+{
+	"name": "@sos/app-launcher",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./vite": {
+			"import": "./vite/index.ts"
+		}
+	},
+	"scripts": {
+		"test": "vitest run",
+		"typecheck": "tsc -b --noEmit"
+	},
+	"dependencies": {
+		"@sos/router": "workspace:*",
+		"pixi.js": "^8",
+		"solid-js": "catalog:",
+		"tweakpane": "4.0.5",
+		"xstate": "^5"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@sos/utils": "workspace:*",
+		"@sos/utils-resource": "workspace:*",
+		"@tweakpane/core": "2.0.5",
+		"@types/node": "catalog:",
+		"happy-dom": "^20.9.0",
+		"sass-embedded": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:",
+		"vite-plugin-solid": "catalog:",
+		"vitest": "catalog:"
+	}
+}

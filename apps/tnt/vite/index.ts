@@ -20,6 +20,10 @@ import {
 	scssImportersPresets as appCompassImportersPresets,
 } from "@sos/app-compass/vite";
 import {
+	vitePresets as appLauncherPresets,
+	scssImportersPresets as appLauncherScssImportersPresets,
+} from "@sos/app-launcher/vite";
+import {
 	vitePresets as appNotePresets,
 	scssImportersPresets as appNoteImportersPresets,
 } from "@sos/app-note/vite";
@@ -66,6 +70,7 @@ export function vitePresets(): Plugin[] {
 		...appWhiteBoardPresets(),
 		...appWeatherPresets(),
 		...appClockPresets(),
+		...appLauncherPresets(),
 
 		packageSrcAliasPlugin({
 			name: "@sos/app-tnt:alias",
@@ -95,6 +100,7 @@ export function scssImportersPresets() {
 		...appWhiteBoardImportersPresets(),
 		...appWeatherImportersPresets(),
 		...appClockImportersPresets(),
+		...appLauncherScssImportersPresets(),
 
 		packageSrcSassImporter({ packageName: "@sos/app-tnt", srcPath: SRC_PATH }),
 	];

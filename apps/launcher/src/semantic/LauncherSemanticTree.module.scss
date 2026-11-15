@@ -1,0 +1,83 @@
+.root {
+	position: absolute;
+	inset: 0;
+	z-index: 50;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.designSurface {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: top left;
+}
+
+.desktopPages,
+.semanticPage,
+.dock,
+.folderDialog {
+	position: absolute;
+	inset: 0;
+}
+
+.semanticPage {
+	will-change: transform;
+}
+
+.itemList {
+	display: contents;
+}
+
+.itemSlot {
+	position: absolute;
+}
+
+.itemButton {
+	display: grid;
+	width: 100%;
+	height: 100%;
+	place-content: center;
+	pointer-events: none;
+}
+
+// Web accessibility adapter: keep the browser's native focus ring, but move
+// it inside the exact Cell rectangle so page/folder clipping cannot cut it off.
+.itemButton:focus-visible {
+	outline-offset: -2px;
+}
+
+.folderPages {
+	position: absolute;
+	overflow: hidden;
+}
+
+// These programmatically focused shells own focus only while their child page
+// is aria-hidden during a page/folder transition. Neither is a Tab stop.
+.root:focus,
+.folderDialog:focus {
+	outline: none;
+}
+
+.summary {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+.debugText {
+	display: inline;
+}
+
+.visuallyHiddenText {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
