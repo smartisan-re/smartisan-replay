@@ -3,19 +3,20 @@ import { createLogger, type Plugin } from "vite";
 const ansiEscapePattern = /\x1B\[[0-?]*[ -/]*[@-~]/g;
 const logger = createLogger();
 const loggerInfo = logger.info.bind(logger);
-let suppressedIconAssetLogCount = 0;
+const assetLogGroups = [
+	{ directory: "assets/icons/", count: 0 },
+	{ directory: "assets/app-launcher/", count: 0 },
+];
 
-export const iconAssetLogLogger = logger;
-
-function isIconAssetLogLine(line: string): boolean {
-	return line.replace(ansiEscapePattern, "").includes("assets/icons/");
-}
+export const assetLogLogger = logger;
 
 logger.info = (message, options) => {
 	const lines = message.split("\n");
 	const visibleLines = lines.filter((line) => {
-		if (isIconAssetLogLine(line)) {
-			suppressedIconAssetLogCount += 1;
+		const plainLine = line.replace(ansiEscapePattern, "");
+		const group = assetLogGroups.find(({ directory }) => plainLine.includes(directory));
+		if (group) {
+			group.count += 1;
 			return false;
 		}
 		return true;
@@ -26,14 +27,19 @@ logger.info = (message, options) => {
 	}
 };
 
-export function iconAssetLogPresets(): Plugin[] {
+export function assetLogPresets(): Plugin[] {
 	return [
 		{
-			name: "app-icon-asset-log-summary",
+			name: "app-asset-log-summary",
 			apply: "build",
+			buildStart() {
+				for (const group of assetLogGroups) group.count = 0;
+			},
 			closeBundle() {
-				if (suppressedIconAssetLogCount > 0) {
-					loggerInfo(`dist/assets/icons/* (${suppressedIconAssetLogCount} files emitted)`);
+				for (const { directory, count } of assetLogGroups) {
+					if (count > 0) {
+						loggerInfo(`dist/${directory}* (${count} files emitted)`);
+					}
 				}
 			},
 		},

@@ -7,17 +7,17 @@ import packageUiPresets from "@sos/ui/vite";
 import androidResource from "@sos/utils-resource/vite";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
-import { iconAssetLogLogger, iconAssetLogPresets } from "./vite";
+import { assetLogLogger, assetLogPresets } from "./vite";
 
 export default defineConfig({
 	envDir: path.resolve(__dirname, "../.."),
-	customLogger: iconAssetLogLogger,
+	customLogger: assetLogLogger,
 	plugins: [
 		solid(),
 		androidResource("@/resources"),
 		packageUiPresets(),
 		appTntPresets(),
-		...iconAssetLogPresets(),
+		...assetLogPresets(),
 	],
 	resolve: {
 		alias: {
@@ -45,6 +45,7 @@ export default defineConfig({
 					const sources = assetInfo.originalFileNames.map((src) => src.replace(/\\/g, "/"));
 					const rules: Array<{ marker: string; outDir: string }> = [
 						{ marker: "packages/icons/icons/", outDir: "assets/icons" },
+						{ marker: "../launcher/src/theme/", outDir: "assets/app-launcher" },
 						{ marker: "/resources/", outDir: "assets/resources" },
 						{ marker: "/android-resource/fonts/", outDir: "assets/fonts" },
 					];
