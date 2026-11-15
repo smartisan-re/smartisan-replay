@@ -34,7 +34,9 @@
 			"@sos/app-clock": ["../../apps/clock/src/index.ts"],
 			"@sos/app-clock/*": ["../../apps/clock/src/*"],
 			"@sos/app-launcher": ["../../apps/launcher/src/index.ts"],
-			"@sos/app-launcher/*": ["../../apps/launcher/src/*"]
+			"@sos/app-launcher/*": ["../../apps/launcher/src/*"],
+			"@sos/app-lock-screen": ["../../apps/lock-screen/src/index.ts"],
+			"@sos/app-lock-screen/*": ["../../apps/lock-screen/src/*"]
 		}
 	},
 	"include": ["src"]

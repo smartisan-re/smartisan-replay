@@ -34,7 +34,9 @@
 			"@sos/app-weather": ["../../apps/weather/src/index.ts"],
 			"@sos/app-weather/*": ["../../apps/weather/src/*"],
 			"@sos/app-clock": ["../../apps/clock/src/index.ts"],
-			"@sos/app-clock/*": ["../../apps/clock/src/*"]
+			"@sos/app-clock/*": ["../../apps/clock/src/*"],
+			"@sos/app-lock-screen": ["../../apps/lock-screen/src/index.ts"],
+			"@sos/app-lock-screen/*": ["../../apps/lock-screen/src/*"]
 		}
 	},
 	"include": ["src"]

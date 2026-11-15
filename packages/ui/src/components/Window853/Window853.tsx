@@ -9,6 +9,9 @@ import { WindowResizer, type WindowResizerProps } from "../Window/WindowResizer.
 import { WindowRoot } from "../Window/WindowRoot.tsx";
 import resourceClasses from "./resource.module.scss";
 import { WindowBar, type WindowBarProps } from "./WindowBar.tsx";
+import * as WindowMenu from "./WindowMenu/index.parts.ts";
+import { WindowMoreMenuOutlet } from "./WindowMoreMenuOutlet.tsx";
+import { WindowMoreMenuPortal } from "./WindowMoreMenuPortal.tsx";
 import { WindowPopup, type WindowPopupProps } from "./WindowPopup.tsx";
 import { WindowViewport, type WindowViewportProps } from "./WindowViewport.tsx";
 
@@ -72,42 +75,81 @@ export function Window853(props: Window853Props): JSX.Element {
 		<WindowRoot {...rootProps}>
 			<WindowPortal>
 				<WindowPositioner {...positionerProps}>
-					<WindowPopup {...popupProps}>
-						<Show when={local.withBar}>
-							<WindowBar
-								barProps={local.barProps}
-								barContentProps={local.barContentProps}
-								dragRegionProps={local.dragRegionProps}
-								title={local.title}
-								titleProps={local.titleProps}
-								withFullscreenButton={local.withFullscreenButton}
-								fullscreenButtonProps={local.fullscreenButtonProps}
-								withMoreButton={local.withMoreButton}
-								moreButtonProps={local.moreButtonProps}
-								withMinimizeButton={local.withMinimizeButton}
-								minimizeButtonProps={local.minimizeButtonProps}
-								withMaximizeButton={local.withMaximizeButton}
-								maximizeButtonProps={local.maximizeButtonProps}
-								withCloseButton={local.withCloseButton}
-								closeButtonProps={local.closeButtonProps}
-							/>
-						</Show>
-						<WindowOverlayScope
-							{...overlayScopeProps}
-							class={clsx(resourceClasses.revone_captionview_content, overlayScopeProps.class)}
-						>
-							<WindowViewport {...viewportProps}>{local.children}</WindowViewport>
-						</WindowOverlayScope>
-						<Show when={local.withResizer}>
-							<WindowResizer {...resizerProps} />
-						</Show>
-					</WindowPopup>
+					<WindowMenu.Root>
+						<WindowPopup {...popupProps}>
+							<Show when={local.withBar}>
+								<WindowBar
+									barProps={local.barProps}
+									barContentProps={local.barContentProps}
+									dragRegionProps={local.dragRegionProps}
+									title={local.title}
+									titleProps={local.titleProps}
+									withFullscreenButton={local.withFullscreenButton}
+									fullscreenButtonProps={local.fullscreenButtonProps}
+									withMoreButton={local.withMoreButton}
+									moreButtonProps={local.moreButtonProps}
+									withMinimizeButton={local.withMinimizeButton}
+									minimizeButtonProps={local.minimizeButtonProps}
+									withMaximizeButton={local.withMaximizeButton}
+									maximizeButtonProps={local.maximizeButtonProps}
+									withCloseButton={local.withCloseButton}
+									closeButtonProps={local.closeButtonProps}
+								/>
+							</Show>
+							<WindowOverlayScope
+								{...overlayScopeProps}
+								class={clsx(resourceClasses.revone_captionview_content, overlayScopeProps.class)}
+							>
+								<WindowViewport {...viewportProps}>{local.children}</WindowViewport>
+							</WindowOverlayScope>
+							<Show when={local.withResizer}>
+								<WindowResizer {...resizerProps} />
+							</Show>
+						</WindowPopup>
+
+						<WindowMenu.Portal>
+							<WindowMenu.Positioner side="bottom" align="center">
+								<WindowMenu.Popup>
+									<WindowMoreMenuOutlet />
+								</WindowMenu.Popup>
+							</WindowMenu.Positioner>
+						</WindowMenu.Portal>
+					</WindowMenu.Root>
 				</WindowPositioner>
 			</WindowPortal>
 		</WindowRoot>
 	);
 }
 
+Window853.Menu = WindowMenu;
+Window853.MoreMenuPortal = WindowMoreMenuPortal;
+
 export namespace Window853 {
 	export type Props = Window853Props;
+	export namespace MoreMenuPortal {
+		export type Props = WindowMoreMenuPortal.Props;
+	}
+	export namespace Menu {
+		export namespace Root {
+			export type Props = WindowMenu.Root.Props;
+		}
+		export namespace Trigger {
+			export type Props = WindowMenu.Trigger.Props;
+		}
+		export namespace Portal {
+			export type Props = WindowMenu.Portal.Props;
+		}
+		export namespace Positioner {
+			export type Props = WindowMenu.Positioner.Props;
+		}
+		export namespace Popup {
+			export type Props = WindowMenu.Popup.Props;
+		}
+		export namespace Item {
+			export type Props = WindowMenu.Item.Props;
+		}
+		export namespace Separator {
+			export type Props = WindowMenu.Separator.Props;
+		}
+	}
 }

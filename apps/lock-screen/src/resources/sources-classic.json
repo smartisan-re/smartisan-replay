@@ -1,0 +1,71 @@
+{
+	"rom": "7.2.0.3-202103112009-user-trd-29c5ec9f56",
+	"density": "xxhdpi (480dpi)",
+	"layout": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/layout-xxhdpi-v4/keyguard_host_view.xml",
+	"dimensions": {
+		"content": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/values-xxhdpi-v4/dimens.xml",
+		"outer": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/values-xxhdpi-2098x1080-v4/dimens.xml",
+		"adaptation": "User confirmed: generic classic bottom-bar contents inside the existing R1 outer geometry."
+	},
+	"selectors": [
+		"7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable/secletor_slide_bar_btn_phone.xml",
+		"7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable/secletor_slide_bar_btn_phone_light.xml",
+		"7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable/secletor_slide_bar_btn_sms.xml",
+		"7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable/secletor_slide_bar_btn_sms_light.xml",
+		"7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable/secletor_slide_bar_btn_camera.xml",
+		"7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable/secletor_slide_bar_btn_camera_light.xml"
+	],
+	"states": "Default normal state only; static presentation without interactions.",
+	"assets": [
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/slidebar_bg.png",
+			"target": "@sos/app-lock-screen/resources/slidebar_bg@xxhdpi.png",
+			"sha256": "3223a029c2a032b9d21e969dc144ac20028da42aa719f41efdf6a554cdafb04a"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/slidebar_bg_light.png",
+			"target": "@sos/app-lock-screen/resources/slidebar_bg_light@xxhdpi.png",
+			"sha256": "cab6ce1c89e2ac0b41116d31f3e26196cd2e31e1c4d94fdfe5083558095f9f66"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/slide_sep.png",
+			"target": "@sos/app-lock-screen/resources/slide_sep@xxhdpi.png",
+			"sha256": "f030f7d95e5d728423528578efcf44ecb19a263ab88491b78bebea38afd2a7d3"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/slide_sep_light.png",
+			"target": "@sos/app-lock-screen/resources/slide_sep_light@xxhdpi.png",
+			"sha256": "72c5c07bc4c90917fcbd4eb6cb63fab707a698cf852946aa08a480c6bae69eff"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/phone_icon.png",
+			"target": "@sos/app-lock-screen/resources/phone_icon@xxhdpi.png",
+			"sha256": "1b6d814f354613635e8450378736c0fa2388a5a3933cd0b90b53888d670aac75"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/phone_icon_light.png",
+			"target": "@sos/app-lock-screen/resources/phone_icon_light@xxhdpi.png",
+			"sha256": "e65f8eb38b1da52d47e62d1110f395257daed047ab9e4aa83d4b90afa5b13159"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/message_icon.png",
+			"target": "@sos/app-lock-screen/resources/message_icon@xxhdpi.png",
+			"sha256": "7791e10046da2e0f97ff113339b1430a28e500cee60b8a3e73a58c2d376a97ca"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/message_icon_light.png",
+			"target": "@sos/app-lock-screen/resources/message_icon_light@xxhdpi.png",
+			"sha256": "3cd8baecf8f4c23be81bc5d2f170d9d121e9cdd1a4a6e271126ea1c9c5de1db8"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/camera_icon.png",
+			"target": "@sos/app-lock-screen/resources/camera_icon@xxhdpi.png",
+			"sha256": "6b4783a605cd111cfffca6de58465508fa3e00f02007920bd7451c3bae7a4162"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/camera_icon_light.png",
+			"target": "@sos/app-lock-screen/resources/camera_icon_light@xxhdpi.png",
+			"sha256": "527d37e4c4ad8a53bdbb9d8cb4f462c726925c5b198cea59bd3d9c25687878e2"
+		}
+	]
+}

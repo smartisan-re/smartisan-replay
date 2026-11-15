@@ -31,7 +31,7 @@ export function InternalBackdrop(props: InternalBackdropProps): JSX.Element {
 				"user-select": "none",
 				"-webkit-user-select": "none",
 				"clip-path": clipPath(),
-				"pointer-events": props.inert ? "none" : undefined,
+				"pointer-events": props.inert ? "none" : "auto",
 			}}
 		/>
 	);

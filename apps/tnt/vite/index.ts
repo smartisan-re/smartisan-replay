@@ -24,6 +24,10 @@ import {
 	scssImportersPresets as appLauncherScssImportersPresets,
 } from "@sos/app-launcher/vite";
 import {
+	vitePresets as appLockScreenPresets,
+	scssImportersPresets as appLockScreenImportersPresets,
+} from "@sos/app-lock-screen/vite";
+import {
 	vitePresets as appNotePresets,
 	scssImportersPresets as appNoteImportersPresets,
 } from "@sos/app-note/vite";
@@ -71,6 +75,7 @@ export function vitePresets(): Plugin[] {
 		...appWeatherPresets(),
 		...appClockPresets(),
 		...appLauncherPresets(),
+		...appLockScreenPresets(),
 
 		packageSrcAliasPlugin({
 			name: "@sos/app-tnt:alias",
@@ -101,6 +106,7 @@ export function scssImportersPresets() {
 		...appWeatherImportersPresets(),
 		...appClockImportersPresets(),
 		...appLauncherScssImportersPresets(),
+		...appLockScreenImportersPresets(),
 
 		packageSrcSassImporter({ packageName: "@sos/app-tnt", srcPath: SRC_PATH }),
 	];

@@ -7,8 +7,7 @@ import { WindowMinimize } from "../../primitives/Window/WindowMinimize.tsx";
 import classes from "../Window/index.module.scss";
 import { WindowDragRegion } from "../Window/WindowDragRegion.tsx";
 import resourceClasses from "./resource.module.scss";
-
-type ButtonProps = JSX.ButtonHTMLAttributes<HTMLButtonElement>;
+import * as WindowMenu from "./WindowMenu/index.parts.ts";
 
 export interface WindowBarProps {
 	barProps?: JSX.HTMLAttributes<HTMLDivElement>;
@@ -20,27 +19,13 @@ export interface WindowBarProps {
 	withFullscreenButton?: boolean;
 	fullscreenButtonProps?: WindowFullscreen.Props;
 	withMoreButton?: boolean;
-	moreButtonProps?: ButtonProps;
+	moreButtonProps?: WindowMenu.Trigger.Props;
 	withMinimizeButton?: boolean;
 	minimizeButtonProps?: WindowMinimize.Props;
 	withMaximizeButton?: boolean;
 	maximizeButtonProps?: WindowMaximize.Props;
 	withCloseButton?: boolean;
 	closeButtonProps?: WindowClose.Props;
-}
-
-interface WindowBarButtonProps extends ButtonProps {
-	baseClass?: string;
-	enabled: boolean;
-}
-
-function WindowBarButton(props: WindowBarButtonProps) {
-	const [local, others] = splitProps(props, ["baseClass", "class", "enabled"]);
-	return (
-		<Show when={local.enabled}>
-			<button type="button" {...others} class={clsx(local.baseClass, local.class)} />
-		</Show>
-	);
 }
 
 export function WindowBar(props: WindowBarProps) {
@@ -108,12 +93,9 @@ export function WindowBar(props: WindowBarProps) {
 				>
 					{titleLocal.children ?? merged.title}
 				</div>
-				<WindowBarButton
-					aria-label="更多"
-					{...merged.moreButtonProps}
-					enabled={merged.withMoreButton}
-					baseClass={resourceClasses.revone_captionbar_mouse_more}
-				/>
+				<Show when={merged.withMoreButton}>
+					<WindowMenu.Trigger aria-label="更多" {...merged.moreButtonProps} />
+				</Show>
 				<Show when={merged.withMinimizeButton}>
 					<WindowMinimize
 						aria-label="最小化"

@@ -385,8 +385,14 @@
 	margin: dp($dimen__revone_caption_view_padding);
 	border-radius: dp($dimen__revone_caption_view_clip_canvas_round - $borderWidthDp);
 	overflow: hidden;
+	// Chrome 中，嵌套 overflow 裁剪下的 backdrop-filter 可能越过祖先圆角。 https://issues.chromium.org/issues/40890814
+	clip-path: inset(0 round #{dp($dimen__revone_caption_view_clip_canvas_round - $borderWidthDp)});
 	border-width: dp($borderWidthDp);
 	@include revone_content_frame_actived1.styles;
+
+	:where(.resource_window[data-presentation="fullscreen"]) & {
+		clip-path: none;
+	}
 
 	:where(.resource_window:not([data-active])) & {
 		@include revone_content_frame_inactived1.styles;

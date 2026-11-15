@@ -1,0 +1,49 @@
+{
+	"rom": "7.2.0.3-202103112009-user-trd-29c5ec9f56",
+	"density": "xxhdpi (480dpi)",
+	"layout": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/layout/keyguard_host_view_trident.xml",
+	"dimensions": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/values-xxhdpi-2098x1080-v4/dimens.xml",
+	"assets": [
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/slidebar_bg_shadow.png",
+			"target": "@sos/app-lock-screen/resources/slidebar_bg_shadow@xxhdpi.png",
+			"sha256": "9f5d222a57b3eac7d532f6bafe842296084d1223fc5d416b72cc9762e17e4b64"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/framework/framework-smartisanos-res/app/src/main/assets/SmartisanClock-Light.otf",
+			"target": "@sos/app-lock-screen/resources-os-framework/SmartisanClock-Light.otf",
+			"sha256": "c813973bbab1408b5f14d960cbe215e85bfb15fd7da80bb138c666f8540d23df"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/status_bar_blur_light.png",
+			"target": "@sos/app-lock-screen/resources/status_bar_blur_light@xxhdpi.png",
+			"sha256": "ecb86550b48e24dbc7153981d8a43ff965d481b5011b73d4bbd08aab61e5dce0"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/slidebar_bg_light_trident.9.png",
+			"target": "@sos/app-lock-screen/resources/slidebar_bg_light_trident@xxhdpi.9.png",
+			"sha256": "ac900ebe5d445e7adcca8b031ec119775451c00a82b4649857631b3c8f84d085"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/status_bar_blur.png",
+			"target": "@sos/app-lock-screen/resources/status_bar_blur@xxhdpi.png",
+			"sha256": "4eee26139e2c94bae697e47ecbc209e176be5ae1dfe214c4b4884757929ff2ca"
+		},
+		{
+			"source": "7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/drawable-xxhdpi-v4/slidebar_bg_trident.9.png",
+			"target": "@sos/app-lock-screen/resources/slidebar_bg_trident@xxhdpi.9.png",
+			"sha256": "a14e5891e3048d4c2d88062612c400d6d476f0190347f650a7b9b75be3994165"
+		}
+	],
+	"wallpaper": "@sos/wallpapers/drawable-xxhdpi/smartisan_lockscreen_11.jpg (user-selected reference)",
+	"theme": {
+		"source": [
+			"7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/java/com/smartisanos/keyguard/SlideBar.java — setDarkThemeRes",
+			"7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/java/com/smartisanos/keyguard/KeyguardHostView.java — updateWallpaperStatus"
+		],
+		"mode": "manual",
+		"selected": "dark",
+		"selectors": ["[data-theme=\"dark\"]", "[data-theme=\"light\"]"]
+	},
+	"fontRecovery": "Original R1 OTA payload.bin / system partition; see framework-smartisanos-res/recovery-source.json in the ROM directory."
+}

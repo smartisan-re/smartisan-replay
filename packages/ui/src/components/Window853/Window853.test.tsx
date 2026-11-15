@@ -134,7 +134,7 @@ describe("Window853", () => {
 
 	it("renders a complete window and configures optional buttons through props", async () => {
 		const onOpenChange = vi.fn();
-		const onMoreClick = vi.fn();
+		const onMoreClick = vi.fn((event: MouseEvent) => event.preventDefault());
 		dispose = render(
 			() => (
 				<WindowMountScope container={desktop}>
@@ -157,6 +157,9 @@ describe("Window853", () => {
 						popupProps={{ variant: "dark" }}
 					>
 						<div data-testid="application">Application</div>
+						<Window853.MoreMenuPortal>
+							<Window853.Menu.Item>Action</Window853.Menu.Item>
+						</Window853.MoreMenuPortal>
 					</Window853>
 				</WindowMountScope>
 			),
