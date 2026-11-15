@@ -7,10 +7,10 @@ import classes from "./__root.module.scss";
 
 interface RootLayoutProps extends JSX.HTMLAttributes<HTMLDivElement> {}
 
-const noteFolders = {
-	folder: { noteIds: ["demo-1"] },
-	starred: { noteIds: ["demo-2"] },
-} satisfies Record<string, BuiltinNoteFolder>;
+const noteFolders: Record<"folder" | "starred", BuiltinNoteFolder> = {
+	folder: { noteIds: [] },
+	starred: { noteIds: [] },
+};
 
 type NoteFolderId = keyof typeof noteFolders;
 
