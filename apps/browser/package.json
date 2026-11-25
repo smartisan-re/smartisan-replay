@@ -5,9 +5,7 @@
 	"type": "module",
 	"exports": {
 		".": "./src/index.ts",
-		"./vite": {
-			"import": "./vite/index.ts"
-		}
+		"./vite": "./vite/index.ts"
 	},
 	"scripts": {
 		"typecheck": "tsc -b --noEmit"
@@ -15,6 +13,7 @@
 	"dependencies": {
 		"@solidjs/router": "catalog:",
 		"@sos/ui": "workspace:*",
+		"@sos/web-archive": "workspace:*",
 		"clsx": "catalog:",
 		"replaywebpage": "^2.4.6",
 		"solid-js": "catalog:"
@@ -24,9 +23,7 @@
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
 		"@types/node": "catalog:",
-		"@types/send": "^0.17.5",
 		"sass-embedded": "catalog:",
-		"send": "^1.2.0",
 		"typescript": "catalog:",
 		"vite": "catalog:"
 	}

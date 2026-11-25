@@ -1,3 +1,4 @@
+import iconChanghuxiCom from "@sos/app-browser/assets/changhuxi_com.png?url";
 import iconSmartisanCom from "@sos/app-browser/assets/smartisan_com.png?url";
 import { archivePages } from "@sos/app-browser/utils/archive";
 import { createEffect, For } from "solid-js";
@@ -36,7 +37,7 @@ export function NewTabPage() {
 								<div
 									class={classes.ic_container}
 									style={{
-										background: `center / cover no-repeat url(${iconSmartisanCom})`,
+										background: `center / cover no-repeat url(${archivePage.id === "changhuxi" ? iconChanghuxiCom : iconSmartisanCom})`,
 									}}
 								/>
 

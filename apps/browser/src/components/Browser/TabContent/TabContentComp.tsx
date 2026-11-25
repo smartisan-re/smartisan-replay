@@ -1,6 +1,6 @@
 import { useLocation } from "@solidjs/router";
 import { createEffect, createMemo, Match, Show, Switch } from "solid-js";
-import { getArchivePage, warnIfArchiveSizeMismatch } from "../../../utils/archive";
+import { getArchivePage } from "../../../utils/archive";
 import { ReplayWebPage } from "../../ArchiveWebPage/ReplayWebPage";
 import { NewTabPage } from "../../NewTabPage";
 import { parseBrowserRoute } from "../browser-routes";
@@ -79,13 +79,6 @@ function ArchiveWebTabContent(props: ArchiveWebTabContentProps) {
 		tabContentRootContext.setTitle(page()?.title ?? "归档页面");
 	});
 
-	createEffect(() => {
-		const archivePage = page();
-		if (archivePage) {
-			void warnIfArchiveSizeMismatch(archivePage);
-		}
-	});
-
 	return (
 		<Show when={page()} fallback={<div>找不到归档页面</div>}>
 			{(archivePage) => (
@@ -93,6 +86,7 @@ function ArchiveWebTabContent(props: ArchiveWebTabContentProps) {
 					<ReplayWebPage
 						source={archivePage().source}
 						url={archivePage().replayUrl}
+						config={archivePage().config}
 						ts={archivePage().ts}
 						embed="replayonly"
 					/>

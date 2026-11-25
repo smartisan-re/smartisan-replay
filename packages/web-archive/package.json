@@ -1,0 +1,22 @@
+{
+	"name": "@sos/web-archive",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./vite": "./vite/index.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"@types/send": "^0.17.5",
+		"replaywebpage": "^2.4.6",
+		"send": "^1.2.0",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

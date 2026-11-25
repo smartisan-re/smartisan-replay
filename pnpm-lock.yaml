@@ -52,6 +52,9 @@ catalogs:
 overrides:
   cn-font-split@7.4.3>koffi: 2.16.3
 
+patchedDependencies:
+  replaywebpage@2.4.6: ebe0dfe9ba6c4beab1b1dd4f617e82b387af4cdf82d388970b17343d010ed036
+
 importers:
 
   .:
@@ -176,12 +179,15 @@ importers:
       '@sos/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@sos/web-archive':
+        specifier: workspace:*
+        version: link:../../packages/web-archive
       clsx:
         specifier: 'catalog:'
         version: 2.1.1
       replaywebpage:
         specifier: ^2.4.6
-        version: 2.4.6(@types/react@19.2.17)(supports-color@8.1.1)
+        version: 2.4.6(patch_hash=ebe0dfe9ba6c4beab1b1dd4f617e82b387af4cdf82d388970b17343d010ed036)(@types/react@19.2.17)(supports-color@8.1.1)
       solid-js:
         specifier: 'catalog:'
         version: 1.9.10
@@ -198,15 +204,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
-      '@types/send':
-        specifier: ^0.17.5
-        version: 0.17.6
       sass-embedded:
         specifier: 'catalog:'
         version: 1.97.3
-      send:
-        specifier: ^1.2.0
-        version: 1.2.1(supports-color@8.1.1)
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -909,6 +909,30 @@ importers:
       vitest:
         specifier: 'catalog:'
         version: 4.1.0(@types/node@24.10.4)(happy-dom@20.9.0)(vite@7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3))
+
+  packages/web-archive:
+    devDependencies:
+      '@sos/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.10.4
+      '@types/send':
+        specifier: ^0.17.5
+        version: 0.17.6
+      replaywebpage:
+        specifier: ^2.4.6
+        version: 2.4.6(patch_hash=ebe0dfe9ba6c4beab1b1dd4f617e82b387af4cdf82d388970b17343d010ed036)(@types/react@19.2.17)(supports-color@8.1.1)
+      send:
+        specifier: ^1.2.0
+        version: 1.2.1(supports-color@8.1.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
 
   packages/world-cities:
     devDependencies:
@@ -5679,7 +5703,7 @@ snapshots:
 
   register-service-worker@1.7.2: {}
 
-  replaywebpage@2.4.6(@types/react@19.2.17)(supports-color@8.1.1):
+  replaywebpage@2.4.6(patch_hash=ebe0dfe9ba6c4beab1b1dd4f617e82b387af4cdf82d388970b17343d010ed036)(@types/react@19.2.17)(supports-color@8.1.1):
     dependencies:
       '@fortawesome/fontawesome-free': 5.15.4
       '@shoelace-style/shoelace': 2.15.1(@types/react@19.2.17)

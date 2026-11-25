@@ -35,3 +35,6 @@ allowBuilds:
   koffi: true
   protobufjs: false
   sharp: false
+
+patchedDependencies:
+  replaywebpage@2.4.6: packages/web-archive/patches/replaywebpage@2.4.6.patch
