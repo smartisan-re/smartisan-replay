@@ -27,6 +27,12 @@ export function replayWebpageAssetsPlugin(): Plugin {
 	const replayWebpageRoot = path.dirname(require.resolve("replaywebpage/index.html"));
 	let isUsingLocalArchives = false;
 	const replayAssets = {
+		"patches/navigation.js": {
+			filePath: path.join(archivePatchesDirectory, "navigation.js"),
+			contentType: "text/javascript",
+			cacheControl: "no-cache",
+			outputName: "replay/patches/navigation.js",
+		},
 		"patches/console.js": {
 			filePath: path.join(archivePatchesDirectory, "console.js"),
 			contentType: "text/javascript",

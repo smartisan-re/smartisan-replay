@@ -11,6 +11,25 @@ index 76892628396f8cf2399ac96e6a13c302986df232..ca0004df281c975858871f009342952f
                    >Try Again</a
                  >`:""}
              ${this.embed?x``:x` <a href="/" class="button is-warning">Back</a>`}
+@@ -3571,6 +3571,7 @@
+       iframe {
++        display: block;
+         width: 100%;
+         height: 100%;
+         border: 0px;
+         padding: 0px;
+         margin: 0px;
+diff --git a/src/embed.ts b/src/embed.ts
+--- a/src/embed.ts
++++ b/src/embed.ts
+@@ -407,6 +407,7 @@
+       iframe {
++        display: block;
+         width: 100%;
+         height: 100%;
+         border: 0px;
+         padding: 0px;
+         margin: 0px;
 diff --git a/src/loader.ts b/src/loader.ts
 index e64cbcc531fe1ab35e28a164298bf877b0d93245..913c066aa7cda8aa62b9fe27421215871b9bd9f0 100644
 --- a/src/loader.ts
@@ -37,6 +56,14 @@ index 27e249a7265c0b37019357faa9ff60fde6ed8bc8..d0ac3b262586d2287823e9ebb5f0e8ad
                    >Try Again</a
                  >`:""}
              ${this.embed?Q``:Q` <a href="/" class="button is-warning">Back</a>`}
+@@ -3571,6 +3571,7 @@
+       iframe {
++        display: block;
+         width: 100%;
+         height: 100%;
+         border: 0px;
+         padding: 0px;
+         margin: 0px;
 diff --git a/sw.js b/sw.js
 index 6274003..4d24be9 100644
 --- a/sw.js

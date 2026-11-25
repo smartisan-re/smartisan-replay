@@ -15,7 +15,11 @@ export function createArchivePages(archiveBaseUrl: string | undefined): ArchiveP
 			...page,
 			source,
 			config: JSON.stringify({
-				injectScripts: ["/replay/patches/console.js", ...archive.injectScripts],
+				injectScripts: [
+					"/replay/patches/console.js",
+					"/replay/patches/navigation.js",
+					...archive.injectScripts,
+				],
 			}),
 		}));
 	});

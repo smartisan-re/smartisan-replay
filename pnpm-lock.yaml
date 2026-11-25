@@ -53,7 +53,7 @@ overrides:
   cn-font-split@7.4.3>koffi: 2.16.3
 
 patchedDependencies:
-  replaywebpage@2.4.6: ebe0dfe9ba6c4beab1b1dd4f617e82b387af4cdf82d388970b17343d010ed036
+  replaywebpage@2.4.6: 9dd590c685a9972b3c79f8ff8096d7170920dcbca8cd53d6885eb08d02ce3d4b
 
 importers:
 
@@ -187,7 +187,7 @@ importers:
         version: 2.1.1
       replaywebpage:
         specifier: ^2.4.6
-        version: 2.4.6(patch_hash=ebe0dfe9ba6c4beab1b1dd4f617e82b387af4cdf82d388970b17343d010ed036)(@types/react@19.2.17)(supports-color@8.1.1)
+        version: 2.4.6(patch_hash=9dd590c685a9972b3c79f8ff8096d7170920dcbca8cd53d6885eb08d02ce3d4b)(@types/react@19.2.17)(supports-color@8.1.1)
       solid-js:
         specifier: 'catalog:'
         version: 1.9.10
@@ -923,7 +923,7 @@ importers:
         version: 0.17.6
       replaywebpage:
         specifier: ^2.4.6
-        version: 2.4.6(patch_hash=ebe0dfe9ba6c4beab1b1dd4f617e82b387af4cdf82d388970b17343d010ed036)(@types/react@19.2.17)(supports-color@8.1.1)
+        version: 2.4.6(patch_hash=9dd590c685a9972b3c79f8ff8096d7170920dcbca8cd53d6885eb08d02ce3d4b)(@types/react@19.2.17)(supports-color@8.1.1)
       send:
         specifier: ^1.2.0
         version: 1.2.1(supports-color@8.1.1)
@@ -5703,7 +5703,7 @@ snapshots:
 
   register-service-worker@1.7.2: {}
 
-  replaywebpage@2.4.6(patch_hash=ebe0dfe9ba6c4beab1b1dd4f617e82b387af4cdf82d388970b17343d010ed036)(@types/react@19.2.17)(supports-color@8.1.1):
+  replaywebpage@2.4.6(patch_hash=9dd590c685a9972b3c79f8ff8096d7170920dcbca8cd53d6885eb08d02ce3d4b)(@types/react@19.2.17)(supports-color@8.1.1):
     dependencies:
       '@fortawesome/fontawesome-free': 5.15.4
       '@shoelace-style/shoelace': 2.15.1(@types/react@19.2.17)
