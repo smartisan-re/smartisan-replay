@@ -4,9 +4,9 @@ import { Services } from "@sos/app-app-store/services";
 import { defineRoute } from "@sos/router";
 import { createMemo, createResource, type JSX, Show, Suspense } from "solid-js";
 import { AppLayout } from "./-components/AppLayout";
-import IconDetailOverlay from "./-components/IconDetailOverlay";
 import SideNav from "./-components/SideNav";
 import classes from "./__root.module.scss";
+import IconDetailDialog from "./_components/IconDetailDialog";
 
 export const route = defineRoute("/").withTypes<{
 	search: { category?: Services.FindIcon.RequestType["category"]; iconId?: string };
@@ -43,7 +43,7 @@ export default function RootLayout(props: RootLayoutProps) {
 			<Show when={selection()}>
 				<Suspense>
 					<Show when={icon()}>
-						{(value) => <IconDetailOverlay icon={value()} onClose={() => navigate(-1)} />}
+						{(value) => <IconDetailDialog icon={value()} onClose={() => navigate(-1)} />}
 					</Show>
 				</Suspense>
 			</Show>

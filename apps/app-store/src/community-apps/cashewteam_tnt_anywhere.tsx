@@ -10,5 +10,5 @@ export const cashewteam_tnt_anywhere: CommunityAppsMetadata = {
 	url: "https://github.com/CashewTeam/TNT-Anywhere",
 	icon: iconUrl,
 	authorPhoto: authorPhotoUrl,
-	brief: "将TNT投屏到任意 Moonlight 客户端。",
+	brief: "将 TNT 投屏到任意 Moonlight 客户端。",
 };
