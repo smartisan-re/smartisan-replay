@@ -1,14 +1,15 @@
 import { useNavigate, useSearchParams } from "@sos/app-app-store/router.api.ts";
 import IconItem from "@sos/app-app-store/routes/-components/IconItem";
 import { Services } from "@sos/app-app-store/services";
-import { defineRoute } from "@sos/router";
+import { defineRoute, type RouteSearch } from "@sos/router";
 import { createMemo, createResource, For, Show, Suspense, SuspenseList } from "solid-js";
 import { AppLayout } from "../-components/AppLayout";
 import ContainerLoader from "../-components/ContainerLoader";
+import type { route as rootRoute } from "../__root";
 import iconsRouteClasses from "../icons/route.module.scss";
 
 export const route = defineRoute("/search").withTypes<{
-	search: { query?: string };
+	search: RouteSearch<typeof rootRoute> & { query?: string };
 }>();
 
 declare module "@sos/app-app-store/router.api.ts" {
@@ -62,10 +63,13 @@ export default function SearchRoute() {
 												<IconItem
 													icon={icon}
 													onClick={() =>
-														navigate({
-															to: "/icons/system/:iconId",
-															params: { iconId: icon.name },
-														})
+														navigate(
+															{
+																to: "/search",
+																search: { ...searchParams, category: "system", iconId: icon.name },
+															},
+															{ scroll: false },
+														)
 													}
 												/>
 											)}
@@ -83,10 +87,17 @@ export default function SearchRoute() {
 												<IconItem
 													icon={icon}
 													onClick={() =>
-														navigate({
-															to: "/icons/third-party/:iconId",
-															params: { iconId: icon.name },
-														})
+														navigate(
+															{
+																to: "/search",
+																search: {
+																	...searchParams,
+																	category: "thirdParty",
+																	iconId: icon.name,
+																},
+															},
+															{ scroll: false },
+														)
 													}
 												/>
 											)}

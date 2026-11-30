@@ -14,15 +14,14 @@ import {
 	useSearchParams as solidUseSearchParams,
 	type RouterApi,
 } from "@sos/router";
+import type {} from "./routes/__root.tsx";
 // Include route-local registry augmentations without creating runtime page imports.
 import type {} from "./routes/community/$appId.tsx";
 import type {} from "./routes/community/index.tsx";
 import type {} from "./routes/community/route.tsx";
 import type {} from "./routes/icons/route.tsx";
 import type {} from "./routes/icons/system-common/index.tsx";
-import type {} from "./routes/icons/system/$iconId.tsx";
 import type {} from "./routes/icons/system/route.tsx";
-import type {} from "./routes/icons/third-party/$iconId.tsx";
 import type {} from "./routes/icons/third-party/route.tsx";
 import type {} from "./routes/search/index.tsx";
 
