@@ -9,7 +9,7 @@ import classes from "./__root.module.scss";
 import IconDetailDialog from "./_components/IconDetailDialog";
 
 export const route = defineRoute("/").withTypes<{
-	search: { category?: Services.FindIcon.RequestType["category"]; iconId?: string };
+	search: { iconUri?: `${Services.FindIcon.RequestType["category"]}:${string}` };
 }>();
 
 declare module "@sos/app-app-store/router.api.ts" {
@@ -26,8 +26,13 @@ export default function RootLayout(props: RootLayoutProps) {
 	const [searchParams] = useSearchParams("/");
 	const navigate = useNavigate();
 	const selection = createMemo(() => {
-		const { category, iconId } = searchParams;
-		return category && iconId ? { category, name: iconId } : undefined;
+		const { iconUri } = searchParams;
+		if (!iconUri) return undefined;
+		const separator = iconUri.indexOf(":");
+		return {
+			category: iconUri.slice(0, separator) as Services.FindIcon.RequestType["category"],
+			name: iconUri.slice(separator + 1),
+		};
 	});
 	const [icon] = createResource(selection, Services.FindIcon.Query);
 
