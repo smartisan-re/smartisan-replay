@@ -13,8 +13,11 @@
 		"typecheck": "tsc -b --noEmit"
 	},
 	"dependencies": {
+		"@liquid-dom/core": "0.1.1",
 		"@sos/router": "workspace:*",
-		"@sos/ui": "workspace:*"
+		"@sos/screen-capture": "workspace:*",
+		"@sos/ui": "workspace:*",
+		"tweakpane": "catalog:"
 	},
 	"devDependencies": {
 		"@solid-primitives/refs": "catalog:",
@@ -24,6 +27,7 @@
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
 		"@sos/wallpapers": "workspace:*",
+		"@tweakpane/core": "catalog:",
 		"@types/node": "catalog:",
 		"clsx": "catalog:",
 		"sass-embedded": "catalog:",
