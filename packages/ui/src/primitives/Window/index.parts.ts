@@ -1,4 +1,6 @@
 export { WindowClose as Close } from "./WindowClose.tsx";
+export { WindowTopLayerPortal as TopLayerPortal } from "./WindowTopLayerPortal.tsx";
+export { WindowTopLayer as TopLayer } from "./WindowTopLayer.tsx";
 export { WindowDragRegion as DragRegion } from "./WindowDragRegion.tsx";
 export { WindowExitFullscreen as ExitFullscreen } from "./WindowExitFullscreen.tsx";
 export { WindowFullscreen as Fullscreen } from "./WindowFullscreen.tsx";

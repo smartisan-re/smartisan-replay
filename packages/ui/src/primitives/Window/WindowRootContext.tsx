@@ -1,4 +1,5 @@
 import { type Accessor, createContext, type Setter, useContext } from "solid-js";
+import type { OverlayScopeContextValue } from "../internal/overlay/OverlayScopeContext.tsx";
 import type { WindowTransitionAxis } from "./createWindowStateTransition.ts";
 
 export interface WindowSize {
@@ -46,6 +47,10 @@ export interface WindowRootContextValue {
 	setPositionerElement: Setter<HTMLElement | undefined>;
 	popupElement: Accessor<HTMLElement | undefined>;
 	setPopupElement: Setter<HTMLElement | undefined>;
+	topLayerElement: Accessor<HTMLElement | undefined>;
+	setTopLayerElement: Setter<HTMLElement | undefined>;
+	overlayScope: Accessor<OverlayScopeContextValue | undefined>;
+	setOverlayScope: Setter<OverlayScopeContextValue | undefined>;
 	viewportElement: Accessor<HTMLElement | undefined>;
 	setViewportElement: Setter<HTMLElement | undefined>;
 	lastContentFocusElement: Accessor<HTMLElement | undefined>;

@@ -36,7 +36,8 @@
 			"@sos/app-launcher": ["../../apps/launcher/src/index.ts"],
 			"@sos/app-launcher/*": ["../../apps/launcher/src/*"],
 			"@sos/app-lock-screen": ["../../apps/lock-screen/src/index.ts"],
-			"@sos/app-lock-screen/*": ["../../apps/lock-screen/src/*"]
+			"@sos/app-lock-screen/*": ["../../apps/lock-screen/src/*"],
+			"@sos/screen-capture": ["../../packages/screen-capture/src/index.ts"]
 		}
 	},
 	"include": ["src"]

@@ -7,6 +7,7 @@ import {
 	onCleanup,
 	untrack,
 } from "solid-js";
+import type { OverlayScopeContextValue } from "../internal/overlay/OverlayScopeContext.tsx";
 import { createWindowStateTransition } from "./createWindowStateTransition.ts";
 import { useOptionalWindowManagerContext } from "./WindowManagerContext.tsx";
 import {
@@ -58,6 +59,8 @@ export function WindowRoot(props: WindowRootProps): JSX.Element {
 	const manager = useOptionalWindowManagerContext();
 	const [positionerElement, setPositionerElement] = createSignal<HTMLElement>();
 	const [popupElement, setPopupElement] = createSignal<HTMLElement>();
+	const [topLayerElement, setTopLayerElement] = createSignal<HTMLElement>();
+	const [overlayScope, setOverlayScope] = createSignal<OverlayScopeContextValue>();
 	const [viewportElement, setViewportElement] = createSignal<HTMLElement>();
 	const [lastContentFocusElement, setLastContentFocusElement] = createSignal<HTMLElement>();
 	let fullscreenPreparation: (() => void) | undefined;
@@ -161,6 +164,10 @@ export function WindowRoot(props: WindowRootProps): JSX.Element {
 		setPositionerElement,
 		popupElement,
 		setPopupElement,
+		topLayerElement,
+		setTopLayerElement,
+		overlayScope,
+		setOverlayScope,
 		viewportElement,
 		setViewportElement,
 		lastContentFocusElement,

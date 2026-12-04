@@ -1,9 +1,11 @@
 import clsx from "clsx";
 import { type JSX, mergeProps, Show, splitProps } from "solid-js";
 import type { WindowRootProps } from "../../primitives/Window/WindowRoot.tsx";
+import { WindowTopLayer } from "../../primitives/Window/WindowTopLayer.tsx";
 import { createForwardedProps } from "./createForwardedProps.ts";
 import resourceClasses from "./resource.module.scss";
 import { WindowBar, type WindowBarProps } from "./WindowBar.tsx";
+import { WindowContent, type WindowContentProps } from "./WindowContent.tsx";
 import { WindowOverlayScope, type WindowOverlayScopeProps } from "./WindowOverlayScope.tsx";
 import { WindowPopup, type WindowPopupProps } from "./WindowPopup.tsx";
 import { WindowPortal } from "./WindowPortal.tsx";
@@ -18,6 +20,7 @@ export interface WindowProps extends Omit<WindowRootProps, "children">, WindowBa
 	withResizer?: boolean;
 	positionerProps?: Omit<WindowPositionerProps, "children">;
 	popupProps?: Omit<WindowPopupProps, "children">;
+	contentProps?: Omit<WindowContentProps, "children">;
 	overlayScopeProps?: Omit<WindowOverlayScopeProps, "children">;
 	viewportProps?: Omit<WindowViewportProps, "children">;
 	resizerProps?: Omit<WindowResizerProps, "children">;
@@ -31,6 +34,7 @@ export function Window(props: WindowProps): JSX.Element {
 			withResizer: true,
 			positionerProps: {} as NonNullable<WindowProps["positionerProps"]>,
 			popupProps: {} as NonNullable<WindowProps["popupProps"]>,
+			contentProps: {} as NonNullable<WindowProps["contentProps"]>,
 			overlayScopeProps: {} as NonNullable<WindowProps["overlayScopeProps"]>,
 			viewportProps: {} as NonNullable<WindowProps["viewportProps"]>,
 			resizerProps: {} as NonNullable<WindowProps["resizerProps"]>,
@@ -43,6 +47,7 @@ export function Window(props: WindowProps): JSX.Element {
 		"withResizer",
 		"positionerProps",
 		"popupProps",
+		"contentProps",
 		"overlayScopeProps",
 		"viewportProps",
 		"resizerProps",
@@ -68,6 +73,7 @@ export function Window(props: WindowProps): JSX.Element {
 	]);
 	const positionerProps = createForwardedProps(() => local.positionerProps);
 	const popupProps = createForwardedProps(() => local.popupProps);
+	const contentProps = createForwardedProps(() => local.contentProps);
 	const overlayScopeProps = createForwardedProps(() => local.overlayScopeProps);
 	const viewportProps = createForwardedProps(() => local.viewportProps);
 	const resizerProps = createForwardedProps(() => local.resizerProps);
@@ -100,12 +106,15 @@ export function Window(props: WindowProps): JSX.Element {
 								closeButtonProps={local.closeButtonProps}
 							/>
 						</Show>
-						<WindowOverlayScope
-							{...overlayScopeProps}
-							class={clsx(resourceClasses.revone_captionview_content, overlayScopeProps.class)}
+						<WindowContent
+							{...contentProps}
+							class={clsx(resourceClasses.revone_captionview_content, contentProps.class)}
 						>
-							<WindowViewport {...viewportProps}>{local.children}</WindowViewport>
-						</WindowOverlayScope>
+							<WindowOverlayScope {...overlayScopeProps}>
+								<WindowViewport {...viewportProps}>{local.children}</WindowViewport>
+							</WindowOverlayScope>
+							<WindowTopLayer />
+						</WindowContent>
 						<Show when={local.withResizer}>
 							<WindowResizer {...resizerProps} />
 						</Show>

@@ -627,6 +627,9 @@ importers:
       '@sos/router':
         specifier: workspace:*
         version: link:../../packages/router
+      '@sos/screen-capture':
+        specifier: workspace:*
+        version: link:../../packages/screen-capture
       '@sos/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -855,6 +858,40 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
+      typescript:
+        specifier: 'catalog:'
+        version: 5.9.3
+      vite:
+        specifier: 'catalog:'
+        version: 7.3.1(@types/node@24.10.4)(jiti@2.6.1)(lightningcss@1.30.2)(sass-embedded@1.97.3)(sass@1.97.3)(yaml@2.8.3)
+
+  packages/screen-capture:
+    dependencies:
+      '@solid-primitives/refs':
+        specifier: 'catalog:'
+        version: 1.1.3(solid-js@1.9.10)
+      clsx:
+        specifier: 'catalog:'
+        version: 2.1.1
+      solid-js:
+        specifier: 'catalog:'
+        version: 1.9.10
+    devDependencies:
+      '@sos/packages-typescript-config':
+        specifier: workspace:*
+        version: link:../typescript-config
+      '@types/dom-html-in-canvas':
+        specifier: 0.0.0
+        version: 0.0.0
+      '@types/node':
+        specifier: 'catalog:'
+        version: 24.10.4
+      '@webgpu/types':
+        specifier: 0.1.71
+        version: 0.1.71
+      sass-embedded:
+        specifier: 'catalog:'
+        version: 1.97.3
       typescript:
         specifier: 'catalog:'
         version: 5.9.3
@@ -2101,6 +2138,9 @@ packages:
 
   '@types/deep-eql@4.0.2':
     resolution: {integrity: sha512-c9h9dVVMigMPc4bwTvC5dxqtqJZwQPePsWjPlpSOnojbor6pGqdk541lfA7AqFQr5pB1BRdq0juY9db81BwyFw==}
+
+  '@types/dom-html-in-canvas@0.0.0':
+    resolution: {integrity: sha512-SCwwFUpPoXjU89C/fEbp81Jz6t9ckX+X1qSGqtf7TnbwhD+L2+yY2Ire4kW1fgAzcus+di0hREPDDe22Y5eJyg==}
 
   '@types/earcut@3.0.0':
     resolution: {integrity: sha512-k/9fOUGO39yd2sCjrbAJvGDEQvRwRnQIZlBz43roGwUZo5SHAmyVvSFyaVVZkicRVCaDXPKlbxrUcBuJoSWunQ==}
@@ -4543,6 +4583,8 @@ snapshots:
       '@types/ms': 2.1.0
 
   '@types/deep-eql@4.0.2': {}
+
+  '@types/dom-html-in-canvas@0.0.0': {}
 
   '@types/earcut@3.0.0': {}
 

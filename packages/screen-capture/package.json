@@ -1,0 +1,26 @@
+{
+	"name": "@sos/screen-capture",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit"
+	},
+	"dependencies": {
+		"@solid-primitives/refs": "catalog:",
+		"clsx": "catalog:",
+		"solid-js": "catalog:"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@types/dom-html-in-canvas": "0.0.0",
+		"@types/node": "catalog:",
+		"@webgpu/types": "0.1.71",
+		"sass-embedded": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

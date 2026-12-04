@@ -33,6 +33,9 @@ export function WindowPopup(props: WindowPopupProps): JSX.Element {
 	const handleFocusIn: JSX.EventHandler<HTMLDivElement, FocusEvent> = (event) => {
 		if (callHandler(event, local.onFocusIn)) return;
 		if (event.composedPath().some((target) => context.activationExclusions.has(target))) return;
+		if (event.target instanceof HTMLElement && context.overlayScope()?.contains(event.target)) {
+			context.setLastContentFocusElement(event.target);
+		}
 		context.requestActivation();
 	};
 

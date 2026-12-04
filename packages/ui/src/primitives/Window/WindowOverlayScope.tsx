@@ -1,7 +1,6 @@
 import { mergeRefs } from "@solid-primitives/refs";
 import { createSignal, type JSX, onCleanup, splitProps } from "solid-js";
 import { useRender } from "../../hooks/useRender.tsx";
-import { callHandler } from "../../utils/callHandler.ts";
 import {
 	OverlayScopeContext,
 	type OverlayScopeContextValue,
@@ -17,7 +16,7 @@ export interface WindowOverlayScopeProps extends useRender.ComponentProps<"div">
 /** Defines and renders the viewport boundary used by overlays belonging to a window. */
 export function WindowOverlayScope(props: WindowOverlayScopeProps): JSX.Element {
 	const rootContext = useOptionalWindowRootContext();
-	const [local, others] = splitProps(props, ["children", "class", "ref", "render", "onFocusIn"]);
+	const [local, others] = splitProps(props, ["children", "class", "ref", "render"]);
 	const [viewportElement, setViewportElement] = createSignal<HTMLElement>();
 	const [scopeElement, setScopeElement] = createSignal<HTMLElement>();
 	const portalContainers = new Set<HTMLElement>();
@@ -72,16 +71,12 @@ export function WindowOverlayScope(props: WindowOverlayScopeProps): JSX.Element 
 		collisionBoundary: viewportElement,
 	};
 
+	rootContext?.setOverlayScope(overlayContext);
 	let renderedScopeElement: HTMLElement | undefined;
 	onCleanup(() => {
 		if (scopeElement() === renderedScopeElement) setScopeElement(undefined);
+		if (rootContext?.overlayScope() === overlayContext) rootContext.setOverlayScope(undefined);
 	});
-	const handleFocusIn: JSX.EventHandler<HTMLDivElement, FocusEvent> = (event) => {
-		if (callHandler(event, local.onFocusIn)) return;
-		if (event.target instanceof HTMLElement) {
-			rootContext?.setLastContentFocusElement(event.target);
-		}
-	};
 
 	const element = useRender({
 		get render() {
@@ -100,7 +95,6 @@ export function WindowOverlayScope(props: WindowOverlayScopeProps): JSX.Element 
 		props: {
 			...others,
 			"data-window-overlay-scope": "",
-			onFocusIn: handleFocusIn,
 		} as JSX.HTMLAttributes<HTMLDivElement>,
 	});
 

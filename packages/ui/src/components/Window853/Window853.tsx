@@ -1,7 +1,9 @@
 import clsx from "clsx";
 import { type JSX, mergeProps, Show, splitProps } from "solid-js";
 import type { WindowRootProps } from "../../primitives/Window/WindowRoot.tsx";
+import { WindowTopLayer } from "../../primitives/Window/WindowTopLayer.tsx";
 import { createForwardedProps } from "../Window/createForwardedProps.ts";
+import { WindowContent, type WindowContentProps } from "../Window/WindowContent.tsx";
 import { WindowOverlayScope, type WindowOverlayScopeProps } from "../Window/WindowOverlayScope.tsx";
 import { WindowPortal } from "../Window/WindowPortal.tsx";
 import { WindowPositioner, type WindowPositionerProps } from "../Window/WindowPositioner.tsx";
@@ -21,6 +23,7 @@ export interface Window853Props extends Omit<WindowRootProps, "children">, Windo
 	withResizer?: boolean;
 	positionerProps?: Omit<WindowPositionerProps, "children">;
 	popupProps?: Omit<WindowPopupProps, "children">;
+	contentProps?: Omit<WindowContentProps, "children">;
 	overlayScopeProps?: Omit<WindowOverlayScopeProps, "children">;
 	viewportProps?: Omit<WindowViewportProps, "children">;
 	resizerProps?: Omit<WindowResizerProps, "children">;
@@ -34,6 +37,7 @@ export function Window853(props: Window853Props): JSX.Element {
 			withResizer: true,
 			positionerProps: {} as NonNullable<Window853Props["positionerProps"]>,
 			popupProps: {} as NonNullable<Window853Props["popupProps"]>,
+			contentProps: {} as NonNullable<Window853Props["contentProps"]>,
 			overlayScopeProps: {} as NonNullable<Window853Props["overlayScopeProps"]>,
 			viewportProps: {} as NonNullable<Window853Props["viewportProps"]>,
 			resizerProps: {} as NonNullable<Window853Props["resizerProps"]>,
@@ -46,6 +50,7 @@ export function Window853(props: Window853Props): JSX.Element {
 		"withResizer",
 		"positionerProps",
 		"popupProps",
+		"contentProps",
 		"overlayScopeProps",
 		"viewportProps",
 		"resizerProps",
@@ -67,6 +72,7 @@ export function Window853(props: Window853Props): JSX.Element {
 	]);
 	const positionerProps = createForwardedProps(() => local.positionerProps);
 	const popupProps = createForwardedProps(() => local.popupProps);
+	const contentProps = createForwardedProps(() => local.contentProps);
 	const overlayScopeProps = createForwardedProps(() => local.overlayScopeProps);
 	const viewportProps = createForwardedProps(() => local.viewportProps);
 	const resizerProps = createForwardedProps(() => local.resizerProps);
@@ -96,12 +102,15 @@ export function Window853(props: Window853Props): JSX.Element {
 									closeButtonProps={local.closeButtonProps}
 								/>
 							</Show>
-							<WindowOverlayScope
-								{...overlayScopeProps}
-								class={clsx(resourceClasses.revone_captionview_content, overlayScopeProps.class)}
+							<WindowContent
+								{...contentProps}
+								class={clsx(resourceClasses.revone_captionview_content, contentProps.class)}
 							>
-								<WindowViewport {...viewportProps}>{local.children}</WindowViewport>
-							</WindowOverlayScope>
+								<WindowOverlayScope {...overlayScopeProps}>
+									<WindowViewport {...viewportProps}>{local.children}</WindowViewport>
+								</WindowOverlayScope>
+								<WindowTopLayer />
+							</WindowContent>
 							<Show when={local.withResizer}>
 								<WindowResizer {...resizerProps} />
 							</Show>

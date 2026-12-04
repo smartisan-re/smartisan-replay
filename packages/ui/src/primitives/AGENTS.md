@@ -409,6 +409,23 @@ window mounting, and overlay scoping are separate concepts.
 - `Window.Portal`: moves the whole window into the nearest MountScope, falling
   back to the current Manager's Stage. This is unrelated to where
   Dialog/Popover/Menu portals mount.
+- `Window.TopLayer`: provides a general-purpose layer above this window's body.
+  Both share the styled content container's layout and existing rounded clip.
+  Both styled Window variants use the primitive directly; it only renders/registers
+  its mount and supplies no layout or pointer styles. Content establishes the shared
+  containing block for absolute/fixed descendants through position:relative and
+  contain:layout. OverlayScope and TopLayer do not establish separate positioning
+  or stacking contexts. Mounted content owns its pointer behavior.
+  Do not measure or copy another layer's geometry.
+  Window transforms, opacity, stacking, inert state and lifetime apply through
+  DOM ancestry. Capture boundaries belong to host/application composition,
+  not this UI primitive.
+- `Window.TopLayerPortal`: selects its Root's TopLayer automatically, with no
+  caller-supplied target or body fallback. It retains logical overlay ancestry;
+  activation and content focus history are handled by the ancestor Popup using
+  the window's registered logical overlay scope, including its portal members.
+  Do not duplicate Popup interaction handlers in this Portal. Portal forwards
+  caller props without merging styles or prescribing pointer behavior.
 - `Window.Positioner`: conditionally renders while open and resolves size,
   translated position, and layer from Root and Manager. Normal geometry comes
   from Root, maximized geometry from WorkArea, and minimized geometry from
@@ -436,7 +453,10 @@ window mounting, and overlay scoping are separate concepts.
   mounted at both endpoints.
 - `Window.Popup`: focusable window root. Pointer or focus inside it requests
   activation from Manager, while activity remains independent of raw DOM
-  focus. It exposes active, placement, visibility, and presentation data
+  focus. It records the last focused content element through the registered
+  OverlayScope's membership check, after caller cancellation and activation
+  exclusions. OverlayScope and individual portal mounts do not record focus.
+  It exposes active, placement, visibility, and presentation data
   attributes for window styling.
 - `Window.DragRegion`: captures the primary pointer, focuses Popup, and updates
   controlled position continuously. Its top edge is clamped to the current
@@ -469,15 +489,20 @@ window mounting, and overlay scoping are separate concepts.
   by `for`. Positioner measures it for minimize/restore geometry. It may
   exist before its Window Root, as pinned Dock items do.
 - `Window.OverlayScope`: renders the window's overlay host and provides the
-  generic OverlayScopeContext. It tracks its Window Viewport and every nested
+  generic OverlayScopeContext, registering it with its owning Window Root.
+  It tracks its Window Viewport and every nested
   overlay portal so focus, dismissal, modality, scroll locking, and collision
   handling remain local to this window. Its Escape boundary includes the
   owning Window Popup/chrome.
 - `Window.Viewport`: renders the bounded application content region and
   registers itself with the nearest Window OverlayScope. It is the interaction,
-  scroll-lock, and collision boundary. The styled OverlayScope provides the
-  positioning and clipping boundary; each overlay remains responsible for the
-  size, position, stacking, and pointer behavior of its own portal content.
+  scroll-lock, and collision boundary. Styled composition supplies the
+  positioning and clipping boundary. Both styled Window and Window853 place
+  OverlayScope and TopLayer inside the shared WindowContent container, expose
+  its external attributes through contentProps, and apply their own resource
+  styling to that container. Sampling can replace the OverlayScope root; the
+  inner OverlayScope remains the ordinary portal host. Each overlay remains
+  responsible for its own content size, position, stacking and pointer behavior.
 
 The normal conceptual composition is:
 
