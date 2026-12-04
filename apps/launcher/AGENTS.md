@@ -4,6 +4,8 @@
 
 ## 项目目标
 
+Tweakpane 及其配套 `@tweakpane/core` 类型依赖的版本统一由根 `pnpm-workspace.yaml` 的 catalog 管理，Launcher 使用 `catalog:` 引用。
+
 本应用使用 SolidJS 承载页面生命周期，使用 PixiJS/WebGL 复刻 Smartisan OS 8.5.3 LauncherSmartisanNew 的桌面行为和视觉。实现依据应优先来自真实设备观察、反编译代码和原始资源，而不是通用 Android Launcher 的习惯。
 
 当前范围包括：

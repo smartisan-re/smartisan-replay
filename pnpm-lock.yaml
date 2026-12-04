@@ -21,6 +21,9 @@ catalogs:
     '@solidjs/router':
       specifier: ^0.15.4
       version: 0.15.4
+    '@tweakpane/core':
+      specifier: ^2.0.5
+      version: 2.0.5
     '@types/node':
       specifier: ^24.10.1
       version: 24.10.4
@@ -36,6 +39,9 @@ catalogs:
     solid-js:
       specifier: ^1.9.10
       version: 1.9.10
+    tweakpane:
+      specifier: ^4.0.5
+      version: 4.0.5
     typescript:
       specifier: ^5.9.3
       version: 5.9.3
@@ -340,7 +346,7 @@ importers:
         specifier: 'catalog:'
         version: 1.9.10
       tweakpane:
-        specifier: 4.0.5
+        specifier: 'catalog:'
         version: 4.0.5
       xstate:
         specifier: ^5
@@ -356,7 +362,7 @@ importers:
         specifier: workspace:*
         version: link:../../utils/resource
       '@tweakpane/core':
-        specifier: 2.0.5
+        specifier: 'catalog:'
         version: 2.0.5
       '@types/node':
         specifier: 'catalog:'
