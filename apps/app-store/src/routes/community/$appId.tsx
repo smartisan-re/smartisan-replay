@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "@sos/app-app-store/router.api.ts";
+import { useCanGoBack, useNavigate, useParams } from "@sos/app-app-store/router.api.ts";
 import AppBrief from "@sos/app-app-store/routes/-components/AppBrief";
 import AppDetailHeader from "@sos/app-app-store/routes/-components/AppDetailHeader";
 import AppImages from "@sos/app-app-store/routes/-components/AppImages";
@@ -20,11 +20,20 @@ declare module "@sos/app-app-store/router.api.ts" {
 export default function AppIdRoute() {
 	const params = useParams("/community/:appId");
 	const navigate = useNavigate();
+	const canGoBack = useCanGoBack();
 
 	const [app] = createResource(
 		() => params.appId,
 		(raw) => Services.GetCommunityApp.Query({ id: decodeURIComponent(raw) }),
 	);
+
+	function backFromAppDetail() {
+		if (canGoBack()) {
+			navigate(-1);
+			return;
+		}
+		navigate({ to: "/community" }, { replace: true });
+	}
 
 	return (
 		<Show when={app()} fallback={app.loading ? null : <NotFound />}>
@@ -37,7 +46,7 @@ export default function AppIdRoute() {
 								type="button"
 								aria-label="返回"
 								class={classes.toolbar_back}
-								onClick={() => navigate({ to: "/community" })}
+								onClick={backFromAppDetail}
 							/>
 						}
 					/>

@@ -32,6 +32,7 @@ type AppStoreRouterApi = RouterApi<AppStoreRouteRegistry>;
 export const Link = SolidLink as unknown as AppStoreRouterApi["Link"];
 export const Navigate = SolidNavigate as unknown as AppStoreRouterApi["Navigate"];
 export const redirect = solidRedirect as unknown as AppStoreRouterApi["redirect"];
+export { useCanGoBack } from "@sos/router";
 export const useCurrentMatches =
 	solidUseCurrentMatches as unknown as AppStoreRouterApi["useCurrentMatches"];
 export const useHash = solidUseHash as unknown as AppStoreRouterApi["useHash"];

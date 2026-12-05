@@ -1,5 +1,5 @@
 import { Magnifier } from "@sos/app-app-store/components/Magnifier";
-import { useNavigate, useSearchParams } from "@sos/app-app-store/router.api.ts";
+import { useCanGoBack, useNavigate, useSearchParams } from "@sos/app-app-store/router.api.ts";
 import SearchBar from "@sos/app-app-store/routes/-components/SearchBar";
 import { Services } from "@sos/app-app-store/services";
 import { defineRoute } from "@sos/router";
@@ -28,6 +28,7 @@ interface RootLayoutProps {
 export default function RootLayout(props: RootLayoutProps) {
 	const [searchParams] = useSearchParams("/");
 	const navigate = useNavigate();
+	const canGoBack = useCanGoBack();
 	const selection = createMemo(() => {
 		const { iconUri } = searchParams;
 		if (!iconUri) return undefined;
@@ -38,6 +39,22 @@ export default function RootLayout(props: RootLayoutProps) {
 		};
 	});
 	const [icon] = createResource(selection, Services.FindIcon.Query);
+
+	function closeIconDetail() {
+		if (canGoBack()) {
+			navigate(-1);
+			return;
+		}
+
+		switch (selection()!.category) {
+			case "system":
+				navigate({ to: "/icons/system" }, { replace: true });
+				return;
+			case "thirdParty":
+				navigate({ to: "/icons/third-party" }, { replace: true });
+				return;
+		}
+	}
 
 	return (
 		<AppLayout.Root class={classes.root}>
@@ -56,7 +73,7 @@ export default function RootLayout(props: RootLayoutProps) {
 								<Dialog.Root
 									open={true}
 									onOpenChange={(open) => {
-										if (!open) navigate(-1);
+										if (!open) closeIconDetail();
 									}}
 								>
 									<Dialog.Portal>

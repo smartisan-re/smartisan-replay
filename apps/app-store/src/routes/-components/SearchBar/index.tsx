@@ -1,4 +1,9 @@
-import { useLocation, useNavigate, useSearchParams } from "@sos/app-app-store/router.api.ts";
+import {
+	useCanGoBack,
+	useLocation,
+	useNavigate,
+	useSearchParams,
+} from "@sos/app-app-store/router.api.ts";
 import clsx from "clsx";
 import { createEffect, createSignal, type JSX, splitProps, untrack } from "solid-js";
 import classes from "./index.module.scss";
@@ -13,6 +18,7 @@ export default function SearchBar(props: SearchBarProps) {
 	const [searchParams] = useSearchParams("/search");
 	const location = useLocation("/search");
 	const navigate = useNavigate();
+	const canGoBack = useCanGoBack();
 
 	const [text, setText] = createSignal(searchParams.query ?? "");
 
@@ -31,7 +37,11 @@ export default function SearchBar(props: SearchBarProps) {
 		if (trimmed) {
 			navigate({ to: SEARCH_PATH, search: { query: value } }, { replace: onSearch });
 		} else if (onSearch) {
-			navigate({ to: "/" }, { replace: true });
+			if (canGoBack()) {
+				navigate(-1);
+				return;
+			}
+			navigate({ to: "/community" }, { replace: true });
 		}
 	};
 
