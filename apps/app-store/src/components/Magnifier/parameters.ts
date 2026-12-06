@@ -22,9 +22,11 @@ export interface MagnifierParameters {
 
 export type SvgMagnifierOptics = Omit<MagnifierOptics, "surfaceProfile">;
 
-export function createMagnifierParameters(): MagnifierParameters {
+export function createMagnifierParameters(
+	backend: MagnifierParameters["backend"],
+): MagnifierParameters {
 	return {
-		backend: "svg",
+		backend,
 		magnification: 2,
 		size: 180,
 		webgpu: {

@@ -39,6 +39,12 @@ export function ScreenCaptureRoot(props: ScreenCaptureRoot.Props): JSX.Element {
 			};
 			const observer = new ResizeObserver(([entry]) => {
 				const pixels = entry!.devicePixelContentBoxSize[0]!;
+				if (!size) {
+					// Initialize the canvas backing before its first paint event.
+					canvas.width = pixels.inlineSize;
+					canvas.height = pixels.blockSize;
+					context.clearRect(0, 0, canvas.width, canvas.height);
+				}
 				size = {
 					cssWidth: entry!.contentRect.width,
 					cssHeight: entry!.contentRect.height,

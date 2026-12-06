@@ -1,3 +1,4 @@
+import { supportsScreenCapture } from "@sos/screen-capture";
 import { batch, createContext, createSignal, type JSX, useContext } from "solid-js";
 import { createStore } from "solid-js/store";
 import { createMagnifierParameters } from "./parameters.ts";
@@ -7,7 +8,9 @@ export type MagnifierPointerStart = Pick<PointerEvent, "pointerId" | "clientX" |
 function createMagnifierState() {
 	const [enabled, setEnabled] = createSignal(false);
 	const [openingRect, setOpeningRect] = createSignal<DOMRect>();
-	const [parameters, setParameters] = createStore(createMagnifierParameters());
+	const [parameters, setParameters] = createStore(
+		createMagnifierParameters(supportsScreenCapture() ? "webgpu" : "svg"),
+	);
 	let openingInteraction: { pointer?: MagnifierPointerStart } | undefined;
 	function open(reference?: HTMLElement, pointer?: MagnifierPointerStart) {
 		if (enabled()) return;

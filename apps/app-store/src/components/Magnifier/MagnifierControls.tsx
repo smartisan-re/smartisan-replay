@@ -18,7 +18,7 @@ export function MagnifierControls() {
 		const pane = new Pane({ container: element, title: "放大镜" });
 		pane.addBinding(values, "backend", {
 			label: "方案",
-			options: supported ? { SVG: "svg", "liquid-dom": "webgpu" } : { SVG: "svg" },
+			options: supported ? { "liquid-dom": "webgpu", SVG: "svg" } : { SVG: "svg" },
 		});
 		const start = pane.addButton({ title: "开始" }).on("click", () => root.open());
 		const stop = pane.addButton({ title: "结束" }).on("click", () => root.setEnabled(false));
