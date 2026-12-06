@@ -1,0 +1,36 @@
+@keyframes dockItemEdge {
+	entry 0% {
+		transform-origin: left center;
+		scale: 0;
+		opacity: 0;
+	}
+
+	entry 100% {
+		transform-origin: left center;
+		scale: 1;
+		opacity: 1;
+	}
+
+	exit 0% {
+		transform-origin: right center;
+		scale: 1;
+		opacity: 1;
+	}
+
+	exit 100% {
+		transform-origin: right center;
+		scale: 0;
+		opacity: 0;
+	}
+}
+
+@keyframes showDockIndicator {
+	from {
+		--dock-dot-visible: 0;
+	}
+
+	to {
+		--dock-dot-visible: 1;
+		visibility: visible;
+	}
+}

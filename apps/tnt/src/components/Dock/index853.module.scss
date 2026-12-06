@@ -31,6 +31,14 @@
 @use "./resources853/dock_shadow";
 
 @use "./resources853/app_active_dot";
+@use "./resources853/dock_separation_arrow_left_h";
+@use "./resources853/dock_separation_arrow_left_p";
+@use "./resources853/dock_separation_arrow_right_h";
+@use "./resources853/dock_separation_arrow_right_p";
+@use "./resources853/dock_separation_arrow_bg_h";
+@use "./resources853/dock_separation_arrow_bg_p";
+
+@import "./animation.css";
 
 .search_view {
 	margin-inline: dp(2);
@@ -127,8 +135,6 @@
 
 .root {
 	height: dp(60);
-	display: grid;
-	grid-template-columns: 1fr auto 1fr;
 
 	@include dock_bg.style;
 	background-color: rgba(255, 255, 255, 0.26);
@@ -143,50 +149,244 @@
 }
 
 .quick_use_layout {
+	$desk_view_item_width_min: 44;
+
 	display: grid;
-	grid-auto-flow: column;
+	container-type: inline-size;
+	grid-template-columns: minmax(0, min-content);
+	justify-content: center;
 
-	.layout__desktop_quick_item_view {
+	.h_list_view {
+		$whole-slots-width: round(down, max(0px, 100cqi - dp(36)), dp($desk_view_item_width_min));
+		// 100% 是 Grid 列宽。最小槽位全部放得下时，列外的空间可用于放大图标。
+		$extra-space: calc(100cqi - 100%);
+
 		position: relative;
-		inline-size: dp(58);
+		display: grid;
+		grid-auto-flow: column;
+		justify-self: center;
+		inline-size: min(100cqi, dp(36) + $whole-slots-width + $extra-space);
+		max-inline-size: max-content;
 
-		&::before {
-			content: "";
-			display: block;
-			position: absolute;
-			inset: 0;
-			inline-size: dp(58);
-			block-size: dp(75);
-			@include dock_shadow.paintingStyles;
-			background-size: contain;
-			background-position: center;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-snap-type: x mandatory;
+		scroll-padding-inline: dp(18);
+		scrollbar-width: none;
+		&::-webkit-scrollbar {
+			display: none;
 		}
 
-		.app_icon_layout {
-			position: absolute;
-			inset: 0;
-			margin: auto;
-			inline-size: dp(40);
-			block-size: dp(40);
+		.left_dot,
+		.right_dot {
+			$indicator-transition: 360ms cubic-bezier(0.34, 0.69, 0.1, 1);
 
-			transition: transform 120ms cubic-bezier(0.32, 0.94, 0.6, 1);
+			position: sticky;
+			inset-block: 0;
+			z-index: 1;
+			margin-block: dp(4);
+			inline-size: dp(18);
+			display: grid;
+			place-content: center;
+			visibility: hidden;
+
+			&,
+			.dotGroup > span + span {
+				animation-name: showDockIndicator;
+				animation-duration: auto;
+				animation-timing-function: step-end;
+				animation-fill-mode: both;
+				animation-timeline: scroll(inline);
+			}
+
+			.dotGroup,
+			&::after {
+				grid-area: 1 / 1;
+				place-self: center;
+				transition:
+					scale $indicator-transition,
+					opacity $indicator-transition;
+			}
+
+			.dotGroup {
+				display: grid;
+				justify-items: center;
+				visibility: visible;
+				pointer-events: none;
+
+				> span::before {
+					content: "";
+					display: block;
+					inline-size: calc(dp(4) * var(--dock-dot-visible, 0));
+					aspect-ratio: 1;
+					border-radius: 50%;
+					background-color: #ffffff26;
+					box-shadow: inset 0 0 0 dp(0.5) #ffffff0f;
+					transition:
+						inline-size $indicator-transition,
+						margin-block-start $indicator-transition;
+				}
+
+				> span + span::before {
+					margin-block-start: calc(dp(5) * var(--dock-dot-visible, 0));
+				}
+			}
+
+			&::after {
+				content: "";
+				scale: 0;
+				opacity: 0;
+			}
+
+			&:active {
+				@include dock_separation_arrow_bg_p.paintingStyles;
+
+				.dotGroup {
+					scale: 0;
+					opacity: 0;
+				}
+
+				&::after {
+					scale: 1;
+					opacity: 1;
+				}
+			}
 		}
 
-		&:hover .app_icon_layout {
-			transform: translateY(dp(-3));
+		.left_dot {
+			inset-inline-start: 0;
+			animation-range: 0px dp($desk_view_item_width_min);
+
+			@for $index from 2 through 3 {
+				.dotGroup > span:nth-child(#{$index}) {
+					animation-range: 0px dp($index * $desk_view_item_width_min);
+				}
+			}
+
+			&::after {
+				@include dock_separation_arrow_left_h.styles;
+			}
+
+			&:active::after {
+				@include dock_separation_arrow_left_p.paintingStyles;
+			}
 		}
 
-		.app_dot_container {
-			position: absolute;
-			inset-inline: 0;
-			inset-block-end: dp(0);
+		.right_dot {
+			inset-inline-end: 0;
+			animation-range: calc(100% - dp($desk_view_item_width_min)) 100%;
+			animation-direction: reverse;
+
+			@for $index from 2 through 3 {
+				.dotGroup > span:nth-child(#{$index}) {
+					animation-range: calc(100% - dp($index * $desk_view_item_width_min)) 100%;
+					animation-direction: reverse;
+				}
+			}
+
+			&::after {
+				@include dock_separation_arrow_right_h.styles;
+			}
+
+			&:active::after {
+				@include dock_separation_arrow_right_p.paintingStyles;
+			}
+		}
+
+		@media (any-hover: hover) {
+			&:hover {
+				.left_dot,
+				.right_dot {
+					.dotGroup {
+						scale: 0;
+						opacity: 0;
+					}
+
+					&::after {
+						scale: 1;
+						opacity: 1;
+					}
+
+					&:hover:not(:active) {
+						@include dock_separation_arrow_bg_h.paintingStyles;
+					}
+				}
+
+				.left_dot:hover::after {
+					@include dock_separation_arrow_left_h.paintingStyles;
+				}
+
+				.right_dot:hover::after {
+					@include dock_separation_arrow_right_h.paintingStyles;
+				}
+			}
+		}
+
+		.h_list_view_content {
 			display: grid;
 			grid-auto-flow: column;
-			justify-content: center;
+			grid-auto-columns: minmax(dp($desk_view_item_width_min), dp(54));
 
-			div {
-				@include app_active_dot.style;
+			.layout__desktop_quick_item_view {
+				position: relative;
+				scroll-snap-align: none start;
+
+				.itemContent {
+					position: absolute;
+					inset: 0;
+					animation: dockItemEdge linear both;
+					animation-duration: auto;
+					animation-timeline: view(inline);
+
+					&::before {
+						content: "";
+						display: block;
+						position: absolute;
+						inset: 0;
+						block-size: dp(75);
+						@include dock_shadow.paintingStyles;
+						background-size: contain;
+						background-position: center;
+					}
+				}
+
+				.app_icon_layout {
+					position: absolute;
+					inset: 0;
+					margin: auto;
+					inline-size: 75%;
+					block-size: auto;
+					aspect-ratio: 1;
+
+					transition: transform 120ms cubic-bezier(0.32, 0.94, 0.6, 1);
+				}
+
+				&:hover .app_icon_layout {
+					transform: translateY(dp(-3));
+				}
+
+				.app_dot_container {
+					position: absolute;
+					inset-inline: 0;
+					inset-block-end: dp(0);
+					display: grid;
+					grid-auto-flow: column;
+					justify-content: center;
+
+					div {
+						@include app_active_dot.style;
+					}
+				}
 			}
+		}
+	}
+
+	@supports not ((container-type: inline-size) and (width: round(down, 100%, 1cqi))) {
+		grid-template-columns: minmax(0, 1fr);
+
+		.h_list_view {
+			inline-size: auto;
+			max-inline-size: 100%;
 		}
 	}
 }

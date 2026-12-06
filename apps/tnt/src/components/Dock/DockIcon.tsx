@@ -16,9 +16,11 @@ export function DockIcon(props: DockIconProps) {
 			class={clsx(classes.layout__desktop_quick_item_view, local.class)}
 			{...others}
 		>
-			{local.children}
-			<div class={classes.app_dot_container} aria-hidden="true">
-				<For each={dots()}>{() => <div class={classes.app_dot} />}</For>
+			<div class={classes.itemContent}>
+				{local.children}
+				<div class={classes.app_dot_container} aria-hidden="true">
+					<For each={dots()}>{() => <div class={classes.app_dot} />}</For>
+				</div>
 			</div>
 		</button>
 	);

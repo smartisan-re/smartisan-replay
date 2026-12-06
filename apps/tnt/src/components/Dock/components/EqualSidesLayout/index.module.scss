@@ -1,0 +1,24 @@
+.root {
+	position: relative;
+	display: grid;
+	grid-template-columns: max-content max-content;
+	justify-content: space-between;
+	anchor-scope: --equal-sides-leading, --equal-sides-trailing;
+}
+
+.leading {
+	anchor-name: --equal-sides-leading;
+}
+
+.center {
+	position: absolute;
+	inset-block: 0;
+	inset-inline: max(
+		anchor-size(--equal-sides-leading inline),
+		anchor-size(--equal-sides-trailing inline)
+	);
+}
+
+.trailing {
+	anchor-name: --equal-sides-trailing;
+}
