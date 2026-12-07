@@ -39,4 +39,5 @@ allowBuilds:
   sharp: false
 
 patchedDependencies:
+  modern-screenshot@4.7.0: apps/note/patches/modern-screenshot@4.7.0.patch
   replaywebpage@2.4.6: packages/web-archive/patches/replaywebpage@2.4.6.patch

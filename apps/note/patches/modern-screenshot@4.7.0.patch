@@ -1,0 +1,72 @@
+diff --git a/dist/index.cjs b/dist/index.cjs
+index cd4cebcb2c33a84959cb94ce1048c9c16a2f6e7b..b4260419d668783a1cde25518981458ba74f3c7d 100644
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -886,6 +886,21 @@ function copyPseudoClass(node, cloned, copyScrollbar, context, addWordToFontFami
+     }
+     allClasses.push(`.${klasses[0]}${pseudoClass}`);
+   }
++  if (node.tagName === "LI") {
++    const item = ownerWindow.getComputedStyle(node);
++    const markerColor = ownerWindow.getComputedStyle(node, "::marker").color;
++    if (markerColor && markerColor !== item.color) {
++      // A resolved text fill on the clone masks the marker's own color in Chromium.
++      if (item.webkitTextFillColor === item.color)
++        cloned.style.webkitTextFillColor = "currentColor";
++      const klass = uuid();
++      cloned.classList.add(klass);
++      const cssText = `color: ${markerColor};`;
++      const selectors = svgStyles.get(cssText) ?? [];
++      selectors.push(`.${klass}::marker`);
++      svgStyles.set(cssText, selectors);
++    }
++  }
+   pseudoClasses.forEach(copyBy);
+   if (copyScrollbar)
+     scrollbarPseudoClasses.forEach(copyBy);
+@@ -1505,7 +1520,8 @@ async function domToForeignObjectSvg(node, options) {
+ }
+ `;
+     });
+-    svgStyleElement.appendChild(ownerDocument.createTextNode(allCssText));
++    const embeddedCssText = await replaceCssUrlToDataUrl(allCssText, null, context, true);
++    svgStyleElement.appendChild(ownerDocument.createTextNode(embeddedCssText));
+   }
+   log.timeEnd("clone node");
+   await onCloneNode?.(clone);
+diff --git a/dist/index.mjs b/dist/index.mjs
+index 4ebba57d5736e55f55f569e182635de71bcd26c0..16e0078586f69fb883509ed74b7f34fe5a5cfaa8 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -884,6 +884,21 @@ function copyPseudoClass(node, cloned, copyScrollbar, context, addWordToFontFami
+     }
+     allClasses.push(`.${klasses[0]}${pseudoClass}`);
+   }
++  if (node.tagName === "LI") {
++    const item = ownerWindow.getComputedStyle(node);
++    const markerColor = ownerWindow.getComputedStyle(node, "::marker").color;
++    if (markerColor && markerColor !== item.color) {
++      // A resolved text fill on the clone masks the marker's own color in Chromium.
++      if (item.webkitTextFillColor === item.color)
++        cloned.style.webkitTextFillColor = "currentColor";
++      const klass = uuid();
++      cloned.classList.add(klass);
++      const cssText = `color: ${markerColor};`;
++      const selectors = svgStyles.get(cssText) ?? [];
++      selectors.push(`.${klass}::marker`);
++      svgStyles.set(cssText, selectors);
++    }
++  }
+   pseudoClasses.forEach(copyBy);
+   if (copyScrollbar)
+     scrollbarPseudoClasses.forEach(copyBy);
+@@ -1503,7 +1518,8 @@ async function domToForeignObjectSvg(node, options) {
+ }
+ `;
+     });
+-    svgStyleElement.appendChild(ownerDocument.createTextNode(allCssText));
++    const embeddedCssText = await replaceCssUrlToDataUrl(allCssText, null, context, true);
++    svgStyleElement.appendChild(ownerDocument.createTextNode(embeddedCssText));
+   }
+   log.timeEnd("clone node");
+   await onCloneNode?.(clone);

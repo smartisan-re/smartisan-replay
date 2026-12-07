@@ -2,69 +2,11 @@ import { Fragment, type Node, Slice } from "prosemirror-model";
 import { Plugin, PluginKey, type Transaction } from "prosemirror-state";
 import { Decoration, DecorationSet, type EditorView } from "prosemirror-view";
 import classes from "../prosemirror.module.scss";
+import { getTextAutospaceRanges, type TextRange } from "./text-autospace.ts";
 
 const pluginKey = new PluginKey<DecorationSet>("autospace");
 
-const wide = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}０-９]/u;
-const latinOrDigit = /[\p{Script=Latin}0-9]/u;
-const punctuation = /[。！？%¢°‰'"℃]/u;
-const numericSuffix = /[%¢°‰'"℃]/u;
-
-const mojikumiRules = [
-	{ previous: wide, next: latinOrDigit, spacing: 0.25, insertSpaceOnCopy: true },
-	{ previous: latinOrDigit, next: wide, spacing: 0.25, insertSpaceOnCopy: true },
-	{ previous: punctuation, next: latinOrDigit, spacing: 0.25, insertSpaceOnCopy: false },
-	{ previous: latinOrDigit, next: punctuation, spacing: 0.25, insertSpaceOnCopy: false },
-];
-
-interface Range {
-	from: number;
-	to: number;
-}
-
-function decorationsForTextblock(node: Node, pos: number): Decoration[] {
-	const decos: Decoration[] = [];
-	let previous: (Range & { char: string }) | undefined;
-	node.forEach((child, offset) => {
-		if (!child.isText) {
-			previous = undefined;
-			return;
-		}
-		let from = pos + 1 + offset;
-		// Iterate code points, but keep ProseMirror positions in UTF-16 code units.
-		for (const char of child.text!) {
-			// A quote is a numeric suffix only after a digit, not in words like "don't".
-			if (numericSuffix.test(char) && !/[0-9０-９]/u.test(previous?.char ?? "")) {
-				previous = undefined;
-				from += char.length;
-				continue;
-			}
-			const prev = previous;
-			if (prev) {
-				const rule = mojikumiRules.find(
-					({ previous, next }) => previous.test(prev.char) && next.test(char),
-				);
-				if (rule) {
-					decos.push(
-						Decoration.inline(
-							prev.from,
-							prev.to,
-							{ class: classes.textAutospace! },
-							{
-								insertSpaceOnCopy: rule.insertSpaceOnCopy,
-							},
-						),
-					);
-				}
-			}
-			previous = { char, from, to: from + char.length };
-			from += char.length;
-		}
-	});
-	return decos;
-}
-
-function refreshTextblocks(set: DecorationSet, doc: Node, ranges: Range[]): DecorationSet {
+function refreshTextblocks(set: DecorationSet, doc: Node, ranges: TextRange[]): DecorationSet {
 	const blocks = new Map<number, Node>();
 	for (const range of ranges) {
 		// Include both sides of insertions, deletions and block boundaries.
@@ -78,13 +20,21 @@ function refreshTextblocks(set: DecorationSet, doc: Node, ranges: Range[]): Deco
 	}
 	for (const [pos, node] of blocks) {
 		set = set.remove(set.find(pos, pos + node.nodeSize));
-		set = set.add(doc, decorationsForTextblock(node, pos));
+		const decorations = getTextAutospaceRanges(node).map(({ from, to, insertSpaceOnCopy }) =>
+			Decoration.inline(
+				pos + 1 + from,
+				pos + 1 + to,
+				{ class: classes.textAutospace! },
+				{ insertSpaceOnCopy },
+			),
+		);
+		set = set.add(doc, decorations);
 	}
 	return set;
 }
 
-function changedRanges(tr: Transaction): Range[] {
-	const ranges: Range[] = [];
+function changedRanges(tr: Transaction): TextRange[] {
+	const ranges: TextRange[] = [];
 	tr.mapping.maps.forEach((map, index) => {
 		const remaining = tr.mapping.slice(index + 1);
 		map.forEach((_oldFrom, _oldTo, from, to) => {
@@ -163,7 +113,7 @@ export const autospacePlugin = new Plugin<DecorationSet>({
 			return refreshTextblocks(DecorationSet.empty, doc, [{ from: 0, to: doc.content.size }]);
 		},
 		apply(tr, oldSet) {
-			const compositionRange = tr.getMeta(COMPOSITION_META) as Range | undefined;
+			const compositionRange = tr.getMeta(COMPOSITION_META) as TextRange | undefined;
 			const ranges = changedRanges(tr);
 			if (compositionRange) ranges.push(compositionRange);
 			if (!ranges.length) return oldSet;

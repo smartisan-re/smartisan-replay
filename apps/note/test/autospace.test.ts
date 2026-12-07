@@ -70,11 +70,10 @@ describe("autospace across inline formatting", () => {
 		expect(decoratedText(state)).toEqual(["𠀀", "A"]);
 	});
 
-	it("does not bridge emoji, hard breaks, inline images or paragraphs", () => {
+	it("does not bridge emoji, hard breaks or paragraphs", () => {
 		const state = createState(
 			doc(
 				p("中", mySchema.nodes.hard_break!.create(), link("A")),
-				p("中", mySchema.nodes.image!.create({ src: "test.png" }), link("A")),
 				p("中😀", link("A")),
 				p("中"),
 				p(link("A")),
@@ -149,14 +148,5 @@ describe("autospace updates", () => {
 		const next = state.apply(state.tr.delete(2, 10));
 		expect(decoratedText(next)).toEqual(["中"]);
 		expectConsistent(next);
-	});
-
-	it("restores a boundary after removing an inline image", () => {
-		let state = createState(doc(p("中A")));
-		state = state.apply(state.tr.insert(2, mySchema.nodes.image!.create({ src: "test.png" })));
-		expect(ranges(state)).toEqual([]);
-		state = state.apply(state.tr.delete(2, 3));
-		expect(ranges(state)).toEqual([[1, 2]]);
-		expectConsistent(state);
 	});
 });

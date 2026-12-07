@@ -30,13 +30,14 @@ import { EditorState, type Transaction } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import { createEffect, createSignal, type JSX, onCleanup, onMount, splitProps } from "solid-js";
 import { createPaperLayout } from "./createPaperLayout";
+import type { EditorHandle } from "./EditorContext";
 import classes from "./index.module.scss";
 import prosemirrorClasses from "./prosemirror.module.scss";
 
 export function Editor(
 	props: JSX.HTMLAttributes<HTMLDivElement> & {
 		initialDoc?: ProseMirrorDocJSON;
-		onReady?: (handle: { insertImage: (src: string) => void }) => void;
+		onReady?: (handle: EditorHandle) => void;
 	},
 ) {
 	const [local, divProps] = splitProps(props, ["initialDoc", "onReady"]);
@@ -148,10 +149,8 @@ export function Editor(
 		});
 
 		local.onReady?.({
-			insertImage: (src) => {
-				if (!viewRef) return;
-				insertFigureAfterCurrentBlock(viewRef, src);
-			},
+			getDocument: () => view.state.doc,
+			insertImage: (src) => insertFigureAfterCurrentBlock(view, src),
 		});
 		onCleanup(() => {
 			disposePaperLayout();
