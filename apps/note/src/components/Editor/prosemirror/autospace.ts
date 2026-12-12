@@ -1,52 +1,19 @@
-import { type Node } from "prosemirror-model";
+import { Fragment, type Node, Slice } from "prosemirror-model";
 import { Plugin, PluginKey, type Transaction } from "prosemirror-state";
-import { AddMarkStep, RemoveMarkStep } from "prosemirror-transform";
-import { Decoration, DecorationSet } from "prosemirror-view";
+import { Decoration, DecorationSet, type EditorView } from "prosemirror-view";
 
 const pluginKey = new PluginKey<DecorationSet>("autospace");
 
-const charClass句尾标点 = "。！？";
-const charClass数字后 = "%¢°‰'\"℃";
-const charClass平假名 = "\\p{Script=Hiragana}";
-const charClass片假名 = "\\p{Script=Katakana}";
-const charClass汉字 = "\\p{Script=Han}";
-const charClass半角数字 = "\\p{Nd}";
-const charClass罗马字 = "\\p{Script=Latin}";
-const charClass全角数字 = "\\uFF10-\\uFF19";
+const wide = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}０-９]/u;
+const latinOrDigit = /[\p{Script=Latin}0-9]/u;
+const punctuation = /[。！？%¢°‰'"℃]/u;
+const numericSuffix = /[%¢°‰'"℃]/u;
 
-// 标点挤压集
-const MojikumiSet: Array<[RegExp, RegExp, number]> = [
-	// [句尾标点, 数字后, 平假名, 片假名, 汉字] -> [半角数字, 罗马字]
-	[
-		new RegExp(
-			`[${[
-				charClass句尾标点,
-				charClass数字后,
-				charClass平假名,
-				charClass片假名,
-				charClass汉字,
-			].join("")}]`,
-			"u",
-		),
-		new RegExp(`[${[charClass半角数字, charClass罗马字].join("")}]`, "u"),
-		0.25,
-	],
-	// [半角数字, 罗马字] -> [句尾标点, 数字后, 平假名, 片假名, 汉字, 全角数字]
-	[
-		new RegExp(`[${[charClass半角数字, charClass罗马字].join("")}]`, "u"),
-		new RegExp(
-			`[${[
-				charClass句尾标点,
-				charClass数字后,
-				charClass平假名,
-				charClass片假名,
-				charClass汉字,
-				charClass全角数字,
-			].join("")}]`,
-			"u",
-		),
-		0.25,
-	],
+const mojikumiRules = [
+	{ previous: wide, next: latinOrDigit, spacing: 0.25, insertSpaceOnCopy: true },
+	{ previous: latinOrDigit, next: wide, spacing: 0.25, insertSpaceOnCopy: true },
+	{ previous: punctuation, next: latinOrDigit, spacing: 0.25, insertSpaceOnCopy: false },
+	{ previous: latinOrDigit, next: punctuation, spacing: 0.25, insertSpaceOnCopy: false },
 ];
 
 interface Range {
@@ -65,14 +32,29 @@ function decorationsForTextblock(node: Node, pos: number): Decoration[] {
 		let from = pos + 1 + offset;
 		// Iterate code points, but keep ProseMirror positions in UTF-16 code units.
 		for (const char of child.text!) {
+			// A quote is a numeric suffix only after a digit, not in words like "don't".
+			if (numericSuffix.test(char) && !/[0-9０-９]/u.test(previous?.char ?? "")) {
+				previous = undefined;
+				from += char.length;
+				continue;
+			}
 			const prev = previous;
-			if (
-				prev &&
-				MojikumiSet.some(
-					([previousClass, nextClass]) => previousClass.test(prev.char) && nextClass.test(char),
-				)
-			) {
-				decos.push(Decoration.inline(prev.from, prev.to, { class: "text-autospace" }));
+			if (prev) {
+				const rule = mojikumiRules.find(
+					({ previous, next }) => previous.test(prev.char) && next.test(char),
+				);
+				if (rule) {
+					decos.push(
+						Decoration.inline(
+							prev.from,
+							prev.to,
+							{ class: "text-autospace" },
+							{
+								insertSpaceOnCopy: rule.insertSpaceOnCopy,
+							},
+						),
+					);
+				}
 			}
 			previous = { char, from, to: from + char.length };
 			from += char.length;
@@ -102,20 +84,73 @@ function refreshTextblocks(set: DecorationSet, doc: Node, ranges: Range[]): Deco
 
 function changedRanges(tr: Transaction): Range[] {
 	const ranges: Range[] = [];
-	tr.steps.forEach((step, index) => {
+	tr.mapping.maps.forEach((map, index) => {
 		const remaining = tr.mapping.slice(index + 1);
-		const addRange = (from: number, to: number) => {
+		map.forEach((_oldFrom, _oldTo, from, to) => {
 			ranges.push({ from: remaining.map(from, -1), to: remaining.map(to, 1) });
-		};
-		step.getMap().forEach((_oldFrom, _oldTo, newFrom, newTo) => {
-			addRange(newFrom, newTo);
 		});
-		// Mark steps split/merge text nodes without reporting position changes.
-		if (step instanceof AddMarkStep || step instanceof RemoveMarkStep) {
-			addRange(step.from, step.to);
-		}
 	});
 	return ranges;
+}
+
+function addSpaces(fragment: Fragment, start: number, spaces: Set<number>): Fragment {
+	const children: Node[] = [];
+	fragment.forEach((node, offset, index) => {
+		const pos = start + offset;
+		if (!node.isText) {
+			children.push(node.isLeaf ? node : node.copy(addSpaces(node.content, pos + 1, spaces)));
+			return;
+		}
+
+		const { schema } = node.type;
+		if (spaces.has(pos)) {
+			// A space at a formatting boundary belongs only to marks shared by both sides.
+			const marks = fragment.child(index - 1).marks.filter((mark) => mark.isInSet(node.marks));
+			children.push(schema.text(" ", marks));
+		}
+
+		const text = node.text!;
+		let result = "";
+		let last = 0;
+		for (let i = 1; i < text.length; i++) {
+			if (!spaces.has(pos + i)) continue;
+			result += text.slice(last, i) + " ";
+			last = i;
+		}
+		children.push(last === 0 ? node : schema.text(result + text.slice(last), node.marks));
+	});
+	return Fragment.fromArray(children);
+}
+
+// transformCopied also runs during drag-and-drop. Only copy and cut should add spaces.
+function copyWithAutospaces(view: EditorView, event: ClipboardEvent) {
+	const { state } = view;
+	const { from, to } = state.selection;
+	const clipboard = event.clipboardData;
+	if (!clipboard || state.selection.empty) return false;
+
+	const spaces = new Set<number>();
+	for (const decoration of pluginKey
+		.getState(state)!
+		.find(from, to, (spec) => spec.insertSpaceOnCopy)) {
+		if (from < decoration.to && decoration.to < to) spaces.add(decoration.to);
+	}
+	if (!spaces.size) return false;
+
+	const slice = state.selection.content();
+	// The slice includes the opening tokens of the ancestors at the selection start.
+	const content = addSpaces(slice.content, from - slice.openStart, spaces);
+	const { dom, text } = view.serializeForClipboard(
+		new Slice(content, slice.openStart, slice.openEnd),
+	);
+	event.preventDefault();
+	clipboard.clearData();
+	clipboard.setData("text/html", dom.innerHTML);
+	clipboard.setData("text/plain", text);
+	if (event.type === "cut") {
+		view.dispatch(state.tr.deleteSelection().scrollIntoView().setMeta("uiEvent", "cut"));
+	}
+	return true;
 }
 
 const COMPOSITION_META = "autospace-composition";
@@ -128,9 +163,9 @@ export const autospacePlugin = new Plugin<DecorationSet>({
 		},
 		apply(tr, oldSet) {
 			const compositionRange = tr.getMeta(COMPOSITION_META) as Range | undefined;
-			if (!tr.docChanged && !compositionRange) return oldSet;
 			const ranges = changedRanges(tr);
 			if (compositionRange) ranges.push(compositionRange);
+			if (!ranges.length) return oldSet;
 			return refreshTextblocks(oldSet.map(tr.mapping, tr.doc), tr.doc, ranges);
 		},
 	},
@@ -139,6 +174,8 @@ export const autospacePlugin = new Plugin<DecorationSet>({
 			return pluginKey.getState(state);
 		},
 		handleDOMEvents: {
+			copy: copyWithAutospaces,
+			cut: copyWithAutospaces,
 			// After IME commits, rescan the paragraph so decorations update immediately.
 			compositionend(view) {
 				requestAnimationFrame(() => {

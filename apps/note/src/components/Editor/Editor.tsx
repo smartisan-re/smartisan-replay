@@ -105,6 +105,19 @@ export function Editor(
 
 		const view = new EditorView(containerElement, {
 			state: initialState,
+			clipboardTextSerializer({ content }) {
+				return content.textBetween(0, content.size, "\n\n", (node) =>
+					node.type === mySchema.nodes.hard_break ? "\n" : "",
+				);
+			},
+			handleDOMEvents: {
+				paste(view, event) {
+					event.preventDefault();
+					const text = event.clipboardData?.getData("text/plain");
+					if (text) view.pasteText(text, event);
+					return true;
+				},
+			},
 			dispatchTransaction(tr: Transaction) {
 				const newState = view.state.apply(tr);
 				view.updateState(newState);

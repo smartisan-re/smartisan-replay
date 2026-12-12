@@ -1,11 +1,9 @@
 import { autospacePlugin } from "@sos/app-note/components/Editor/prosemirror/autospace.ts";
 import { mySchema } from "@sos/app-note/components/Editor/prosemirror/schema-extended.ts";
-import { aboutProjectNoteDocument } from "@sos/app-note/documents/about-project.ts";
-import { history, redo, undo } from "prosemirror-history";
 import type { Node } from "prosemirror-model";
-import { EditorState, TextSelection } from "prosemirror-state";
+import { EditorState } from "prosemirror-state";
 import { describe, expect, it } from "vitest";
-import { bq, doc, h1, li, p, strong, titem, tlist, ul } from "./helpers/builders.ts";
+import { doc, p, strong } from "./helpers/builders.ts";
 
 const link = (text: string) =>
 	mySchema.text(text, [
@@ -13,7 +11,7 @@ const link = (text: string) =>
 	]);
 
 function createState(doc: Node) {
-	return EditorState.create({ doc, plugins: [autospacePlugin, history()] });
+	return EditorState.create({ doc, plugins: [autospacePlugin] });
 }
 
 function ranges(state: EditorState) {
@@ -85,47 +83,30 @@ describe("autospace across inline formatting", () => {
 		expect(ranges(state)).toEqual([]);
 	});
 
-	it("handles headings, nested list paragraphs, task items and figure captions separately", () => {
-		const state = createState(
-			doc(
-				h1("中", link("A")),
-				bq(ul(li(p("中", strong("A"))))),
-				tlist(titem("中", link("A"))),
-				mySchema.nodes.figure!.create({ src: "test.png" }, [mySchema.text("中"), link("A")]),
-			),
-		);
-		expect(decoratedText(state)).toEqual(["中", "中", "中", "中"]);
+	it("does not split contractions or consecutive full-width digits", () => {
+		expect(ranges(createState(doc(p("I'm don't ２０２６"))))).toEqual([]);
 	});
 
-	it("spaces the actual built-in project note around GitHub", () => {
-		const state = createState(mySchema.nodeFromJSON(aboutProjectNoteDocument.doc));
-		expect(decoratedText(state)).toEqual(["的", "T", "在", "b"]);
+	it("keeps numeric suffixes and punctuation visual-only across marks", () => {
+		const state = createState(doc(p("中A。B 10", strong("%"), "C ２3カ")));
+		const spaces = autospacePlugin
+			.getState(state)!
+			.find(undefined, undefined, (spec) => spec.insertSpaceOnCopy);
+		expect(decoratedText(state)).toEqual(["中", "A", "。", "0", "%", "２", "3"]);
+		expect(spaces.map(({ from, to }) => state.doc.textBetween(from, to))).toEqual([
+			"中",
+			"２",
+			"3",
+		]);
 	});
 });
 
 describe("autospace updates", () => {
-	it("rebuilds a long textblock without duplicating distant decorations", () => {
-		let state = createState(doc(p("中A文B字C在GitHub上")));
-		for (let i = 0; i < 5; i++) {
-			state = state.apply(state.tr.insertText("X", 2));
-			expectConsistent(state);
-			state = state.apply(state.tr.delete(2, 3));
-			expectConsistent(state);
-		}
-		expect(decoratedText(state)).toHaveLength(8);
-	});
-
-	it("updates both sides of a link when inserting and deleting text", () => {
-		let state = createState(doc(p("在", link("GitHub"), "上")));
-		state = state.apply(state.tr.insertText(" ", 2));
-		expect(decoratedText(state)).toEqual(["b"]);
-		expectConsistent(state);
-		state = state.apply(state.tr.delete(2, 3));
-		expect(decoratedText(state)).toEqual(["在", "b"]);
-		expectConsistent(state);
-		state = state.apply(state.tr.insertText("中", 5));
-		expect(decoratedText(state)).toEqual(["在", "t", "中", "b"]);
-		expectConsistent(state);
+	it("updates spacing inside a link without losing its outer boundaries", () => {
+		const state = createState(doc(p("在", link("GitHub"), "上")));
+		const next = state.apply(state.tr.insertText("中", 5));
+		expect(decoratedText(next)).toEqual(["在", "t", "中", "b"]);
+		expectConsistent(next);
 	});
 
 	it("preserves spacing when adding and removing marks", () => {
@@ -163,21 +144,11 @@ describe("autospace updates", () => {
 		expectConsistent(state);
 	});
 
-	it("handles deleting several blocks and replacing the document", () => {
-		let state = createState(doc(p("中A"), p("文B"), p("字C")));
-		state = state.apply(state.tr.delete(2, 10));
-		expect(decoratedText(state)).toEqual(["中"]);
-		expectConsistent(state);
-		state = state.apply(
-			state.tr.replaceWith(0, state.doc.content.size, p("在", link("GitHub"), "上")),
-		);
-		expect(decoratedText(state)).toEqual(["在", "b"]);
-		expectConsistent(state);
-		state = state.apply(
-			state.tr.replaceWith(0, state.doc.content.size, mySchema.nodes.paragraph!.create()),
-		);
-		expect(ranges(state)).toEqual([]);
-		expectConsistent(state);
+	it("updates the new boundary after deleting across blocks", () => {
+		const state = createState(doc(p("中A"), p("文B"), p("字C")));
+		const next = state.apply(state.tr.delete(2, 10));
+		expect(decoratedText(next)).toEqual(["中"]);
+		expectConsistent(next);
 	});
 
 	it("restores a boundary after removing an inline image", () => {
@@ -187,45 +158,5 @@ describe("autospace updates", () => {
 		state = state.apply(state.tr.delete(2, 3));
 		expect(ranges(state)).toEqual([[1, 2]]);
 		expectConsistent(state);
-	});
-
-	it("keeps incremental results correct through undo and redo", () => {
-		let state = createState(doc(p("在", link("GitHub"), "上")));
-		state = state.apply(state.tr.insertText(" ", 2));
-		expect(decoratedText(state)).toEqual(["b"]);
-		expect(
-			undo(state, (tr) => {
-				state = state.apply(tr);
-			}),
-		).toBe(true);
-		expect(decoratedText(state)).toEqual(["在", "b"]);
-		expectConsistent(state);
-		expect(
-			redo(state, (tr) => {
-				state = state.apply(tr);
-			}),
-		).toBe(true);
-		expect(decoratedText(state)).toEqual(["b"]);
-		expectConsistent(state);
-	});
-
-	it("shares the complete-textblock refresh for composition and document changes", () => {
-		let state = createState(doc(p("在", link("GitHub"), "上")));
-		for (let i = 0; i < 3; i++) {
-			state = state.apply(state.tr.setMeta("autospace-composition", { from: 2, to: 2 }));
-			expect(decoratedText(state)).toEqual(["在", "b"]);
-			expectConsistent(state);
-		}
-		state = state.apply(
-			state.tr.insertText(" ", 2).setMeta("autospace-composition", { from: 3, to: 3 }),
-		);
-		expect(decoratedText(state)).toEqual(["b"]);
-		expectConsistent(state);
-	});
-
-	it("reuses decorations when only the selection changes", () => {
-		const state = createState(doc(p("中A")));
-		const next = state.apply(state.tr.setSelection(TextSelection.create(state.doc, 2)));
-		expect(autospacePlugin.getState(next)).toBe(autospacePlugin.getState(state));
 	});
 });

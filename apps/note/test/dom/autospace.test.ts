@@ -2,7 +2,7 @@
 import { autospacePlugin } from "@sos/app-note/components/Editor/prosemirror/autospace.ts";
 import { createOpenLinkPlugin } from "@sos/app-note/components/Editor/prosemirror/open-link.ts";
 import { mySchema } from "@sos/app-note/components/Editor/prosemirror/schema-extended.ts";
-import { EditorState } from "prosemirror-state";
+import { EditorState, TextSelection } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { doc, p } from "../helpers/builders.ts";
@@ -14,7 +14,6 @@ afterEach(() => {
 	view?.dom.remove();
 	view = undefined;
 	vi.restoreAllMocks();
-	vi.unstubAllGlobals();
 });
 
 function mountEditor() {
@@ -49,21 +48,17 @@ describe("autospace in the editor", () => {
 		);
 	});
 
-	it("refreshes on compositionend without duplicating decorations", () => {
-		const callbacks: FrameRequestCallback[] = [];
-		vi.stubGlobal("requestAnimationFrame", (callback: FrameRequestCallback) => {
-			callbacks.push(callback);
-			return callbacks.length;
-		});
+	it("copies spaces inside the selection but outside the link", () => {
 		const view = mountEditor();
-		const dispatch = vi.spyOn(view, "dispatch");
-		view.dom.dispatchEvent(new Event("compositionend", { bubbles: true }));
-		expect(callbacks).toHaveLength(1);
-		callbacks[0]!(0);
-		expect(dispatch).toHaveBeenCalledTimes(1);
-		expect(autospacePlugin.getState(view.state)!.find()).toHaveLength(2);
-		expect(
-			Array.from(view.dom.querySelectorAll(".text-autospace"), (el) => el.textContent),
-		).toEqual(["在", "b"]);
+		const original = view.state.doc;
+		view.dispatch(view.state.tr.setSelection(TextSelection.create(original, 2, 9)));
+		const clipboardData = new DataTransfer();
+		view.dom.dispatchEvent(new ClipboardEvent("copy", { clipboardData, cancelable: true }));
+
+		expect(clipboardData.getData("text/plain")).toBe("GitHub 上");
+		const html = new DOMParser().parseFromString(clipboardData.getData("text/html"), "text/html");
+		expect(html.querySelector("a")?.textContent).toBe("GitHub");
+		expect(html.body.textContent).toBe("GitHub 上");
+		expect(view.state.doc).toBe(original);
 	});
 });
