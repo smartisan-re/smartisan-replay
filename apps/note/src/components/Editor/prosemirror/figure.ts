@@ -1,6 +1,7 @@
 import type { Node as PMNode, NodeSpec } from "prosemirror-model";
 import { NodeSelection, Plugin, TextSelection } from "prosemirror-state";
 import { Decoration, DecorationSet, type EditorView, type NodeView } from "prosemirror-view";
+import classes from "../prosemirror.module.scss";
 
 /**
  * A block-level figure with an image and an editable caption.
@@ -69,7 +70,7 @@ export function figureNodeView(
 	// clicks / text selection in the caption are not hijacked; only the
 	// dedicated handle below is `draggable="true"`.
 	const dom = document.createElement("div");
-	dom.className = "figure-container";
+	dom.className = classes.detail_note_image_layout!;
 	dom.setAttribute("draggable", "false");
 
 	const figure = document.createElement("figure");
@@ -107,7 +108,7 @@ export function figureNodeView(
 	// so the (otherwise hidden) figcaption becomes visible for editing.
 	const editButton = document.createElement("button");
 	editButton.type = "button";
-	editButton.className = "edit_des";
+	editButton.className = classes.edit_des!;
 	editButton.setAttribute("contenteditable", "false");
 	editButton.setAttribute("aria-label", "Edit caption");
 	editButton.addEventListener("mousedown", (event) => {
@@ -128,7 +129,7 @@ export function figureNodeView(
 	// "Delete" button — removes the whole figure node.
 	const deleteButton = document.createElement("button");
 	deleteButton.type = "button";
-	deleteButton.className = "delete";
+	deleteButton.className = classes.delete!;
 	deleteButton.setAttribute("contenteditable", "false");
 	deleteButton.setAttribute("aria-label", "Delete image");
 	deleteButton.addEventListener("mousedown", (event) => {
@@ -147,7 +148,7 @@ export function figureNodeView(
 	// turns it into the drag source while keeping it keyboard-focusable.
 	const handle = document.createElement("button");
 	handle.type = "button";
-	handle.className = "figure-drag-handle";
+	handle.className = classes.drag!;
 	handle.setAttribute("draggable", "true");
 	handle.setAttribute("contenteditable", "false");
 	handle.setAttribute("aria-label", "Drag image");
@@ -231,8 +232,8 @@ export function insertFigureAfterCurrentBlock(view: EditorView, src: string): vo
 /**
  * Toggles caption visibility on each figure via node decorations:
  *
- *  - `is-caption-empty`  — the figure's figcaption inline content is empty.
- *  - `is-caption-active` — the current selection is anywhere inside the figure.
+ *  - `isCaptionEmpty`  — the figure's figcaption inline content is empty.
+ *  - `isCaptionActive` — the current selection is anywhere inside the figure.
  *
  * The CSS hides the figcaption when it is empty AND not active, which gives
  * the desired "no caption by default, click the image to start a caption,
@@ -250,11 +251,11 @@ export function createFigureCaptionPlugin(): Plugin {
 					const end = pos + node.nodeSize;
 					const empty = node.content.size === 0;
 					const active = from >= pos && to <= end;
-					const classes: string[] = [];
-					if (empty) classes.push("is-caption-empty");
-					if (active) classes.push("is-caption-active");
-					if (classes.length > 0) {
-						decos.push(Decoration.node(pos, end, { class: classes.join(" ") }));
+					const captionClasses: string[] = [];
+					if (empty) captionClasses.push(classes.isCaptionEmpty!);
+					if (active) captionClasses.push(classes.isCaptionActive!);
+					if (captionClasses.length > 0) {
+						decos.push(Decoration.node(pos, end, { class: captionClasses.join(" ") }));
 					}
 					// Don't descend — figcaption inline content can't contain figures.
 					return false;

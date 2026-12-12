@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import classes from "@sos/app-note/components/Editor/prosemirror.module.scss";
 import { autospacePlugin } from "@sos/app-note/components/Editor/prosemirror/autospace.ts";
 import { createOpenLinkPlugin } from "@sos/app-note/components/Editor/prosemirror/open-link.ts";
 import { mySchema } from "@sos/app-note/components/Editor/prosemirror/schema-extended.ts";
@@ -8,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { doc, p } from "../helpers/builders.ts";
 
 let view: EditorView | undefined;
+const autospaceSelector = `.${classes.textAutospace}`;
 
 afterEach(() => {
 	view?.destroy();
@@ -33,13 +35,13 @@ describe("autospace in the editor", () => {
 	it("renders both boundary decorations and keeps the link clickable", () => {
 		const view = mountEditor();
 		expect(
-			Array.from(view.dom.querySelectorAll(".text-autospace"), (el) => el.textContent),
+			Array.from(view.dom.querySelectorAll(autospaceSelector), (el) => el.textContent),
 		).toEqual(["在", "b"]);
 		const link = view.dom.querySelector("a")!;
 		expect(link.textContent).toBe("GitHub");
 		const open = vi.spyOn(window, "open").mockReturnValue(null);
 		link
-			.querySelector(".text-autospace")!
+			.querySelector(autospaceSelector)!
 			.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, metaKey: true }));
 		expect(open).toHaveBeenCalledExactlyOnceWith(
 			"https://github.com/smartisan-re/smartisan-replay",

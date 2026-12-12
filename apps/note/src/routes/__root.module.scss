@@ -37,8 +37,9 @@
 
 	.search_bar {
 		border-image: unset;
-		@include extend_title_bar_background.metaStyles;
-		block-size: var(--rsc-block-size);
+		@include extend_title_bar_background.withSize using ($width, $height) {
+			block-size: dp($height);
+		}
 		@include extend_title_bar_background.paintingStyles;
 
 		&::after {
@@ -102,8 +103,9 @@
 
 	.middle_title_bar {
 		position: relative;
-		@include extend_title_bar_background.metaStyles();
-		block-size: var(--rsc-block-size);
+		@include extend_title_bar_background.withSize using ($width, $height) {
+			block-size: dp($height);
+		}
 		@include extend_title_bar_background.paintingStyles();
 
 		&::after {

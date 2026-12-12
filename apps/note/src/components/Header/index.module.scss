@@ -34,7 +34,7 @@
 
 		&:active::before,
 		&:focus-visible::before {
-			@include ic_titlebar_fullscreen_n.styles;
+			@include ic_titlebar_fullscreen_p.styles;
 		}
 	}
 

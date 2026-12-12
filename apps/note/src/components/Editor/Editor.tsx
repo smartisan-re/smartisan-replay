@@ -21,17 +21,17 @@ import {
 import { taskListItemNodeView } from "@sos/app-note/components/Editor/prosemirror/task-list-node-view.ts";
 import { QuickBar } from "@sos/app-note/components/Editor/QuickBar";
 import type { ProseMirrorDocJSON } from "@sos/app-note/documents";
+import clsx from "clsx";
 import { dropCursor } from "prosemirror-dropcursor";
 import { gapCursor } from "prosemirror-gapcursor";
 import { history } from "prosemirror-history";
 import { DOMParser, Node as ProseMirrorNode } from "prosemirror-model";
 import { EditorState, type Transaction } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
-import styleStringProsemirror from "prosemirror-view/style/prosemirror.css?inline";
 import { createEffect, createSignal, type JSX, onCleanup, onMount, splitProps } from "solid-js";
 import { createPaperLayout } from "./createPaperLayout";
 import classes from "./index.module.scss";
-import styleStringEditor from "./index.scss?inline";
+import prosemirrorClasses from "./prosemirror.module.scss";
 
 export function Editor(
 	props: JSX.HTMLAttributes<HTMLDivElement> & {
@@ -161,10 +161,12 @@ export function Editor(
 	});
 
 	return (
-		<div class={classes.root} ref={(el) => (viewportElement = el)}>
-			<style>{styleStringEditor}</style>
-			<style>{styleStringProsemirror}</style>
-			<div class="note-paper-line-probe" aria-hidden="true" ref={(el) => (lineProbeElement = el)} />
+		<div class={clsx(classes.root, prosemirrorClasses.root)} ref={(el) => (viewportElement = el)}>
+			<div
+				class={prosemirrorClasses.notePaperLineProbe}
+				aria-hidden="true"
+				ref={(el) => (lineProbeElement = el)}
+			/>
 			<QuickBar commands={commands} class={classes.actionBar} ref={(el) => (toolbarElement = el)} />
 			<div ref={(el) => (containerElement = el)} {...divProps}>
 				<div ref={(el) => (contentElement = el)}></div>

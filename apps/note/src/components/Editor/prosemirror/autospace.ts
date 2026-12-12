@@ -1,6 +1,7 @@
 import { Fragment, type Node, Slice } from "prosemirror-model";
 import { Plugin, PluginKey, type Transaction } from "prosemirror-state";
 import { Decoration, DecorationSet, type EditorView } from "prosemirror-view";
+import classes from "../prosemirror.module.scss";
 
 const pluginKey = new PluginKey<DecorationSet>("autospace");
 
@@ -48,7 +49,7 @@ function decorationsForTextblock(node: Node, pos: number): Decoration[] {
 						Decoration.inline(
 							prev.from,
 							prev.to,
-							{ class: "text-autospace" },
+							{ class: classes.textAutospace! },
 							{
 								insertSpaceOnCopy: rule.insertSpaceOnCopy,
 							},
