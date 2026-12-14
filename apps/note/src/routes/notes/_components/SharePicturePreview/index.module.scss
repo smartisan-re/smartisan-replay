@@ -16,6 +16,7 @@
 .weibo_body_view {
 	@include weibo_background.styles;
 	inline-size: dp(360);
+	background-color: #fffdf7;
 	color: #66523d;
 	font-size: dp(12);
 	// At 480dpi, Android rounds 5.5dp to 17px. The preview adds 17px × 1.2, or 6.8dp.

@@ -4,6 +4,16 @@ import { For, type JSX } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import classes from "./index.module.scss";
 
+function trimTrailingParagraphs(blocks: readonly Node[]) {
+	let end = blocks.length;
+	while (end > 0) {
+		const block = blocks[end - 1]!;
+		if (block.type.name !== "paragraph" || block.content.size > 0) break;
+		end--;
+	}
+	return blocks.slice(0, end);
+}
+
 function renderInline(block: Node): JSX.Element {
 	if (!block.childCount) return;
 
@@ -85,7 +95,7 @@ function renderBlock(node: Node): JSX.Element {
 export function SharePicturePreview(props: { doc: Node }) {
 	return (
 		<article class={classes.weibo_body_view}>
-			<For each={props.doc.children}>{renderBlock}</For>
+			<For each={trimTrailingParagraphs(props.doc.children)}>{renderBlock}</For>
 		</article>
 	);
 }

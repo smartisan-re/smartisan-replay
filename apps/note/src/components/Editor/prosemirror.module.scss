@@ -44,11 +44,12 @@ $lineHeightDp: 42;
 
 	--line-height: #{dp($lineHeightDp)};
 	line-height: var(--line-height);
-	// Updated by createPaperLayout; keep the footer below the text before measurement.
-	--fill-height: 0px;
 
 	@include extend_mixed_view_item_bg.styles;
-	padding-block: 0;
+	@include extend_mixed_view_item_bg.withMinSize using ($width, $height) {
+		min-block-size: max(calc(dp($height) + var(--line-height)), var(--paper-min-height, 0px));
+	}
+	padding-block: 0 var(--line-height);
 	padding-inline: dp(39) dp(18);
 	border-image-repeat: stretch round;
 	border-image-slice: 0 79 0 222 fill;
@@ -56,32 +57,15 @@ $lineHeightDp: 42;
 
 	position: relative;
 
-	&::before,
-	&::after {
+	&::before {
 		content: "";
 		display: block;
 		position: absolute;
 		pointer-events: none;
-	}
-
-	&::after {
-		inset-block: 100% auto;
+		inset-block-end: 0;
 		inset-inline: 0;
-		block-size: var(--fill-height);
-		@include extend_mixed_view_item_bg.styles;
-		min-block-size: 0;
-	}
-
-	&::before {
-		inset-block: calc(100% + var(--fill-height)) auto;
-		inset-inline: 0;
-		block-size: dp($lineHeightDp);
+		block-size: var(--line-height);
 		@include extend_mixed_view_footer_bg.styles;
-	}
-
-	/* override */
-	&::before,
-	&::after {
 		border-image-repeat: stretch round;
 		border-image-slice: 0 79 0 222 fill;
 		border-image-width: 0 dp(26.333333333333332) 0 dp(74);
