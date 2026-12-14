@@ -1,10 +1,10 @@
 import { action, reload } from "@solidjs/router";
-import type { Node } from "prosemirror-model";
 import { downloadSharePicture } from "./downloadSharePicture";
+import type { SharePicturePreviewProps } from "./index";
 
 export const ExportSharePicture = {
-	Mutation: action(async (doc: Node) => {
-		await downloadSharePicture(doc);
+	Mutation: action(async (preview: SharePicturePreviewProps) => {
+		await downloadSharePicture(preview);
 		return reload({ revalidate: [] });
 	}, "notes:exportSharePicture"),
 };

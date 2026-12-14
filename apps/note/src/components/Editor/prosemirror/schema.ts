@@ -1,4 +1,5 @@
 import { figureNodeSpec } from "@sos/app-note/components/Editor/prosemirror/figure.ts";
+import { inlineImageNodeSpec } from "@sos/app-note/components/Editor/prosemirror/inline-image.ts";
 import { Schema, type NodeSpec, type MarkSpec } from "prosemirror-model";
 
 /// [Specs](#model.NodeSpec) for the nodes defined in this schema.
@@ -70,6 +71,8 @@ export const nodes = {
 	text: {
 		group: "inline",
 	} as NodeSpec,
+
+	image: inlineImageNodeSpec,
 
 	/// A hard line break, represented in the DOM as `<br>`.
 	hard_break: {

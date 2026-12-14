@@ -5,7 +5,7 @@ import { Header } from "@sos/app-note/components/Header";
 import { getBuiltinNoteDocument } from "@sos/app-note/documents";
 import { useParams } from "@sos/app-note/router.api.ts";
 import { defineRoute } from "@sos/router";
-import { createSignal } from "solid-js";
+import { createMemo, createSignal } from "solid-js";
 import { ExportSharePicture } from "./_components/SharePicturePreview/services.ts";
 import classes from "./route.module.scss";
 
@@ -19,6 +19,7 @@ declare module "@sos/app-note/router.api.ts" {
 
 export default function NotesLayout() {
 	const params = useParams("/notes/:noteId?");
+	const note = createMemo(() => getBuiltinNoteDocument(params.noteId));
 	const [editor, setEditor] = createSignal<EditorHandle>();
 	const exportPicture = useAction(ExportSharePicture.Mutation);
 	const submission = useSubmission(ExportSharePicture.Mutation);
@@ -31,11 +32,18 @@ export default function NotesLayout() {
 					shareButtonProps={{
 						disabled: !editor() || submission.pending,
 						onClick: () => {
-							exportPicture(editor()!.getDocument()).catch((error) => console.error(error));
+							exportPicture({
+								doc: editor()!.getDocument(),
+								inlineImageRenderers: note()?.inlineImageRenderers,
+							}).catch((error) => console.error(error));
 						},
 					}}
 				/>
-				<Editor initialDoc={getBuiltinNoteDocument(params.noteId)?.doc} onReady={setEditor} />
+				<Editor
+					initialDoc={note()?.doc}
+					inlineImageRenderers={note()?.inlineImageRenderers}
+					onReady={setEditor}
+				/>
 			</div>
 		</EditorContext.Provider>
 	);

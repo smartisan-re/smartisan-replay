@@ -6,6 +6,7 @@ import {
 	figureNodeView,
 	insertFigureAfterCurrentBlock,
 } from "@sos/app-note/components/Editor/prosemirror/figure.ts";
+import { createInlineImagePlugin } from "@sos/app-note/components/Editor/prosemirror/inline-image.ts";
 import { createInputRulesPlugin } from "@sos/app-note/components/Editor/prosemirror/input-rules.ts";
 import { createKeymapPlugins } from "@sos/app-note/components/Editor/prosemirror/keymap.ts";
 import { createOpenLinkPlugin } from "@sos/app-note/components/Editor/prosemirror/open-link.ts";
@@ -20,7 +21,7 @@ import {
 } from "@sos/app-note/components/Editor/prosemirror/task-list-commands.ts";
 import { taskListItemNodeView } from "@sos/app-note/components/Editor/prosemirror/task-list-node-view.ts";
 import { QuickBar } from "@sos/app-note/components/Editor/QuickBar";
-import type { ProseMirrorDocJSON } from "@sos/app-note/documents";
+import type { InlineImageRenderers, ProseMirrorDocJSON } from "@sos/app-note/documents";
 import clsx from "clsx";
 import { dropCursor } from "prosemirror-dropcursor";
 import { gapCursor } from "prosemirror-gapcursor";
@@ -37,10 +38,11 @@ import prosemirrorClasses from "./prosemirror.module.scss";
 export function Editor(
 	props: JSX.HTMLAttributes<HTMLDivElement> & {
 		initialDoc?: ProseMirrorDocJSON;
+		inlineImageRenderers?: InlineImageRenderers;
 		onReady?: (handle: EditorHandle) => void;
 	},
 ) {
-	const [local, divProps] = splitProps(props, ["initialDoc", "onReady"]);
+	const [local, divProps] = splitProps(props, ["initialDoc", "inlineImageRenderers", "onReady"]);
 	let containerElement: HTMLDivElement | undefined;
 	let contentElement: HTMLDivElement | undefined;
 	let viewportElement: HTMLDivElement | undefined;
@@ -96,6 +98,7 @@ export function Editor(
 					history(),
 					autospacePlugin,
 					autoMergeListsPlugin(),
+					createInlineImagePlugin(local.inlineImageRenderers),
 					createFigureCaptionPlugin(),
 					createTrailingParagraphPlugin(),
 				],
@@ -108,7 +111,7 @@ export function Editor(
 			state: initialState,
 			clipboardTextSerializer({ content }) {
 				return content.textBetween(0, content.size, "\n\n", (node) =>
-					node.type === mySchema.nodes.hard_break ? "\n" : "",
+					node.type === mySchema.nodes.hard_break ? "\n" : node.textContent,
 				);
 			},
 			handleDOMEvents: {

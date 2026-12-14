@@ -1,7 +1,6 @@
-import type { Node } from "prosemirror-model";
 import { render } from "solid-js/web";
 import classes from "./index.module.scss";
-import { SharePicturePreview } from "./index";
+import { SharePicturePreview, type SharePicturePreviewProps } from "./index";
 
 async function waitForDecorationImages(paper: HTMLElement) {
 	const urls = new Set<string>();
@@ -91,14 +90,14 @@ async function capturePaper(paper: HTMLElement): Promise<Blob> {
 	return domToBlob(paper, { width, height, scale: 1 });
 }
 
-export async function downloadSharePicture(doc: Node): Promise<void> {
+export async function downloadSharePicture(preview: SharePicturePreviewProps): Promise<void> {
 	const host = document.createElement("div");
 	host.className = classes.exportHost!;
 	host.setAttribute("aria-hidden", "true");
 	document.body.append(host);
 	let dispose: (() => void) | undefined;
 	try {
-		dispose = render(() => <SharePicturePreview doc={doc} />, host);
+		dispose = render(() => <SharePicturePreview {...preview} />, host);
 		const paper = host.firstElementChild as HTMLElement;
 		// Force layout before waiting for fonts used by this document.
 		paper.getBoundingClientRect();
