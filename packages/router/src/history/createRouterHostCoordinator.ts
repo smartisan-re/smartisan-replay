@@ -124,6 +124,8 @@ export interface RouterHostCoordinator {
 	start: () => () => void;
 	registerScope: (registration: RouterHostScopeRegistration) => () => void;
 	setActiveScope: (scopeId: string | undefined) => void;
+	/** Appends a scope-local URL without changing the active scope or scrolling the document. */
+	push: (scopeId: string, href: string) => void;
 	claimInitialLocation: (scopeKey: string) => RouterHostLocation | undefined;
 }
 
@@ -418,6 +420,9 @@ export function createRouterHostCoordinator(
 		setActiveScope: (scopeId) => {
 			desiredScopeId = scopeId;
 			scheduleProjection();
+		},
+		push: (scopeId, href) => {
+			registrations.get(scopeId)!.history.solid.set({ value: href, scroll: false });
 		},
 		claimInitialLocation: (scopeKey) => {
 			if (initialLocation?.scopeKey !== scopeKey) return undefined;

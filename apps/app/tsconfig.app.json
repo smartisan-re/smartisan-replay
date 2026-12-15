@@ -7,8 +7,7 @@
 		"jsx": "preserve",
 		"jsxImportSource": "solid-js",
 		"paths": {
-			"@/*": ["./src/*"],
-			"@sos/app/types": ["./src/types/index.ts"],
+			"@sos/app/*": ["./src/*"],
 			"@sos/app-launcher": ["../../apps/launcher/src/index.ts"],
 			"@sos/app-launcher/*": ["../../apps/launcher/src/*"],
 			"@sos/ui": ["../../packages/ui/src/index.ts"],
@@ -23,6 +22,8 @@
 			"@sos/app-app-store/*": ["../../apps/app-store/src/*"],
 			"@sos/app-browser": ["../../apps/browser/src/index.ts"],
 			"@sos/app-browser/*": ["../../apps/browser/src/*"],
+			"@sos/app-compass": ["../../apps/compass/src/index.ts"],
+			"@sos/app-compass/*": ["../../apps/compass/src/*"],
 			"@sos/app-security": ["../../apps/security/src/index.ts"],
 			"@sos/app-security/*": ["../../apps/security/src/*"],
 			"@sos/app-calculator": ["../../apps/calculator/src/index.ts"],

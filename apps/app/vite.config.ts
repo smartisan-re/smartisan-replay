@@ -14,14 +14,14 @@ export default defineConfig({
 	customLogger: assetLogLogger,
 	plugins: [
 		solid(),
-		androidResource("@/resources"),
+		androidResource("@sos/app/resources"),
 		packageUiPresets(),
 		appTntPresets(),
 		...assetLogPresets(),
 	],
 	resolve: {
 		alias: {
-			"@": path.resolve(__dirname, "src"),
+			"@sos/app": path.resolve(__dirname, "src"),
 		},
 	},
 	css: {

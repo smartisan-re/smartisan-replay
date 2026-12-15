@@ -1,6 +1,6 @@
 @use "@sos/utils-resource/styles/utils.scss" as *;
 @use "@sos/utils-resource/styles/base.scss" as Resource;
-@use "@/resources/Smartisan_Compact";
+@use "@sos/app/resources/Smartisan_Compact";
 
 @layer properties, base, components;
 

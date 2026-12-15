@@ -1,6 +1,7 @@
-import { createEffect, onCleanup, onMount, type JSX } from "solid-js";
+import { createEffect, onCleanup, onMount, type JSX, type Ref } from "solid-js";
 import {
 	createRouterHostCoordinator,
+	type RouterHostCoordinator,
 	type RouterHostPlatform,
 	type RouterHostState,
 } from "../history/createRouterHostCoordinator.ts";
@@ -15,6 +16,8 @@ import {
 } from "./RouterHostRootContext.tsx";
 
 export interface RouterHostRootProps {
+	/** Allows the host to push a location into a registered scope. */
+	ref?: Ref<RouterHostRoot.Handle>;
 	/** Window router scope currently represented by the browser URL and history. */
 	activeScopeId?: string;
 	onRequestOpen?: (scopeKey: string) => void;
@@ -55,6 +58,10 @@ export function RouterHostRoot(props: RouterHostRootProps): JSX.Element {
 		: undefined;
 	const initialLocation = coordinator?.initialize();
 
+	if (coordinator && typeof props.ref === "function") {
+		props.ref({ push: coordinator.push });
+	}
+
 	const context: RouterHostRootContextValue = {
 		claimInitialLocation: (scopeKey) => coordinator?.claimInitialLocation(scopeKey),
 		registerScope: (registration) => coordinator?.registerScope(registration) ?? (() => {}),
@@ -77,4 +84,5 @@ export function RouterHostRoot(props: RouterHostRootProps): JSX.Element {
 
 export namespace RouterHostRoot {
 	export type Props = RouterHostRootProps;
+	export type Handle = Pick<RouterHostCoordinator, "push">;
 }

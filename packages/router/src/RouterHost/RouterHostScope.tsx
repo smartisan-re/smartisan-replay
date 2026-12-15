@@ -11,13 +11,15 @@ export interface RouterHostScopeProps {
 	scopeId: string;
 	/** Stable identity shared by equivalent router scopes. */
 	scopeKey: string;
+	/** Initial scope-local URL when there is no matching browser URL. @default "/" */
+	initialHref?: string;
 	children?: JSX.Element;
 }
 
 /** Associates the nearest MemoryRouter with a host-managed scope. */
 export function RouterHostScope(props: RouterHostScopeProps): JSX.Element {
 	const root = useRouterHostRootContext();
-	const initialHref = root.claimInitialLocation(props.scopeKey)?.href ?? "/";
+	const initialHref = root.claimInitialLocation(props.scopeKey)?.href ?? props.initialHref;
 	const history = createManagedMemoryHistory(initialHref);
 	const unregisterHistory = root.registerScope({
 		scopeId: props.scopeId,

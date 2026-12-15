@@ -2,7 +2,14 @@ import { Plugin } from "prosemirror-state";
 
 function clickedLink(event: MouseEvent) {
 	if (event.button !== 0 || !(event.target instanceof Element)) return null;
-	return event.target.closest<HTMLAnchorElement>("a[href]");
+	const link = event.target.closest<HTMLAnchorElement>("a[href]");
+	if (
+		link?.dataset.nativeLink === "true" &&
+		["http:", "https:", "mailto:"].includes(link.protocol)
+	) {
+		return null;
+	}
+	return link;
 }
 
 function openLink(link: HTMLAnchorElement) {

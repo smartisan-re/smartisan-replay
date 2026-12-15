@@ -1,4 +1,4 @@
-import { createEffect, createSignal, on, type JSX } from "solid-js";
+import { createEffect, createSignal, on, type JSX, type Ref } from "solid-js";
 import {
 	WindowManagerContext,
 	type WindowBoundaryRect,
@@ -7,6 +7,8 @@ import {
 } from "./WindowManagerContext.tsx";
 
 export interface WindowManagerProps {
+	/** Allows the host to exit fullscreen and restore or activate a managed window. */
+	ref?: Ref<WindowManager.Handle>;
 	/** First z-index assigned to a managed window. @default 0 */
 	baseLayer?: number;
 	/** Layer assigned to a fullscreen window. @default 2147483647 */
@@ -189,6 +191,10 @@ export function WindowManager(props: WindowManagerProps): JSX.Element {
 		},
 	};
 
+	if (typeof props.ref === "function") {
+		props.ref({ exitFullscreen, restoreWindow: context.restoreWindow });
+	}
+
 	return (
 		<WindowManagerContext.Provider value={context}>{props.children}</WindowManagerContext.Provider>
 	);
@@ -196,4 +202,5 @@ export function WindowManager(props: WindowManagerProps): JSX.Element {
 
 export namespace WindowManager {
 	export type Props = WindowManagerProps;
+	export type Handle = Pick<WindowManagerContextValue, "exitFullscreen" | "restoreWindow">;
 }

@@ -15,9 +15,9 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-function mountLink(href: string) {
+function mountLink(href: string, nativeLink = false) {
 	const link = mySchema.text("Link", [
-		mySchema.marks.link!.create({ href }),
+		mySchema.marks.link!.create({ href, nativeLink }),
 		mySchema.marks.strong!.create(),
 	]);
 	view = new EditorView(document.body, {
@@ -30,20 +30,20 @@ function mountLink(href: string) {
 	return view.dom.querySelector<HTMLElement>("a strong")!;
 }
 
-function clickLink(href: string) {
-	const target = mountLink(href);
+function clickLink(target: HTMLElement) {
 	const options = { bubbles: true, cancelable: true, detail: 1 };
 	target.dispatchEvent(new MouseEvent("mousedown", options));
 	target.dispatchEvent(new MouseEvent("mouseup", options));
 	const click = new MouseEvent("click", options);
 	target.dispatchEvent(click);
-	expect(click.defaultPrevented).toBe(true);
+	return click;
 }
 
 describe("editor links", () => {
 	it("opens a link once when clicking nested bold text", () => {
 		const open = vi.spyOn(window, "open").mockReturnValue(null);
-		clickLink("https://example.com/");
+		const click = clickLink(mountLink("https://example.com/"));
+		expect(click.defaultPrevented).toBe(true);
 		expect(open).toHaveBeenCalledExactlyOnceWith(
 			"https://example.com/",
 			"_blank",
@@ -57,9 +57,27 @@ describe("editor links", () => {
 		expect(open).toHaveBeenCalledTimes(1);
 	});
 
-	it("does not open script URLs", () => {
+	it("leaves native links to the host after ProseMirror handles mouseup", () => {
 		const open = vi.spyOn(window, "open").mockReturnValue(null);
-		clickLink("javascript:alert(1)");
+		const target = mountLink("/app-store/community", true).closest("a")!;
+		let prevented: boolean | undefined;
+		document.addEventListener(
+			"click",
+			(event) => {
+				prevented = event.defaultPrevented;
+				event.preventDefault();
+			},
+			{ once: true },
+		);
+		clickLink(target);
+		expect(prevented).toBe(false);
+		expect(open).not.toHaveBeenCalled();
+	});
+
+	it.each([false, true])("does not open script URLs with nativeLink=%s", (nativeLink) => {
+		const open = vi.spyOn(window, "open").mockReturnValue(null);
+		const click = clickLink(mountLink("javascript:alert(1)", nativeLink));
+		expect(click.defaultPrevented).toBe(true);
 		expect(open).not.toHaveBeenCalled();
 	});
 });

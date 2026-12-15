@@ -135,6 +135,46 @@ void describe("createRouterHostCoordinator", () => {
 		stop();
 	});
 
+	void it("pushes identical host URLs as distinct history entries", () => {
+		const platform = new TestHistoryPlatform();
+		const coordinator = createCoordinator(platform);
+		coordinator.initialize();
+		coordinator.start();
+		const history = createManagedMemoryHistory("/community");
+		coordinator.registerScope({ scopeId: "store-window", scopeKey: "app-store", history });
+		coordinator.setActiveScope("store-window");
+
+		const href = "/search?query=chat#results";
+		coordinator.push("store-window", href);
+		coordinator.push("store-window", href);
+
+		platform.go(-1);
+		assert.equal(history.solid.get(), href);
+		platform.go(-1);
+		assert.equal(history.solid.get(), "/community");
+	});
+
+	void it("pushes to the specified inactive scope even when both scopes share a key", async () => {
+		const platform = new TestHistoryPlatform();
+		const coordinator = createCoordinator(platform);
+		coordinator.initialize();
+		coordinator.start();
+		const first = createManagedMemoryHistory("/notes/a");
+		const second = createManagedMemoryHistory("/notes/b");
+		coordinator.registerScope({ scopeId: "first", scopeKey: "note", history: first });
+		coordinator.registerScope({ scopeId: "second", scopeKey: "note", history: second });
+		coordinator.setActiveScope("first");
+
+		coordinator.push("second", "/notes/c");
+		assert.equal(second.solid.get(), "/notes/c");
+		assert.equal(first.solid.get(), "/notes/a");
+		assert.equal(platform.href(), "https://desktop.test/note/notes/a");
+
+		coordinator.setActiveScope("second");
+		await flushProjection();
+		assert.equal(platform.href(), "https://desktop.test/note/notes/c");
+	});
+
 	void it("replaces the controlled browser segment when the active scope changes", async () => {
 		const platform = new TestHistoryPlatform();
 		const coordinator = createCoordinator(platform);

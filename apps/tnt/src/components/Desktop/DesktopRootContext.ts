@@ -1,6 +1,5 @@
-import type { AppType } from "@sos/app/types";
-import { type Accessor, type Component, createContext, useContext } from "solid-js";
-import type { SetStoreFunction } from "solid-js/store";
+import type { AppEntry } from "@sos/app/system";
+import { type Accessor, createContext, useContext } from "solid-js";
 
 export interface WindowSize {
 	inline: number;
@@ -12,24 +11,16 @@ export interface WindowPosition {
 	y: number;
 }
 
-export interface DesktopAppEntry {
-	metadata: AppType.Metadata;
-	Component: Component;
-}
-
-export interface DesktopWindowState {
+export interface DesktopWindowState extends AppEntry {
 	id: string;
-	metadata: AppType.Metadata;
-	Component: Component;
+	initialHref?: string;
 	open: boolean;
 	size: WindowSize;
 	position: WindowPosition;
 }
 
 export interface DesktopRootContextProps {
-	registry: Record<string, DesktopAppEntry>;
 	windowInstances: Record<string, DesktopWindowState>;
-	setWindowInstances: SetStoreFunction<Record<string, DesktopWindowState>>;
 	creationOrder: Accessor<string[]>;
 	containerElement: Accessor<HTMLElement | undefined>;
 	setContainerElement: (el: HTMLElement | undefined) => void;

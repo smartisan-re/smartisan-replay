@@ -142,26 +142,29 @@ export const nodes = {
 
 /// [Specs](#model.MarkSpec) for the marks in the schema.
 export const marks: Record<string, MarkSpec> = {
-	/// A link. Has `href` and `title` attributes. `title`
-	/// defaults to the empty string. Rendered and parsed as an `<a>`
-	/// element.
+	/// A link. Set `nativeLink` to leave activation to the host or browser.
 	link: {
 		attrs: {
 			href: { validate: "string" },
 			title: { default: null, validate: "string|null" },
+			nativeLink: { default: false, validate: "boolean" },
 		},
 		inclusive: false,
 		parseDOM: [
 			{
 				tag: "a[href]",
 				getAttrs(dom: HTMLElement) {
-					return { href: dom.getAttribute("href"), title: dom.getAttribute("title") };
+					return {
+						href: dom.getAttribute("href"),
+						title: dom.getAttribute("title"),
+						nativeLink: dom.dataset.nativeLink === "true",
+					};
 				},
 			},
 		],
 		toDOM(node) {
-			let { href, title } = node.attrs;
-			return ["a", { href, title }, 0];
+			const { href, title, nativeLink } = node.attrs;
+			return ["a", { href, title, "data-native-link": nativeLink ? "true" : null }, 0];
 		},
 	} as MarkSpec,
 

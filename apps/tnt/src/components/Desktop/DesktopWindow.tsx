@@ -11,12 +11,15 @@ export interface DesktopWindowProps {
 
 export function DesktopWindow(props: DesktopWindowProps): JSX.Element {
 	const desktopRootContext = useDesktopRootContext();
-	const state = desktopRootContext.windowInstances[props.id];
-	if (!state) return <></>;
-	const windowOptions = () => state.metadata.windowOptions;
+	const state = desktopRootContext.windowInstances[props.id]!;
+	const { windowOptions } = state.metadata;
 
 	return (
-		<RouterHost.Scope scopeId={props.id} scopeKey={state.metadata.appKey}>
+		<RouterHost.Scope
+			scopeId={props.id}
+			scopeKey={state.metadata.appKey}
+			initialHref={state.initialHref}
+		>
 			<UIWindow853
 				id={props.id}
 				open={state.open}
@@ -31,13 +34,13 @@ export function DesktopWindow(props: DesktopWindowProps): JSX.Element {
 				onSizeChange={(next) => desktopRootContext.updateWindowSize(props.id, next)}
 				position={state.position}
 				onPositionChange={(next) => desktopRootContext.updateWindowPosition(props.id, next)}
-				aspectRatio={windowOptions()?.aspectRatio}
+				aspectRatio={windowOptions.aspectRatio}
 				title={state.metadata.name}
 				closeButtonProps={{
 					"aria-label": `${state.metadata.name}窗口关闭`,
 				}}
 				popupProps={{
-					variant: windowOptions()?.theme === "dark" ? "dark" : undefined,
+					variant: windowOptions.theme === "dark" ? "dark" : undefined,
 				}}
 				viewportProps={{ style: { overflow: "auto" } }}
 				overlayScopeProps={{

@@ -261,9 +261,15 @@ function Typecheck() {
 		<>
 			<RouterHost.Root
 				{...routerHostRootProps}
+				ref={(routerHost) => {
+					routerHost satisfies RouterHost.Root.Handle;
+					routerHost.push("note-window", "/notes/a");
+					// @ts-expect-error Scope activation is controlled by the activeScopeId prop.
+					routerHost.setActiveScope("note-window");
+				}}
 				onRequestOpen={(scopeKey) => scopeKey satisfies string}
 			>
-				<RouterHost.Scope scopeId="note-window" scopeKey="note">
+				<RouterHost.Scope scopeId="note-window" scopeKey="note" initialHref="/notes/a">
 					<MemoryRouter />
 				</RouterHost.Scope>
 			</RouterHost.Root>
