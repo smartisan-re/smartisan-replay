@@ -33,6 +33,9 @@ catalogs:
     date-fns:
       specifier: ^4.1.0
       version: 4.4.0
+    happy-dom:
+      specifier: ^20.9.0
+      version: 20.9.0
     sass-embedded:
       specifier: ^1.97.3
       version: 1.97.3
@@ -381,7 +384,7 @@ importers:
         specifier: 'catalog:'
         version: 24.10.4
       happy-dom:
-        specifier: ^20.9.0
+        specifier: 'catalog:'
         version: 20.9.0
       sass-embedded:
         specifier: 'catalog:'
@@ -512,7 +515,7 @@ importers:
         specifier: 'catalog:'
         version: 24.10.4
       happy-dom:
-        specifier: ^20.9.0
+        specifier: 'catalog:'
         version: 20.9.0
       sass-embedded:
         specifier: 'catalog:'
@@ -954,7 +957,7 @@ importers:
         specifier: 'catalog:'
         version: 24.10.4
       happy-dom:
-        specifier: ^20.9.0
+        specifier: 'catalog:'
         version: 20.9.0
       sass-embedded:
         specifier: 'catalog:'
