@@ -1,0 +1,62 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/layout/revone_boot_animator_view.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/drawable-xxhdpi/revone_trinity_logo.png
+ */
+
+@use "@sos/utils-resource/styles/base.scss" as Resource;
+@use "@sos/app/resources-framework/revone_trinity_logo";
+
+$bootScreen: bootScreen;
+
+:export {
+	bootScreen: $bootScreen;
+}
+
+:global(#root[data-booting]) {
+	isolation: isolate;
+}
+
+:global(.#{$bootScreen}) {
+	@include Resource.styles;
+
+	position: fixed;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: black;
+
+	&[data-starting]::before {
+		content: "";
+		@include revone_trinity_logo.styles;
+		animation:
+			bootStarting 400ms ease-out,
+			bootBreathe 4s linear 400ms infinite backwards;
+	}
+
+	&[data-ending] {
+		animation: bootEnding 600ms ease-in-out forwards;
+	}
+}
+
+@keyframes bootStarting {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes bootBreathe {
+	0%,
+	100% {
+		transform: scale(1.1);
+	}
+
+	50% {
+		transform: scale(1);
+	}
+}
+
+@keyframes bootEnding {
+	to {
+		opacity: 0;
+	}
+}

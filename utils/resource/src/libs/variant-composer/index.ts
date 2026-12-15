@@ -103,6 +103,14 @@ async function generateFromImageVariants(
 	const highest = resolved[0];
 	if (!highest) return { scss: "" };
 
+	let backgroundImage = `url("./${highest.filename}")`;
+	if (resolved.length > 1) {
+		const sources = resolved.map(
+			({ filename, variant }) => `url("./${filename}") ${variant.dpi / 160}x`,
+		);
+		backgroundImage = `image-set(\n${sources.join(",\n")}\n)`;
+	}
+
 	const scss = [
 		GENERATED_SCSS_COMMENT,
 		"",
@@ -110,12 +118,7 @@ async function generateFromImageVariants(
 		"",
 		`$inline-size: ${convertPhysicalPxToDp(highest.image.width, highest.variant.dpi)};`,
 		`$block-size: ${convertPhysicalPxToDp(highest.image.height, highest.variant.dpi)};`,
-		"$background-image: image-set(",
-		...resolved.map(
-			(variant, index) =>
-				`url("./${variant.filename}") ${variant.variant.dpi / 160}x${index < resolved.length - 1 ? "," : ""}`,
-		),
-		");",
+		`$background-image: ${backgroundImage};`,
 		...(resolved.length > 1
 			? resolved.flatMap((variant) => [
 					`$${variant.variant.type}_${variant.variant.name}_inline-size: ${convertPhysicalPxToDp(variant.image.width, variant.variant.dpi)};`,

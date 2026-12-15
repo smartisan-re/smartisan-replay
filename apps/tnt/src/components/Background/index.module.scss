@@ -1,3 +1,9 @@
+$wallpaper: url("@sos/wallpapers/drawable-xxhdpi/boston_wallpaper_2.jpg");
+
+:export {
+	wallpaper: $wallpaper;
+}
+
 .root {
-	background: center / cover no-repeat url("@sos/wallpapers/drawable-xxhdpi/boston_wallpaper_2.jpg");
+	background: center / cover no-repeat $wallpaper;
 }

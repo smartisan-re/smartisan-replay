@@ -8,6 +8,7 @@ import androidResource from "@sos/utils-resource/vite";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 import { assetLogLogger, assetLogPresets } from "./vite";
+import { bootScreenPlugin } from "./vite/boot-screen";
 
 export default defineConfig({
 	envDir: path.resolve(__dirname, "../.."),
@@ -15,9 +16,11 @@ export default defineConfig({
 	plugins: [
 		solid(),
 		androidResource("@sos/app/resources"),
+		androidResource("@sos/app/resources-framework"),
 		packageUiPresets(),
 		appTntPresets(),
 		...assetLogPresets(),
+		bootScreenPlugin(),
 	],
 	resolve: {
 		alias: {
@@ -34,7 +37,14 @@ export default defineConfig({
 	},
 	build: {
 		assetsInlineLimit: (filePath, content) => {
-			if (filePath.replace(/\\/g, "/").includes("/resources/")) {
+			const source = filePath.replaceAll("\\", "/");
+			if (
+				source.includes("/resources/") ||
+				source.includes("/resources-framework/") ||
+				source.includes("/resources-os-framework/") ||
+				source.includes("/resources-land/") ||
+				source.includes("/resources853/")
+			) {
 				return content.byteLength <= 1024 * 80;
 			}
 			return undefined;

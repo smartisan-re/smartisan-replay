@@ -40,5 +40,5 @@
 			"@sos/app-lock-screen/*": ["../../apps/lock-screen/src/*"]
 		}
 	},
-	"include": ["src"]
+	"include": ["src", "vite/boot-screen/client.ts"]
 }
