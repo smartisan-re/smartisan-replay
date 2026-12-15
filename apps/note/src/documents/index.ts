@@ -1,4 +1,4 @@
-import { aboutProjectNoteDocument } from "./about-project.ts";
+import { aboutProjectNoteDocument } from "./about-project.tsx";
 import type { BuiltinNoteDocument } from "./types.ts";
 
 export type {

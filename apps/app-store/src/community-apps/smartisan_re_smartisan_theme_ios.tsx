@@ -6,7 +6,7 @@ export const smartisan_re_smartisan_theme_ios: CommunityAppsMetadata = {
 	name: "iOS 越狱图标包 by Chclt",
 	author: "Smartisan Re",
 	authorUrl: "https://github.com/smartisan-re",
-	url: "https://github.com/smartisan-re/smartisan-theme-ios",
+	url: "https://github.com/smartisan-re/smartisan-replay-ios-jailbreak",
 	icon: iconUrl,
 	brief: "iOS Snowboard 图标包。",
 	description: "iOS Snowboard 图标包。",

@@ -1,0 +1,18 @@
+.almost {
+	// Float over the following two characters without indenting the line.
+	display: inline-block;
+	inline-size: 2.5em;
+	aspect-ratio: 150 / 112;
+	margin-inline-end: -2.5em;
+	vertical-align: middle;
+	background-color: currentColor;
+	mask: center / contain no-repeat;
+	// The tip sits 54 units from the left edge of the 150-unit viewBox.
+	transform: translate(calc(-36% - 0.2em), calc(-50% - 0.3em));
+
+	> span {
+		position: absolute;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
