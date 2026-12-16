@@ -13,10 +13,10 @@
 .center {
 	position: absolute;
 	grid-area: 1 / 1 / -1 / -1;
-	inset-block: 0;
+	inset: 0;
 	inset-inline: max(
-		anchor-size(--equal-sides-leading inline),
-		anchor-size(--equal-sides-trailing inline)
+		anchor-size(--equal-sides-leading inline, 0px),
+		anchor-size(--equal-sides-trailing inline, 0px)
 	);
 }
 

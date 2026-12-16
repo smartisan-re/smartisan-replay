@@ -150,6 +150,10 @@
 	grid-auto-flow: column;
 	justify-content: start;
 	padding-inline: dp(12) dp(24);
+
+	@media not all and (min-width: 768px) {
+		display: none;
+	}
 }
 
 .quick_use_layout {
@@ -396,6 +400,10 @@
 	display: grid;
 	grid-auto-flow: column;
 	justify-content: end;
+
+	@media not all and (min-width: 768px) {
+		display: none;
+	}
 
 	.function_home_btn {
 		inline-size: dp(10);
