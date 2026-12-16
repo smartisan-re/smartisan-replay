@@ -38,7 +38,7 @@
 .root {
 	display: grid;
 	grid-template-rows: auto 1fr;
-	@include common_bg.style;
+	@include common_bg.styles;
 	background-size: dp(90) dp(90);
 	background-repeat: repeat;
 
@@ -49,7 +49,7 @@
 		place-items: center;
 		color: white;
 		// TODO 感觉素材不对
-		@include title_bar_bg_blue_securitycenter.style;
+		@include title_bar_bg_blue_securitycenter.paintingStyles;
 	}
 
 	.ScrollView {
@@ -58,10 +58,10 @@
 			margin-inline: auto;
 			max-inline-size: dp(720);
 			padding-block: dp(14) dp(7);
-			@include list_content_item_single_shadow.style;
+			@include list_content_item_single_shadow.styles;
 
 			.list_content_container {
-				@include group_list_single.style;
+				@include group_list_single.styles;
 				position: relative;
 
 				.main_head {
@@ -112,7 +112,7 @@
 						inline-size: dp(5);
 						block-size: dp(5);
 
-						@include cleanup_point_red.style;
+						@include cleanup_point_red.paintingStyles;
 
 						transform-origin: center;
 						transition:
@@ -151,19 +151,19 @@
 		.fanblade {
 			position: absolute;
 			inset: 0;
-			// @include scanning_fanblade.style;
+			// @include scanning_fanblade.paintingStyles;
 		}
 		.grille {
 			position: absolute;
 			inset: 0;
-			@include scanning_grille.style;
+			@include scanning_grille.paintingStyles;
 		}
 	}
 
 	.scanning_pie {
 		position: absolute;
 		inset: 0;
-		// @include scanning_pie.style;
+		// @include scanning_pie.paintingStyles;
 	}
 
 	// 扫描中 / 清理中
@@ -253,7 +253,7 @@
 		inline-size: dp(40);
 		block-size: dp(40);
 
-		@include clean_accomplish.style;
+		@include clean_accomplish.paintingStyles;
 	}
 }
 
@@ -391,26 +391,26 @@ $cleaningDuration: 12000ms;
 }
 
 .junk_files_cleanup .style__MainPageSubImageStyle {
-	@include icon_garbage_clean.style;
+	@include icon_garbage_clean.paintingStyles;
 }
 .memory_completely_cleanup .style__MainPageSubImageStyle {
-	@include icon_memory_clean.style;
+	@include icon_memory_clean.paintingStyles;
 }
 .battery_optimization .style__MainPageSubImageStyle {
-	@include icon_power_save.style;
+	@include icon_power_save.paintingStyles;
 }
 .application_manager .style__MainPageSubImageStyle {
-	@include icon_app_management.style;
+	@include icon_app_management.paintingStyles;
 }
 .prevent_disturb .style__MainPageSubImageStyle {
-	@include icon_harassment_intercept.style;
+	@include icon_harassment_intercept.paintingStyles;
 }
 .item_data_usage .style__MainPageSubImageStyle {
-	@include icon_net_management.style;
+	@include icon_net_management.paintingStyles;
 }
 .item_storage .style__MainPageSubImageStyle {
-	@include icon_storage_space.style;
+	@include icon_storage_space.paintingStyles;
 }
 .item_advanced .style__MainPageSubImageStyle {
-	@include icon_advanced_setting.style;
+	@include icon_advanced_setting.paintingStyles;
 }

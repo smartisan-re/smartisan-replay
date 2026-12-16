@@ -40,7 +40,7 @@
 		inline-size: dp(250);
 		block-size: dp(90);
 
-		@include poker_icon.style;
+		@include poker_icon.paintingStyles;
 	}
 
 	.search_bar_home {
@@ -61,7 +61,7 @@
 			inset-block: 0;
 			margin-block: auto;
 			inset-inline-start: dp(6);
-			@include left_search_icon.style;
+			@include left_search_icon.paintingStyles;
 		}
 
 		input {
@@ -84,10 +84,10 @@
 				inline-size: dp(36);
 				block-size: dp(36);
 
-				@include action_cancel.style;
+				@include action_cancel.paintingStyles;
 
 				&:active {
-					@include action_cancel_pressed.style;
+					@include action_cancel_pressed.paintingStyles;
 				}
 			}
 		}
@@ -100,7 +100,7 @@
 		inset-inline: 0;
 		inset-block-start: 100%;
 		block-size: dp(24);
-		@include mask_top.style;
+		@include mask_top.paintingStyles;
 	}
 }
 

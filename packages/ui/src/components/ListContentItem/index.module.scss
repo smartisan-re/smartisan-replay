@@ -60,9 +60,11 @@
 		position: absolute;
 		z-index: -2;
 		pointer-events: none;
-		inset-block: calc(-1 * var(--rsc-padding-block-start)) calc(-1 * var(--rsc-padding-block-end));
-		inset-inline: calc(-1 * var(--rsc-padding-inline-start))
-			calc(-1 * var(--rsc-padding-inline-end));
+		// 四种列表阴影的内边距相同。
+		@include list_content_item_middle_shadow.withPadding using ($start, $end, $top, $bottom) {
+			inset-block: dp(-$top) dp(-$bottom);
+			inset-inline: dp(-$start) dp(-$end);
+		}
 	}
 
 	&::after {
@@ -75,7 +77,6 @@
 
 	& {
 		&::before {
-			@include list_content_item_middle_shadow.metaStyles;
 			@include list_content_item_middle_shadow.paintingStyles;
 		}
 		&::after {
@@ -88,7 +89,6 @@
 
 	&:nth-child(1) {
 		&::before {
-			@include list_content_item_top_shadow.metaStyles;
 			@include list_content_item_top_shadow.paintingStyles;
 		}
 		&::after {
@@ -101,7 +101,6 @@
 
 	&:nth-last-child(1) {
 		&::before {
-			@include list_content_item_bottom_shadow.metaStyles;
 			@include list_content_item_bottom_shadow.paintingStyles;
 		}
 		&::after {
@@ -114,7 +113,6 @@
 
 	&:nth-child(1):nth-last-child(1) {
 		&::before {
-			@include list_content_item_single_shadow.metaStyles;
 			@include list_content_item_single_shadow.paintingStyles;
 		}
 		&::after {

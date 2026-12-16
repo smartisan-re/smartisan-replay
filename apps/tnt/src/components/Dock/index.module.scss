@@ -64,7 +64,7 @@
 	inline-size: dp(32);
 	block-size: dp(32);
 
-	@include key_bg_normal.style;
+	@include key_bg_normal.styles;
 
 	&:before {
 		content: "";
@@ -75,88 +75,88 @@
 
 	&:active,
 	&:focus-visible {
-		@include key_bg_pressed.style;
+		@include key_bg_pressed.styles;
 	}
 }
 
 .light .function_search_all_btn::before {
-	@include key_icon_searchall_black.style;
+	@include key_icon_searchall_black.paintingStyles;
 }
 
 .dark .function_search_all_btn::before {
-	@include key_icon_searchall_white.style;
+	@include key_icon_searchall_white.paintingStyles;
 }
 
 .light .function_internet_btn::before {
-	@include key_icon_internet_black.style;
+	@include key_icon_internet_black.paintingStyles;
 }
 
 .dark .function_internet_btn::before {
-	@include key_icon_internet_white.style;
+	@include key_icon_internet_white.paintingStyles;
 }
 
 .light .function_local_btn::before {
-	@include key_icon_local_black.style;
+	@include key_icon_local_black.paintingStyles;
 }
 
 .dark .function_local_btn::before {
-	@include key_icon_local_white.style;
+	@include key_icon_local_white.paintingStyles;
 }
 
 .light .function_pills_btn::before {
-	@include key_icon_pills_black.style;
+	@include key_icon_pills_black.paintingStyles;
 }
 
 .dark .function_pills_btn::before {
-	@include key_icon_pills_white.style;
+	@include key_icon_pills_white.paintingStyles;
 }
 
 .light .function_bullet_btn::before {
-	@include key_icon_bullet_black.style;
+	@include key_icon_bullet_black.paintingStyles;
 }
 
 .dark .function_bullet_btn::before {
-	@include key_icon_bullet_white.style;
+	@include key_icon_bullet_white.paintingStyles;
 }
 
 .light .function_screenshot_btn::before {
-	@include key_icon_screenshot_black.style;
+	@include key_icon_screenshot_black.paintingStyles;
 }
 
 .dark .function_screenshot_btn::before {
-	@include key_icon_screenshot_white.style;
+	@include key_icon_screenshot_white.paintingStyles;
 }
 
 .light .function_showpills_btn::before {
-	@include key_icon_showpills_black.style;
+	@include key_icon_showpills_black.paintingStyles;
 }
 
 .dark .function_showpills_btn::before {
-	@include key_icon_showpills_white.style;
+	@include key_icon_showpills_white.paintingStyles;
 }
 
 .light .function_paste_btn::before {
-	@include key_icon_paste_black.style;
+	@include key_icon_paste_black.paintingStyles;
 }
 
 .dark .function_paste_btn::before {
-	@include key_icon_paste_white.style;
+	@include key_icon_paste_white.paintingStyles;
 }
 
 .light .function_folder_btn::before {
-	@include key_icon_folder_black.style;
+	@include key_icon_folder_black.paintingStyles;
 }
 
 .dark .function_folder_btn::before {
-	@include key_icon_folder_white.style;
+	@include key_icon_folder_white.paintingStyles;
 }
 
 .light .function_image_btn::before {
-	@include key_icon_image_black.style;
+	@include key_icon_image_black.paintingStyles;
 }
 
 .dark .function_image_btn::before {
-	@include key_icon_image_white.style;
+	@include key_icon_image_white.paintingStyles;
 }
 
 .light .handle_view {
@@ -164,20 +164,20 @@
 	block-size: dp(32);
 
 	&.spread {
-		@include key_icon_spread_black_n.style;
+		@include key_icon_spread_black_n.paintingStyles;
 
 		&:active,
 		&:focus-visible {
-			@include key_icon_spread_black_p.style;
+			@include key_icon_spread_black_p.paintingStyles;
 		}
 	}
 
 	&.retract {
-		@include key_icon_retract_black_n.style;
+		@include key_icon_retract_black_n.paintingStyles;
 
 		&:active,
 		&:focus-visible {
-			@include key_icon_retract_black_p.style;
+			@include key_icon_retract_black_p.paintingStyles;
 		}
 	}
 }
@@ -187,20 +187,20 @@
 	block-size: dp(32);
 
 	&.spread {
-		@include key_icon_spread_white_n.style;
+		@include key_icon_spread_white_n.paintingStyles;
 
 		&:active,
 		&:focus-visible {
-			@include key_icon_spread_white_p.style;
+			@include key_icon_spread_white_p.paintingStyles;
 		}
 	}
 
 	&.retract {
-		@include key_icon_retract_white_n.style;
+		@include key_icon_retract_white_n.paintingStyles;
 
 		&:active,
 		&:focus-visible {
-			@include key_icon_retract_white_p.style;
+			@include key_icon_retract_white_p.paintingStyles;
 		}
 	}
 }
@@ -208,7 +208,7 @@
 .dock_separation_line {
 	inline-size: dp(18);
 	block-size: dp(62);
-	@include dock_separation_line.style;
+	@include dock_separation_line.paintingStyles;
 	background-size: dp(4) 100%;
 	background-position: center;
 
@@ -250,46 +250,46 @@
 	.dock_big_bang {
 		inline-size: dp(40);
 		block-size: dp(40);
-		@include dock_big_bang_normal.style;
+		@include dock_big_bang_normal.paintingStyles;
 
 		&:active {
-			@include dock_big_bang_press.style;
+			@include dock_big_bang_press.paintingStyles;
 		}
 	}
 
 	.dock_tools_sortout {
 		inline-size: dp(40);
 		block-size: dp(40);
-		@include dock_tools_sortout_n.style;
+		@include dock_tools_sortout_n.paintingStyles;
 	}
 
 	.dock_tools_home {
 		inline-size: dp(40);
 		block-size: dp(40);
-		@include dock_tools_home_normal.style;
+		@include dock_tools_home_normal.paintingStyles;
 
 		&:active {
-			@include dock_tools_home_press.style;
+			@include dock_tools_home_press.paintingStyles;
 		}
 	}
 
 	.dock_tools_multi {
 		inline-size: dp(40);
 		block-size: dp(40);
-		@include dock_tools_multi_normal.style;
+		@include dock_tools_multi_normal.paintingStyles;
 
 		&:active {
-			@include dock_tools_multi_press.style;
+			@include dock_tools_multi_press.paintingStyles;
 		}
 	}
 
 	.dock_tools_launcher {
 		inline-size: dp(40);
 		block-size: dp(40);
-		@include dock_tools_launcher_normal.style;
+		@include dock_tools_launcher_normal.paintingStyles;
 
 		&:active {
-			@include dock_tools_launcher_press.style;
+			@include dock_tools_launcher_press.paintingStyles;
 		}
 	}
 
@@ -299,18 +299,18 @@
 	}
 
 	.dustbin_iv {
-		@include dock_tools_trash_normal.style;
+		@include dock_tools_trash_normal.paintingStyles;
 
 		&:active {
-			@include dock_tools_trash_press.style;
+			@include dock_tools_trash_press.paintingStyles;
 		}
 	}
 
 	.dustbin_iv.filled {
-		@include dock_tools_trash_content_normal.style;
+		@include dock_tools_trash_content_normal.paintingStyles;
 
 		&:active {
-			@include dock_tools_trash_content_press.style;
+			@include dock_tools_trash_content_press.paintingStyles;
 		}
 	}
 }

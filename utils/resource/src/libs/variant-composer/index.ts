@@ -2,7 +2,11 @@ import fs from "fs/promises";
 import path from "path";
 import { GENERATED_SCSS_COMMENT, SCSS_UTILS_IMPORT_PATH } from "../../utils/consts.ts";
 import { convertPhysicalPxToDp } from "../../utils/convertPhysicalPxToDp.ts";
-import { type FileNameInfo, parseResourceFilename } from "../../utils/variantParser.ts";
+import {
+	type FileNameInfo,
+	NORMAL_IMAGE_EXTENSIONS,
+	parseResourceFilename,
+} from "../../utils/variantParser.ts";
 import generateContentMixinAggregates from "./generateContentMixinAggregates.ts";
 import { parseImage } from "./parser.ts";
 import type { ParseImageResult } from "./types.ts";
@@ -11,8 +15,6 @@ type ListenedItemInfo =
 	| { type: "normalImage"; variantsString: string; fileName: string }
 	| { type: "ninePatch"; variantsString: string; fileName: string }
 	| { type: "ninePatchOutput"; variantsString: string; dirName: string };
-
-const NORMAL_IMAGE_EXTENSIONS = [".png", ".webp"] as const;
 
 export default async function generateVariantComposerComponent(
 	dir: string,

@@ -28,10 +28,10 @@
 - 每个素材目录都必须在 Vite 配置中通过 `androidResource(...)` 显式注册。目录名本身不会使监听自动生效。
 - 常规素材放在应用或组件的 `resources` 目录。横屏专用素材仅在确有横屏变体时放在 `resources-land`，并将该目录作为独立监听目录注册。
 - 插件只处理已声明目录第一层中符合命名规则的文件。放入素材前必须确认目标目录确实已被监听。
-- 普通图片使用 `{resourceName}@{density}.png` 或 `{resourceName}@{density}.webp`；Nine-patch 使用 `{resourceName}@{density}.9.png`。密度限定符使用生成器支持的 `mdpi`、`hdpi`、`xhdpi`、`xxhdpi`、`xxxhdpi` 或数值 DPI（例如 `400dpi`、`560dpi`）。
+- 普通图片使用 `{resourceName}@{density}.png`、`.webp` 或 `.jpg`；Nine-patch 使用 `{resourceName}@{density}.9.png`。密度限定符使用生成器支持的 `mdpi`、`hdpi`、`xhdpi`、`xxhdpi`、`xxxhdpi` 或数值 DPI（例如 `400dpi`、`560dpi`）。
 - Nine-patch 如需修正解析行为，可使用同名的 `{resourceName}@{density}.config.ts`。
 - 生成的 SCSS、Nine-patch 切片和聚合文件与源素材放在同一个 `resources` 或 `resources-land` 目录中。生成文件不得被当作手写源码随意修改。
-- 使用生成资源时，通过 SCSS `@use` 引入，并根据生成文件实际暴露的 mixin 使用 `metaStyles`、`layoutStyles`、`paintingStyles` 或 `styles`。仓库中的旧式 `style`、JPG 等历史产物不作为新增代码的规范依据。
+- 使用生成资源时，通过 SCSS `@use` 引入，按需使用 `layoutStyles`、`paintingStyles` 或 `styles`；尺寸和背景图通过生成文件提供的 `withSize`、`withMinSize`、`withPadding` 或 `withBackgroundImage` 获取。
 - 从 Android selector 整理状态资源时，只复制源工程中实际存在的状态和密度变体，不得伪造缺失变体。状态组合样式可以手写，但必须引用生成的单项资源 SCSS。
 
 ### 素材来源与目录

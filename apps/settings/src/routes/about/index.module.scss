@@ -6,8 +6,9 @@
 	block-size: 100%;
 	overflow: auto;
 
-	@include common_bg.metaStyles;
-	background: 0 0 / dp(90) dp(90) repeat var(--rsc-background-image);
+	@include common_bg.withBackgroundImage using ($image) {
+		background: 0 0 / dp(90) dp(90) repeat $image;
+	}
 }
 
 .view_title {

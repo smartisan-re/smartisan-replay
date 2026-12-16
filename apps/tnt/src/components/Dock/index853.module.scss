@@ -56,15 +56,15 @@
 		inset: 0;
 		margin-block: auto;
 		block-size: dp(44);
-		@include search_bg_n.style;
+		@include search_bg_n.styles;
 	}
 
 	&:hover::before {
-		@include search_bg_hover.style;
+		@include search_bg_hover.styles;
 	}
 
 	&:active::before {
-		@include search_bg_p.style;
+		@include search_bg_p.styles;
 	}
 }
 
@@ -81,19 +81,19 @@
 		margin: auto;
 		inline-size: dp(44);
 		block-size: dp(44);
-		@include dock_quick_bg_n.style;
+		@include dock_quick_bg_n.styles;
 	}
 
 	&:hover::before {
-		@include dock_quick_bg_hover.style;
+		@include dock_quick_bg_hover.styles;
 	}
 
 	&:active::before {
-		@include dock_quick_bg_p.style;
+		@include dock_quick_bg_p.styles;
 	}
 
 	&:focus-visible::before {
-		@include dock_quick_bg_focus.style;
+		@include dock_quick_bg_focus.styles;
 	}
 
 	&::after {
@@ -109,27 +109,27 @@
 
 .function_tasks_btn {
 	&::after {
-		@include dock_win_multi_icon.style;
+		@include dock_win_multi_icon.styles;
 	}
 
 	&:active::after,
 	&:focus-visible::after {
-		@include dock_win_multi_icon_focus.style;
+		@include dock_win_multi_icon_focus.styles;
 	}
 }
 
 .function_showpills_btn {
 	margin-inline-end: dp(8);
 	&:focus-visible::before {
-		@include dock_quick_ideapills_bg_focus.style;
+		@include dock_quick_ideapills_bg_focus.styles;
 	}
 
 	&::after {
-		@include dock_ideapills_icon.style;
+		@include dock_ideapills_icon.styles;
 	}
 	&:active::after,
 	&:focus-visible::after {
-		@include dock_ideapills_icon_focus.style;
+		@include dock_ideapills_icon_focus.styles;
 	}
 }
 
@@ -137,7 +137,7 @@
 	box-sizing: content-box;
 	height: dp(60);
 
-	@include dock_bg.style;
+	@include dock_bg.styles;
 	padding-left: env(safe-area-inset-left, 0px);
 	padding-right: env(safe-area-inset-right, 0px);
 	padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -375,7 +375,7 @@
 					justify-content: center;
 
 					div {
-						@include app_active_dot.style;
+						@include app_active_dot.styles;
 					}
 				}
 			}
@@ -401,14 +401,14 @@
 		inline-size: dp(10);
 		block-size: 100%;
 
-		@include dock_home_n_bg.style;
+		@include dock_home_n_bg.styles;
 
 		&:hover {
-			@include dock_home_hover_bg.style;
+			@include dock_home_hover_bg.styles;
 		}
 
 		&:active {
-			@include dock_home_p_bg.style;
+			@include dock_home_p_bg.styles;
 		}
 	}
 }

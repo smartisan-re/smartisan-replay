@@ -26,27 +26,27 @@
 
 .root {
 	position: relative;
-	@include text_popup.style;
+	@include text_popup.styles;
 	min-inline-size: dp(124);
 	block-size: dp(81);
 
 	&[data-variant="red"] {
-		@include text_popup_red.style;
+		@include text_popup_red.styles;
 	}
 	&[data-variant="orange"] {
-		@include text_popup_orange.style;
+		@include text_popup_orange.styles;
 	}
 	&[data-variant="green"] {
-		@include text_popup_green.style;
+		@include text_popup_green.styles;
 	}
 	&[data-variant="purple"] {
-		@include text_popup_purple.style;
+		@include text_popup_purple.styles;
 	}
 	&[data-variant="share"] {
-		@include text_popup_share.style;
+		@include text_popup_share.styles;
 	}
 	&[data-variant="time"] {
-		@include text_popup_time.style;
+		@include text_popup_time.styles;
 	}
 
 	.content {
@@ -57,22 +57,39 @@
 		inset-block-end: dp(8);
 		inline-size: dp(22.699982);
 		block-size: dp(18);
-		@include popup_bottom_arrow.paintingStyles;
+		background-position: center;
+		background-repeat: no-repeat;
+		@include popup_bottom_arrow.withSize using ($width, $height) {
+			background-size: dp($width) dp($height);
+		}
+		@include popup_bottom_arrow.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="red"] .arrow {
-		@include popup_bottom_arrow_red.paintingStyles;
+		@include popup_bottom_arrow_red.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="orange"] .arrow {
-		@include popup_bottom_arrow_orange.paintingStyles;
+		@include popup_bottom_arrow_orange.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="green"] .arrow {
-		@include popup_bottom_arrow_green.paintingStyles;
+		@include popup_bottom_arrow_green.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="purple"] .arrow {
-		@include popup_bottom_arrow_purple.paintingStyles;
+		@include popup_bottom_arrow_purple.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="share"] .arrow {
-		@include popup_bottom_arrow_share.paintingStyles;
+		@include popup_bottom_arrow_share.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="time"] .arrow {
 		display: none;
@@ -91,19 +108,32 @@
 		margin-block: auto;
 		inline-size: dp(20);
 		block-size: dp(78);
-		@include popup_bottom_arrow_left.paintingStyles;
+		@include popup_bottom_arrow_left.withSize using ($width, $height) {
+			background-size: dp($width) dp($height);
+		}
+		@include popup_bottom_arrow_left.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="red"] .arrow {
-		@include popup_bottom_arrow_red_left.paintingStyles;
+		@include popup_bottom_arrow_red_left.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="orange"] .arrow {
-		@include popup_bottom_arrow_orange_left.paintingStyles;
+		@include popup_bottom_arrow_orange_left.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="green"] .arrow {
-		@include popup_bottom_arrow_green_left.paintingStyles;
+		@include popup_bottom_arrow_green_left.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="purple"] .arrow {
-		@include popup_bottom_arrow_purple_left.paintingStyles;
+		@include popup_bottom_arrow_purple_left.withBackgroundImage using ($image) {
+			background-image: $image;
+		}
 	}
 	&[data-variant="share"] .arrow {
 		display: none;

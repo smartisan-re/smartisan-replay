@@ -7,7 +7,7 @@ import type { NinePatchConfig } from "../libs/nine-patch/types.ts";
 import generateVariantComposerComponent from "../libs/variant-composer/index.ts";
 import { setModuleLoader } from "../utils/loadConfig.ts";
 import { resolveAlias } from "../utils/resolveAlias.ts";
-import { parseResourceFilename } from "../utils/variantParser.ts";
+import { NORMAL_IMAGE_EXTENSIONS, parseResourceFilename } from "../utils/variantParser.ts";
 import { fontResources } from "./fonts.ts";
 
 type NinePatchTask = { type: "ninePatch"; fileNameWithoutSuffix: string };
@@ -197,9 +197,11 @@ function classifyFile(fileName: string): Array<NinePatchTask | VariantComposerTa
 		return [{ type: "ninePatch", fileNameWithoutSuffix: baseName }];
 	}
 
-	// foo@hdpi.png / foo@hdpi.webp → variantComposer
+	// foo@hdpi.png / foo@hdpi.webp / foo@hdpi.jpg → variantComposer
 	// 不含 @ 的普通图片忽略
-	const normalImageExtension = [".png", ".webp"].find((extension) => fileName.endsWith(extension));
+	const normalImageExtension = NORMAL_IMAGE_EXTENSIONS.find((extension) =>
+		fileName.endsWith(extension),
+	);
 	if (normalImageExtension) {
 		const name = fileName.slice(0, -normalImageExtension.length);
 		if (!name.includes("@")) return [];
