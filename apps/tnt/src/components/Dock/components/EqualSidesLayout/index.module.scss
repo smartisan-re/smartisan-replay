@@ -1,7 +1,7 @@
 .root {
 	position: relative;
 	display: grid;
-	grid-template-columns: max-content max-content;
+	grid-template: auto / max-content max-content;
 	justify-content: space-between;
 	anchor-scope: --equal-sides-leading, --equal-sides-trailing;
 }
@@ -12,6 +12,7 @@
 
 .center {
 	position: absolute;
+	grid-area: 1 / 1 / -1 / -1;
 	inset-block: 0;
 	inset-inline: max(
 		anchor-size(--equal-sides-leading inline),

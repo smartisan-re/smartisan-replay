@@ -13,6 +13,7 @@
 		font-family: "Smartisan Compact CNS", $fallback;
 	}
 	background: black;
+	touch-action: pan-x pan-y;
 
 	--device-ppi: 320;
 	--device-dpr: 2;

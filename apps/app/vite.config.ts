@@ -9,6 +9,7 @@ import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 import { assetLogLogger, assetLogPresets } from "./vite";
 import { bootScreenPlugin } from "./vite/boot-screen";
+import { htmlMetadataPlugin } from "./vite/html-metadata";
 
 export default defineConfig({
 	envDir: path.resolve(__dirname, "../.."),
@@ -20,6 +21,7 @@ export default defineConfig({
 		packageUiPresets(),
 		appTntPresets(),
 		...assetLogPresets(),
+		htmlMetadataPlugin(),
 		bootScreenPlugin(),
 	],
 	resolve: {
