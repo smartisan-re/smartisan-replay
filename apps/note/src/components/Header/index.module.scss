@@ -14,46 +14,44 @@
 @use "@sos/app-note/resources/insert_picture_icon";
 @use "@sos/app-note/resources/title_bar_detai_send_icon";
 
-@layer components {
-	.title_bar_button {
-		position: relative;
-		inline-size: dp(36);
-		block-size: dp(36);
+.title_bar_button {
+	position: relative;
+	inline-size: dp(36);
+	block-size: dp(36);
 
-		&::before {
-			content: "";
-			position: absolute;
-			inset: 0;
-		}
+	&::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+	}
+}
+
+.full_window_button {
+	&::before {
+		@include ic_titlebar_fullscreen_n.styles;
 	}
 
-	.full_window_button {
-		&::before {
-			@include ic_titlebar_fullscreen_n.styles;
-		}
-
-		&:active::before,
-		&:focus-visible::before {
-			@include ic_titlebar_fullscreen_p.styles;
-		}
+	&:active::before,
+	&:focus-visible::before {
+		@include ic_titlebar_fullscreen_p.styles;
 	}
+}
 
-	.text_boom_button {
-		&::before {
-			@include title_bar_button_boom.styles;
-		}
+.text_boom_button {
+	&::before {
+		@include title_bar_button_boom.styles;
 	}
+}
 
-	.insert_image_button {
-		&::before {
-			@include insert_picture_icon.styles;
-		}
+.insert_image_button {
+	&::before {
+		@include insert_picture_icon.styles;
 	}
+}
 
-	.share_button {
-		&::before {
-			@include title_bar_detai_send_icon.styles;
-		}
+.share_button {
+	&::before {
+		@include title_bar_detai_send_icon.styles;
 	}
 }
 

@@ -37,6 +37,8 @@
 		"@sos/ui": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
 		"@types/node": "catalog:",
+		"postcss": "^8.5.6",
+		"postcss-preset-env": "^11.6.3",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:",

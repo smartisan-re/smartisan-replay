@@ -36,18 +36,12 @@ export function createPaperLayout({
 
 	const observer = new ResizeObserver((entries) => {
 		for (const entry of entries) {
-			// Layout sizes exclude window transforms; the viewport excludes scrollbars.
-			heights.set(
-				entry.target,
-				entry.target === viewport ? entry.contentRect.height : entry.borderBoxSize[0]!.blockSize,
-			);
+			// The toolbar and line probe have no vertical padding or borders.
+			heights.set(entry.target, entry.contentRect.height);
 		}
 		if (frame === undefined) frame = requestAnimationFrame(update);
 	});
-	observer.observe(viewport);
-	for (const element of [toolbar, lineProbe]) {
-		observer.observe(element, { box: "border-box" });
-	}
+	for (const element of [viewport, toolbar, lineProbe]) observer.observe(element);
 
 	return () => {
 		observer.disconnect();

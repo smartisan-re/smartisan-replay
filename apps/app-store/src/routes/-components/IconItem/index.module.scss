@@ -24,16 +24,14 @@
 }
 
 .name {
+	max-inline-size: 100%;
 	margin-block-start: dp(8);
 	font-size: sp(12);
 	font-weight: 600;
 
 	overflow: hidden;
 	text-overflow: ellipsis;
-	word-break: break-all;
-	display: -webkit-box;
-	-webkit-line-clamp: 1;
-	-webkit-box-orient: vertical;
+	white-space: nowrap;
 }
 
 .root.withMultipleVariants .name::before {

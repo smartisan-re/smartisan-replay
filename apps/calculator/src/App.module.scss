@@ -504,6 +504,10 @@
 					inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), dp($width));
 					block-size: dp($height);
 					background-size: dp($width) dp($height);
+
+					@supports not (width: round(down, 100%, 1px)) {
+						inline-size: calc(100% - 2 * var(--rsc-margin-inline));
+					}
 				}
 				background-position: 100% 0;
 				background-repeat: repeat-x;
@@ -915,6 +919,10 @@
 					inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), dp($width));
 					block-size: dp($height);
 					background-size: dp($width) dp($height);
+
+					@supports not (width: round(down, 100%, 1px)) {
+						inline-size: calc(100% - 2 * var(--rsc-margin-inline));
+					}
 				}
 			}
 
@@ -926,6 +934,10 @@
 					inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), dp($width));
 					block-size: dp($height);
 					background-size: dp($width) dp($height);
+
+					@supports not (width: round(down, 100%, 1px)) {
+						inline-size: calc(100% - 2 * var(--rsc-margin-inline));
+					}
 				}
 			}
 

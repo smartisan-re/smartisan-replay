@@ -21,9 +21,9 @@ export const aboutProjectNoteDocument = {
 	createdAt: "2026-12-15T00:00:00+08:00",
 	updatedAt: "2026-12-15T00:00:00+08:00",
 	inlineImageRenderers: {
-		[almostUrl]: ({ src, alt }) =>
+		[almostUrl]: ({ alt }) =>
 			(
-				<span class={classes.almost} style={{ "mask-image": `url("${src}")` }}>
+				<span class={classes.almost}>
 					<span>{alt}</span>
 				</span>
 			) as HTMLElement,

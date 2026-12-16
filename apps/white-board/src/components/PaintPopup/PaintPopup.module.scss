@@ -95,11 +95,8 @@
 
 	&::after {
 		background-color: currentColor;
-		-webkit-mask-position: center;
 		mask-position: center;
-		-webkit-mask-size: 100% 100%;
 		mask-size: 100% 100%;
-		-webkit-mask-repeat: no-repeat;
 		mask-repeat: no-repeat;
 	}
 
@@ -113,26 +110,21 @@
 }
 
 .stroke_first::after {
-	-webkit-mask-image: image-set(url("../../resources/stroke_size_1_p@xxhdpi.png") 3x);
-	mask-image: image-set(url("../../resources/stroke_size_1_p@xxhdpi.png") 3x);
+	mask-image: url("../../resources/stroke_size_1_p@xxhdpi.png");
 }
 
 .stroke_second::after {
-	-webkit-mask-image: image-set(url("../../resources/stroke_size_2_p@xxhdpi.png") 3x);
-	mask-image: image-set(url("../../resources/stroke_size_2_p@xxhdpi.png") 3x);
+	mask-image: url("../../resources/stroke_size_2_p@xxhdpi.png");
 }
 
 .stroke_third::after {
-	-webkit-mask-image: image-set(url("../../resources/stroke_size_3_p@xxhdpi.png") 3x);
-	mask-image: image-set(url("../../resources/stroke_size_3_p@xxhdpi.png") 3x);
+	mask-image: url("../../resources/stroke_size_3_p@xxhdpi.png");
 }
 
 .stroke_fourth::after {
-	-webkit-mask-image: image-set(url("../../resources/stroke_size_4_p@xxhdpi.png") 3x);
-	mask-image: image-set(url("../../resources/stroke_size_4_p@xxhdpi.png") 3x);
+	mask-image: url("../../resources/stroke_size_4_p@xxhdpi.png");
 }
 
 .stroke_fifth::after {
-	-webkit-mask-image: image-set(url("../../resources/stroke_size_5_p@xxhdpi.png") 3x);
-	mask-image: image-set(url("../../resources/stroke_size_5_p@xxhdpi.png") 3x);
+	mask-image: url("../../resources/stroke_size_5_p@xxhdpi.png");
 }

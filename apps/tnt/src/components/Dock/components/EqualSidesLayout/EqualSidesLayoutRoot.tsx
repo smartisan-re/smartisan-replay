@@ -15,12 +15,12 @@ export function EqualSidesLayoutRoot(props: useRender.ComponentProps<"div">) {
 			const leading = root.querySelector(`:scope > .${classes.leading}`)!;
 			const trailing = root.querySelector(`:scope > .${classes.trailing}`)!;
 			const center = root.querySelector<HTMLElement>(`:scope > .${classes.center}`)!;
-			const widths = new Map<Element, number>();
-			const observer = new ResizeObserver((entries) => {
-				for (const entry of entries) {
-					widths.set(entry.target, entry.borderBoxSize[0]!.inlineSize);
-				}
-				center.style.insetInline = `${Math.max(...widths.values())}px`;
+			const observer = new ResizeObserver(() => {
+				const width = Math.max(
+					leading.getBoundingClientRect().width,
+					trailing.getBoundingClientRect().width,
+				);
+				center.style.insetInline = `${width}px`;
 			});
 
 			observer.observe(leading, { box: "border-box" });

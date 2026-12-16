@@ -262,12 +262,12 @@ $cleaningDuration: 12000ms;
 
 .main_rotate_pannel {
 	.fanblade {
-		mask: 0 0 / 100% 100% no-repeat image-set(url("./resources/scanning_fanblade@xxhdpi.png") 3x);
+		mask: 0 0 / 100% 100% no-repeat url("./resources/scanning_fanblade@xxhdpi.png");
 		background-color: var(--accent-color);
 	}
 
 	.scanning_pie {
-		mask: 0 0 / 100% 100% no-repeat image-set(url("./resources/scanning_pie@xxhdpi.png") 3x);
+		mask: 0 0 / 100% 100% no-repeat url("./resources/scanning_pie@xxhdpi.png");
 		background-color: var(--accent-color);
 	}
 

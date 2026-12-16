@@ -37,10 +37,6 @@ $swipeActionLeadingContentWidthDp: 150;
 		scrollbar-width: none;
 		pointer-events: none;
 
-		&::-webkit-scrollbar {
-			display: none;
-		}
-
 		&::before {
 			content: "";
 			display: block;

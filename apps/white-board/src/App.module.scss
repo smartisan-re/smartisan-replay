@@ -10,6 +10,8 @@
  * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/java/c/e/a/c0/c.java
  */
 
+@use "sass:list";
+@use "sass:math";
 @use "@sos/utils-resource/styles/utils.scss" as *;
 @use "@sos/app-white-board/resources/bg_scale_percentage.scss";
 @use "@sos/app-white-board/resources/eraser_large_n.scss";
@@ -59,53 +61,27 @@
 @use "@sos/app-white-board/resources/shadow_pencil.scss";
 @use "@sos/app-white-board/resources/shadow_whiteboard.scss";
 
-// Original checked animation: 418ms with c.e.a.v.a(1.507), where
-// f(t) = sin((t - 1.507 / 4) * 2π / 1.507) * 2^(-10t) + 1 for 0 < t < 1.
-// TODO: Replace these handwritten samples with an SCSS function generated from that formula.
-$checkable-tool-transition: transform 418ms
-	linear(
-		0,
-		0.16367,
-		0.3082,
-		0.43423,
-		0.54283,
-		0.63537,
-		0.71336,
-		0.77839,
-		0.832,
-		0.87569,
-		0.91087,
-		0.93881,
-		0.96068,
-		0.9775,
-		0.99016,
-		0.99946,
-		1.00605,
-		1.0105,
-		1.01329,
-		1.0148,
-		1.01536,
-		1.01523,
-		1.01461,
-		1.01367,
-		1.01253,
-		1.0113,
-		1.01004,
-		1.0088,
-		1.00762,
-		1.00652,
-		1.00552,
-		1.00463,
-		1.00383,
-		1.00314,
-		1.00254,
-		1.00203,
-		1.0016,
-		1.00124,
-		1.00094,
-		1.0007,
-		1
-	);
+// Original checked animation: c.e.a.v.a(1.507), with fixed endpoints at 0 and 1.
+@function checkable-tool-easing($period, $steps) {
+	$samples: ();
+	@for $i from 1 to $steps {
+		$t: math.div($i, $steps);
+		$angle: (math.div($t, $period) - 0.25) * 2 * math.$pi;
+		$value: math.sin($angle) * math.pow(2, -10 * $t) + 1;
+		$samples: list.append($samples, math.div(math.round($value * 100000), 100000), comma);
+	}
+	@return linear(0, $samples, 1);
+}
+
+@mixin checkable-tool-transition {
+	transition: transform 418ms;
+	transition-timing-function: checkable-tool-easing(1.507, 40);
+
+	@supports not (transition-timing-function: linear(0, 1)) {
+		transition-timing-function: cubic-bezier(0.19, 1.28, 0.33, 0.98);
+	}
+}
+
 // Original hover animation: 180ms with PathInterpolator(0.32, 0.94, 0.6, 1).
 $checkable-tool-hover-transition: transform 180ms cubic-bezier(0.32, 0.94, 0.6, 1);
 
@@ -305,7 +281,7 @@ $checkable-tool-hover-transition: transform 180ms cubic-bezier(0.32, 0.94, 0.6, 
 .iv_paint_pencil .layout_bg,
 .iv_paint_mark .layout_bg {
 	transform: translateY(dp(20));
-	transition: $checkable-tool-transition;
+	@include checkable-tool-transition;
 }
 
 .iv_paint_white_board[aria-pressed="true"] .layout_bg,
@@ -374,14 +350,14 @@ $checkable-tool-hover-transition: transform 180ms cubic-bezier(0.32, 0.94, 0.6, 
 .iv_crop .layout_shadow,
 .iv_selector_bg .layout_shadow {
 	transform: translateY(dp(20));
-	transition: $checkable-tool-transition;
+	@include checkable-tool-transition;
 }
 
 .iv_mode_erase .image,
 .iv_crop .image,
 .iv_selector_bg .image {
 	transform: translateX(-50%) translateY(dp(20));
-	transition: $checkable-tool-transition;
+	@include checkable-tool-transition;
 }
 
 .iv_mode_erase[aria-pressed="true"] .layout_shadow,

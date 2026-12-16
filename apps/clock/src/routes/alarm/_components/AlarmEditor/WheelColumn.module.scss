@@ -28,12 +28,7 @@ $fade-mask: linear-gradient(
 	scroll-snap-type: y mandatory;
 	scrollbar-width: none;
 	user-select: none;
-	-webkit-mask-image: $fade-mask;
 	mask-image: $fade-mask;
-
-	&::-webkit-scrollbar {
-		display: none;
-	}
 }
 
 .options {

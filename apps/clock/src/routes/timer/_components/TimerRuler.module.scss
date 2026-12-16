@@ -39,10 +39,6 @@ $minute-width: timer_scale_normal.$inline-size;
 		scroll-snap-type: none;
 		cursor: grabbing;
 	}
-
-	&::-webkit-scrollbar {
-		display: none;
-	}
 }
 
 .snapAnchors,

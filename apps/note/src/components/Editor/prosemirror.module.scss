@@ -37,7 +37,9 @@ $lineHeightDp: 42;
 }
 
 :where(.root) :global(.ProseMirror) {
-	color: #6e482f;
+	$text-color: #6e482f;
+
+	color: $text-color;
 	caret-color: #ab8a72;
 
 	outline: none;
@@ -131,7 +133,7 @@ $lineHeightDp: 42;
 			}
 
 			&[data-checked="true"] > div {
-				color: color-mix(in srgb, currentColor 30%, transparent); // TODO 检查兼容性要求
+				color: rgba($text-color, 0.3);
 			}
 		}
 	}

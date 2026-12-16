@@ -5,11 +5,14 @@ import {
 } from "@sos/app-tnt/vite";
 import packageUiPresets from "@sos/ui/vite";
 import androidResource from "@sos/utils-resource/vite";
+import postcssPresetEnv from "postcss-preset-env";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 import { assetLogLogger, assetLogPresets } from "./vite";
 import { bootScreenPlugin } from "./vite/boot-screen";
 import { htmlMetadataPlugin } from "./vite/html-metadata";
+import { resolutionRangePlugin } from "./vite/postcss-resolution-range";
+import { scrollbarPlugin } from "./vite/postcss-scrollbar";
 
 export default defineConfig({
 	envDir: path.resolve(__dirname, "../.."),
@@ -30,6 +33,19 @@ export default defineConfig({
 		},
 	},
 	css: {
+		postcss: {
+			plugins: [
+				resolutionRangePlugin,
+				scrollbarPlugin,
+				postcssPresetEnv({
+					stage: false,
+					features: {},
+					// Use the size container query baseline for styles from every workspace package.
+					browsers: ["Chrome >= 105", "Edge >= 105", "Firefox >= 110", "Safari >= 16", "iOS >= 16"],
+					autoprefixer: { remove: false },
+				}),
+			],
+		},
 		preprocessorOptions: {
 			scss: {
 				loadPaths: ["node_modules"],
@@ -38,6 +54,9 @@ export default defineConfig({
 		},
 	},
 	build: {
+		target: ["chrome107", "edge107", "firefox104", "safari16"],
+		// CSS compatibility is handled explicitly through PostCSS.
+		cssTarget: false,
 		assetsInlineLimit: (filePath, content) => {
 			const source = filePath.replaceAll("\\", "/");
 			if (

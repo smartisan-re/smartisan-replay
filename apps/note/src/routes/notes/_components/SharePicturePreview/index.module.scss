@@ -14,13 +14,15 @@
 @use "@sos/app-note/resources/preview_rtf_icon_gtasks_light";
 
 .weibo_body_view {
+	// At 480dpi, Android rounds 5.5dp to 17px. The preview adds 17px × 1.2, or 6.8dp.
+	$line-height: calc(1.3em + #{dp(6.8)});
+
 	@include weibo_background.styles;
 	inline-size: dp(360);
 	background-color: #fffdf7;
 	color: #66523d;
 	font-size: dp(12);
-	// At 480dpi, Android rounds 5.5dp to 17px. The preview adds 17px × 1.2, or 6.8dp.
-	line-height: calc(1.3em + #{dp(6.8)});
+	line-height: $line-height;
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 	text-autospace: no-autospace;
@@ -31,19 +33,17 @@
 
 	:where(h1, h2, h3, h4, h5, h6) {
 		font-size: dp(13.33);
-		line-height: calc(1.3em + #{dp(6.8)});
+		line-height: $line-height;
 		font-weight: bold;
 	}
 
 	:where(p, h1, h2, h3, h4, h5, h6, li):empty {
-		min-block-size: 1lh;
+		min-block-size: $line-height;
 	}
 
 	// A blank paragraph supplies its own space between text blocks.
-	:where(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, li):not(:empty):has(
-			+ :not(:empty, figure)
-		) {
-		margin-block-end: 0.6lh;
+	:where(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, li):not(:empty) + :not(:empty, figure) {
+		margin-block-start: calc($line-height * 0.6);
 	}
 
 	blockquote {

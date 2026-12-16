@@ -2,8 +2,6 @@
 @use "@sos/utils-resource/styles/base.scss" as Resource;
 @use "@sos/app/resources/Smartisan_Compact";
 
-@layer properties, base, components;
-
 @import "./styles/reset.css";
 
 @include Smartisan_Compact.styles;

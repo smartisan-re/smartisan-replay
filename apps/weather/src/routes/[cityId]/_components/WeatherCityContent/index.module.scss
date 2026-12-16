@@ -8,14 +8,13 @@
 
 .mainlayout {
 	:global([data-weather-scroll-fade]) {
-		opacity: clamp(
-			0,
-			calc(
-				1 - max(var(--weather-scroll-progress), calc(-1 * var(--weather-scroll-progress))) *
-					100cqi / dp(120)
-			),
-			1
-		);
+		$progress: max(var(--weather-scroll-progress), calc(-1 * var(--weather-scroll-progress)));
+
+		opacity: clamp(0, 1 - $progress * 100cqi / dp(120), 1);
+
+		@supports not (opacity: calc(1cqi / 1px)) {
+			opacity: clamp(0, 1 - $progress * 4, 1);
+		}
 	}
 }
 

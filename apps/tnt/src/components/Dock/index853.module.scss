@@ -177,9 +177,6 @@
 		scroll-snap-type: x mandatory;
 		scroll-padding-inline: dp(18);
 		scrollbar-width: none;
-		&::-webkit-scrollbar {
-			display: none;
-		}
 
 		.left_dot,
 		.right_dot {
