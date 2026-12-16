@@ -1,0 +1,34 @@
+diff --git a/dist/index.js b/dist/index.js
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -1,3 +1,3 @@
+ import { isServer, getRequestEvent, createComponent as createComponent$1, memo, delegateEvents, spread, mergeProps as mergeProps$1, template } from 'solid-js/web';
+-import { getOwner, runWithOwner, createMemo, createContext, onCleanup, useContext, untrack, createSignal, createRenderEffect, on, startTransition, resetErrorBoundaries, batch, createComponent, children, mergeProps, Show, createRoot, sharedConfig, getListener, $TRACK, splitProps, createResource, catchError } from 'solid-js';
++import { getOwner, runWithOwner, createMemo, createContext, onCleanup, useContext, untrack, createSignal, createRenderEffect, on, startTransition, batch, createComponent, children, mergeProps, Show, createRoot, sharedConfig, getListener, $TRACK, splitProps, createResource, catchError } from 'solid-js';
+ import { createStore, reconcile, unwrap } from 'solid-js/store';
+@@ -615,7 +615,6 @@
+       if (lastTransitionTarget !== newTarget) return;
+       setReference(lastTransitionTarget.value);
+       setState(lastTransitionTarget.state);
+-      resetErrorBoundaries();
+       if (!isServer) submissions[1](subs => subs.filter(s => s.pending));
+     }).finally(() => {
+       if (lastTransitionTarget !== newTarget) return;
+diff --git a/dist/routing.js b/dist/routing.js
+--- a/dist/routing.js
++++ b/dist/routing.js
+@@ -1,5 +1,5 @@
+ import { runWithOwner, batch } from "solid-js";
+-import { createComponent, createContext, createMemo, createRenderEffect, createSignal, on, onCleanup, untrack, useContext, startTransition, resetErrorBoundaries } from "solid-js";
++import { createComponent, createContext, createMemo, createRenderEffect, createSignal, on, onCleanup, untrack, useContext, startTransition } from "solid-js";
+ import { isServer, getRequestEvent } from "solid-js/web";
+ import { createBeforeLeave } from "./lifecycle.js";
+ import { mockBase, createMemoObject, extractSearchParams, invariant, resolvePath, createMatcher, joinPaths, scoreRoute, mergeSearchString, expandOptionals } from "./utils.js";
+@@ -367,7 +367,6 @@
+                 return;
+             setReference(lastTransitionTarget.value);
+             setState(lastTransitionTarget.state);
+-            resetErrorBoundaries();
+             if (!isServer)
+                 submissions[1](subs => subs.filter(s => s.pending));
+         }).finally(() => {
