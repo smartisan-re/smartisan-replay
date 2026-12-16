@@ -7,5 +7,5 @@
 		"types": ["node"]
 	},
 	"include": ["vite", "vite.config.ts"],
-	"exclude": ["vite/boot-screen/client.ts"]
+	"exclude": ["vite/startup/**/client.ts"]
 }

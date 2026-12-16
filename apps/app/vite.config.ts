@@ -5,15 +5,16 @@ import {
 } from "@sos/app-tnt/vite";
 import packageUiPresets from "@sos/ui/vite";
 import androidResource from "@sos/utils-resource/vite";
+import legacy from "@vitejs/plugin-legacy";
 import postcssPresetEnv from "postcss-preset-env";
 import { defineConfig } from "vite";
 import solid from "vite-plugin-solid";
 import { assetLogLogger, assetLogPresets } from "./vite";
-import { bootScreenPlugin } from "./vite/boot-screen";
 import { htmlMetadataPlugin } from "./vite/html-metadata";
 import { lazyAppPlugin } from "./vite/lazy-app";
 import { resolutionRangePlugin } from "./vite/postcss-resolution-range";
 import { scrollbarPlugin } from "./vite/postcss-scrollbar";
+import { startupPlugin } from "./vite/startup";
 
 export default defineConfig({
 	envDir: path.resolve(__dirname, "../.."),
@@ -27,7 +28,18 @@ export default defineConfig({
 		lazyAppPlugin(),
 		...assetLogPresets(),
 		htmlMetadataPlugin(),
-		bootScreenPlugin(),
+		startupPlugin(),
+		legacy({
+			renderLegacyChunks: false,
+			modernTargets: [
+				"Chrome >= 88",
+				"Edge >= 88",
+				"Firefox >= 84",
+				"Safari >= 14.1",
+				"iOS >= 14.5",
+			],
+			modernPolyfills: ["es.array.at"],
+		}),
 	],
 	resolve: {
 		alias: {
@@ -56,7 +68,6 @@ export default defineConfig({
 		},
 	},
 	build: {
-		target: ["chrome107", "edge107", "firefox104", "safari16"],
 		// CSS compatibility is handled explicitly through PostCSS.
 		cssTarget: false,
 		assetsInlineLimit: (filePath, content) => {
