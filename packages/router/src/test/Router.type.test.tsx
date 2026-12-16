@@ -267,7 +267,7 @@ function Typecheck() {
 					// @ts-expect-error Scope activation is controlled by the activeScopeId prop.
 					routerHost.setActiveScope("note-window");
 				}}
-				onRequestOpen={(scopeKey) => scopeKey satisfies string}
+				onInitialScope={(scopeKey) => scopeKey satisfies string | undefined}
 			>
 				<RouterHost.Scope scopeId="note-window" scopeKey="note" initialHref="/notes/a">
 					<MemoryRouter />

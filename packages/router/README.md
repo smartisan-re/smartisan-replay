@@ -24,7 +24,7 @@
 每个独立路由实例仍使用 `MemoryRouter`，并在实例边界外增加 `RouterHost.Scope`。Scope 必须位于 `RouterHost.Root` 内，所有作用域共享同一个 Root：
 
 ```tsx
-<RouterHost.Root activeScopeId={activeWindowId()} onRequestOpen={openScope}>
+<RouterHost.Root activeScopeId={activeWindowId()} onInitialScope={handleInitialScope}>
 	<RouterHost.Scope scopeId={windowId} scopeKey={app.metadata.appKey}>
 		<NoteApp />
 	</RouterHost.Scope>
@@ -33,6 +33,6 @@
 
 默认外部地址格式是 `/:scopeKey/*`，没有固定的路径前缀。活动作用域导航时，地址栏与浏览器历史同步变化；切换作用域时，Root 会用目标作用域保存的完整历史替换受控历史段。浏览器返回、前进、鼠标侧键和浏览器导航快捷键因此会驱动当前作用域的 MemoryRouter。每段作用域历史的第一条路由同时也是返回边界：继续返回不会离开当前作用域，也不会改变当前窗口或 URL。Router 不提供“回到桌面”动作。
 
-直接访问作用域地址时，Root 通过 `onRequestOpen` 把 `scopeKey` 交给宿主，Scope 再把剩余路径作为该实例的第一条历史。
+Root 挂载时调用一次 `onInitialScope`，传入初始地址中的 `scopeKey`，没有作用域时传入 `undefined`。宿主决定打开哪些作用域。匹配初始地址的 Scope 会把剩余路径、查询参数和哈希作为该实例的第一条历史。
 
 运行时测试和类型契约测试位于 `src/test/`。

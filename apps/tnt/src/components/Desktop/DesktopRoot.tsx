@@ -25,17 +25,23 @@ export function DesktopRoot(props: DesktopRootProps): JSX.Element {
 	const [activeWindowId, setActiveWindowId] = createSignal<string>();
 	const [containerElement, setContainerElement] = createSignal<HTMLElement | undefined>(undefined);
 
-	const computeCenteredPosition = (size: WindowSize): WindowPosition => {
+	const computeCenteredPosition = (
+		size: WindowSize,
+		offset: WindowPosition = { x: 0, y: 0 },
+	): WindowPosition => {
 		const containerRect = containerElement()?.getBoundingClientRect();
 		const containerInline = containerRect?.width ?? window.innerWidth;
 		const containerBlock = containerRect?.height ?? window.innerHeight;
 		return {
-			x: Math.max(0, Math.round((containerInline - size.inline) / 2)),
-			y: Math.max(0, Math.round((containerBlock - size.block) / 2)),
+			x: Math.max(0, Math.round((containerInline - size.inline) / 2) + offset.x),
+			y: Math.max(0, Math.round((containerBlock - size.block) / 2) + offset.y),
 		};
 	};
 
-	const createWindow = (entry: AppEntry, initialHref?: string) => {
+	const createWindow = (
+		entry: AppEntry,
+		options?: { initialHref?: string; offset?: WindowPosition },
+	) => {
 		const { id, windowOptions } = entry.metadata;
 		const initialSize: WindowSize = {
 			inline: windowOptions.defaultWidth,
@@ -44,10 +50,10 @@ export function DesktopRoot(props: DesktopRootProps): JSX.Element {
 		setWindowInstances(id, {
 			...entry,
 			id,
-			initialHref,
+			initialHref: options?.initialHref,
 			open: true,
 			size: initialSize,
-			position: computeCenteredPosition(initialSize),
+			position: computeCenteredPosition(initialSize, options?.offset),
 		});
 		setCreationOrder((current) => [...current, id]);
 	};
@@ -56,9 +62,19 @@ export function DesktopRoot(props: DesktopRootProps): JSX.Element {
 		if (!windowInstances[id]) createWindow(system.apps.getById(id)!);
 	};
 
-	const openApp = (appKey: string) => {
-		const entry = system.apps.getByKey(appKey);
-		if (entry) createWindow(entry);
+	const handleInitialScope = (appKey: string | undefined) => {
+		const entry = appKey ? system.apps.getByKey(appKey) : undefined;
+		if (entry) {
+			createWindow(entry);
+			return;
+		}
+
+		createWindow(system.apps.getByKey("browser")!, { offset: { x: -100, y: -50 } });
+		createWindow(system.apps.getByKey("app-store")!);
+		createWindow(system.apps.getByKey("note")!, {
+			initialHref: "/notes/about-project",
+			offset: { x: 100, y: 50 },
+		});
 	};
 
 	const closeWindow = (id: string) => {
@@ -110,7 +126,7 @@ export function DesktopRoot(props: DesktopRootProps): JSX.Element {
 
 		const id = app.metadata.id;
 		const existing = windowInstances[id];
-		if (!existing) createWindow(app, location.href);
+		if (!existing) createWindow(app, { initialHref: location.href });
 		windowManager.restoreWindow(id);
 		if (existing) routerHost.push(id, location.href);
 	};
@@ -119,7 +135,7 @@ export function DesktopRoot(props: DesktopRootProps): JSX.Element {
 		<RouterHost.Root
 			ref={(host) => (routerHost = host)}
 			activeScopeId={activeWindowId()}
-			onRequestOpen={openApp}
+			onInitialScope={handleInitialScope}
 		>
 			<Window.Manager
 				ref={(manager) => (windowManager = manager)}

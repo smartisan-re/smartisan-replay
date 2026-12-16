@@ -20,7 +20,8 @@ export interface RouterHostRootProps {
 	ref?: Ref<RouterHostRoot.Handle>;
 	/** Window router scope currently represented by the browser URL and history. */
 	activeScopeId?: string;
-	onRequestOpen?: (scopeKey: string) => void;
+	/** Called once on mount with the initial URL's scope key, or undefined for the root path. */
+	onInitialScope?: (scopeKey: string | undefined) => void;
 	children?: JSX.Element;
 }
 
@@ -71,7 +72,7 @@ export function RouterHostRoot(props: RouterHostRootProps): JSX.Element {
 
 	onMount(() => {
 		const stop = coordinator?.start();
-		if (initialLocation) props.onRequestOpen?.(initialLocation.scopeKey);
+		props.onInitialScope?.(initialLocation?.scopeKey);
 		onCleanup(() => stop?.());
 	});
 
