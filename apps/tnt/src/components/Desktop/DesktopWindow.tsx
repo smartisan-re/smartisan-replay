@@ -1,7 +1,7 @@
 import { RouterHost } from "@sos/router";
 import { ScreenCaptureRoot } from "@sos/screen-capture";
 import { Window853 as UIWindow853 } from "@sos/ui";
-import { type JSX } from "solid-js";
+import { ErrorBoundary, type JSX } from "solid-js";
 import { useDesktopRootContext } from "./DesktopRootContext.ts";
 import classes from "./DesktopWindow.module.scss";
 
@@ -12,6 +12,7 @@ export interface DesktopWindowProps {
 export function DesktopWindow(props: DesktopWindowProps): JSX.Element {
 	const desktopRootContext = useDesktopRootContext();
 	const state = desktopRootContext.windowInstances[props.id]!;
+	const Component = state.Component;
 	const { windowOptions } = state.metadata;
 
 	return (
@@ -49,10 +50,14 @@ export function DesktopWindow(props: DesktopWindowProps): JSX.Element {
 					),
 				}}
 			>
-				{(() => {
-					const Component = state.Component;
-					return <Component />;
-				})()}
+				<ErrorBoundary
+					fallback={(error) => {
+						console.error(error);
+						return <p role="alert">“{state.metadata.name}”运行出现错误。</p>;
+					}}
+				>
+					<Component />
+				</ErrorBoundary>
 			</UIWindow853>
 		</RouterHost.Scope>
 	);

@@ -11,6 +11,7 @@ import solid from "vite-plugin-solid";
 import { assetLogLogger, assetLogPresets } from "./vite";
 import { bootScreenPlugin } from "./vite/boot-screen";
 import { htmlMetadataPlugin } from "./vite/html-metadata";
+import { lazyAppPlugin } from "./vite/lazy-app";
 import { resolutionRangePlugin } from "./vite/postcss-resolution-range";
 import { scrollbarPlugin } from "./vite/postcss-scrollbar";
 
@@ -23,6 +24,7 @@ export default defineConfig({
 		androidResource("@sos/app/resources-framework"),
 		packageUiPresets(),
 		appTntPresets(),
+		lazyAppPlugin(),
 		...assetLogPresets(),
 		htmlMetadataPlugin(),
 		bootScreenPlugin(),
