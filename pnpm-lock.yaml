@@ -64,7 +64,7 @@ overrides:
 patchedDependencies:
   '@solidjs/router@0.15.4': a6a979f56afff9b220adc31c49b29878c36fcf415d1a7a5e445dbea22106f6ec
   modern-screenshot@4.7.0: 3fd74d43b9f7d1526e8ebd0d67389bbd2ba5c8ffc5299d045c21376f5b92fd3e
-  replaywebpage@2.4.6: 9dd590c685a9972b3c79f8ff8096d7170920dcbca8cd53d6885eb08d02ce3d4b
+  replaywebpage@2.4.6: 6a60915824e22a4c45485bb5070f6d932fc685a1a3460b6066be30ff15c3ed00
 
 importers:
 
@@ -261,7 +261,7 @@ importers:
         version: 2.1.1
       replaywebpage:
         specifier: ^2.4.6
-        version: 2.4.6(patch_hash=9dd590c685a9972b3c79f8ff8096d7170920dcbca8cd53d6885eb08d02ce3d4b)(@types/react@19.2.17)(supports-color@8.1.1)
+        version: 2.4.6(patch_hash=6a60915824e22a4c45485bb5070f6d932fc685a1a3460b6066be30ff15c3ed00)(@types/react@19.2.17)(supports-color@8.1.1)
       solid-js:
         specifier: 'catalog:'
         version: 1.9.10
@@ -1040,7 +1040,7 @@ importers:
         version: 0.17.6
       replaywebpage:
         specifier: ^2.4.6
-        version: 2.4.6(patch_hash=9dd590c685a9972b3c79f8ff8096d7170920dcbca8cd53d6885eb08d02ce3d4b)(@types/react@19.2.17)(supports-color@8.1.1)
+        version: 2.4.6(patch_hash=6a60915824e22a4c45485bb5070f6d932fc685a1a3460b6066be30ff15c3ed00)(@types/react@19.2.17)(supports-color@8.1.1)
       send:
         specifier: ^1.2.0
         version: 1.2.1(supports-color@8.1.1)
@@ -8426,7 +8426,7 @@ snapshots:
     dependencies:
       jsesc: 3.1.0
 
-  replaywebpage@2.4.6(patch_hash=9dd590c685a9972b3c79f8ff8096d7170920dcbca8cd53d6885eb08d02ce3d4b)(@types/react@19.2.17)(supports-color@8.1.1):
+  replaywebpage@2.4.6(patch_hash=6a60915824e22a4c45485bb5070f6d932fc685a1a3460b6066be30ff15c3ed00)(@types/react@19.2.17)(supports-color@8.1.1):
     dependencies:
       '@fortawesome/fontawesome-free': 5.15.4
       '@shoelace-style/shoelace': 2.15.1(@types/react@19.2.17)
