@@ -6,22 +6,22 @@
 
 $inline-size: 12.333333333333334;
 $block-size: 15.666666666666666;
-$background-image: image-set(
-	url("./more_digit@xxhdpi.png") 3x,
-	url("./more_digit@400dpi.png") 2.5x
-);
-$dpi_xxhdpi_inline-size: 12.333333333333334;
-$dpi_xxhdpi_block-size: 15.666666666666666;
+$background-image: url("./more_digit@xxhdpi.png");
+$dpi_xxhdpi_inline-size: $inline-size;
+$dpi_xxhdpi_block-size: $block-size;
 $dpi_400dpi_inline-size: 14.8;
 $dpi_400dpi_block-size: 18.8;
 
 @mixin withBackgroundImage {
 	@content ($background-image);
+	@media (max-resolution: 2.5dppx) {
+		@content (url("./more_digit@400dpi.png"));
+	}
 }
 
 @mixin withSize {
 	@content ($inline-size, $block-size);
-	@media (resolution < 400dpi) {
+	@media (max-resolution: 2.5dppx) {
 		@content ($dpi_400dpi_inline-size, $dpi_400dpi_block-size);
 	}
 }
@@ -29,7 +29,7 @@ $dpi_400dpi_block-size: 18.8;
 @mixin layoutStyles {
 	inline-size: dp($inline-size);
 	block-size: dp($block-size);
-	@media (resolution < 400dpi) {
+	@media (max-resolution: 2.5dppx) {
 		inline-size: dp($dpi_400dpi_inline-size);
 		block-size: dp($dpi_400dpi_block-size);
 	}
@@ -37,6 +37,9 @@ $dpi_400dpi_block-size: 18.8;
 
 @mixin paintingStyles {
 	background: 0 0 / 100% 100% no-repeat $background-image;
+	@media (max-resolution: 2.5dppx) {
+		background-image: url("./more_digit@400dpi.png");
+	}
 }
 
 @mixin styles {

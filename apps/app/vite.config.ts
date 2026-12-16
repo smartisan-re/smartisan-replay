@@ -12,7 +12,6 @@ import solid from "vite-plugin-solid";
 import { assetLogLogger, assetLogPresets } from "./vite";
 import { htmlMetadataPlugin } from "./vite/html-metadata";
 import { lazyAppPlugin } from "./vite/lazy-app";
-import { resolutionRangePlugin } from "./vite/postcss-resolution-range";
 import { scrollbarPlugin } from "./vite/postcss-scrollbar";
 import { startupPlugin } from "./vite/startup";
 
@@ -49,13 +48,18 @@ export default defineConfig({
 	css: {
 		postcss: {
 			plugins: [
-				resolutionRangePlugin,
 				scrollbarPlugin,
 				postcssPresetEnv({
 					stage: false,
 					features: {},
-					// Use the size container query baseline for styles from every workspace package.
-					browsers: ["Chrome >= 105", "Edge >= 105", "Firefox >= 110", "Safari >= 16", "iOS >= 16"],
+					// Include older WebKit versions so resolution queries get the device-pixel-ratio prefix.
+					browsers: [
+						"Chrome >= 105",
+						"Edge >= 105",
+						"Firefox >= 110",
+						"Safari >= 14.1",
+						"iOS >= 14.5",
+					],
 					autoprefixer: { remove: false },
 				}),
 			],

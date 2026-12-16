@@ -207,14 +207,12 @@
 
 .dock_separation_line {
 	inline-size: dp(18);
-	block-size: dp(62);
 	@include dock_separation_line.paintingStyles;
-	background-size: dp(4) 100%;
 	background-position: center;
 
-	@media (resolution < 160dpi) {
-		block-size: dp(41);
-		background-size: dp(2) 100%;
+	@include dock_separation_line.withSize using ($width, $height) {
+		block-size: dp($height);
+		background-size: dp($width) 100%;
 	}
 }
 

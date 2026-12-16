@@ -1,4 +1,5 @@
 import type { FileNameInfo } from "../../utils/variantParser.ts";
+import generateDensityRules from "./generateDensityRules.ts";
 
 const CONTENT_MIXIN_PARAMETERS = {
 	withBackgroundImage: ["$background-image"],
@@ -21,12 +22,10 @@ export default function generateContentMixinAggregates(
 		const parameterList = parameters.join(", ");
 		return [
 			`@mixin ${mixinName} {`,
-			...resolved.flatMap((variants, index) => [
-				...(index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : []),
-				`@include dpi_${variants.variant.name}.${mixinName} using (${parameterList}) {`,
+			...generateDensityRules(resolved, ({ variant }) => [
+				`@include dpi_${variant.name}.${mixinName} using (${parameterList}) {`,
 				`@content(${parameterList});`,
 				`}`,
-				...(index !== 0 ? ["}"] : []),
 			]),
 			`}`,
 			"",

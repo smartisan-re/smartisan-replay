@@ -6,14 +6,9 @@
 
 $inline-size: 12;
 $block-size: 12;
-$background-image: image-set(
-	url("./weather_arrow_normal@xxhdpi.png") 3x,
-	url("./weather_arrow_normal@400dpi.png") 2.5x,
-	url("./weather_arrow_normal@xhdpi.png") 2x,
-	url("./weather_arrow_normal@mdpi.png") 1x
-);
-$dpi_xxhdpi_inline-size: 12;
-$dpi_xxhdpi_block-size: 12;
+$background-image: url("./weather_arrow_normal@xxhdpi.png");
+$dpi_xxhdpi_inline-size: $inline-size;
+$dpi_xxhdpi_block-size: $block-size;
 $dpi_400dpi_inline-size: 12;
 $dpi_400dpi_block-size: 12;
 $dpi_xhdpi_inline-size: 10;
@@ -23,40 +18,44 @@ $dpi_mdpi_block-size: 10;
 
 @mixin withBackgroundImage {
 	@content ($background-image);
+	@media (max-resolution: 2.5dppx) {
+		@content (url("./weather_arrow_normal@400dpi.png"));
+	}
+	@media (max-resolution: 2dppx) {
+		@content (url("./weather_arrow_normal@xhdpi.png"));
+	}
+	@media (max-resolution: 1dppx) {
+		@content (url("./weather_arrow_normal@mdpi.png"));
+	}
 }
 
 @mixin withSize {
 	@content ($inline-size, $block-size);
-	@media (resolution < 400dpi) {
-		@content ($dpi_400dpi_inline-size, $dpi_400dpi_block-size);
-	}
-	@media (resolution < 320dpi) {
+	@media (max-resolution: 2dppx) {
 		@content ($dpi_xhdpi_inline-size, $dpi_xhdpi_block-size);
-	}
-	@media (resolution < 160dpi) {
-		@content ($dpi_mdpi_inline-size, $dpi_mdpi_block-size);
 	}
 }
 
 @mixin layoutStyles {
 	inline-size: dp($inline-size);
 	block-size: dp($block-size);
-	@media (resolution < 400dpi) {
-		inline-size: dp($dpi_400dpi_inline-size);
-		block-size: dp($dpi_400dpi_block-size);
-	}
-	@media (resolution < 320dpi) {
+	@media (max-resolution: 2dppx) {
 		inline-size: dp($dpi_xhdpi_inline-size);
 		block-size: dp($dpi_xhdpi_block-size);
-	}
-	@media (resolution < 160dpi) {
-		inline-size: dp($dpi_mdpi_inline-size);
-		block-size: dp($dpi_mdpi_block-size);
 	}
 }
 
 @mixin paintingStyles {
 	background: 0 0 / 100% 100% no-repeat $background-image;
+	@media (max-resolution: 2.5dppx) {
+		background-image: url("./weather_arrow_normal@400dpi.png");
+	}
+	@media (max-resolution: 2dppx) {
+		background-image: url("./weather_arrow_normal@xhdpi.png");
+	}
+	@media (max-resolution: 1dppx) {
+		background-image: url("./weather_arrow_normal@mdpi.png");
+	}
 }
 
 @mixin styles {

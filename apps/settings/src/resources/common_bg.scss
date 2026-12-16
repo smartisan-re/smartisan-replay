@@ -9,7 +9,7 @@
 	@include dpi_xxhdpi.withBackgroundImage using ($background-image) {
 		@content ($background-image);
 	}
-	@media (resolution < 400dpi) {
+	@media (max-resolution: 2.5dppx) {
 		@include dpi_400dpi.withBackgroundImage using ($background-image) {
 			@content ($background-image);
 		}
@@ -21,7 +21,7 @@
 		($padding-inline-start, $padding-inline-end, $padding-block-start, $padding-block-end) {
 		@content ($padding-inline-start, $padding-inline-end, $padding-block-start, $padding-block-end);
 	}
-	@media (resolution < 400dpi) {
+	@media (max-resolution: 2.5dppx) {
 		@include dpi_400dpi.withPadding using
 			($padding-inline-start, $padding-inline-end, $padding-block-start, $padding-block-end) {
 			@content ($padding-inline-start, $padding-inline-end, $padding-block-start, $padding-block-end);
@@ -32,7 +32,7 @@
 @mixin layoutStyles {
 	@include dpi_xxhdpi.layoutStyles;
 
-	@media (resolution < 400dpi) {
+	@media (max-resolution: 2.5dppx) {
 		@include dpi_400dpi.layoutStyles;
 	}
 }
@@ -40,7 +40,7 @@
 @mixin paintingStyles {
 	@include dpi_xxhdpi.paintingStyles;
 
-	@media (resolution < 400dpi) {
+	@media (max-resolution: 2.5dppx) {
 		@include dpi_400dpi.paintingStyles;
 	}
 }
@@ -49,7 +49,7 @@
 	@include dpi_xxhdpi.layoutStyles;
 	@include dpi_xxhdpi.paintingStyles;
 
-	@media (resolution < 400dpi) {
+	@media (max-resolution: 2.5dppx) {
 		@include dpi_400dpi.layoutStyles;
 		@include dpi_400dpi.paintingStyles;
 	}

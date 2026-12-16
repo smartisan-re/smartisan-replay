@@ -10,7 +10,7 @@
 		($padding-inline-start, $padding-inline-end, $padding-block-start, $padding-block-end) {
 		@content ($padding-inline-start, $padding-inline-end, $padding-block-start, $padding-block-end);
 	}
-	@media (resolution < 160dpi) {
+	@media (max-resolution: 1dppx) {
 		@include dpi_mdpi.withPadding using
 			($padding-inline-start, $padding-inline-end, $padding-block-start, $padding-block-end) {
 			@content ($padding-inline-start, $padding-inline-end, $padding-block-start, $padding-block-end);
@@ -21,7 +21,7 @@
 @mixin layoutStyles {
 	@include dpi_xxhdpi.layoutStyles;
 
-	@media (resolution < 160dpi) {
+	@media (max-resolution: 1dppx) {
 		@include dpi_mdpi.layoutStyles;
 	}
 }
@@ -29,7 +29,7 @@
 @mixin paintingStyles {
 	@include dpi_xxhdpi.paintingStyles;
 
-	@media (resolution < 160dpi) {
+	@media (max-resolution: 1dppx) {
 		@include dpi_mdpi.paintingStyles;
 	}
 }
@@ -38,7 +38,7 @@
 	@include dpi_xxhdpi.layoutStyles;
 	@include dpi_xxhdpi.paintingStyles;
 
-	@media (resolution < 160dpi) {
+	@media (max-resolution: 1dppx) {
 		@include dpi_mdpi.layoutStyles;
 		@include dpi_mdpi.paintingStyles;
 	}

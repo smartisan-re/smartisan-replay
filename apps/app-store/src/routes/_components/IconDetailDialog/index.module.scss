@@ -87,9 +87,8 @@
 			position: absolute;
 			inset-block-start: 100%;
 			inset-inline: 0;
-			aspect-ratio: 1440 / 229;
-			@media (resolution < 480dpi) {
-				aspect-ratio: 1080/160;
+			@include titlebar_shadow.withSize using ($width, $height) {
+				aspect-ratio: #{$width} / #{$height};
 			}
 
 			@include titlebar_shadow.paintingStyles;

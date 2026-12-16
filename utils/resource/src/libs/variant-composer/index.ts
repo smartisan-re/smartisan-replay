@@ -8,8 +8,8 @@ import {
 	parseResourceFilename,
 } from "../../utils/variantParser.ts";
 import generateContentMixinAggregates from "./generateContentMixinAggregates.ts";
+import generateDensityRules from "./generateDensityRules.ts";
 import { parseImage } from "./parser.ts";
-import type { ParseImageResult } from "./types.ts";
 
 type ListenedItemInfo =
 	| { type: "normalImage"; variantsString: string; fileName: string }
@@ -87,77 +87,74 @@ async function generateFromImageVariants(
 	variants: Array<ListenedItemInfo & { type: "normalImage" }>,
 	_outDir: string,
 ) {
-	// 解析并校验密度变体
-	const resolved: Array<FileNameInfo & { image: ParseImageResult }> = [];
+	const resolved = [];
 
-	for (const v of variants) {
-		const imageFileInfo = parseResourceFilename(v.fileName);
-
-		const imagePath = path.join(_dir, `${v.fileName}`);
-		const buffer = await fs.readFile(imagePath);
-		const imageInfo = await parseImage(buffer);
-
-		resolved.push({ ...imageFileInfo, image: imageInfo });
+	for (const { fileName } of variants) {
+		const info = parseResourceFilename(fileName);
+		const buffer = await fs.readFile(path.join(_dir, fileName));
+		const { width, height } = await parseImage(buffer);
+		resolved.push({
+			...info,
+			sizePrefix: `$${info.variant.type}_${info.variant.name}_`,
+			width: convertPhysicalPxToDp(width, info.variant.dpi),
+			height: convertPhysicalPxToDp(height, info.variant.dpi),
+		});
 	}
 
-	// 从高密度到低密度排列
 	resolved.sort((a, b) => b.variant.dpi - a.variant.dpi);
 	const highest = resolved[0];
 	if (!highest) return { scss: "" };
 
-	let backgroundImage = `url("./${highest.filename}")`;
-	if (resolved.length > 1) {
-		const sources = resolved.map(
-			({ filename, variant }) => `url("./${filename}") ${variant.dpi / 160}x`,
-		);
-		backgroundImage = `image-set(\n${sources.join(",\n")}\n)`;
-	}
+	const sizes = resolved
+		.filter((item, index, items) => {
+			const previous = items[index - 1];
+			return !previous || item.width !== previous.width || item.height !== previous.height;
+		})
+		.map((item) => {
+			const prefix = item === highest ? "$" : item.sizePrefix;
+			return { ...item, inlineSize: `${prefix}inline-size`, blockSize: `${prefix}block-size` };
+		});
 
 	const scss = [
 		GENERATED_SCSS_COMMENT,
 		"",
 		`@use "${SCSS_UTILS_IMPORT_PATH}" as *;`,
 		"",
-		`$inline-size: ${convertPhysicalPxToDp(highest.image.width, highest.variant.dpi)};`,
-		`$block-size: ${convertPhysicalPxToDp(highest.image.height, highest.variant.dpi)};`,
-		`$background-image: ${backgroundImage};`,
+		`$inline-size: ${highest.width};`,
+		`$block-size: ${highest.height};`,
+		`$background-image: url("./${highest.filename}");`,
 		...(resolved.length > 1
-			? resolved.flatMap((variant) => [
-					`$${variant.variant.type}_${variant.variant.name}_inline-size: ${convertPhysicalPxToDp(variant.image.width, variant.variant.dpi)};`,
-					`$${variant.variant.type}_${variant.variant.name}_block-size: ${convertPhysicalPxToDp(variant.image.height, variant.variant.dpi)};`,
+			? resolved.flatMap((item) => [
+					`${item.sizePrefix}inline-size: ${item === highest ? "$inline-size" : item.width};`,
+					`${item.sizePrefix}block-size: ${item === highest ? "$block-size" : item.height};`,
 				])
 			: []),
 		"",
 		"@mixin withBackgroundImage {",
-		"@content($background-image);",
+		...generateDensityRules(resolved, (item) => [
+			item === highest ? "@content($background-image);" : `@content(url("./${item.filename}"));`,
+		]),
 		"}",
 		"",
-		`@mixin withSize {`,
-		`@content($inline-size, $block-size);`,
-		...resolved
-			.slice(1)
-			.flatMap((variant) => [
-				`@media (resolution < ${variant.variant.dpi}dpi) {`,
-				`@content($${variant.variant.type}_${variant.variant.name}_inline-size, $${variant.variant.type}_${variant.variant.name}_block-size);`,
-				`}`,
-			]),
+		"@mixin withSize {",
+		...generateDensityRules(sizes, ({ inlineSize, blockSize }) => [
+			`@content(${inlineSize}, ${blockSize});`,
+		]),
 		"}",
 		"",
-		`@mixin layoutStyles {`,
-		`inline-size: dp($inline-size);`,
-		`block-size: dp($block-size);`,
-		...resolved
-			.slice(1)
-			.flatMap((variant) => [
-				`@media (resolution < ${variant.variant.dpi}dpi) {`,
-				`inline-size: dp($${variant.variant.type}_${variant.variant.name}_inline-size);`,
-				`block-size: dp($${variant.variant.type}_${variant.variant.name}_block-size);`,
-				`}`,
-			]),
+		"@mixin layoutStyles {",
+		...generateDensityRules(sizes, ({ inlineSize, blockSize }) => [
+			`inline-size: dp(${inlineSize});`,
+			`block-size: dp(${blockSize});`,
+		]),
 		"}",
 		"",
-		`@mixin paintingStyles {`,
-		"background: 0 0 / 100% 100% no-repeat $background-image;",
+		"@mixin paintingStyles {",
+		...generateDensityRules(resolved, (item) => [
+			item === highest
+				? "background: 0 0 / 100% 100% no-repeat $background-image;"
+				: `background-image: url("./${item.filename}");`,
+		]),
 		"}",
 		"",
 		`@mixin styles {`,
@@ -196,87 +193,45 @@ async function generateFromNinePatchVariants(
 		return { scss: "" };
 	}
 
-	const highestScss = resolved[0].scss || null;
-	const contentMixins = generateContentMixinAggregates(resolved);
-
-	let scss: string | undefined;
-
-	if (highestScss && highestScss.indexOf("paintingBoxCount") >= 0) {
-		console.warn("qw");
-		scss = [
-			GENERATED_SCSS_COMMENT,
+	const hasPaintingBoxes = resolved[0].scss.includes("paintingBoxCount");
+	const scss = [
+		GENERATED_SCSS_COMMENT,
+		"",
+		...resolved.map(
+			({ filename, variant }) => `@use "./${filename}/index.scss" as dpi_${variant.name};`,
+		),
+		"",
+		...(hasPaintingBoxes
+			? [`$paintingBoxCount: dpi_${resolved[0].variant.name}.$paintingBoxCount;`, ""]
+			: []),
+		...generateContentMixinAggregates(resolved),
+		"@mixin layoutStyles {",
+		...generateDensityRules(resolved, ({ variant }) => [
+			`@include dpi_${variant.name}.layoutStyles;`,
 			"",
-			...resolved.map(
-				(variants) => `@use "./${variants.filename}/index.scss" as dpi_${variants.variant.name};`,
-			),
+		]),
+		"}",
+		"",
+		"@mixin paintingStyles {",
+		...generateDensityRules(resolved, ({ variant }) => [
+			`@include dpi_${variant.name}.paintingStyles;`,
 			"",
-			`$paintingBoxCount: dpi_${resolved[0].variant.name}.$paintingBoxCount;`,
-			"",
-			...contentMixins,
-			`@mixin layoutStyles{`,
-			...resolved.flatMap((variants, index) => [
-				index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : [],
-				`@include dpi_${variants.variant.name}.layoutStyles;`,
-				index !== 0 ? ["}"] : [],
-				"",
-			]),
-			`}`,
-			"",
-			`@mixin paintingStyles {`,
-			...resolved.flatMap((variants, index) => [
-				index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : [],
-				`@include dpi_${variants.variant.name}.paintingStyles;`,
-				index !== 0 ? ["}"] : [],
-				"",
-			]),
-			`}`,
-			"",
-		].join("\n");
-	} else {
-		scss = [
-			GENERATED_SCSS_COMMENT,
-			"",
-			...resolved.map(
-				(variants) => `@use "./${variants.filename}/index.scss" as dpi_${variants.variant.name};`,
-			),
-			"",
-			...contentMixins,
-			`@mixin layoutStyles {`,
-			...resolved.flatMap((variants, index) => [
-				index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : [],
-
-				`@include dpi_${variants.variant.name}.layoutStyles;`,
-
-				index !== 0 ? ["}"] : [],
-				"",
-			]),
-			`}`,
-			"",
-			`@mixin paintingStyles {`,
-			...resolved.flatMap((variants, index) => [
-				index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : [],
-
-				`@include dpi_${variants.variant.name}.paintingStyles;`,
-
-				index !== 0 ? ["}"] : [],
-				"",
-			]),
-			`}`,
-			"",
-			`@mixin styles {`,
-			...resolved.flatMap((variants, index) => [
-				index !== 0 ? [`@media (resolution < ${variants.variant.dpi}dpi) {`] : [],
-
-				`@include dpi_${variants.variant.name}.layoutStyles;`,
-				`@include dpi_${variants.variant.name}.paintingStyles;`,
-
-				index !== 0 ? ["}"] : [],
-				"",
-			]),
-			`}`,
-			"",
-		].join("\n");
-	}
+		]),
+		"}",
+		"",
+		...(hasPaintingBoxes
+			? []
+			: [
+					"@mixin styles {",
+					...generateDensityRules(resolved, ({ variant }) => [
+						`@include dpi_${variant.name}.layoutStyles;`,
+						`@include dpi_${variant.name}.paintingStyles;`,
+						"",
+					]),
+					"}",
+					"",
+				]),
+	].join("\n");
 
 	return { scss };
 }
