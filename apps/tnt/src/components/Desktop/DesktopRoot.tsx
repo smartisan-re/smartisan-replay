@@ -71,10 +71,7 @@ export function DesktopRoot(props: DesktopRootProps): JSX.Element {
 
 		createWindow(system.apps.getByKey("browser")!, { offset: { x: -100, y: -50 } });
 		createWindow(system.apps.getByKey("app-store")!);
-		createWindow(system.apps.getByKey("note")!, {
-			initialHref: "/notes/about-project",
-			offset: { x: 100, y: 50 },
-		});
+		createWindow(system.apps.getByKey("note")!, { offset: { x: 100, y: 50 } });
 	};
 
 	const closeWindow = (id: string) => {
