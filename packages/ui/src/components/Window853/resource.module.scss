@@ -111,93 +111,93 @@
 }
 
 @mixin drawable__revone_captionbar_btn_background_selector_white {
-	@include revone_captionbar_focus_white.styles;
+	@include revone_captionbar_focus_white.paintingStyles;
 
 	&:hover {
-		@include revone_captionbar_hover_white.styles;
+		@include revone_captionbar_hover_white.paintingStyles;
 	}
 
 	&:active {
-		@include revone_captionbar_pressed_white.styles;
+		@include revone_captionbar_pressed_white.paintingStyles;
 	}
 
 	:where(.resource_window:not([data-active])) & {
-		@include revone_captionbar_unfocus_white.styles;
+		@include revone_captionbar_unfocus_white.paintingStyles;
 	}
 
 	:where(.resource_window[data-variant="dark"]) & {
-		@include revone_captionbar_focus_dark.styles;
+		@include revone_captionbar_focus_dark.paintingStyles;
 
 		&:hover {
-			@include revone_captionbar_hover_dark.styles;
+			@include revone_captionbar_hover_dark.paintingStyles;
 		}
 
 		&:active {
-			@include revone_captionbar_pressed_dark.styles;
+			@include revone_captionbar_pressed_dark.paintingStyles;
 		}
 	}
 
 	:where(.resource_window[data-variant="dark"]:not([data-active])) & {
-		@include revone_captionbar_unfocus_dark.styles;
+		@include revone_captionbar_unfocus_dark.paintingStyles;
 	}
 }
 
 @mixin drawable__revone_captionbar_red_background_selector_white {
-	@include revone_captionbar_focus_red_white.styles;
+	@include revone_captionbar_focus_red_white.paintingStyles;
 
 	&:hover {
-		@include revone_captionbar_hover_red_white.styles;
+		@include revone_captionbar_hover_red_white.paintingStyles;
 	}
 
 	&:active {
-		@include revone_captionbar_red_pressed_white.styles;
+		@include revone_captionbar_red_pressed_white.paintingStyles;
 	}
 
 	:where(.resource_window:not([data-active])) & {
-		@include revone_captionbar_unfocus_white.styles;
+		@include revone_captionbar_unfocus_white.paintingStyles;
 
 		&:hover {
-			@include revone_captionbar_hover_white.styles;
+			@include revone_captionbar_hover_white.paintingStyles;
 		}
 	}
 
 	:where(.resource_window[data-variant="dark"]) & {
-		@include revone_captionbar_focus_red_dark.styles;
+		@include revone_captionbar_focus_red_dark.paintingStyles;
 
 		&:hover {
-			@include revone_captionbar_hover_red_dark.styles;
+			@include revone_captionbar_hover_red_dark.paintingStyles;
 		}
 
 		&:active {
-			@include revone_captionbar_red_pressed_dark.styles;
+			@include revone_captionbar_red_pressed_dark.paintingStyles;
 		}
 	}
 
 	:where(.resource_window[data-variant="dark"]:not([data-active])) & {
-		@include revone_captionbar_unfocus_dark.styles;
+		@include revone_captionbar_unfocus_dark.paintingStyles;
 
 		&:hover {
-			@include revone_captionbar_hover_dark.styles;
+			@include revone_captionbar_hover_dark.paintingStyles;
 		}
 	}
 }
 
 @mixin drawable__revone_captionbar_more_background_selector_white {
 	&:hover {
-		@include revone_captionbar_more_hover_white.styles;
+		@include revone_captionbar_more_hover_white.paintingStyles;
 	}
 
 	&:active {
-		@include revone_captionbar_more_pressed_white.styles;
+		@include revone_captionbar_more_pressed_white.paintingStyles;
 	}
 
 	:where(.resource_window[data-variant="dark"]) & {
 		&:hover {
-			@include revone_captionbar_more_hover_dark.styles;
+			@include revone_captionbar_more_hover_dark.paintingStyles;
 		}
 
 		&:active {
-			@include revone_captionbar_more_pressed_dark.styles;
+			@include revone_captionbar_more_pressed_dark.paintingStyles;
 		}
 	}
 }
@@ -294,9 +294,6 @@
 
 .revone_captionbar_mouse_more {
 	@include drawable__revone_captionbar_more_background_selector_white;
-
-	// More 的图标素材只有图标尺寸，无法提供按钮高度；此值取自其他标题栏按钮的参数。
-	block-size: dp(23.3333333333);
 }
 
 .revone_captionbar_mouse_close {
@@ -309,6 +306,7 @@
 .revone_captionbar_mouse_maximize,
 .revone_captionbar_mouse_close {
 	flex-shrink: 0;
+	align-self: stretch;
 	position: relative;
 
 	inline-size: dp(40);
