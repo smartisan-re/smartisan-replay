@@ -158,6 +158,7 @@
 
 .quick_use_layout {
 	$desk_view_item_width_min: 44;
+	$indicator-width: 18;
 
 	display: grid;
 	container-type: inline-size;
@@ -165,7 +166,11 @@
 	justify-content: center;
 
 	.h_list_view {
-		$whole-slots-width: round(down, max(0px, 100cqi - dp(36)), dp($desk_view_item_width_min));
+		$whole-slots-width: round(
+			down,
+			max(0px, 100cqi - dp(2 * $indicator-width)),
+			dp($desk_view_item_width_min)
+		);
 		// 100% 是 Grid 列宽。最小槽位全部放得下时，列外的空间可用于放大图标。
 		$extra-space: calc(100cqi - 100%);
 
@@ -173,13 +178,13 @@
 		display: grid;
 		grid-auto-flow: column;
 		justify-self: center;
-		inline-size: min(100cqi, dp(36) + $whole-slots-width + $extra-space);
+		inline-size: min(100cqi, dp(2 * $indicator-width) + $whole-slots-width + $extra-space);
 		max-inline-size: max-content;
 
 		overflow-x: auto;
 		overflow-y: hidden;
 		scroll-snap-type: x mandatory;
-		scroll-padding-inline: dp(18);
+		scroll-padding-inline: dp($indicator-width);
 		scrollbar-width: none;
 
 		.left_dot,
@@ -190,7 +195,7 @@
 			inset-block: 0;
 			z-index: 1;
 			margin-block: dp(4);
-			inline-size: dp(18);
+			inline-size: dp($indicator-width);
 			display: grid;
 			place-content: center;
 			visibility: hidden;
@@ -198,10 +203,37 @@
 			&,
 			.dotGroup > span + span {
 				animation-name: showDockIndicator;
-				animation-duration: auto;
 				animation-timing-function: step-end;
 				animation-fill-mode: both;
-				animation-timeline: scroll(inline);
+			}
+
+			&[data-scroll-timeline="native"] {
+				.dotGroup,
+				.dotGroup > span + span {
+					animation-timeline: inherit;
+					animation-duration: inherit;
+				}
+			}
+
+			&[data-scroll-timeline="fallback"] {
+				// 暂停动画，以 1s 对应 1 CSS px。用按钮实测宽度换算一个图标槽位的距离。
+				$slot: calc(
+					1s * var(--scroll-item-size, 1) * #{$desk_view_item_width_min} / #{$indicator-width}
+				);
+
+				&,
+				.dotGroup > span + span {
+					animation-play-state: paused;
+					animation-delay: calc(-1s * var(--dock-dot-distance));
+				}
+
+				animation-duration: $slot;
+
+				@for $index from 2 through 3 {
+					.dotGroup > span:nth-child(#{$index}) {
+						animation-duration: calc($slot * $index);
+					}
+				}
 			}
 
 			.dotGroup,
@@ -260,11 +292,31 @@
 
 		.left_dot {
 			inset-inline-start: 0;
-			animation-range: 0px dp($desk_view_item_width_min);
 
-			@for $index from 2 through 3 {
-				.dotGroup > span:nth-child(#{$index}) {
-					animation-range: 0px dp($index * $desk_view_item_width_min);
+			&[data-scroll-timeline="fallback"] {
+				--dock-dot-distance: var(--scroll-offset);
+			}
+
+			&[data-scroll-timeline="native"] {
+				$slot: dp($desk_view_item_width_min);
+
+				&,
+				.dotGroup > span + span {
+					--dock-dot-visible: 0;
+					animation-timing-function: step-start;
+					animation-fill-mode: none;
+				}
+
+				// 常规的 0 → 阈值配合 step-end 会让动画在圆点出现时就结束。
+				// 容器变宽到无需滚动后，Chrome 和 Firefox 仍可能保留终态，导致圆点可见且可点击。
+				// 改用 step-start 在阈值处显示，并把终点移到 100% 之外，使动画始终无法结束。
+				animation-range: $slot calc(100% + $slot);
+
+				@for $index from 2 through 3 {
+					.dotGroup > span:nth-child(#{$index}) {
+						$threshold: dp($index * $desk_view_item_width_min);
+						animation-range: $threshold calc(100% + $threshold);
+					}
 				}
 			}
 
@@ -279,13 +331,20 @@
 
 		.right_dot {
 			inset-inline-end: 0;
-			animation-range: calc(100% - dp($desk_view_item_width_min)) 100%;
-			animation-direction: reverse;
 
-			@for $index from 2 through 3 {
-				.dotGroup > span:nth-child(#{$index}) {
-					animation-range: calc(100% - dp($index * $desk_view_item_width_min)) 100%;
-					animation-direction: reverse;
+			&[data-scroll-timeline="fallback"] {
+				--dock-dot-distance: var(--scroll-remaining);
+			}
+
+			&[data-scroll-timeline="native"] {
+				animation-range: calc(100% - dp($desk_view_item_width_min)) 100%;
+				animation-direction: reverse;
+
+				@for $index from 2 through 3 {
+					.dotGroup > span:nth-child(#{$index}) {
+						animation-range: calc(100% - dp($index * $desk_view_item_width_min)) 100%;
+						animation-direction: reverse;
+					}
 				}
 			}
 
@@ -339,9 +398,20 @@
 				.itemContent {
 					position: absolute;
 					inset: 0;
-					animation: dockItemEdge linear both;
-					animation-duration: auto;
-					animation-timeline: view(inline);
+					overflow: clip;
+
+					&[data-scroll-timeline="native"] {
+						animation-name: dockItemEdge;
+						animation-timing-function: linear;
+						animation-fill-mode: both;
+					}
+
+					&[data-scroll-timeline="fallback"] {
+						--visibility: min(var(--view-entry-progress), 1 - var(--view-exit-progress));
+						opacity: var(--visibility);
+						transform: scale(var(--visibility));
+						transform-origin: calc(var(--view-contain-progress) * 100%) center;
+					}
 
 					&::before {
 						content: "";

@@ -1,0 +1,19 @@
+.item[data-scroll-timeline="native"] {
+	animation-duration: auto;
+
+	&[data-axis="inline"][data-timeline="view"] {
+		animation-timeline: view(inline);
+	}
+
+	&[data-axis="block"][data-timeline="view"] {
+		animation-timeline: view(block);
+	}
+
+	&[data-axis="inline"][data-timeline="scroll"] {
+		animation-timeline: scroll(inline);
+	}
+
+	&[data-axis="block"][data-timeline="scroll"] {
+		animation-timeline: scroll(block);
+	}
+}

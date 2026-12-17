@@ -197,6 +197,27 @@ one family. Do not import it from application or styled component code.
 
 ## Component families
 
+### Animation.ScrollTimeline
+
+- `Root` renders the scroll container and provides its axis (default `block`)
+  through context. The caller supplies overflow and layout styles.
+  Pass `contentElement` to track a content wrapper that can resize independently
+  of the scroll container. The fallback does not scan the root's children.
+- `Item` exposes `data-axis` and `data-timeline` and keeps the caller's `class`.
+- On `[data-scroll-timeline="native"]`, Item binds `view()` or `scroll()` and sets
+  `animation-duration: auto`. The caller supplies keyframes, range, and timing
+  using animation longhands on the same selector.
+- On `[data-scroll-timeline="fallback"][data-timeline="view"]`, Item exposes
+  `--view-progress`, `--view-entry-progress`, `--view-contain-progress`, and
+  `--view-exit-progress` as numbers from 0 to 1. Use `measureElement` to supply
+  an untransformed box when the animation changes the item's visual bounds.
+- On `[data-scroll-timeline="fallback"][data-timeline="scroll"]`, Item exposes
+  `--scroll-progress` (0 to 1), `--scroll-offset`, `--scroll-remaining`, and
+  `--scroll-item-size` (unitless CSS pixels along the axis). The distances
+  are relative to the logical start and end, independent of scroll padding.
+- Root shares scroll and resize observation across fallback items. The caller
+  owns the visual effects.
+
 ### Popover
 
 Popover is a non-modal, anchored dialog-like surface.

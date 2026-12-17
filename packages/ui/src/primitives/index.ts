@@ -1,4 +1,5 @@
 export * from "./AlertDialog";
+export * from "./Animation";
 export * from "./ContextMenu";
 export * from "./Dialog";
 export * from "./Drawer";

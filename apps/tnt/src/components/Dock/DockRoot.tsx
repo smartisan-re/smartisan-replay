@@ -1,24 +1,35 @@
+import { Animation } from "@sos/ui/primitive";
 import clsx from "clsx";
 import { type JSX, splitProps } from "solid-js";
 import { EqualSidesLayout } from "./components/EqualSidesLayout";
 import classes from "./index853.module.scss";
+
+const MIN_WHEEL_STEP_PX = 40;
 
 export interface DockRootProps extends JSX.HTMLAttributes<HTMLDivElement> {}
 
 export function DockRoot(props: DockRootProps) {
 	const [local, others] = splitProps(props, ["class", "children"]);
 	let viewport!: HTMLDivElement;
-	let wheelGesture: { targetLeft: number; timeStamp: number } | undefined;
+	let content!: HTMLDivElement;
+	let wheelGesture: { targetLeft: number | null; timeStamp: number } | undefined;
 
 	function handleWheel(event: WheelEvent) {
-		const { deltaMode, deltaX, deltaY, timeStamp } = event;
-		if (
-			event.ctrlKey ||
-			event.shiftKey ||
-			!event.cancelable ||
-			Math.abs(deltaY) <= Math.abs(deltaX)
-		) {
+		const { deltaMode, deltaX, deltaY } = event;
+		if (event.ctrlKey || event.shiftKey) {
 			wheelGesture = undefined;
+			return;
+		}
+
+		const timeStamp = performance.now();
+		const previous =
+			wheelGesture && timeStamp - wheelGesture.timeStamp <= 150 ? wheelGesture : undefined;
+		// 只转换明显的纵向滚轮步进。出现横滑或细小增量后，整段手势都交给浏览器。
+		const discrete =
+			deltaMode !== WheelEvent.DOM_DELTA_PIXEL ||
+			(Number.isInteger(deltaY) && Math.abs(deltaY) >= MIN_WHEEL_STEP_PX);
+		if (!event.cancelable || deltaX !== 0 || !discrete || previous?.targetLeft === null) {
+			wheelGesture = { timeStamp, targetLeft: null };
 			return;
 		}
 
@@ -36,12 +47,11 @@ export function DockRoot(props: DockRootProps) {
 			distance *= clientWidth;
 		}
 
-		const previousTarget =
-			wheelGesture && timeStamp - wheelGesture.timeStamp <= 150
-				? wheelGesture.targetLeft
-				: scrollLeft;
-		const targetLeft = Math.min(maxLeft, Math.max(0, previousTarget + distance));
-		wheelGesture = { targetLeft, timeStamp };
+		const targetLeft = Math.min(
+			maxLeft,
+			Math.max(0, (previous?.targetLeft ?? scrollLeft) + distance),
+		);
+		wheelGesture = { timeStamp, targetLeft };
 		event.preventDefault();
 		viewport.scrollTo({ left: targetLeft });
 	}
@@ -54,9 +64,17 @@ export function DockRoot(props: DockRootProps) {
 			</EqualSidesLayout.Leading>
 
 			<EqualSidesLayout.Center class={classes.quick_use_layout}>
-				<div ref={viewport} class={clsx(classes.h_list_view)} onWheel={handleWheel}>
-					<button
-						type="button"
+				<Animation.ScrollTimeline.Root
+					axis="inline"
+					contentElement={() => content}
+					ref={viewport}
+					class={classes.h_list_view}
+					onWheel={handleWheel}
+				>
+					<Animation.ScrollTimeline.Item
+						timeline="scroll"
+						// @ts-expect-error Item is typed as a div, but useRender supports button at runtime.
+						render="button"
 						class={classes.left_dot}
 						aria-label="向前滚动"
 						onClick={() => viewport.scrollTo({ left: 0, behavior: "smooth" })}
@@ -66,10 +84,14 @@ export function DockRoot(props: DockRootProps) {
 							<span />
 							<span />
 						</span>
-					</button>
-					<div class={classes.h_list_view_content}>{local.children}</div>
-					<button
-						type="button"
+					</Animation.ScrollTimeline.Item>
+					<div ref={content} class={classes.h_list_view_content}>
+						{local.children}
+					</div>
+					<Animation.ScrollTimeline.Item
+						timeline="scroll"
+						// @ts-expect-error Item is typed as a div, but useRender supports button at runtime.
+						render="button"
 						class={classes.right_dot}
 						aria-label="向后滚动"
 						onClick={() => viewport.scrollTo({ left: viewport.scrollWidth, behavior: "smooth" })}
@@ -79,8 +101,8 @@ export function DockRoot(props: DockRootProps) {
 							<span />
 							<span />
 						</span>
-					</button>
-				</div>
+					</Animation.ScrollTimeline.Item>
+				</Animation.ScrollTimeline.Root>
 			</EqualSidesLayout.Center>
 
 			<EqualSidesLayout.Trailing class={classes.function_layout_right_new}>
