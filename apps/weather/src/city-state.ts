@@ -1,8 +1,8 @@
 import { createSignal } from "solid-js";
 import type { City } from "./model";
-import { DEFAULT_CITY } from "./preset-cities.ts";
+import { DEFAULT_CITIES } from "./preset-cities.ts";
 
-const [cities, setCities] = createSignal<City[]>([DEFAULT_CITY]);
+const [cities, setCities] = createSignal<City[]>([...DEFAULT_CITIES]);
 
 export { cities };
 
