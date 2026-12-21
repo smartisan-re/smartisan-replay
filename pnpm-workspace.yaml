@@ -43,4 +43,5 @@ allowBuilds:
 patchedDependencies:
   "@solidjs/router@0.15.4": packages/router/patches/@solidjs__router@0.15.4.patch
   modern-screenshot@4.7.0: apps/note/patches/modern-screenshot@4.7.0.patch
+  prosemirror-dropcursor@1.8.2: apps/note/patches/prosemirror-dropcursor@1.8.2.patch
   replaywebpage@2.4.6: packages/web-archive/patches/replaywebpage@2.4.6.patch

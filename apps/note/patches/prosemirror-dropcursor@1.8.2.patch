@@ -1,0 +1,66 @@
+diff --git a/dist/index.cjs b/dist/index.cjs
+--- a/dist/index.cjs
++++ b/dist/index.cjs
+@@ -28,6 +28,7 @@
+     this.width = (_a = options.width) !== null && _a !== void 0 ? _a : 1;
+     this.color = options.color === false ? undefined : options.color || "black";
+     this["class"] = options["class"];
++    this.getExternalSlice = options.getExternalSlice;
+     this.handlers = ["dragover", "dragend", "drop", "dragleave"].map(function (name) {
+       var handler = function handler(e) {
+         _this[name](e);
+@@ -156,8 +157,9 @@
+       var disabled = typeof disableDropCursor == "function" ? disableDropCursor(this.editorView, pos, event) : disableDropCursor;
+       if (pos && !disabled) {
+         var target = pos.pos;
+-        if (this.editorView.dragging && this.editorView.dragging.slice) {
+-          var point = prosemirrorTransform.dropPoint(this.editorView.state.doc, target, this.editorView.dragging.slice);
++        var slice = this.editorView.dragging?.slice ?? this.getExternalSlice?.(this.editorView, event);
++        if (slice) {
++          var point = prosemirrorTransform.dropPoint(this.editorView.state.doc, target, slice);
+           if (point != null) target = point;
+         }
+         this.setCursor(target);
+diff --git a/dist/index.d.cts b/dist/index.d.cts
+--- a/dist/index.d.cts
++++ b/dist/index.d.cts
+@@ -4,4 +4,6 @@
+ interface DropCursorOptions {
++    /** Preview an external drop without changing the editor's drag state. */
++    getExternalSlice?: (view: EditorView, event: DragEvent) => NonNullable<EditorView['dragging']>['slice'] | undefined;
+     /**
+     The color of the cursor. Defaults to `black`. Use `false` to apply no color and rely only on class.
+     */
+diff --git a/dist/index.d.ts b/dist/index.d.ts
+--- a/dist/index.d.ts
++++ b/dist/index.d.ts
+@@ -4,4 +4,6 @@
+ interface DropCursorOptions {
++    /** Preview an external drop without changing the editor's drag state. */
++    getExternalSlice?: (view: EditorView, event: DragEvent) => NonNullable<EditorView['dragging']>['slice'] | undefined;
+     /**
+     The color of the cursor. Defaults to `black`. Use `false` to apply no color and rely only on class.
+     */
+diff --git a/dist/index.js b/dist/index.js
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -26,6 +26,7 @@
+         this.width = (_a = options.width) !== null && _a !== void 0 ? _a : 1;
+         this.color = options.color === false ? undefined : (options.color || "black");
+         this.class = options.class;
++        this.getExternalSlice = options.getExternalSlice;
+         this.handlers = ["dragover", "dragend", "drop", "dragleave"].map(name => {
+             let handler = (e) => { this[name](e); };
+             editorView.dom.addEventListener(name, handler);
+@@ -122,8 +123,9 @@
+             : disableDropCursor;
+         if (pos && !disabled) {
+             let target = pos.pos;
+-            if (this.editorView.dragging && this.editorView.dragging.slice) {
+-                let point = dropPoint(this.editorView.state.doc, target, this.editorView.dragging.slice);
++            let slice = this.editorView.dragging?.slice ?? this.getExternalSlice?.(this.editorView, event);
++            if (slice) {
++                let point = dropPoint(this.editorView.state.doc, target, slice);
+                 if (point != null)
+                     target = point;
+             }

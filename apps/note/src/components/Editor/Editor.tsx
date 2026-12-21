@@ -2,8 +2,10 @@ import { autoMergeListsPlugin } from "@sos/app-note/components/Editor/prosemirro
 import { autospacePlugin } from "@sos/app-note/components/Editor/prosemirror/autospace.ts";
 import {
 	createFigureCaptionPlugin,
+	createFigureDropPlugin,
 	createTrailingParagraphPlugin,
 	figureNodeView,
+	getExternalFigureSlice,
 	insertFigureAfterCurrentBlock,
 } from "@sos/app-note/components/Editor/prosemirror/figure.ts";
 import { createInlineImagePlugin } from "@sos/app-note/components/Editor/prosemirror/inline-image.ts";
@@ -93,12 +95,13 @@ export function Editor(
 						taskListEnter,
 						taskListBackspace,
 					}),
-					dropCursor(),
+					dropCursor({ color: false, getExternalSlice: getExternalFigureSlice }),
 					gapCursor(),
 					history(),
 					autospacePlugin,
 					autoMergeListsPlugin(),
 					createInlineImagePlugin(local.inlineImageRenderers),
+					createFigureDropPlugin(),
 					createFigureCaptionPlugin(),
 					createTrailingParagraphPlugin(),
 				],

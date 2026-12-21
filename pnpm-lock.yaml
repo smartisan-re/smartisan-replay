@@ -64,6 +64,7 @@ overrides:
 patchedDependencies:
   '@solidjs/router@0.15.4': a6a979f56afff9b220adc31c49b29878c36fcf415d1a7a5e445dbea22106f6ec
   modern-screenshot@4.7.0: 3fd74d43b9f7d1526e8ebd0d67389bbd2ba5c8ffc5299d045c21376f5b92fd3e
+  prosemirror-dropcursor@1.8.2: d6e44d3badb975c9bf7df0b8a6d84664d42196fc4a81c5082052d9cbc109cf03
   replaywebpage@2.4.6: 6a60915824e22a4c45485bb5070f6d932fc685a1a3460b6066be30ff15c3ed00
 
 importers:
@@ -519,7 +520,7 @@ importers:
         version: 1.7.1
       prosemirror-dropcursor:
         specifier: ^1.8.2
-        version: 1.8.2
+        version: 1.8.2(patch_hash=d6e44d3badb975c9bf7df0b8a6d84664d42196fc4a81c5082052d9cbc109cf03)
       prosemirror-gapcursor:
         specifier: ^1.4.1
         version: 1.4.1
@@ -8301,7 +8302,7 @@ snapshots:
       prosemirror-state: 1.4.4
       prosemirror-transform: 1.12.0
 
-  prosemirror-dropcursor@1.8.2:
+  prosemirror-dropcursor@1.8.2(patch_hash=d6e44d3badb975c9bf7df0b8a6d84664d42196fc4a81c5082052d9cbc109cf03):
     dependencies:
       prosemirror-state: 1.4.4
       prosemirror-transform: 1.12.0

@@ -25,6 +25,7 @@
  */
 
 $lineHeightDp: 42;
+$caret-color: #ab8a72;
 
 .notePaperLineProbe {
 	position: absolute;
@@ -40,7 +41,7 @@ $lineHeightDp: 42;
 	$text-color: #6e482f;
 
 	color: $text-color;
-	caret-color: #ab8a72;
+	caret-color: $caret-color;
 
 	outline: none;
 
@@ -274,9 +275,11 @@ $lineHeightDp: 42;
 	display: block;
 }
 
-:where(.root) :global(.prosemirror-dropcursor-block) {
-	position: relative;
+:where(.root) :global(.prosemirror-dropcursor-inline) {
+	background-color: $caret-color;
+}
 
+:where(.root) :global(.prosemirror-dropcursor-block) {
 	&::before {
 		content: "";
 		position: absolute;
