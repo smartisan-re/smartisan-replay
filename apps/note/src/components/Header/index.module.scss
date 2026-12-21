@@ -75,6 +75,7 @@
 		position: absolute;
 		inset: 100% 0 auto;
 		@include extend_title_bar_background_shadow.styles;
+		pointer-events: none;
 	}
 
 	.title_bar_start,

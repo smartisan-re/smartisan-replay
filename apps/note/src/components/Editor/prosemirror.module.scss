@@ -53,9 +53,10 @@ $lineHeightDp: 42;
 	}
 	padding-block: 0 var(--line-height);
 	padding-inline: dp(39) dp(18);
+	// 右侧纹理与中间相同，合并平铺，避免 WebKit 分别取整导致横线错位。
 	border-image-repeat: stretch round;
-	border-image-slice: 0 79 0 222 fill;
-	border-image-width: 0 dp(26.333333333333332) 0 dp(74);
+	border-image-slice: 0 0 0 222 fill;
+	border-image-width: 0 0 0 dp(74);
 
 	position: relative;
 
@@ -69,8 +70,8 @@ $lineHeightDp: 42;
 		block-size: var(--line-height);
 		@include extend_mixed_view_footer_bg.styles;
 		border-image-repeat: stretch round;
-		border-image-slice: 0 79 0 222 fill;
-		border-image-width: 0 dp(26.333333333333332) 0 dp(74);
+		border-image-slice: 0 0 0 222 fill;
+		border-image-width: 0 0 0 dp(74);
 	}
 
 	h1 {
@@ -244,7 +245,6 @@ $lineHeightDp: 42;
 }
 
 .textAutospace {
-	display: inline-block;
 	letter-spacing: 0.1875em;
 }
 

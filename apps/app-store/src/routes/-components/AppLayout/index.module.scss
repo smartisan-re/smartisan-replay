@@ -53,6 +53,9 @@
 
 		.fl_base_header {
 			position: relative;
+			z-index: 9;
+			// WebKit 会漏绘覆盖下方滚动区域的 border-image 阴影，需让标题栏整体独立合成。
+			will-change: transform;
 			padding-inline: dp(6);
 			block-size: dp(48);
 			background-color: #d93c36;
@@ -80,7 +83,6 @@
 				inset-block-start: 100%;
 				block-size: dp(70);
 				pointer-events: none;
-				z-index: 9;
 
 				@include lkp_appstore_toolbar_shadow.styles;
 			}

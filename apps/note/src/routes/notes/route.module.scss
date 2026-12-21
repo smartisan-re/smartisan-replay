@@ -7,5 +7,7 @@
 
 	.header {
 		z-index: base.$title_bar_z_index;
+		// WebKit 会漏绘覆盖下方滚动区域的 border-image 阴影，需让标题栏整体独立合成。
+		will-change: transform;
 	}
 }
