@@ -1,5 +1,6 @@
 import { Texture } from "pixi.js";
 import type { LauncherIconFamily } from "../domain/icons";
+import { skiaBlurAlpha } from "./skiaBoxBlur";
 import {
 	browserTextureCanvasFactory,
 	createTextureCanvas,
@@ -129,6 +130,23 @@ export interface OrdinaryIconShadowPass {
 
 export type IconShadowCanvasFactory = TextureCanvasFactory;
 
+function blurShadowAlpha(
+	context: CanvasRenderingContext2D,
+	{ bitmapSize, blurSigma }: OrdinaryIconShadowLayer,
+) {
+	// The following source-in fill replaces RGB, so only the mask needs blurring.
+	const pixels = context.getImageData(0, 0, bitmapSize, bitmapSize);
+	const alpha = new Uint8ClampedArray(bitmapSize * bitmapSize);
+	for (let index = 0; index < alpha.length; index++) {
+		alpha[index] = pixels.data[index * 4 + 3]!;
+	}
+	const blurred = skiaBlurAlpha(alpha, bitmapSize, bitmapSize, blurSigma);
+	for (let index = 0; index < blurred.length; index++) {
+		pixels.data[index * 4 + 3] = blurred[index]!;
+	}
+	context.putImageData(pixels, 0, 0);
+}
+
 /**
  * Cached-icon preprocessing equivalent to Launcher's Android Canvas path.
  * Each radius draws the two visible NORMAL masks before the source icon. The
@@ -156,11 +174,9 @@ export class CanvasOrdinaryIconShadowPass implements OrdinaryIconShadowPass {
 
 		for (const layer of plan.layers) {
 			const normal = createTextureCanvas(this.createCanvas, layer.bitmapSize);
-			if (!("filter" in normal.context)) {
-				throw new Error("Ordinary icon shadows require Canvas 2D filter support");
-			}
 			const sourceInset = layer.radius + layer.blurBorder;
-			normal.context.filter = `blur(${layer.blurSigma}px)`;
+			const supportsFilter = "filter" in normal.context;
+			if (supportsFilter) normal.context.filter = `blur(${layer.blurSigma}px)`;
 			drawTextureToCanvas(
 				normal.context,
 				source,
@@ -169,7 +185,11 @@ export class CanvasOrdinaryIconShadowPass implements OrdinaryIconShadowPass {
 				plan.core.size,
 				plan.core.size,
 			);
-			normal.context.filter = "none";
+			if (supportsFilter) {
+				normal.context.filter = "none";
+			} else {
+				blurShadowAlpha(normal.context, layer);
+			}
 			normal.context.globalCompositeOperation = "source-in";
 			normal.context.fillStyle = `rgba(0, 0, 0, ${layer.alpha})`;
 			normal.context.fillRect(0, 0, layer.bitmapSize, layer.bitmapSize);

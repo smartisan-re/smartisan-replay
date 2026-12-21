@@ -600,7 +600,7 @@ export class LauncherScene {
 		);
 		this.viewportTransform = initialViewport.transform;
 		await this.app.init({
-			preference: "webgl",
+			preference: ["webgl"],
 			antialias: true,
 			// Source: PageScrollAnimationRotateIcon and PageWithRenderTarget put
 			// front/back Cell planes and four-side bodies in one depth-tested queue.

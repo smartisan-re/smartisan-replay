@@ -95,55 +95,20 @@ uniform vec4 uShadowFactor4;
 
 out vec4 finalColor;
 
-vec2 sfsOffset(vec3 lightPos, vec3 planePos, float distance) {
-	float rDist2D = sqrt(
-		pow(lightPos.x - planePos.x, 2.0) +
-		pow(lightPos.y - planePos.y, 2.0)
-	);
-	float length2Icon = length(lightPos - planePos);
-	float cosTheta = rDist2D / length2Icon;
-	float cosBeta = lightPos.x / rDist2D;
-	float sinBeta = lightPos.y / rDist2D;
-	float planarLength = distance / 1000.0 * cosTheta;
-	vec2 originalOffset = vec2(planarLength * cosBeta, planarLength * sinBeta);
-	return vec2(originalOffset.x, -originalOffset.y);
-}
-
 void main(void) {
-	vec3 planePosition = vec3(vDesignPosition.x, uDesignHeight - vDesignPosition.y, 0.0);
-	float lengthFactor = uShadowLengthFactor;
-	vec4 sample1 = texture(
-		uShadowTexture1,
-		vUV + sfsOffset(uLightLoc, planePosition, uShadowFactor1.x * lengthFactor)
-	);
-	vec4 sample2 = texture(
-		uShadowTexture2,
-		vUV + sfsOffset(uLightLoc, planePosition, uShadowFactor1.y * lengthFactor)
-	);
-	vec4 sample3 = texture(
-		uShadowTexture3,
-		vUV + sfsOffset(uLightLoc, planePosition, uShadowFactor1.z * lengthFactor)
-	);
-	vec4 sample4 = texture(
-		uShadowTexture4,
-		vUV + sfsOffset(uLightLoc, planePosition, uShadowFactor1.w * lengthFactor)
-	);
-	vec4 sample5 = texture(
-		uShadowTexture5,
-		vUV + sfsOffset(uLightLoc, planePosition, uShadowFactor2.x * lengthFactor)
-	);
-	vec4 sample6 = texture(
-		uShadowTexture6,
-		vUV + sfsOffset(uLightLoc, planePosition, uShadowFactor2.y * lengthFactor)
-	);
-	vec4 sample7 = texture(
-		uShadowTexture7,
-		vUV + sfsOffset(uLightLoc, planePosition, uShadowFactor2.z * lengthFactor)
-	);
-	vec4 sample8 = texture(
-		uShadowTexture8,
-		vUV + sfsOffset(uLightLoc, planePosition, uShadowFactor2.w * lengthFactor)
-	);
+	// SFSOffset's planar distance cancels out. Normalize both positions before
+	// length() so even a mediump fallback can square their components safely.
+	vec3 light = uLightLoc / uDesignHeight;
+	vec3 plane = vec3(vDesignPosition.x, uDesignHeight - vDesignPosition.y, 0.0) / uDesignHeight;
+	vec2 offset = vec2(light.x, -light.y) / length(light - plane) * (uShadowLengthFactor / 1000.0);
+	vec4 sample1 = texture(uShadowTexture1, vUV + offset * uShadowFactor1.x);
+	vec4 sample2 = texture(uShadowTexture2, vUV + offset * uShadowFactor1.y);
+	vec4 sample3 = texture(uShadowTexture3, vUV + offset * uShadowFactor1.z);
+	vec4 sample4 = texture(uShadowTexture4, vUV + offset * uShadowFactor1.w);
+	vec4 sample5 = texture(uShadowTexture5, vUV + offset * uShadowFactor2.x);
+	vec4 sample6 = texture(uShadowTexture6, vUV + offset * uShadowFactor2.y);
+	vec4 sample7 = texture(uShadowTexture7, vUV + offset * uShadowFactor2.z);
+	vec4 sample8 = texture(uShadowTexture8, vUV + offset * uShadowFactor2.w);
 
 	float alpha = (
 		sample1.a * uShadowFactor3.x +
@@ -370,6 +335,7 @@ export class SensedIconShadowRenderer {
 			});
 			program = new GlProgram({
 				name: "launcher-sensed-icon-shadow",
+				preferredFragmentPrecision: "highp",
 				vertex: SENSED_ICON_SHADOW_VERTEX,
 				fragment: SENSED_ICON_SHADOW_FRAGMENT,
 			});

@@ -1,4 +1,5 @@
 import { defineRoute } from "@sos/router";
+import { isWebGLSupported } from "pixi.js";
 import { createSignal, onCleanup, onMount, Show } from "solid-js";
 import {
 	createLauncherControls,
@@ -48,6 +49,11 @@ export default function LauncherPage() {
 		sceneMounts?.currentScene?.dispatchSemanticCommand(command) ?? false;
 
 	onMount(() => {
+		if (!isWebGLSupported()) {
+			setSceneError("打开桌面需要 WebGL。请启用浏览器的硬件加速，或换用支持 WebGL 的浏览器。");
+			return;
+		}
+
 		const host = sceneHost();
 		const surfaceHost = appSurfaceHost();
 		const container = controlsHost();
