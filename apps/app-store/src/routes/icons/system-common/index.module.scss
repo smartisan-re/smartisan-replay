@@ -3,7 +3,7 @@
 .iconListGroup {
 	margin-block-start: dp(24);
 	display: grid;
-	justify-items: center;
+	place-items: start center;
 	grid-template-columns: repeat(auto-fit, minmax(dp(64), 1fr));
 	grid-auto-rows: dp(96);
 	gap: dp(32);

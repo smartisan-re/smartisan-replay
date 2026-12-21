@@ -1,6 +1,6 @@
 import systemCommonIconList from "@sos/packages-icons/os_common_icon.json";
 import { resolveIconUrl } from "./icon-assets";
-import { basename } from "./icon-shared";
+import { basename, type Icon } from "./icon-shared";
 
 interface CommonIconInfo {
 	name: Record<string, string>;
@@ -12,16 +12,14 @@ export function getSystemCommonIconItems() {
 		([id, group]) => {
 			const name = group.name?.zh_CN ?? group.name?.en_US ?? id;
 
-			const icons: { src: string }[] = [];
-
-			group.logo.forEach((url) => {
-				const iconSrc = resolveIconUrl(`os_common_icon/${basename(url)}`);
-
-				if (iconSrc) {
-					icons.push({
-						src: iconSrc,
-					});
-				}
+			const icons = group.logo.map((url): Icon & { id: string } => {
+				const filename = basename(url);
+				return {
+					id: filename,
+					name: name || "系统通用图标",
+					src: resolveIconUrl(`os_common_icon/${filename}`)!,
+					variants: [],
+				};
 			});
 
 			return {

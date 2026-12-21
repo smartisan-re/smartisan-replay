@@ -35,7 +35,7 @@ export default function RootLayout(props: RootLayoutProps) {
 		const separator = iconUri.indexOf(":");
 		return {
 			category: iconUri.slice(0, separator) as Services.FindIcon.RequestType["category"],
-			name: iconUri.slice(separator + 1),
+			id: iconUri.slice(separator + 1),
 		};
 	});
 	const [icon] = createResource(selection, Services.FindIcon.Query);
@@ -49,6 +49,9 @@ export default function RootLayout(props: RootLayoutProps) {
 		switch (selection()!.category) {
 			case "system":
 				navigate({ to: "/icons/system" }, { replace: true });
+				return;
+			case "systemCommon":
+				navigate({ to: "/icons/system-common" }, { replace: true });
 				return;
 			case "thirdParty":
 				navigate({ to: "/icons/third-party" }, { replace: true });
