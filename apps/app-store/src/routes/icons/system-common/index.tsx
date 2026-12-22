@@ -1,4 +1,5 @@
 import { useNavigate, useSearchParams } from "@sos/app-app-store/router.api.ts";
+import IconItem from "@sos/app-app-store/routes/-components/IconItem";
 import { Services } from "@sos/app-app-store/services";
 import { defineRoute, type RouteSearch } from "@sos/router";
 import { createResource, For } from "solid-js";
@@ -33,9 +34,9 @@ export default function SystemCommonRoute() {
 						<div class={classes.iconListGroup}>
 							<For each={iconGroup.icons}>
 								{(icon) => (
-									<button
-										type="button"
-										title={icon.name}
+									<IconItem
+										icon={icon}
+										iconOnly
 										onClick={() =>
 											navigate(
 												{
@@ -45,16 +46,7 @@ export default function SystemCommonRoute() {
 												{ scroll: false },
 											)
 										}
-									>
-										<img
-											width={256}
-											height={256}
-											alt={icon.name}
-											src={icon.src}
-											loading="lazy"
-											class={classes.iconImage}
-										/>
-									</button>
+									/>
 								)}
 							</For>
 						</div>

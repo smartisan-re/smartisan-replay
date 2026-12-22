@@ -3,24 +3,41 @@
 @use "@sos/app-app-store/resources/game_gift_content";
 
 .root {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
+	content-visibility: auto;
 
-	&:hover .icon {
-		transform: scale(1.04);
-		filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
+	&:not([data-icon-only]) {
+		display: grid;
+		justify-items: center;
+		align-content: center;
+	}
+
+	&[data-icon-only] .icon {
+		inline-size: 100%;
+		block-size: 100%;
 	}
 }
 
-.icon {
+// 纯图标按钮与图片等大，缩放按钮本身，避免 content-visibility 裁剪放大的图片。
+.root[data-icon-only],
+.root:not([data-icon-only]) .icon {
 	inline-size: dp(48);
 	aspect-ratio: 1;
-	filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.07)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.06));
-	transition:
-		transform 0.2s ease,
-		filter 0.2s ease;
+	transition: transform 0.2s ease;
+
+	// 用 Apple Pay 外观识别 WebKit。大量列表图标的静态阴影也会拖慢悬停和弹窗开关。
+	@supports not (-webkit-appearance: -apple-pay-button) {
+		filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.07)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.06));
+		transition-property: transform, filter;
+	}
+}
+
+.root[data-icon-only]:hover,
+.root:not([data-icon-only]):hover .icon {
+	transform: scale(1.04);
+
+	@supports not (-webkit-appearance: -apple-pay-button) {
+		filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
+	}
 }
 
 .name {
@@ -34,7 +51,7 @@
 	white-space: nowrap;
 }
 
-.root.withMultipleVariants .name::before {
+.name.withMultipleVariants::before {
 	content: "";
 	display: inline-block;
 	vertical-align: -0.09em;
