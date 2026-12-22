@@ -17,6 +17,7 @@ import classes from "./index.module.scss";
 import { type MagnifierPointerStart, useMagnifierContext } from "./MagnifierRoot.tsx";
 import { MagnifierSvgRender } from "./MagnifierSvgRender.tsx";
 import { useSvgContext } from "./MagnifierSvgRoot.tsx";
+import { svgSamplingExtent } from "./svgDisplacement.ts";
 import { WebGpuMagnifier } from "./WebGpuMagnifier.tsx";
 
 // Lens aperture measured in the shared 256 × 256 icon's source pixels.
@@ -25,7 +26,7 @@ const LENS_CENTER = {
 	x: (APERTURE.x + APERTURE.diameter / 2) / APERTURE.imageSize,
 	y: (APERTURE.y + APERTURE.diameter / 2) / APERTURE.imageSize,
 };
-const LENS_STYLE: JSX.CSSProperties = {
+const WEBGPU_LENS_STYLE: JSX.CSSProperties = {
 	left: `${(APERTURE.x / APERTURE.imageSize) * 100}%`,
 	top: `${(APERTURE.y / APERTURE.imageSize) * 100}%`,
 	width: `${(APERTURE.diameter / APERTURE.imageSize) * 100}%`,
@@ -77,16 +78,20 @@ function Shell(props: MagnifierShellProps) {
 			y: Math.max(0, Math.min(target.y, height - size())),
 		};
 	});
-	const diameter = () => (size() * APERTURE.diameter) / APERTURE.imageSize;
+	const aperture = createMemo(() => ({
+		x: (size() * APERTURE.x) / APERTURE.imageSize,
+		y: (size() * APERTURE.y) / APERTURE.imageSize,
+		diameter: (size() * APERTURE.diameter) / APERTURE.imageSize,
+	}));
 	const lens = createMemo(() => ({
-		x: position().x + (size() * APERTURE.x) / APERTURE.imageSize,
-		y: position().y + (size() * APERTURE.y) / APERTURE.imageSize,
-		diameter: diameter(),
+		x: position().x + aperture().x,
+		y: position().y + aperture().y,
+		diameter: aperture().diameter,
 		magnification: root.parameters.magnification,
 	}));
 	const observation = createMemo(() => {
 		const { x, y, diameter, magnification } = lens();
-		const width = diameter / magnification;
+		const width = svgSamplingExtent(diameter) / magnification;
 		return {
 			x: x + (diameter - width) / 2,
 			y: y + (diameter - width) / 2,
@@ -194,8 +199,7 @@ function Shell(props: MagnifierShellProps) {
 			data-ready={size() > 0 ? "" : undefined}
 			data-entering={entering() ? "" : undefined}
 			style={{
-				left: `${position().x}px`,
-				top: `${position().y}px`,
+				"--magnifier-position": `translate(${position().x}px, ${position().y}px)`,
 				"--magnifier-size": root.parameters.size,
 				"--entry-scale": size() > 0 ? (openingOrigin()?.width ?? 0) / size() : 0,
 				"transform-origin": `${LENS_CENTER.x * 100}% ${LENS_CENTER.y * 100}%`,
@@ -205,14 +209,16 @@ function Shell(props: MagnifierShellProps) {
 			<Show when={size() > 0}>
 				<Switch>
 					<Match when={root.parameters.backend === "svg"}>
-						<div class={classes.aperture} style={LENS_STYLE}>
-							<MagnifierSvgRender diameter={diameter()} optics={root.parameters.svg}>
-								{props.children!({ observation, bounds })}
-							</MagnifierSvgRender>
-						</div>
+						<MagnifierSvgRender aperture={aperture()} optics={root.parameters.svg}>
+							{props.children!({ observation, bounds })}
+						</MagnifierSvgRender>
 					</Match>
 					<Match when={root.parameters.backend === "webgpu"}>
-						<WebGpuMagnifier lens={lens()} optics={root.parameters.webgpu} style={LENS_STYLE} />
+						<WebGpuMagnifier
+							lens={lens()}
+							optics={root.parameters.webgpu}
+							style={WEBGPU_LENS_STYLE}
+						/>
 					</Match>
 				</Switch>
 			</Show>

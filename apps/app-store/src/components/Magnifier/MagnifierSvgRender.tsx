@@ -1,17 +1,21 @@
 import { createMemo, createUniqueId, For, type JSX, Show } from "solid-js";
 import classes from "./index.module.scss";
 import type { SvgMagnifierOptics } from "./parameters.ts";
-import { createSvgDisplacementMap, createSvgSurface } from "./svgDisplacement.ts";
+import {
+	createSvgDisplacementMap,
+	createSvgSurface,
+	SVG_SAMPLING_PADDING,
+} from "./svgDisplacement.ts";
 
 export function MagnifierSvgRender(props: {
-	diameter: number;
+	aperture: { x: number; y: number; diameter: number };
 	optics: SvgMagnifierOptics;
 	children: JSX.Element;
 }) {
 	const optics = () => props.optics;
 	const baseId = `svg-${createUniqueId()}`;
 	let version = 0;
-	const surface = createMemo(() => createSvgSurface(props.diameter, optics()));
+	const surface = createMemo(() => createSvgSurface(props.aperture.diameter, optics()));
 	const map = createMemo(() => ({
 		...createSvgDisplacementMap(surface(), optics()),
 		// Aave refreshes the filter ID when its map changes to invalidate Safari's cached output.
@@ -20,8 +24,14 @@ export function MagnifierSvgRender(props: {
 	return (
 		<>
 			<div
-				class={classes.svgRender}
-				style={{ filter: `url(#${map().id})` }}
+				class={classes.aperture}
+				style={{
+					width: `${map().extent}px`,
+					// Keep the filter at the layout origin: WebKit can offset its map by left/top.
+					transform: `translate(${props.aperture.x - SVG_SAMPLING_PADDING}px, ${props.aperture.y - SVG_SAMPLING_PADDING}px)`,
+					filter: `url(#${map().id})`,
+					"clip-path": `circle(${props.aperture.diameter / 2 + 1}px)`,
+				}}
 				inert
 				aria-hidden="true"
 			>
@@ -34,8 +44,8 @@ export function MagnifierSvgRender(props: {
 						filterUnits="userSpaceOnUse"
 						primitiveUnits="userSpaceOnUse"
 						color-interpolation-filters="sRGB"
-						x={-map().padding}
-						y={-map().padding}
+						x="0"
+						y="0"
 						width={map().extent}
 						height={map().extent}
 					>
@@ -43,8 +53,8 @@ export function MagnifierSvgRender(props: {
 							{(channel, index) => (
 								<feImage
 									href={channel.url}
-									x={-map().padding}
-									y={-map().padding}
+									x="0"
+									y="0"
 									width={map().extent}
 									height={map().extent}
 									preserveAspectRatio="none"

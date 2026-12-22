@@ -36,7 +36,7 @@ export function createMagnifierParameters(
 			ior: 1.1,
 			displacementFactor: 1.2,
 			displacementBlur: 10,
-			dispersion: 0.05,
+			dispersion: 0.1,
 			surfaceProfile: "concave",
 		},
 		// DOM replica with liquid-dom's concave surface, without lighting or tint.
@@ -47,7 +47,7 @@ export function createMagnifierParameters(
 			ior: 1.1,
 			displacementFactor: 1.2,
 			displacementBlur: 10,
-			dispersion: 0.05,
+			dispersion: 0,
 		},
 	};
 }

@@ -11,7 +11,7 @@
 
 .backdrop {
 	z-index: 1;
-	position: fixed;
+	position: absolute;
 	inset: 0;
 	background: #000000aa;
 }

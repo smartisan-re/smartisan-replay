@@ -3,7 +3,12 @@ import type { SvgMagnifierOptics } from "./parameters.ts";
 // Concave surface, slope filtering and refraction from @liquid-dom/core 0.1.1:
 // packages/core/src/shaders.ts and renderer/adaptive-blur.ts.
 // Keep slopes and coverage in floating point until the final SVG map encoding.
-const PADDING = 24;
+export const SVG_SAMPLING_PADDING = 24;
+
+export function svgSamplingExtent(diameter: number) {
+	return diameter + SVG_SAMPLING_PADDING * 2;
+}
+
 const MAP_SIZE = 512;
 const PAIR_OFFSETS = [1.4584295, 3.4039848, 5.3518057];
 const PAIR_WEIGHTS = [0.23933733, 0.1394403, 0.052710965];
@@ -108,7 +113,7 @@ export function createSvgSurface(
 	// Read reactive options once, before entering the pixel loops.
 	const { bezelWidth: requestedBezelWidth, thickness, displacementBlur } = optics;
 	const pixels = MAP_SIZE;
-	const extent = diameter + PADDING * 2;
+	const extent = svgSamplingExtent(diameter);
 	const pixelSize = extent / pixels;
 	const radius = diameter / 2;
 	const heights = new Float32Array(pixels * pixels);
@@ -145,14 +150,14 @@ export function createSvgSurface(
 		slopes[i + 1] = sy / length;
 		slopes[i + 2] = 1 / length;
 	}
-	return { heights, normals: slopes, pixels, padding: PADDING, extent };
+	return { heights, normals: slopes, pixels, extent };
 }
 
 export function createSvgDisplacementMap(
 	surface: ReturnType<typeof createSvgSurface>,
 	optics: Pick<SvgMagnifierOptics, "ior" | "displacementFactor" | "dispersion">,
 ) {
-	const { heights, normals, pixels, padding, extent } = surface;
+	const { heights, normals, pixels, extent } = surface;
 	const { ior: requestedIor, displacementFactor, dispersion } = optics;
 	const baseIor = Math.max(requestedIor, 1.0001);
 	const iors = dispersion > 0 ? [baseIor + dispersion, baseIor, baseIor - dispersion] : [baseIor];
@@ -189,5 +194,5 @@ export function createSvgDisplacementMap(
 		const url = canvas.toDataURL();
 		return { url, scale };
 	});
-	return { maps, padding, extent };
+	return { maps, extent };
 }

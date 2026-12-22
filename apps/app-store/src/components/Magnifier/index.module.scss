@@ -6,7 +6,7 @@
 
 .controls {
 	position: absolute;
-	inset-inline-end: dp(12);
+	inset-inline-start: dp(12);
 	inset-block-start: dp(12);
 	z-index: 3;
 	inline-size: 256px; // Tweakpane's default panel width.
@@ -17,10 +17,12 @@
 
 .magnifier {
 	position: absolute;
+	inset: 0 auto auto 0;
 	pointer-events: none;
 	z-index: 2;
 	inline-size: dp(var(--magnifier-size));
 	aspect-ratio: 1;
+	transform: var(--magnifier-position);
 	visibility: hidden;
 
 	&[data-ready] {
@@ -42,10 +44,7 @@
 
 @keyframes magnifierEnter {
 	from {
-		transform: scale(var(--entry-scale));
-	}
-	to {
-		transform: scale(1);
+		transform: var(--magnifier-position) scale(var(--entry-scale));
 	}
 }
 
@@ -105,13 +104,10 @@
 
 .aperture {
 	position: absolute;
+	inset: 0 auto auto 0;
 	aspect-ratio: 1;
-	clip-path: circle(calc(50% + 1px));
+	// Keep the padded input for refraction; the circular clip applies to the filtered output.
+	overflow: hidden;
 	background-color: #000;
 	pointer-events: none;
-}
-
-.svgRender {
-	position: absolute;
-	inset: 0;
 }
