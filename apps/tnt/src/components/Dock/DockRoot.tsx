@@ -63,46 +63,50 @@ export function DockRoot(props: DockRootProps) {
 				<button class={classes.function_tasks_btn} />
 			</EqualSidesLayout.Leading>
 
-			<EqualSidesLayout.Center class={classes.quick_use_layout}>
-				<Animation.ScrollTimeline.Root
-					axis="inline"
-					contentElement={() => content}
-					ref={viewport}
-					class={classes.h_list_view}
-					onWheel={handleWheel}
-				>
-					<Animation.ScrollTimeline.Item
-						timeline="scroll"
-						// @ts-expect-error Item is typed as a div, but useRender supports button at runtime.
-						render="button"
-						class={classes.left_dot}
-						aria-label="向前滚动"
-						onClick={() => viewport.scrollTo({ left: 0, behavior: "smooth" })}
+			<EqualSidesLayout.Center>
+				{/* WebKit 在同一元素上使用 anchor-size() 和容器查询时，100cqi 会按整个 Dock 的宽度计算。
+				    将查询容器放在内层，确保图标列表按左右避让后的可用宽度折叠。 */}
+				<div class={classes.quick_use_layout}>
+					<Animation.ScrollTimeline.Root
+						axis="inline"
+						contentElement={() => content}
+						ref={viewport}
+						class={classes.h_list_view}
+						onWheel={handleWheel}
 					>
-						<span class={classes.dotGroup}>
-							<span />
-							<span />
-							<span />
-						</span>
-					</Animation.ScrollTimeline.Item>
-					<div ref={content} class={classes.h_list_view_content}>
-						{local.children}
-					</div>
-					<Animation.ScrollTimeline.Item
-						timeline="scroll"
-						// @ts-expect-error Item is typed as a div, but useRender supports button at runtime.
-						render="button"
-						class={classes.right_dot}
-						aria-label="向后滚动"
-						onClick={() => viewport.scrollTo({ left: viewport.scrollWidth, behavior: "smooth" })}
-					>
-						<span class={classes.dotGroup}>
-							<span />
-							<span />
-							<span />
-						</span>
-					</Animation.ScrollTimeline.Item>
-				</Animation.ScrollTimeline.Root>
+						<Animation.ScrollTimeline.Item
+							timeline="scroll"
+							// @ts-expect-error Item is typed as a div, but useRender supports button at runtime.
+							render="button"
+							class={classes.left_dot}
+							aria-label="向前滚动"
+							onClick={() => viewport.scrollTo({ left: 0, behavior: "smooth" })}
+						>
+							<span class={classes.dotGroup}>
+								<span />
+								<span />
+								<span />
+							</span>
+						</Animation.ScrollTimeline.Item>
+						<div ref={content} class={classes.h_list_view_content}>
+							{local.children}
+						</div>
+						<Animation.ScrollTimeline.Item
+							timeline="scroll"
+							// @ts-expect-error Item is typed as a div, but useRender supports button at runtime.
+							render="button"
+							class={classes.right_dot}
+							aria-label="向后滚动"
+							onClick={() => viewport.scrollTo({ left: viewport.scrollWidth, behavior: "smooth" })}
+						>
+							<span class={classes.dotGroup}>
+								<span />
+								<span />
+								<span />
+							</span>
+						</Animation.ScrollTimeline.Item>
+					</Animation.ScrollTimeline.Root>
+				</div>
 			</EqualSidesLayout.Center>
 
 			<EqualSidesLayout.Trailing class={classes.function_layout_right_new}>

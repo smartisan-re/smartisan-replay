@@ -161,6 +161,7 @@
 	$indicator-width: 18;
 
 	display: grid;
+	block-size: 100%;
 	container-type: inline-size;
 	grid-template-columns: minmax(0, min-content);
 	justify-content: center;
