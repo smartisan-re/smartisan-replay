@@ -3,7 +3,7 @@ import authorPhotoUrl from "./rianlu.jpeg?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const rianlu_smartisan_launcher: CommunityAppsMetadata = {
-	id: "rianlu_smartisan_launcher",
+	id: "rianlu-smartisan-launcher",
 	name: "锤子桌面 by rianlu",
 	author: "rianlu",
 	authorUrl: "https://github.com/rianlu",

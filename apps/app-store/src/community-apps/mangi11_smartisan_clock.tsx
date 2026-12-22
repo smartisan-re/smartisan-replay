@@ -3,7 +3,7 @@ import authorPhotoUrl from "./mangi11.webp?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const mangi11_smartisan_clock: CommunityAppsMetadata = {
-	id: "mangi11_smartisan_clock",
+	id: "mangi11-smartisan-clock",
 	name: "锤子时钟 by 蛮吉",
 	author: "蛮吉",
 	authorUrl: "https://www.bilibili.com/video/BV1YtKj6SEMt",

@@ -3,12 +3,12 @@ import authorPhotoUrl from "./sunbelife.png?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const sunbelife_snowboard_iconpack: CommunityAppsMetadata = {
-	id: "sunbelife_snowboard_iconpack",
+	id: "sunbelife-snowboard-iconpack",
 	name: "iOS 越狱图标包 by Sunbelife",
 	author: "Sunbelife",
 	authorUrl: "https://github.com/Sunbelife",
 	url: "https://github.com/Sunbelife/Snowboard-IconPack-for-Smartisan-OS",
 	icon: iconUrl,
 	authorPhoto: authorPhotoUrl,
-	brief: "为越狱的 iOS 适配的锤子图标主题。",
+	brief: "除了锤子原版图标，还收录了部分第三方作者绘制的图标。",
 };

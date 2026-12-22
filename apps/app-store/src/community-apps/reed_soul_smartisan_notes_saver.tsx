@@ -3,7 +3,7 @@ import authorPhotoUrl from "./reed-soul.jpeg?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const reed_soul_smartisan_notes_saver: CommunityAppsMetadata = {
-	id: "reed_soul_smartisan_notes_saver",
+	id: "reed-soul-smartisan-notes-saver",
 	name: "锤子便签网页版导出插件 by reed-soul",
 	author: "reed-soul",
 	authorUrl: "https://github.com/reed-soul",

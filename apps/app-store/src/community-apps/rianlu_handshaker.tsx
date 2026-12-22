@@ -3,7 +3,7 @@ import iconUrl from "./rianlu_handshaker.png?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const rianlu_handshaker: CommunityAppsMetadata = {
-	id: "rianlu_handshaker",
+	id: "rianlu-handshaker",
 	name: "HandShaker by rianlu",
 	author: "rianlu",
 	authorUrl: "https://github.com/rianlu",

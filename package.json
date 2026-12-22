@@ -6,8 +6,8 @@
 		"prepare": "husky",
 		"typecheck": "pnpm -r --parallel --if-present typecheck",
 		"lint": "oxlint --type-aware",
-		"format": "oxfmt && node readme/scripts/format-readme.mjs",
-		"format:check": "oxfmt --check && node readme/scripts/format-readme.mjs --check",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
 		"dev": "pnpm --filter @sos/app dev",
 		"test": "pnpm -r --parallel --if-present test",
 		"build": "pnpm --filter @sos/app build"
@@ -24,10 +24,7 @@
 		"typescript": "catalog:"
 	},
 	"lint-staged": {
-		"*": [
-			"oxfmt --no-error-on-unmatched-pattern",
-			"node readme/scripts/format-readme.mjs"
-		]
+		"*": "oxfmt --no-error-on-unmatched-pattern"
 	},
 	"engines": {
 		"node": ">=24",

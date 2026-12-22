@@ -42,7 +42,7 @@ export const aboutProjectNoteDocument = {
 				text("上给这个项目点星星！"),
 			),
 			paragraph(),
-			paragraph(text("Smartisan Replay这个项目包含很多部分，当前看到的网页只是其中一个，还会有：")),
+			paragraph(text("你现在看到的网页只是 Smartisan Replay 的一部分。除此之外，还有：")),
 			{
 				type: "bullet_list",
 				content: [
@@ -51,12 +51,12 @@ export const aboutProjectNoteDocument = {
 						text("最全的锤子重绘图标收集，"),
 						link("链接↗", "https://github.com/smartisan-re/smartisan-icons"),
 						{ type: "hard_break" },
-						text("（你也可以在本网页的“"),
+						text("（你也可以在这里的「"),
 						link("应用商店", "/app-store/icons/third-party", { nativeLink: true }),
-						text("”应用里浏览这些精致的图标）"),
+						text("」里浏览这些精致的图标）"),
 					),
 					listItem(
-						text("iOS越狱主题，包含锤子图标和锁屏，"),
+						text("iOS 越狱主题，包含锤子图标主题和锁屏样式，"),
 						link("链接↗", "https://github.com/smartisan-re/smartisan-replay-ios-jailbreak"),
 					),
 				],
@@ -64,18 +64,19 @@ export const aboutProjectNoteDocument = {
 			paragraph(),
 			paragraph(
 				text(
-					"当然，在本项目之前，网络上已经有很多人做了类似的事情，比如数据归档、应用复刻等等，你可以在本网页的“",
+					"当然，早在这个项目诞生之前，就已经有很多人在做类似的事情了，比如数据归档、应用复刻等。你可以在「",
 				),
 				link("应用商店 > 社区项目", "/app-store/community", { nativeLink: true }),
-				text("”里找到这些作品。"),
+				text("」里找到他们的作品。"),
 			),
 			paragraph(),
 			paragraph(
-				text("有任何想法可以在"),
-				link("这里", "https://github.com/smartisan-re/smartisan-replay/discussions"),
-				text("反馈，或者直接给"),
-				link("我的邮箱", "mailto:realchclt@gmail.com"),
-				text("发邮件。"),
+				text("如果你有什么想法，欢迎来"),
+				link(
+					"这里",
+					"https://github.com/smartisan-re/smartisan-replay/discussions/categories/开放讨论区",
+				),
+				text("聊聊。"),
 			),
 		],
 	},

@@ -3,7 +3,7 @@ import authorPhotoUrl from "./kujicheng.jpeg?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const kujicheng_smartisan_theme_huawei: CommunityAppsMetadata = {
-	id: "kujicheng_smartisan_theme_huawei",
+	id: "kujicheng-smartisan-theme-huawei",
 	name: "Smartisan 主题 for 华为",
 	author: "KUJIcheng",
 	authorUrl: "https://github.com/KUJIcheng",

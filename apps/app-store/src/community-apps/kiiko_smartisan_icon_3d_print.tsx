@@ -3,7 +3,7 @@ import authorPhotoUrl from "./kiiko.webp?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const kiiko_smartisan_icon_3d_print: CommunityAppsMetadata = {
-	id: "kiiko_smartisan_icon_3d_print",
+	id: "kiiko-smartisan-icon-3d-print",
 	name: "锤子图标 3D 打印",
 	author: "Kiiko君",
 	authorUrl: "https://makerworld.com.cn/zh/@lixiaochichn/upload",

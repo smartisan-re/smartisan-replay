@@ -3,7 +3,7 @@ import authorPhotoUrl from "./anyuxurl.jpeg?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const anyuxurl_smartisan_notes_export: CommunityAppsMetadata = {
-	id: "anyuxurl_smartisan_notes_export",
+	id: "anyuxurl-smartisan-notes-export",
 	name: "锤子便签网页版数据导出插件 by anyuxurl",
 	author: "anyuxurl",
 	authorUrl: "https://github.com/anyuxurl",

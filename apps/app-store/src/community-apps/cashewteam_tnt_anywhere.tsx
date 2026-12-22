@@ -3,7 +3,7 @@ import iconUrl from "./cashewteam_tnt_anywhere.png?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const cashewteam_tnt_anywhere: CommunityAppsMetadata = {
-	id: "cashewteam_tnt_anywhere",
+	id: "cashewteam-tnt-anywhere",
 	name: "TNT Anywhere",
 	author: "CashewTeam",
 	authorUrl: "https://www.bilibili.com/video/BV1UCLc6dE3m",

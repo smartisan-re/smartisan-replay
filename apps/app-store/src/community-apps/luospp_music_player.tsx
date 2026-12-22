@@ -3,7 +3,7 @@ import authorPhotoUrl from "./luospp.jpeg?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const luospp_music_player: CommunityAppsMetadata = {
-	id: "luospp_music_player",
+	id: "luospp-music-player",
 	name: "锤子音乐 by luospp",
 	author: "luospp",
 	authorUrl: "https://github.com/luospp",

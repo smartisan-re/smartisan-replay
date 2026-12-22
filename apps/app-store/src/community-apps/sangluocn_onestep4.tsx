@@ -3,7 +3,7 @@ import authorPhotoUrl from "./sangluocn.jpeg?url";
 import type { CommunityAppsMetadata } from "./types.ts";
 
 export const sangluocn_onestep4: CommunityAppsMetadata = {
-	id: "sangluocn_onestep4",
+	id: "sangluocn-onestep4",
 	name: "One Step 4 (Magisk & KSU)",
 	author: "SangLuoCN",
 	authorUrl: "https://github.com/SangLuoCN",
