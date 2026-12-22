@@ -1,18 +1,18 @@
-import thirdPartyIconList from "@sos/packages-icons/icons.json";
+import { thirdPartyIcons } from "@sos/packages-icons/third-party";
 import { resolveIconUrl } from "./icon-assets";
-import { type AppIconInfo, type Icon } from "./icon-shared";
+import type { Icon } from "./icon-shared";
 
 export function getThirdPartyIconItems(): Icon[] {
-	return Object.values(thirdPartyIconList as Record<string, AppIconInfo>).map((app) => {
-		const iconList: Icon["variants"] = [];
+	return thirdPartyIcons.map((app) => {
+		const [primary, ...otherIcons] = app.icons;
+		const path = primary!.filename;
+		const variants: Icon["variants"] = [];
 
-		for (const iconItem of app.icons) {
-			if (iconItem.duplicated) continue;
-
+		for (const iconItem of otherIcons) {
 			const variantSrc = resolveIconUrl(iconItem.filename);
 
 			if (variantSrc) {
-				iconList.push({
+				variants.push({
 					src: variantSrc,
 					updateAt: iconItem.last_update_time,
 				});
@@ -21,8 +21,9 @@ export function getThirdPartyIconItems(): Icon[] {
 
 		return {
 			name: app.name,
-			src: iconList[0]!.src,
-			variants: iconList.slice(1),
+			path,
+			src: resolveIconUrl(path)!,
+			variants,
 		};
 	});
 }

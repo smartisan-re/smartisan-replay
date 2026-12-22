@@ -896,6 +896,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 24.10.4
+      sharp:
+        specifier: ^0.34.5
+        version: 0.34.5
       typescript:
         specifier: 'catalog:'
         version: 5.9.3

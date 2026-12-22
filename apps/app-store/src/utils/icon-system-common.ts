@@ -14,10 +14,12 @@ export function getSystemCommonIconItems() {
 
 			const icons = group.logo.map((url): Icon & { id: string } => {
 				const filename = basename(url);
+				const path = `os_common_icon/${filename}`;
 				return {
 					id: filename,
 					name: name || "系统通用图标",
-					src: resolveIconUrl(`os_common_icon/${filename}`)!,
+					path,
+					src: resolveIconUrl(path)!,
 					variants: [],
 				};
 			});

@@ -5,5 +5,5 @@
 		"lib": ["ES2022", "DOM", "DOM.Iterable"],
 		"types": ["vite/client"]
 	},
-	"include": ["vite/entry.ts"]
+	"include": ["vite/entry.ts", "src/**/*.ts", "generated/shadows/index.ts"]
 }

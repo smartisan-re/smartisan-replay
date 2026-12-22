@@ -1,4 +1,5 @@
 import type { Icon } from "@sos/app-app-store/utils/icon-shared.ts";
+import { getIconShadow } from "@sos/packages-icons/shadows";
 import { clsx } from "clsx";
 import { type JSX, Show, splitProps } from "solid-js";
 import classes from "./index.module.scss";
@@ -18,12 +19,9 @@ export default function IconItem(props: IconItemProps): JSX.Element {
 			title={local.iconOnly ? local.icon.name : undefined}
 			{...others}
 		>
-			<img
-				class={classes.icon}
-				src={local.icon.src}
-				alt={local.iconOnly ? local.icon.name : ""}
-				loading="lazy"
-			/>
+			<span class={classes.icon} style={getIconShadow(local.icon.path)}>
+				<img src={local.icon.src} alt={local.iconOnly ? local.icon.name : ""} loading="lazy" />
+			</span>
 			<Show when={!local.iconOnly}>
 				<span
 					class={clsx(classes.name, local.icon.variants.length > 0 && classes.withMultipleVariants)}

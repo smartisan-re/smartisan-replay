@@ -48,3 +48,13 @@ VITE_PACKAGES_ICONS_R2_BASE_URL=https://static.example.com/icons
 ```
 
 `VITE_PACKAGES_ICONS_R2_BASE_URL` 必须包含与 `PACKAGES_ICONS_R2_PREFIX` 相同的路径前缀。R2 模式会在 Vite 编译阶段从该地址读取 `manifest.json` 并嵌入图标映射，运行时不会请求 manifest，也不依赖本地 `packages/icons/dist`。Launcher 和应用入口使用的核心图标仍保留在本地产物中。
+
+## 图标阴影生成
+
+图标的阴影最早通过 `drop-shadow()` 实现，但在大列表的场景下，滤镜拖慢了整个 WebKit，故选择预生成阴影。
+
+```sh
+pnpm --filter @sos/packages-icons generate:shadows
+```
+
+更新图标源文件后，单独运行此命令并一同提交 `generated/shadows/`。阴影雪碧图由应用打包，不上传到 R2。
