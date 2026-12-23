@@ -28,11 +28,6 @@
 	},
 	"engines": {
 		"node": ">=24",
-		"pnpm": ">=9.15.0"
-	},
-	"pnpm": {
-		"overrides": {
-			"cn-font-split@7.4.3>koffi": "2.16.3"
-		}
+		"pnpm": ">=11.0.0"
 	}
 }
