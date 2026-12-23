@@ -3,7 +3,7 @@ import { createArchivePages, type ArchivePage } from "@sos/web-archive";
 const archiveSourceType = import.meta.env.VITE_APP_BROWSER_ARCHIVE_SOURCE ?? "r2";
 const archiveBaseUrl =
 	archiveSourceType === "local"
-		? "/replay/archive"
+		? "/replay/web-archives"
 		: import.meta.env.VITE_APP_BROWSER_ARCHIVE_R2_BASE_URL;
 
 if (!archiveBaseUrl) {

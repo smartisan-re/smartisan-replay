@@ -8,7 +8,8 @@
 		"./vite": "./vite/index.ts"
 	},
 	"scripts": {
-		"typecheck": "tsc -b --noEmit"
+		"typecheck": "tsc -b --noEmit",
+		"upload": "node --env-file-if-exists=../../.env --experimental-strip-types scripts/upload.ts"
 	},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",

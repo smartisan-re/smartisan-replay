@@ -6,14 +6,14 @@ import send from "send";
 import type { Plugin } from "vite";
 import { archiveManifests } from "../src/manifest.ts";
 import {
-	bundleChanghuxiPatch,
-	changhuxiPatchPath,
 	archivePatchesDirectory,
+	bundleReplayPagePatch,
+	replayPagePatches,
 } from "./replay-page-patches.ts";
 
 const require = createRequire(import.meta.url);
 const REPLAYWEBPAGE_PUBLIC_PATH = "/replay/";
-const ARCHIVE_PATH = path.resolve(import.meta.dirname, "../archive");
+const ARCHIVE_PATH = path.resolve(import.meta.dirname, "../web-archives");
 
 interface ReplayAsset {
 	filePath: string;
@@ -25,8 +25,8 @@ interface ReplayAsset {
 
 export function replayWebpageAssetsPlugin(): Plugin {
 	const replayWebpageRoot = path.dirname(require.resolve("replaywebpage/index.html"));
-	let isUsingLocalArchives = false;
-	const replayAssets = {
+	const archiveAssets = new Map<string, ReplayAsset>();
+	const replayAssets: Record<string, ReplayAsset> = {
 		"patches/navigation.js": {
 			filePath: path.join(archivePatchesDirectory, "navigation.js"),
 			contentType: "text/javascript",
@@ -57,29 +57,7 @@ export function replayWebpageAssetsPlugin(): Plugin {
 			cacheControl: "no-cache",
 			outputName: "replay/sw.js",
 		},
-	} as const satisfies Record<string, ReplayAsset>;
-
-	function getAssets(): Record<string, ReplayAsset> {
-		if (!isUsingLocalArchives) {
-			return replayAssets;
-		}
-
-		const assets: Record<string, ReplayAsset> = { ...replayAssets };
-		for (const archive of archiveManifests) {
-			assets[`archive/${archive.fileName}`] = {
-				filePath: path.resolve(ARCHIVE_PATH, archive.fileName),
-				contentType: "application/octet-stream",
-				cacheControl: "public, max-age=31536000, immutable",
-				range: true,
-				outputName: `replay/archive/${archive.fileName}`,
-			};
-		}
-		return assets;
-	}
-
-	function getAsset(assetName: string): ReplayAsset | undefined {
-		return getAssets()[assetName];
-	}
+	};
 
 	function sendAsset(request: IncomingMessage, response: ServerResponse, asset: ReplayAsset) {
 		send(request, path.basename(asset.filePath), {
@@ -105,7 +83,19 @@ export function replayWebpageAssetsPlugin(): Plugin {
 	return {
 		name: "@sos/web-archive:replaywebpage-assets",
 		configResolved(config) {
-			isUsingLocalArchives = config.env.VITE_APP_BROWSER_ARCHIVE_SOURCE === "local";
+			if (config.env.VITE_APP_BROWSER_ARCHIVE_SOURCE !== "local") {
+				return;
+			}
+			for (const { fileName } of archiveManifests) {
+				const assetName = `web-archives/${fileName}`;
+				archiveAssets.set(assetName, {
+					filePath: path.join(ARCHIVE_PATH, fileName),
+					contentType: "application/octet-stream",
+					cacheControl: "public, max-age=31536000, immutable",
+					range: true,
+					outputName: `replay/${assetName}`,
+				});
+			}
 		},
 		configureServer(server) {
 			server.middlewares.use(async (request, response, next) => {
@@ -116,9 +106,10 @@ export function replayWebpageAssetsPlugin(): Plugin {
 
 				const requestPathname = new URL(request.url, "http://localhost").pathname;
 				const assetName = requestPathname.slice(REPLAYWEBPAGE_PUBLIC_PATH.length) || "index.html";
-				if (assetName === changhuxiPatchPath) {
+				const patch = replayPagePatches.get(assetName);
+				if (patch) {
 					try {
-						const source = await bundleChanghuxiPatch();
+						const source = await bundleReplayPagePatch(patch);
 						response.setHeader("Content-Type", "text/javascript");
 						response.setHeader("Cache-Control", "no-cache");
 						response.end(source);
@@ -127,7 +118,7 @@ export function replayWebpageAssetsPlugin(): Plugin {
 					}
 					return;
 				}
-				const asset = getAsset(assetName);
+				const asset = replayAssets[assetName] ?? archiveAssets.get(assetName);
 				if (!asset) {
 					next();
 					return;
@@ -137,17 +128,27 @@ export function replayWebpageAssetsPlugin(): Plugin {
 			});
 		},
 		async generateBundle() {
-			this.emitFile({
-				type: "asset",
-				fileName: `replay/${changhuxiPatchPath}`,
-				source: await bundleChanghuxiPatch(),
-			});
-			for (const asset of Object.values(getAssets())) {
+			for (const [name, entry] of replayPagePatches) {
+				this.emitFile({
+					type: "asset",
+					fileName: `replay/${name}`,
+					source: await bundleReplayPagePatch(entry),
+				});
+			}
+			for (const asset of Object.values(replayAssets)) {
 				this.emitFile({
 					type: "asset",
 					fileName: asset.outputName,
 					source: fs.readFileSync(asset.filePath),
 				});
+			}
+		},
+		async writeBundle({ dir }) {
+			// WACZ files can exceed Node's single-read limit. Copy them outside the bundle.
+			for (const asset of archiveAssets.values()) {
+				const outputPath = path.join(dir!, asset.outputName);
+				await fs.promises.mkdir(path.dirname(outputPath), { recursive: true });
+				await fs.promises.copyFile(asset.filePath, outputPath);
 			}
 		},
 	};

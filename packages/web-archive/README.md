@@ -1,0 +1,98 @@
+# @sos/web-archive
+
+管理浏览器应用的网页归档清单、回放补丁和 ReplayWeb.page 静态资源。浏览器首页和承载回放的 [ReplayWebPage 组件](../../apps/browser/src/components/ArchiveWebPage/ReplayWebPage.tsx) 由 `@sos/app-browser` 维护。
+
+## 本地回放
+
+将 WACZ 文件放到本包的 [web-archives/](web-archives/) 目录。文件不随 Git 分发，文件名须与 [src/manifest.ts](src/manifest.ts) 一致。
+
+| 文件                              | 内容                                                        |
+| --------------------------------- | ----------------------------------------------------------- |
+| `smartisan_com.wacz`              | 锤子科技主站，包含手机、TNT、Smartisan OS、旅行箱及其他页面 |
+| `changhuxi_com.wacz`              | 畅呼吸，两款空气净化器和智能落地式加湿器共用一个首页入口    |
+| `smartisan-os-1x-standalone.wacz` | Smartisan OS 1.x 历史页面，部分恢复                         |
+| `smartisan-os-4x-standalone.wacz` | Smartisan OS 4.x 历史页面，部分恢复                         |
+
+在仓库根目录的 `.env.development.local` 中设置：
+
+```dotenv
+VITE_APP_BROWSER_ARCHIVE_SOURCE=local
+```
+
+在仓库根目录运行 `pnpm dev`，从 `/browser/` 的新标签页打开归档。开发服务器从 `/replay/web-archives/` 按需读取文件。只检查一个站点时可以只放对应文件；本地模式下构建会读取清单中的全部文件并输出到 `dist/replay/web-archives/`。
+
+## 归档制作
+
+以下是现有归档的处理记录。录制使用 ArchiveWeb.page，补录、打包和验证使用针对各站点编写的一次性脚本，不随包分发，也不在 Vite 构建时执行。
+
+### 主站与畅呼吸
+
+1. **录制。** 用 ArchiveWeb.page 浏览器扩展录制并导出 WACZ，保留原始导出文件。当前两份归档的原件由 ArchiveWeb.page 0.17.3（warcio.js 2.4.12）生成。
+2. **盘点。** 用 Python 和 Node.js 从 HTML、CSS、JS 及 JSON 中提取资源地址，与 WACZ 的 CDX 索引比对。保留区分资源变体的查询参数，去掉不随请求发送的 URL 片段。静态引用只作为候选，结合实际回放请求确认哪些资源需要补录。
+3. **补录。** 用 Playwright 驱动 Chromium，分别以桌面和移动视口进入页面，改变宽度和像素密度，滚动到底，切换子页面和产品型号。部分原站只在首次加载时选择布局，仅缩放已打开的窗口会漏录。用 curl 和 Python 的 `http.client` 请求缺失的原始地址，核对状态码、内容类型、文件内容及可用的摘要。主站还补录了 `/r1` 等短地址的重定向和落地页，让回放从原始入口开始。
+4. **打包与去重。** 用 Python 的 `zipfile` 和 `gzip` 处理 `archive/data.warc.gz`，把补录的请求与响应写入独立的 `*-supplement.warc.gz`。对确认内容相同的重复响应使用 WARC `revisit` 记录，保留各自的 URL、时间和响应头，正文引用同一归档内的原始响应。不以文件名相似为由替换资源。
+5. **清理录制数据。** 从 WARC 和 CDX 中移除统计上报请求及对应的响应或 `revisit` 记录，保留原站引用的脚本。删除录制的 `Cookie`、`Set-Cookie` 和 `X-Wabac-Preset-Cookie` 头，重新计算受影响记录的长度与摘要。原始导出文件仅作私有备份，不用于发布。
+6. **重建索引。** 按写入后的 WARC 记录偏移和长度重建 CDX。主站使用分块压缩的 `indexes/index.cdx.gz` 和 `indexes/index.idx`，畅呼吸使用 `indexes/index.cdx`。更新 `datapackage.json` 中的大小、摘要和 `modified`，重新生成 `datapackage-digest.json`。
+7. **验证后替换。** 先输出新文件，校验包内资源摘要及索引指向的记录，再用项目的 ReplayWeb.page 对照新旧文件。检查正文、图片、视频分段请求、子页面导航和窗口缩放。主站去重时还逐项比较了 1,953 个资源的回放正文摘要，其中 119 个视频另行比较了 Range 响应。
+
+### 历史 OS 页面
+
+OS 1.x 和 4.x 是从 Internet Archive 的 Wayback Machine 等来源恢复的独立归档，不合入主站。它们组合了不同时期的原始资源，重建了 HTTP 响应头，资源来源记录在 `WARC-Source-URI` 中。两份文件均使用 `indexes/index.cdx`，都不是完整的单次快照。
+
+- **OS 1.x**：首页入口 `http://www.smartisan.com/#/os` 使用 2014 年 10 月的站点框架和 2015 年 1 月的正文模板。另有一份 2015 年 7 月的页面，不单列入口。首屏背景、标题和介绍图缺失，原站又将文字移出屏幕，因此首屏留白。正文找回了 15 张配图中的 14 张，缺少便签；回放补丁让高清屏也使用现存的 1x 图。
+- **OS 4.x**：除历史页面和资源外，还从主站归档的坚果 Pro 2 目录复制了 46 个文件名和内容摘要均匹配的图片、视频，按 OS 页面的原始 URL 收录。回放不依赖主站归档。
+
+## 更新与发布
+
+在 [src/manifest.ts](src/manifest.ts) 中按归档文件维护入口。新增文件时同步更新 [web-archives/.gitignore](web-archives/.gitignore)。`pages` 是浏览器要展示的入口，不是归档内所有页面的列表。
+
+- `version` 使用最终 WACZ 文件的完整 MD5（32 位小写十六进制）。每次打包完成后计算一次并写入清单，构建时不再计算。在 macOS 上可从仓库根目录运行 `md5 -q packages/web-archive/web-archives/smartisan_com.wacz`。
+- `url` 是实际打开的原始地址，保留站内路由需要的片段；`ts` 是入口的回放时间戳（UTC）。补录其他资源不改变原入口的捕获时间。
+
+### 上传到 R2
+
+安装 `rclone`，在仓库根目录的 `.env` 或当前终端环境中配置：
+
+```dotenv
+CLOUDFLARE_ACCOUNT_ID=your-account-id
+CLOUDFLARE_R2_ACCESS_KEY_ID=your-access-key-id
+CLOUDFLARE_R2_SECRET_ACCESS_KEY=your-secret-access-key
+
+PACKAGES_WEB_ARCHIVE_R2_BUCKET=your-bucket-name
+PACKAGES_WEB_ARCHIVE_R2_REMOTE=r2
+PACKAGES_WEB_ARCHIVE_R2_PREFIX=web-archives
+```
+
+前三项与图标上传脚本共用。`PACKAGES_WEB_ARCHIVE_R2_BUCKET` 只填写桶名。`PACKAGES_WEB_ARCHIVE_R2_REMOTE` 是临时 remote 名称，默认值为 `r2`，无需运行 `rclone config`。
+
+`PACKAGES_WEB_ARCHIVE_R2_PREFIX` 指定桶内的上传目录，默认为 `web-archives`。支持多级路径，首尾不加 `/`。此配置不影响本地目录。
+
+在仓库根目录运行：
+
+```sh
+pnpm --filter @sos/web-archive upload
+```
+
+[上传脚本](scripts/upload.ts) 按清单将本地 `web-archives/` 中的 WACZ 逐个复制到指定的上传目录。同名文件有变化时会更新，不删除其他对象。应用构建不会触发上传。
+
+### 远端回放
+
+默认使用 R2。在仓库根目录的环境配置或部署环境中设置：
+
+```dotenv
+VITE_APP_BROWSER_ARCHIVE_SOURCE=r2
+VITE_APP_BROWSER_ARCHIVE_R2_BASE_URL=https://static.example.com/web-archives
+```
+
+将示例地址换成归档目录的公开地址，路径须包含 `PACKAGES_WEB_ARCHIVE_R2_PREFIX` 指定的前缀。R2 模式只打包回放程序和补丁。跨域访问时，确认站点能读取归档的 HEAD 和 GET 响应，以及 Range 请求返回的 `206 Partial Content` 和 `Content-Range`。
+
+[createArchivePages](src/archive.ts) 在归档地址后加上 `?v=<version>`。ReplayWeb.page 根据完整地址区分 IndexedDB 中的索引。替换文件时同步更新版本号，否则访问过的用户可能用旧偏移读取新文件。查询参数不保留旧文件，发布时应避免在用户读取过程中覆盖同名对象。
+
+## 回放补丁
+
+- [archive-patches/](archive-patches/) 修改回放时的页面行为，不改写 WACZ。公共脚本静音归档页面的控制台输出，并限制跨站导航。站点脚本通过 [vite/replay-page-patches.ts](vite/replay-page-patches.ts) 注册，再将对应的 `/replay/patches/…` 路径加入归档的 `injectScripts`。
+- [patches/](patches/) 存放 ReplayWeb.page 本身的 pnpm 补丁，由 [pnpm-workspace.yaml](../../pnpm-workspace.yaml) 注册。升级依赖时检查重试按钮、回放 iframe 布局和 WebKit 脚本重写兼容性。还要在桌面触发 `window.load` 后首次打开浏览器，确认按需加载的 ReplayWeb.page 能注册 Service Worker 并正常回放，不会一直等待已触发的 `load` 事件。
+
+部分响应式补丁依赖录制时的 Webpack 模块编号。更换原站脚本后，检查相应模块和页面行为，尤其是窗口宽度跨过 736px 时的布局切换。调试原站日志时，可临时打开 [console.js](archive-patches/console.js) 中的 `enableConsole`。
+
+回放库会保存首次加载时的注入脚本列表。增删脚本后，旧环境可能仍使用旧列表；可在独立浏览器配置中对照首次加载。若手动删除 IndexedDB 后出现 `The database connection is closing`，在开发者工具中停止 `/replay/` 下的 Service Worker，再刷新整个页面。

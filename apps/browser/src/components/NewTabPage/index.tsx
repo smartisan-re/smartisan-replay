@@ -2,9 +2,18 @@ import iconChanghuxiCom from "@sos/app-browser/assets/changhuxi_com.png?url";
 import iconSmartisanCom from "@sos/app-browser/assets/smartisan_com.png?url";
 import { archivePages } from "@sos/app-browser/utils/archive";
 import { createEffect, For } from "solid-js";
-import { createArchiveWebTabContent, createIframeTabContent } from "../Browser/browser-routes";
+import { createArchiveWebTabContent } from "../Browser/browser-routes";
 import { useTabContentRootContext } from "../Browser/TabContent/TabContentRootContext";
 import classes from "./index.module.scss";
+
+const navigationGroups = [
+	archivePages.filter((page) => page.category === "hardware"),
+	archivePages
+		.filter((page) => page.category === "os")
+		.sort((a, b) => b.title.localeCompare(a.title, "en", { numeric: true })),
+	archivePages.filter((page) => page.category === "accessories"),
+	archivePages.filter((page) => page.category === "other"),
+];
 
 export function NewTabPage() {
 	const tabContentRootContext = useTabContentRootContext();
@@ -24,46 +33,32 @@ export function NewTabPage() {
 					</div>
 				</div>
 
-				<div class={classes.RecyclerView}>
-					<For each={archivePages}>
-						{(archivePage) => (
-							<button
-								type="button"
-								class={classes.item_navigation_website}
-								onClick={() =>
-									tabContentRootContext.navigate(createArchiveWebTabContent(archivePage.id))
-								}
-							>
-								<div
-									class={classes.ic_container}
-									style={{
-										background: `center / cover no-repeat url(${archivePage.id === "changhuxi" ? iconChanghuxiCom : iconSmartisanCom})`,
-									}}
-								/>
-
-								<div class={classes.title}>{archivePage.title}</div>
-							</button>
-						)}
-					</For>
-					<button
-						type="button"
-						class={classes.item_navigation_website}
-						onClick={() =>
-							tabContentRootContext.navigate(
-								createIframeTabContent("https://smartisandict.youdao.com/dict?q=坚果"),
-							)
-						}
-					>
-						<div
-							class={classes.ic_container}
-							style={{
-								background: `center / cover no-repeat url(${iconSmartisanCom})`,
-							}}
-						/>
-
-						<div class={classes.title}>在线词典</div>
-					</button>
-				</div>
+				<For each={navigationGroups}>
+					{(group) => (
+						<div class={classes.RecyclerView}>
+							<For each={group}>
+								{(page) => (
+									<button
+										type="button"
+										class={classes.item_navigation_website}
+										title={page.title}
+										onClick={() =>
+											tabContentRootContext.navigate(createArchiveWebTabContent(page.id))
+										}
+									>
+										<div
+											class={classes.ic_container}
+											style={{
+												background: `center / cover no-repeat url(${page.id === "changhuxi" ? iconChanghuxiCom : iconSmartisanCom})`,
+											}}
+										/>
+										<div class={classes.title}>{page.title}</div>
+									</button>
+								)}
+							</For>
+						</div>
+					)}
+				</For>
 			</div>
 		</div>
 	);

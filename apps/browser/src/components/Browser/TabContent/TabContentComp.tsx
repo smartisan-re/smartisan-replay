@@ -85,7 +85,7 @@ function ArchiveWebTabContent(props: ArchiveWebTabContentProps) {
 				<Show when={archivePage().source} fallback={<div>归档文件来源未配置</div>}>
 					<ReplayWebPage
 						source={archivePage().source}
-						url={archivePage().replayUrl}
+						url={archivePage().url}
 						config={archivePage().config}
 						ts={archivePage().ts}
 						embed="replayonly"

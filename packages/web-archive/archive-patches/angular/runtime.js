@@ -1,6 +1,6 @@
 // These archived sites use Webpack 3 JSONP and Angular's production AOT runtime.
 // Intercept factories before execution; no Angular debug APIs are available.
-export function createRuntime({ entry, core, platform, rootModule }) {
+export function createRuntime({ entry, core, platform, platformFactory, rootModule }) {
 	const moduleHooks = new Map();
 	const bootstrapHooks = [];
 	let jsonp;
@@ -28,7 +28,7 @@ export function createRuntime({ entry, core, platform, rootModule }) {
 						// abstract base here; intercept the concrete instance, not its base.
 						const platformExports = require(platform);
 						require(rootModule);
-						const instance = platformExports.j();
+						const instance = platformExports[platformFactory]();
 						const { NgZone, ApplicationRef } = require(core);
 						const bootstrap = instance.bootstrapModuleFactory;
 						instance.bootstrapModuleFactory = function (...args) {

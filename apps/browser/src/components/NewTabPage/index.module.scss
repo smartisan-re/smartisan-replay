@@ -13,6 +13,11 @@
 @use "@sos/app-browser/resources/action_cancel_pressed";
 @use "@sos/app-browser/resources/action_cancel_disabled";
 
+$header-padding-start: 50;
+$header-padding-end: 6;
+$header-spacing: 26;
+$search-bar-height: 48;
+
 .root {
 	block-size: 100%;
 	overflow: auto;
@@ -26,9 +31,7 @@
 }
 
 .navHeader {
-	position: sticky;
-	inset-block-start: 0;
-	padding-block: dp(50) dp(6);
+	padding-block: dp($header-padding-start) dp($header-padding-end);
 	display: grid;
 	grid-auto-flow: row;
 	grid-auto-rows: auto;
@@ -36,18 +39,15 @@
 	background-color: white;
 
 	.search_engine_icon {
-		margin-block-start: dp(26);
-		inline-size: dp(250);
-		block-size: dp(90);
-
-		@include poker_icon.paintingStyles;
+		margin-block-start: dp($header-spacing);
+		@include poker_icon.styles;
 	}
 
 	.search_bar_home {
-		margin-block-start: dp(26);
+		margin-block-start: dp($header-spacing);
 		inline-size: 100%;
 		position: relative;
-		block-size: dp(48);
+		block-size: dp($search-bar-height);
 		background-color: white;
 		border: dp(0.6700001) solid #0000001a;
 		border-radius: dp(24);
@@ -66,8 +66,8 @@
 
 		input {
 			inline-size: 100%;
-			block-size: dp(48);
-			line-height: dp(48);
+			block-size: dp($search-bar-height);
+			line-height: dp($search-bar-height);
 			padding-inline-start: dp(42);
 			font-size: sp(16);
 			color: #000000cc;
@@ -92,15 +92,29 @@
 			}
 		}
 	}
+}
 
-	&::after {
-		content: "";
-		display: block;
-		position: absolute;
-		inset-inline: 0;
-		inset-block-start: 100%;
-		block-size: dp(24);
-		@include mask_top.paintingStyles;
+@container (height >= 560px) {
+	.root {
+		$header-height: $header-padding-start + $header-spacing * 2 + poker_icon.$block-size +
+			$search-bar-height + $header-padding-end;
+		scroll-padding-block-start: dp($header-height + mask_top.$block-size);
+	}
+
+	.navHeader {
+		position: sticky;
+		inset-block-start: 0;
+
+		&::after {
+			content: "";
+			display: block;
+			position: absolute;
+			inset-inline: 0;
+			inset-block-start: 100%;
+			block-size: dp(mask_top.$block-size);
+			pointer-events: none;
+			@include mask_top.paintingStyles;
+		}
 	}
 }
 
@@ -110,9 +124,13 @@
 	text-align: center;
 
 	display: grid;
-	grid-template-columns: repeat(auto-fit, dp(82));
+	grid-template-columns: repeat(auto-fill, dp(82));
 	gap: dp(12) 0;
 	justify-content: center;
+
+	& + & {
+		padding-block-start: 0;
+	}
 }
 
 .item_navigation_website {
@@ -132,10 +150,11 @@
 	}
 
 	.title {
-		padding-inline: dp(3);
+		padding-inline: dp(6);
 		text-align: center;
 		margin-block: dp(16) dp(9);
 		white-space: nowrap;
+		overflow: hidden;
 		text-overflow: ellipsis;
 		font-size: dp(12);
 		font-weight: bold;
