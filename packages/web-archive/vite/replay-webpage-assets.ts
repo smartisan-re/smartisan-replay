@@ -120,6 +120,13 @@ export function replayWebpageAssetsPlugin(): Plugin {
 				}
 				const asset = replayAssets[assetName] ?? archiveAssets.get(assetName);
 				if (!asset) {
+					// Vite's SPA fallback returns index.html with 200, which ReplayWeb.page
+					// persists as an empty archive index even after the file becomes available.
+					if (assetName.startsWith("web-archives/")) {
+						response.statusCode = 404;
+						response.end();
+						return;
+					}
 					next();
 					return;
 				}
