@@ -68,25 +68,6 @@ const products = new Map([
 			mobileCopies: [[188, "deviceMobileService"]],
 		},
 	],
-	// /events/commons.c8571ec5f0804b9fd554.bundle.js and /events/app.473ec8063d21a4638d19.bundle.js
-	// The lottery component is in /events/4.fc3af7ea3def50f7e1ea.chunk.js.
-	[
-		"events",
-		{
-			entry: 529,
-			platform: 39,
-			rootModule: 314,
-			device: 50,
-			header: 151,
-			footer: 150,
-			jquery: 21,
-			desktopFooter: true,
-			mobileCopies: [
-				[222, "deviceService"],
-				[986, "deviceService"],
-			],
-		},
-	],
 	// /service/commons.de4d536fe1878b7ea1c3.bundle.js and /service/app.9b40a28ed78eaa49f3e1.bundle.js
 	["service", { entry: 665, platform: 47, rootModule: 391, device: 58, desktopOnly: true }],
 ]);
@@ -96,6 +77,7 @@ if (originalUrl.hostname === "smartisan.com" || originalUrl.hostname === "www.sm
 	const product = originalUrl.pathname.split("/")[1];
 	const modules = products.get(product);
 	if (modules) installProduct(modules);
-	else if (["t1", "t2", "jianguo"].includes(product)) installAngularJS(product);
-	else if (["r2", "tnt-go", "jianguopro3"].includes(product)) installNuxt(product);
+	else if (["t1", "t2", "jianguo"].includes(product)) {
+		installAngularJS(product);
+	} else if (["r2", "tnt-go", "jianguopro3"].includes(product)) installNuxt(product);
 }

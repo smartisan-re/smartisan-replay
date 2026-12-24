@@ -1,9 +1,30 @@
 export const archiveManifests = [
 	{
-		fileName: "smartisan-may.wacz",
-		version: "4fe331964b026ef5572a9ef7e53cfd4b",
-		injectScripts: ["/replay/patches/smartisan-may.js"],
+		fileName: "20190115.t.tt.wacz",
+		version: "3abcf7a1f5175c4f5e929b4652e7d1dd",
+		injectScripts: ["/replay/patches/20190115.js"],
 		pages: [
+			{
+				id: "20190115",
+				category: "campaign",
+				title: "20190115.t.tt",
+				url: "http://20190115.t.tt/",
+				ts: "20190118104337000",
+			},
+		],
+	},
+	{
+		fileName: "smartisan-campaigns.wacz",
+		version: "2ab194143d54de29d29d86fd4054f328",
+		injectScripts: ["/replay/patches/smartisan-campaigns.js"],
+		pages: [
+			{
+				id: "smartisan-friends",
+				category: "campaign",
+				title: "锤友线下聚会地图",
+				url: "https://www.smartisan.com/special/#/friends",
+				ts: "20261224074842313",
+			},
 			{
 				id: "smartisan-may",
 				category: "campaign",
@@ -11,11 +32,18 @@ export const archiveManifests = [
 				url: "https://www.smartisan.com/special/may.html",
 				ts: "20261223140026971",
 			},
+			{
+				id: "smartisan-jianguofeeling",
+				category: "campaign",
+				title: "坚果心情博物馆",
+				url: "https://www.smartisan.com/special/#/jianguofeeling",
+				ts: "20261224074842313",
+			},
 		],
 	},
 	{
 		fileName: "smartisan_com.wacz",
-		version: "f37ef7054577724944abbde293420699",
+		version: "43696d2e2eec46e638a9927baf6d92fa",
 		injectScripts: ["/replay/patches/smartisan.js"],
 		pages: [
 			{
@@ -164,13 +192,6 @@ export const archiveManifests = [
 				title: "应用下载",
 				url: "https://www.smartisan.com/apps/",
 				ts: "20260626190115330",
-			},
-			{
-				id: "smartisan-lottery-20180131",
-				category: "other",
-				title: "坚果 Pro 2 纯白色限量版",
-				url: "https://www.smartisan.com/events/lottery-20180131",
-				ts: "20260707142622677",
 			},
 		],
 	},

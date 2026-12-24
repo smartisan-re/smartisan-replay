@@ -1,6 +1,6 @@
 import { rewriteMediaQueries } from "../media-queries.js";
 
-export function installAngularJS(product) {
+export function onAngularReady(configure) {
 	document.addEventListener("DOMContentLoaded", () => {
 		for (const sheet of document.styleSheets) {
 			if (sheet.href) rewriteMediaQueries(sheet.cssRules);
@@ -17,6 +17,12 @@ export function installAngularJS(product) {
 			},
 		]);
 
+		configure(services, mobile);
+	});
+}
+
+export function installAngularJS(product) {
+	onAngularReady((services, mobile) => {
 		if (product === "jianguo") {
 			services.run([
 				"$route",

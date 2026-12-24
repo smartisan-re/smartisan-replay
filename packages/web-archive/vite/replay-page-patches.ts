@@ -3,9 +3,10 @@ import { build, type Rollup } from "vite";
 
 export const archivePatchesDirectory = path.resolve(import.meta.dirname, "../archive-patches");
 export const replayPagePatches = new Map([
+	["patches/20190115.js", "20190115.js"],
 	["patches/changhuxi.js", "changhuxi/index.js"],
 	["patches/smartisan.js", "smartisan/index.js"],
-	["patches/smartisan-may.js", "smartisan/may.js"],
+	["patches/smartisan-campaigns.js", "smartisan/campaigns.js"],
 	["patches/smartisan-os-1x.js", "smartisan/os-1x.js"],
 	["patches/smartisan-piaoliang.js", "smartisan/piaoliang.js"],
 ]);

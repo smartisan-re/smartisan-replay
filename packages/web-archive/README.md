@@ -6,14 +6,15 @@
 
 将 WACZ 文件放到本包的 [web-archives/](web-archives/) 目录。文件不随 Git 分发，文件名须与 [src/manifest.ts](src/manifest.ts) 一致。
 
-| 文件                              | 内容                                                        |
-| --------------------------------- | ----------------------------------------------------------- |
-| `smartisan-may.wacz`              | 「科技爱你的方式」活动页和测评结果页                        |
-| `smartisan_com.wacz`              | 锤子科技主站，包含手机、TNT、Smartisan OS、旅行箱及其他页面 |
-| `smartisan-piaoliang.wacz`        | 「漂亮得不像实力派」桌面版、手机版海报制作页和微信说明页    |
-| `changhuxi_com.wacz`              | 畅呼吸，两款空气净化器和智能落地式加湿器共用一个首页入口    |
-| `smartisan-os-1x-standalone.wacz` | Smartisan OS 1.x 历史页面，部分恢复                         |
-| `smartisan-os-4x-standalone.wacz` | Smartisan OS 4.x 历史页面，部分恢复                         |
+| 文件                              | 内容                                                               |
+| --------------------------------- | ------------------------------------------------------------------ |
+| `20190115.t.tt.wacz`              | 多闪、马桶 MT、聊天宝集合下载页                                    |
+| `smartisan-campaigns.wacz`        | 主站活动、专题及众测招募，含「科技爱你的方式」和「坚果心情博物馆」 |
+| `smartisan_com.wacz`              | 锤子科技主站，包含手机、TNT、Smartisan OS、旅行箱及其他页面        |
+| `smartisan-piaoliang.wacz`        | 「漂亮得不像实力派」桌面版、手机版海报制作页和微信说明页           |
+| `changhuxi_com.wacz`              | 畅呼吸，两款空气净化器和智能落地式加湿器共用一个首页入口           |
+| `smartisan-os-1x-standalone.wacz` | Smartisan OS 1.x 历史页面，部分恢复                                |
+| `smartisan-os-4x-standalone.wacz` | Smartisan OS 4.x 历史页面，部分恢复                                |
 
 在仓库根目录的 `.env.development.local` 中设置：
 
@@ -27,9 +28,23 @@ VITE_APP_BROWSER_ARCHIVE_SOURCE=local
 
 以下是现有归档的处理记录。各站点使用的一次性脚本不随包分发，也不在 Vite 构建时执行。
 
-### 科技爱你的方式
+### 20190115.t.tt
 
-用 Playwright 驱动移动端模拟环境下的 Chromium，从 `/special/may.html` 翻页并提交测评，录制原站页面、脚本和无参数的 `may-share.html`。按样式表补录各结果的图片，并单独获取完整背景音乐。使用 Python 打包为独立 WACZ，不包含浏览器本地 Override、Cookie 或统计请求。
+从 Wayback Machine 恢复 2019 年 1 月的[跳转入口](https://web.archive.org/web/20190118104337id_/http://20190115.t.tt/)和 2020 年 9 月的[集合下载页](https://web.archive.org/web/20200923032737id_/https://www.zidanduanxin.net/download/?utm_source=20190115ttt&utm_medium=lianjie&utm_content=ttt&utm_campaign=2019fabuhui)。按下载页引用的原始 URL 补齐脚本、样式和桌面、手机两张背景图，用 Python 打包为独立 WACZ。未收录安装包和统计请求。
+
+入口脚本指向 `/download`，而现存快照位于 `/download/`。[回放补丁](archive-patches/20190115.js) 在跳转时补上末尾斜杠，保留原查询参数。页面按回放窗口宽度切换布局，不超过 750px 使用手机版。保留菜单开合，禁用下载和其他页面跳转。
+
+### 主站活动与专题
+
+按原始 URL 收录 `/events/` 下的 7 个活动和 `/special/` 下的 10 个专题。浏览器首页只列出「锤友线下聚会地图」「科技爱你的方式」和「坚果心情博物馆」。活动包与主站包独立回放，公共资源各自收录。
+
+用 Playwright 和 Chromium 录制桌面版、手机版，按原站脚本和样式补录资源。将原主站归档中的「坚果 Pro 2 纯白色限量版」及其补录资源迁入活动包。拆分时按照 WARC 引用的 URL、时间和正文摘要取回跨包 `revisit` 的正文，保留原请求地址，分别重建索引。锤友聚会地图只保留活动展示信息，移除个人联系方式和二维码。
+
+[活动补丁](archive-patches/smartisan/campaigns.js) 按路径加载对应逻辑。专题页恢复原站已撤下的众测招募和心情博物馆路由，不提交招募表单。心情博物馆使用归档里的背壳、标志和项目字体在本地生成海报，不连接旧图库、分享或下单服务。
+
+#### 科技爱你的方式
+
+用 Playwright 驱动移动端模拟环境下的 Chromium，从 `/special/may.html` 翻页并提交测评，录制原站页面、脚本和无参数的 `may-share.html`。按样式表补录各结果的图片，并单独获取完整背景音乐。最初用 Python 打包为 `smartisan-may.wacz`，现已合并至 `smartisan-campaigns.wacz`，不包含浏览器本地 Override、Cookie 或统计请求。
 
 [回放补丁](archive-patches/smartisan/may.js) 跳过桌面端引导页，将滚轮和键盘操作转成原站的滑动事件。回放库会在导航时重建虚拟 `sessionStorage`，因此补丁用 `#type=8` 这样的片段传递原站计算的结果编号，在结果页脚本运行前写回 `evaluate_type`。8 种结果共用同一份 HTML。
 
