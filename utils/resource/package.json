@@ -1,6 +1,6 @@
 {
 	"name": "@sos/utils-resource",
-	"version": "0.0.0",
+	"version": "2026.12.17",
 	"private": true,
 	"type": "module",
 	"exports": {
@@ -17,11 +17,14 @@
 		"@sos/packages-typescript-config": "workspace:*",
 		"@tanstack/pacer": "^0.20.0",
 		"@types/node": "catalog:",
+		"cn-font-split": "7.4.3",
 		"es-toolkit": "^1.45.1",
 		"sharp": "^0.34.5",
-		"vite": "catalog:"
+		"vite": "catalog:",
+		"vite-plugin-font": "5.1.2"
 	},
 	"devDependencies": {
+		"sass-embedded": "catalog:",
 		"vitest": "catalog:"
 	},
 	"peerDependencies": {

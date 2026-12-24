@@ -1,0 +1,241 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/layout_checkable_paint.xml
+ */
+
+@use "@sos/app-white-board/resources/mark_brush_0.scss";
+@use "@sos/app-white-board/resources/mark_brush_1.scss";
+@use "@sos/app-white-board/resources/mark_brush_2.scss";
+@use "@sos/app-white-board/resources/mark_brush_3.scss";
+@use "@sos/app-white-board/resources/mark_brush_4.scss";
+@use "@sos/app-white-board/resources/mark_brush_5.scss";
+@use "@sos/app-white-board/resources/mark_brush_6.scss";
+@use "@sos/app-white-board/resources/mark_brush_7.scss";
+@use "@sos/app-white-board/resources/mark_brush_8.scss";
+@use "@sos/app-white-board/resources/mark_brush_9.scss";
+@use "@sos/app-white-board/resources/mark_brush_10.scss";
+@use "@sos/app-white-board/resources/mark_brush_11.scss";
+@use "@sos/app-white-board/resources/mark_brush_12.scss";
+@use "@sos/app-white-board/resources/mark_brush_13.scss";
+@use "@sos/app-white-board/resources/mark_brush_14.scss";
+@use "@sos/app-white-board/resources/pencil_brush_0.scss";
+@use "@sos/app-white-board/resources/pencil_brush_1.scss";
+@use "@sos/app-white-board/resources/pencil_brush_2.scss";
+@use "@sos/app-white-board/resources/pencil_brush_3.scss";
+@use "@sos/app-white-board/resources/pencil_brush_4.scss";
+@use "@sos/app-white-board/resources/pencil_brush_5.scss";
+@use "@sos/app-white-board/resources/pencil_brush_6.scss";
+@use "@sos/app-white-board/resources/pencil_brush_7.scss";
+@use "@sos/app-white-board/resources/pencil_brush_8.scss";
+@use "@sos/app-white-board/resources/pencil_brush_9.scss";
+@use "@sos/app-white-board/resources/pencil_brush_10.scss";
+@use "@sos/app-white-board/resources/pencil_brush_11.scss";
+@use "@sos/app-white-board/resources/pencil_brush_12.scss";
+@use "@sos/app-white-board/resources/pencil_brush_13.scss";
+@use "@sos/app-white-board/resources/pencil_brush_14.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_0.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_1.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_2.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_3.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_4.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_5.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_6.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_7.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_8.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_9.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_10.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_11.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_12.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_13.scss";
+@use "@sos/app-white-board/resources/whiteboard_brush_14.scss";
+
+.iv_paint_brush[data-tool="whiteboard"] {
+	@include whiteboard_brush_0.layoutStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="0"] {
+	@include whiteboard_brush_0.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="1"] {
+	@include whiteboard_brush_1.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="2"] {
+	@include whiteboard_brush_2.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="3"] {
+	@include whiteboard_brush_3.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="4"] {
+	@include whiteboard_brush_4.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="5"] {
+	@include whiteboard_brush_5.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="6"] {
+	@include whiteboard_brush_6.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="7"] {
+	@include whiteboard_brush_7.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="8"] {
+	@include whiteboard_brush_8.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="9"] {
+	@include whiteboard_brush_9.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="10"] {
+	@include whiteboard_brush_10.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="11"] {
+	@include whiteboard_brush_11.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="12"] {
+	@include whiteboard_brush_12.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="13"] {
+	@include whiteboard_brush_13.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="whiteboard"][data-color="14"] {
+	@include whiteboard_brush_14.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"] {
+	@include pencil_brush_0.layoutStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="0"] {
+	@include pencil_brush_0.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="1"] {
+	@include pencil_brush_1.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="2"] {
+	@include pencil_brush_2.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="3"] {
+	@include pencil_brush_3.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="4"] {
+	@include pencil_brush_4.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="5"] {
+	@include pencil_brush_5.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="6"] {
+	@include pencil_brush_6.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="7"] {
+	@include pencil_brush_7.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="8"] {
+	@include pencil_brush_8.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="9"] {
+	@include pencil_brush_9.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="10"] {
+	@include pencil_brush_10.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="11"] {
+	@include pencil_brush_11.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="12"] {
+	@include pencil_brush_12.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="13"] {
+	@include pencil_brush_13.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="pencil"][data-color="14"] {
+	@include pencil_brush_14.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"] {
+	@include mark_brush_0.layoutStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="0"] {
+	@include mark_brush_0.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="1"] {
+	@include mark_brush_1.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="2"] {
+	@include mark_brush_2.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="3"] {
+	@include mark_brush_3.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="4"] {
+	@include mark_brush_4.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="5"] {
+	@include mark_brush_5.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="6"] {
+	@include mark_brush_6.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="7"] {
+	@include mark_brush_7.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="8"] {
+	@include mark_brush_8.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="9"] {
+	@include mark_brush_9.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="10"] {
+	@include mark_brush_10.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="11"] {
+	@include mark_brush_11.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="12"] {
+	@include mark_brush_12.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="13"] {
+	@include mark_brush_13.paintingStyles;
+}
+
+.iv_paint_brush[data-tool="marker"][data-color="14"] {
+	@include mark_brush_14.paintingStyles;
+}

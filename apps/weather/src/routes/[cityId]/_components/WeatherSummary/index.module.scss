@@ -1,0 +1,253 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_new.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/weather_alert_item.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/anim/weather_alert_in.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/anim/weather_alert_out.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable/anim_loading.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/alert_{left,right}_icon.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/{loading,weather_error_icon}.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/colors.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/styles.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/WeatherContentViewUtil.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/util/ThemeUtils.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/framework/framework-jadx/app/src/main/java/android/graphics/drawable/AnimatedRotateDrawable.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-weather/resources/weather_aqi_seperator";
+@use "@sos/app-weather/resources/weather_aqi_tips";
+@use "@sos/app-weather/resources/button_jump_weather_forecast_normal";
+@use "@sos/app-weather/resources/button_jump_weather_forecast_press";
+@use "@sos/app-weather/resources/button_jump_weather_forecast_arrow";
+@use "@sos/app-weather/resources/alert_left_icon";
+@use "@sos/app-weather/resources/alert_right_icon";
+@use "@sos/app-weather/resources/loading";
+@use "@sos/app-weather/resources/weather_error_icon";
+
+.topBoxFrame {
+	display: grid;
+}
+
+.viewgroup_topbox,
+.imagebutton_jump_weather_forecast,
+.empty_group_top {
+	grid-area: 1 / 1;
+}
+
+.empty_group_top {
+	display: grid;
+	place-items: center;
+	align-self: center;
+	inline-size: 100%;
+}
+
+.empty_progress {
+	@include loading.paintingStyles;
+	inline-size: dp(30);
+	block-size: dp(30);
+	animation: weatherLoading 1.8s steps(12, end) infinite;
+}
+
+@keyframes weatherLoading {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.empty_group {
+	display: grid;
+	grid-auto-flow: row;
+	grid-auto-rows: max-content;
+	justify-items: center;
+}
+
+.view_empty_alert {
+	@include weather_error_icon.styles;
+}
+
+.empty_info1,
+.empty_info2 {
+	color: #fff;
+}
+
+.empty_info1 {
+	margin-block-start: dp(12);
+	font-size: sp(14);
+	font-weight: bold;
+}
+
+.empty_info2 {
+	margin-block-start: dp(4);
+	font-size: sp(12);
+}
+
+.viewgroup_topbox {
+	display: grid;
+	grid-auto-flow: row;
+	grid-auto-rows: max-content;
+	inline-size: 100%;
+}
+
+.relativelayout_desc_text {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	align-items: center;
+	inline-size: fit-content;
+	margin-block-start: dp(16);
+	margin-inline-start: dp(24);
+}
+
+.textview_weather_text,
+.textview_weather_aqi_text {
+	color: #fff;
+	font-size: sp(13.5);
+	font-weight: bold;
+}
+
+.textview_weather_aqi_text {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	align-items: center;
+
+	&::before {
+		content: "";
+		@include weather_aqi_seperator.styles;
+	}
+}
+
+.imageview_weather_des {
+	display: grid;
+	align-items: center;
+	@include weather_aqi_tips.styles;
+	margin-inline-start: dp(6);
+	color: #4e84e8;
+	font-size: sp(8);
+	font-weight: bold;
+
+	&[data-theme="02"],
+	&[data-theme="03"],
+	&[data-theme="05"] {
+		color: #7488b0;
+	}
+
+	&[data-theme="04"] {
+		color: #699eef;
+	}
+
+	&[data-theme="06"] {
+		color: #808091;
+	}
+
+	&[data-theme="07"] {
+		color: #c8b190;
+	}
+}
+
+.group_alert {
+	display: grid;
+	grid-template-columns: dp(12) minmax(0, 1fr);
+	align-items: center;
+	inline-size: calc(100% - dp(48));
+	block-size: dp(14);
+	margin-block-start: dp(7);
+	margin-inline: dp(24);
+}
+
+.alert_left_img {
+	@include alert_left_icon.styles;
+}
+
+.textview_weather_alert_group,
+.alert_right_img {
+	grid-area: 1 / 2;
+}
+
+.textview_weather_alert_group {
+	display: grid;
+	align-items: center;
+	min-inline-size: 0;
+	block-size: 100%;
+	margin-inline-start: dp(4);
+	padding-inline-end: dp(10);
+	overflow: hidden;
+}
+
+.alert_right_img {
+	@include alert_right_icon.styles;
+	justify-self: end;
+}
+
+.alert_content {
+	grid-area: 1 / 1;
+	min-inline-size: 0;
+	overflow: hidden;
+	color: #ffffff99;
+	font-size: sp(10);
+	font-weight: bold;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.alertEntering {
+	animation: weatherAlertIn 1s ease-in-out both;
+}
+
+.alertLeaving {
+	animation: weatherAlertOut 1s ease-in-out both;
+}
+
+@keyframes weatherAlertIn {
+	from {
+		transform: translateY(dp(14));
+	}
+
+	to {
+		transform: translateY(0);
+	}
+}
+
+@keyframes weatherAlertOut {
+	from {
+		transform: translateY(0);
+	}
+
+	to {
+		transform: translateY(dp(-14));
+	}
+}
+
+.textview_weather_update_time {
+	inline-size: fit-content;
+	margin-block-start: dp(7);
+	margin-inline-start: dp(24);
+	color: #ffffff99;
+	font-size: sp(10);
+}
+
+.imagebutton_jump_weather_forecast {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	align-items: center;
+	justify-self: end;
+	align-self: end;
+	@include button_jump_weather_forecast_normal.styles;
+	block-size: dp(36);
+	margin-inline-end: dp(18);
+	margin-block-end: dp(12);
+	color: #fff;
+	font-size: sp(13.5);
+	font-weight: bold;
+
+	&::after {
+		content: "";
+		@include button_jump_weather_forecast_arrow.styles;
+	}
+
+	&:active {
+		@include button_jump_weather_forecast_press.paintingStyles;
+	}
+}

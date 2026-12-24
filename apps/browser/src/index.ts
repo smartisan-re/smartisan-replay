@@ -5,7 +5,8 @@ import packageJson from "../package.json";
 export { default as App } from "./App";
 
 export const metadata: AppType.Metadata = {
-	id: packageJson.name,
+	id: packageJson.name as `@sos/app-${string}`,
+	appKey: packageJson.name.slice(9),
 	name: "浏览器",
 	icon: iconUrl,
 

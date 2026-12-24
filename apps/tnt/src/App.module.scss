@@ -4,10 +4,11 @@
 	position: relative;
 	inline-size: 100%;
 	block-size: 100%;
-	overflow: hidden;
+	overflow: clip;
 
 	::-webkit-scrollbar {
 		width: 5px;
+		height: 5px;
 	}
 
 	::-webkit-scrollbar-track {
@@ -27,7 +28,8 @@
 
 .wrapper {
 	position: absolute;
-	inset: 0;
+	inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0
+		env(safe-area-inset-left, 0px);
 	display: grid;
 	grid-auto-flow: row;
 	grid-template-rows: 1fr auto;
@@ -35,9 +37,15 @@
 	.windowContainer {
 		position: relative;
 		z-index: base.$window_container_z_index;
+
+		&[data-window-has-fullscreen] {
+			z-index: base.$dock_z_index + 1;
+		}
 	}
 
 	.dock {
+		margin-left: calc(-1 * env(safe-area-inset-left, 0px));
+		margin-right: calc(-1 * env(safe-area-inset-right, 0px));
 		z-index: base.$dock_z_index;
 	}
 }

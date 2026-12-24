@@ -7,16 +7,14 @@ export default function App() {
 	return (
 		<div class={classes.root}>
 			<Background class={classes.background} />
-			<Desktop.Root>
-				<div class={classes.wrapper}>
-					<Desktop.WindowsContainer class={classes.windowContainer}>
-						<Desktop.WindowList />
-					</Desktop.WindowsContainer>
+			<Desktop.Root class={classes.wrapper}>
+				<Desktop.WindowsContainer class={classes.windowContainer}>
+					<Desktop.WindowList />
+				</Desktop.WindowsContainer>
 
-					<Dock.Root class={classes.dock}>
-						<Dock.WindowTriggerList />
-					</Dock.Root>
-				</div>
+				<Dock.Root class={classes.dock}>
+					<Dock.WindowTriggerList />
+				</Dock.Root>
 			</Desktop.Root>
 		</div>
 	);

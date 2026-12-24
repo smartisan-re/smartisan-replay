@@ -1,0 +1,107 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_content_index_item_one.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_content_index_item_two.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_divide.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/weather_air_*.png
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-weather/resources/weather_air_perfect";
+@use "@sos/app-weather/resources/weather_air_good";
+@use "@sos/app-weather/resources/weather_air_mild_polluted";
+@use "@sos/app-weather/resources/weather_air_moderately_polluted";
+@use "@sos/app-weather/resources/weather_air_severe_pollution";
+@use "@sos/app-weather/resources/weather_air_severe_pollution_most";
+
+.metricDivider {
+	block-size: dp(0.6700001);
+	margin: dp(12) dp(24);
+	background: #0000000f;
+}
+
+.metricRow {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	block-size: dp(36);
+}
+
+.metricCellLeft,
+.metricCellRight {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	block-size: 100%;
+	padding-inline: dp(24);
+}
+
+.lable1,
+.lable2,
+.lable1_content_c,
+.lable2_content_c,
+.pollutantLabel,
+.pollutantValue {
+	font-size: sp(13.5);
+	font-weight: bold;
+}
+
+.lable1,
+.lable2,
+.pollutantLabel {
+	color: #0000009a;
+}
+
+.lable1_content_c,
+.lable2_content_c,
+.pollutantValue {
+	justify-self: end;
+	color: #0000004c;
+}
+
+.pollutants {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	grid-auto-rows: dp(36);
+}
+
+.pollutantCell {
+	display: grid;
+	grid-template-columns: dp(27) auto 1fr;
+	align-items: center;
+	block-size: 100%;
+	padding-inline: dp(14) dp(24);
+}
+
+.pollutantGrade {
+	display: grid;
+	place-items: center;
+	inline-size: dp(27);
+	block-size: 100%;
+
+	&::before {
+		content: "";
+	}
+
+	&[data-grade="excellent"]::before {
+		@include weather_air_perfect.styles;
+	}
+
+	&[data-grade="good"]::before {
+		@include weather_air_good.styles;
+	}
+
+	&[data-grade="light-pollution"]::before {
+		@include weather_air_mild_polluted.styles;
+	}
+
+	&[data-grade="moderate-pollution"]::before {
+		@include weather_air_moderately_polluted.styles;
+	}
+
+	&[data-grade="heavy-pollution"]::before {
+		@include weather_air_severe_pollution.styles;
+	}
+
+	&[data-grade="severe-pollution"]::before {
+		@include weather_air_severe_pollution_most.styles;
+	}
+}

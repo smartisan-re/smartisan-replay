@@ -1,0 +1,34 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/ListContentItemCheck.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/list_content_right_image_view.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable/selector_radio_choice.xml
+ * Selector images are referenced from framework-res.apk.
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "./resources/btn_selected_on_smartisanos_light" as normal;
+@use "./resources/btn_selected_on_pressed_smartisanos_light" as pressed;
+@use "./resources/btn_selected_on_disabled_smartisanos_light" as disabled;
+
+.icon {
+	display: none;
+	margin-inline: dp(6);
+	pointer-events: none;
+
+	.root[data-checked] & {
+		display: block;
+	}
+
+	&::before {
+		content: "";
+		display: block;
+		@include normal.styles;
+
+		.root:where(button):active & {
+			@include pressed.paintingStyles;
+		}
+
+		.root:is(:disabled, [aria-disabled="true"]) & {
+			@include disabled.paintingStyles;
+		}
+	}
+}

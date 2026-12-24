@@ -4,6 +4,22 @@
 	"private": true,
 	"type": "module",
 	"exports": {
+		"./third-party": "./src/third-party.ts",
+		"./shadows": "./generated/shadows/index.ts",
+		"./shadows.scss": "./generated/shadows/index.scss",
 		"./*": "./icons/*"
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit",
+		"build": "vite build --config vite/config.ts",
+		"upload": "node --env-file-if-exists=../../.env --experimental-strip-types scripts/upload.ts",
+		"generate:shadows": "node --experimental-strip-types scripts/generate-shadows.ts"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"sharp": "^0.34.5",
+		"typescript": "catalog:",
+		"vite": "catalog:"
 	}
 }

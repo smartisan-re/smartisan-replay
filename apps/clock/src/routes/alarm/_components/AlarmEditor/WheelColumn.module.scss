@@ -1,0 +1,54 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/time_picker.xml — 208dp height
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/view/SmartisanNumberPicker.java — five visible rows
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml — hour_minute_spinner_text*
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/colors.xml — number_picker_*
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework/app/src/main/java/android/view/View.java — fading edge drawing
+ */
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+$row-height: math.div(208, 5);
+// 原版渐隐长度为 (高度 - 普通字号) / 6，View 绘制时再乘以 0.9 的强度。
+// 以设计 dp 表达，省略 Android 对物理像素的整数取整。
+$fade-length: math.div(208 - 15, 6) * 0.9;
+$fade-mask: linear-gradient(
+	to bottom,
+	transparent,
+	#000 dp($fade-length),
+	#000 calc(100% - #{dp($fade-length)}),
+	transparent
+);
+
+.scroller {
+	position: relative;
+	block-size: dp(208);
+	overflow-y: auto;
+	overscroll-behavior-y: contain;
+	scroll-snap-type: y mandatory;
+	scrollbar-width: none;
+	user-select: none;
+	mask-image: $fade-mask;
+}
+
+.options {
+	padding-block: dp($row-height * 2);
+}
+
+.option {
+	box-sizing: border-box;
+	block-size: dp($row-height);
+	display: grid;
+	place-items: center;
+	scroll-snap-align: center;
+	font-size: dp(15);
+	font-weight: bold;
+	color: #b3b3b5;
+	cursor: pointer;
+
+	// TODO: 原版字号、颜色在中心一行内随位置连续变化，这里先保留选中态切换。
+	&[data-selected] {
+		font-size: dp(18);
+		color: #5079d9;
+	}
+}

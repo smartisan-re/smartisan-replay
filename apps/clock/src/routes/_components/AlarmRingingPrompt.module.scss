@@ -1,0 +1,25 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/layout_float_alarm.xml — time and AM/PM
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml — float_alarm_time_text_size, float_alarm_am_pm_text_size
+ * Web presentation uses the shared system Prompt instead of the Android floating window.
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.content {
+	padding: dp(24) dp(18);
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	justify-content: center;
+	align-items: baseline;
+	color: #d44d44;
+}
+
+.time {
+	font-size: sp(30);
+}
+
+.amPm {
+	padding-inline-start: dp(2);
+	font-size: sp(13.5);
+}

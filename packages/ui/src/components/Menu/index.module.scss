@@ -1,0 +1,63 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/support/SmartisanListPopupMenu.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/popup_menu_long_pressed_list_item.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable/revone_menu_list_selector.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable-xxhdpi/pop_up_menu_bg.9.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable-xxhdpi/popup_menu_bg_shadow.9.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable-xxhdpi/revone_smartisan_list_popup_menu_pressed.9.png
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "./resources-os-framework/pop_up_menu_bg";
+@use "./resources-os-framework/popup_menu_bg_shadow";
+@use "./resources-os-framework/revone_smartisan_list_popup_menu_pressed";
+
+.popup {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	inline-size: dp(180);
+	// 大屏无标题、无底栏的菜单：6dp 外边距 + 8dp 列表内边距。
+	padding-block: dp(6 + 8);
+	outline: none;
+	color: #00000099;
+	font-size: sp(14);
+	font-weight: bold;
+	user-select: none;
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		border: 0 solid transparent;
+		pointer-events: none;
+	}
+
+	&::before {
+		@include popup_menu_bg_shadow.paintingStyles;
+		@include popup_menu_bg_shadow.withPadding using ($start, $end, $top, $bottom) {
+			inset: dp(-$top) dp(-$end) dp(-$bottom) dp(-$start);
+		}
+	}
+
+	&::after {
+		inset: 0;
+		@include pop_up_menu_bg.paintingStyles;
+	}
+}
+
+.item {
+	display: grid;
+	align-items: center;
+	box-sizing: border-box;
+	min-block-size: dp(36);
+	padding-inline: dp(12) dp(6);
+	border: 0 solid transparent;
+	outline: none;
+	cursor: default;
+	white-space: nowrap;
+
+	&:not([aria-disabled="true"])[data-highlighted] {
+		@include revone_smartisan_list_popup_menu_pressed.paintingStyles;
+	}
+}

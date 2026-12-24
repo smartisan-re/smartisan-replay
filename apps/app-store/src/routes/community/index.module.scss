@@ -4,6 +4,23 @@
 	padding-inline: dp(24);
 }
 
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/tv_item_view_search_result_yyb.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/drawable/shape_yyb_divider_bg.xml
+ */
+.notice {
+	margin-block-start: dp(24);
+	min-block-size: dp(44);
+	padding: dp(8) dp(16);
+	display: grid;
+	align-content: center;
+	border-radius: dp(12);
+	background-color: #fef4db;
+	font-size: sp(14);
+	line-height: dp(20);
+	color: #80622f;
+}
+
 .tv_recycler_view {
 	display: grid;
 	grid-template-columns: 1fr;

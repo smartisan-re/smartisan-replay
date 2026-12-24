@@ -1,0 +1,86 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/fragment_timer.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/fragment/TimerFragment.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/drawable/button_selector_{reset,play,stop}.xml
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/cutting_line";
+@use "@sos/app-clock/resources/button_stopwatch_reset_undo";
+@use "@sos/app-clock/resources/button_stopwatch_stop_disable";
+@use "@sos/app-clock/resources/button_stopwatch_reset";
+@use "@sos/app-clock/resources/button_stopwatch_reset_pressed";
+@use "@sos/app-clock/resources/button_stopwatch_play";
+@use "@sos/app-clock/resources/button_stopwatch_play_pressed";
+@use "@sos/app-clock/resources/button_stopwatch_stop";
+@use "@sos/app-clock/resources/button_stopwatch_stop_pressed";
+
+.root {
+	position: relative;
+	padding-block-start: dp(110);
+}
+
+.hint {
+	position: absolute;
+	inset-block-start: dp(cutting_line.$block-size + 8);
+	inset-inline: 0;
+	margin: 0;
+	font-size: sp(10);
+	font-weight: normal;
+	color: #0000004d;
+	text-align: center;
+}
+
+.controls {
+	display: grid;
+	grid-template-columns: dp(button_stopwatch_reset_undo.$inline-size) minmax(0, 1fr) dp(
+			button_stopwatch_stop_disable.$inline-size
+		);
+	align-items: center;
+	column-gap: dp(18);
+	padding-inline: dp(18);
+}
+
+.reset,
+.pause {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	appearance: none;
+}
+
+.reset {
+	@include button_stopwatch_reset_undo.styles;
+}
+
+.pause {
+	@include button_stopwatch_stop_disable.styles;
+}
+
+.root[data-status="running"] {
+	.pause {
+		@include button_stopwatch_stop.paintingStyles;
+
+		&:active {
+			@include button_stopwatch_stop_pressed.paintingStyles;
+		}
+	}
+}
+
+.root[data-status="paused"] {
+	.reset {
+		@include button_stopwatch_reset.paintingStyles;
+
+		&:active {
+			@include button_stopwatch_reset_pressed.paintingStyles;
+		}
+	}
+
+	.pause {
+		@include button_stopwatch_play.paintingStyles;
+
+		&:active {
+			@include button_stopwatch_play_pressed.paintingStyles;
+		}
+	}
+}

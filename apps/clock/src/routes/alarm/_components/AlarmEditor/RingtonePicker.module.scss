@@ -1,0 +1,42 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/ringtone_settings_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/ringtone_settings_item_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/values/dimens.xml — list_item_vertical_gap, list_item_left_right_margin
+ */
+@use "sass:meta";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/ui/icons" as icons;
+@use "@sos/app-clock/resources-os-framework/common_bg";
+
+.root {
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	min-block-size: 0;
+
+	@include common_bg.withBackgroundImage using ($image) {
+		background: 0 0 / dp(90) dp(90) repeat $image;
+	}
+}
+
+.list {
+	padding: dp(14) dp(12);
+	overflow: auto;
+}
+
+.item {
+	inline-size: 100%;
+	text-align: start;
+}
+
+.back {
+	@include icons.standard-back-styles using ($layout, $normal, $pressed, $disabled) {
+		@include meta.apply($layout);
+		@include meta.apply($normal);
+		&:active {
+			@include meta.apply($pressed);
+		}
+		&:disabled {
+			@include meta.apply($disabled);
+		}
+	}
+}

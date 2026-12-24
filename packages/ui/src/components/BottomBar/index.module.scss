@@ -1,0 +1,66 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/BottomBar.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/BottomBarItemView.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.root {
+	block-size: dp(54);
+	background: #fff;
+}
+
+.items {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 20%;
+	justify-content: center;
+	block-size: 100%;
+}
+
+.item {
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	min-inline-size: 0;
+	color: rgb(0 0 0 / 20%);
+	appearance: none;
+
+	&[data-active="true"] {
+		color: rgb(0 0 0 / 60%);
+
+		.icon,
+		.label {
+			transform: scale(1);
+		}
+	}
+
+	&:active .icon,
+	&:active .label {
+		transform: scale(1.1);
+	}
+}
+
+.icon {
+	inline-size: dp(30);
+	block-size: dp(30);
+	background-color: currentcolor;
+	mask-position: center;
+	mask-repeat: no-repeat;
+	mask-size: contain;
+	transform: scale(0.9);
+	transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.label {
+	margin-block-start: dp(3);
+	max-inline-size: 100%;
+	overflow: hidden;
+	font-size: sp(9);
+	font-weight: 700;
+	line-height: 1.15;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	transform: scale(0.9);
+	transition: transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

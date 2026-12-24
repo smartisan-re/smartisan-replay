@@ -1,0 +1,21 @@
+/** @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/AppStoreSmartisan/app/src/main/res/layout/dialog_tv_first_recommend.xml */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.observationArea {
+	z-index: 1;
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.popup {
+	z-index: 1;
+	position: absolute;
+	pointer-events: auto;
+	inset: dp(20);
+	max-inline-size: dp(384 + 4);
+	block-size: fit-content;
+	max-block-size: calc(100% - #{dp(40)});
+	margin: auto;
+}

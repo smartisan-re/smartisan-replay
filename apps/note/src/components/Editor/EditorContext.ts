@@ -1,14 +1,13 @@
-import { createContext, useContext } from "solid-js";
-/**
- * Imperative handle exposed by the editor to surrounding UI (e.g. the
- * Header's "insert image" button). Methods are no-ops until mounted.
- */
+import type { Node } from "prosemirror-model";
+import { type Accessor, createContext, useContext } from "solid-js";
+
 export interface EditorHandle {
+	getDocument: () => Node;
 	insertImage: (src: string) => void;
 }
-export const EditorContext = createContext<EditorHandle>({
-	insertImage: () => {},
-});
-export function useEditorHandle(): EditorHandle {
+
+export const EditorContext = createContext<Accessor<EditorHandle | undefined>>(() => undefined);
+
+export function useEditorHandle() {
 	return useContext(EditorContext);
 }

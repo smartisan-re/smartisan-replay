@@ -1,5 +1,9 @@
 /**
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/NotesSmartisan/app/src/main/res/layout/extend_right_column_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/layout/extend_right_column_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/drawable/ic_titlebar_insert_img.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/drawable/ic_titlebar_share.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/drawable-xxhdpi/insert_picture_icon.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/drawable-xxhdpi/title_bar_detai_send_icon.png
  */
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
@@ -14,55 +18,54 @@
 @use "@sos/app-note/resources/insert_picture_icon";
 @use "@sos/app-note/resources/title_bar_detai_send_icon";
 
-@layer components {
-	.title_bar_button {
-		position: relative;
-		inline-size: dp(36);
-		block-size: dp(36);
+.title_bar_button {
+	padding: dp(4);
 
-		&::before {
-			content: "";
-			position: absolute;
-			inset: 0;
-		}
+	&::before {
+		content: "";
+		display: block;
 	}
 
-	.full_window_button {
-		&::before {
-			@include ic_titlebar_fullscreen_n.styles;
-		}
+	&:disabled {
+		opacity: 0.5;
+	}
+}
 
-		&:active::before,
-		&:focus-visible::before {
-			@include ic_titlebar_fullscreen_n.styles;
-		}
+.full_window_button {
+	&::before {
+		@include ic_titlebar_fullscreen_n.styles;
 	}
 
-	.text_boom_button {
-		&::before {
-			@include title_bar_button_boom.styles;
-		}
+	&:active::before,
+	&:focus-visible::before {
+		@include ic_titlebar_fullscreen_p.styles;
 	}
+}
 
-	.insert_image_button {
-		&::before {
-			@include insert_picture_icon.styles;
-		}
+.text_boom_button {
+	&::before {
+		@include title_bar_button_boom.styles;
 	}
+}
 
-	.share_button {
-		&::before {
-			@include title_bar_detai_send_icon.styles;
-		}
+.insert_image_button {
+	padding-inline: dp(10);
+
+	&::before {
+		@include insert_picture_icon.styles;
+	}
+}
+
+.share_button {
+	&::before {
+		@include title_bar_detai_send_icon.styles;
 	}
 }
 
 .root {
 	position: relative;
-	height: dp(48);
-	padding: 0 dp(6);
-	@include extend_title_bar_background.styles;
-	inline-size: unset;
+	block-size: dp(48);
+	@include extend_title_bar_background.paintingStyles;
 
 	display: grid;
 	grid-template-columns: repeat(2, 1fr);
@@ -72,19 +75,17 @@
 		position: absolute;
 		inset: 100% 0 auto;
 		@include extend_title_bar_background_shadow.styles;
+		pointer-events: none;
 	}
 
-	.title_bar_start {
+	.title_bar_start,
+	.title_bar_end {
 		display: grid;
 		grid-auto-flow: column;
-		grid-auto-columns: dp(36);
 		place-content: center start;
 	}
 
 	.title_bar_end {
-		display: grid;
-		grid-auto-flow: column;
-		grid-auto-columns: dp(36);
-		place-content: center end;
+		justify-content: end;
 	}
 }

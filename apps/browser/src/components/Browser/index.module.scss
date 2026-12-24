@@ -88,7 +88,7 @@ $color__bg_tab_strip_outline: #cccccc;
 			block-size: dp(12);
 			inline-size: dp(12);
 
-			@include default_website_icon.style;
+			@include default_website_icon.paintingStyles;
 		}
 
 		.tab_title {
@@ -132,10 +132,10 @@ $color__bg_tab_strip_outline: #cccccc;
 			inline-size: dp(20);
 			block-size: dp(30);
 
-			@include tab_close_icon_normal.style;
+			@include tab_close_icon_normal.paintingStyles;
 
 			&:active {
-				@include tab_close_icon_pressed.style;
+				@include tab_close_icon_pressed.paintingStyles;
 			}
 		}
 	}
@@ -184,15 +184,15 @@ $color__bg_tab_strip_outline: #cccccc;
 		inline-size: dp(30);
 		block-size: dp(30);
 		inset: 0;
-		@include new_tab_icon_normal.style;
+		@include new_tab_icon_normal.paintingStyles;
 	}
 
 	&:active::after {
-		@include new_tab_icon_pressed.style;
+		@include new_tab_icon_pressed.paintingStyles;
 	}
 }
 
-.fl_base_header {
+.toolbar {
 	block-size: dp(48);
 	padding-inline: dp(4);
 	display: grid;
@@ -222,48 +222,48 @@ $color__bg_tab_strip_outline: #cccccc;
 	}
 
 	.back_button {
-		@include previous_page_icon_land.style;
+		@include previous_page_icon_land.paintingStyles;
 		background-position: center;
 		background-size: dp(44) dp(48);
 		& :disabled {
-			@include previous_page_icon_disabled_land.style;
+			@include previous_page_icon_disabled_land.paintingStyles;
 		}
 	}
 
 	.forward_button {
-		@include next_page_icon_land.style;
+		@include next_page_icon_land.paintingStyles;
 		background-position: center;
 		background-size: dp(44) dp(48);
 		&:disabled {
-			@include next_page_icon_disabled_land.style;
+			@include next_page_icon_disabled_land.paintingStyles;
 		}
 	}
 
 	.home_button {
-		@include toolbar_home.style;
+		@include toolbar_home.paintingStyles;
 		background-position: center;
 		background-size: dp(44) dp(48);
 		&:disable d {
-			@include toolbar_home_disabled.style;
+			@include toolbar_home_disabled.paintingStyles;
 		}
 	}
 
 	.refresh_button {
-		@include refresh_icon.style;
+		@include refresh_icon.paintingStyles;
 		background-position: center;
 		background-size: dp(44) dp(48);
 		&:disabled {
-			@include refresh_icon_disable.style;
+			@include refresh_icon_disable.paintingStyles;
 		}
 	}
 
 	.menu_button {
-		@include more_icon_land.style;
+		@include more_icon_land.paintingStyles;
 		background-position: center;
 		background-size: dp(44) dp(48);
 
 		&:disabled {
-			@include more_icon_disable_land.style;
+			@include more_icon_disable_land.paintingStyles;
 		}
 	}
 
@@ -282,7 +282,7 @@ $color__bg_tab_strip_outline: #cccccc;
 		.location_bar_status_icon {
 			margin-inline-start: dp(6);
 			inline-size: dp(28);
-			@include search_icon_phone.style;
+			@include search_icon_phone.paintingStyles;
 			background-size: dp(20) dp(20);
 			background-position: center;
 		}

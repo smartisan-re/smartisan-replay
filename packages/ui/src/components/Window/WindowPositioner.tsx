@@ -1,31 +1,12 @@
 import clsx from "clsx";
-import { type JSX, Show, splitProps } from "solid-js";
+import type { JSX } from "solid-js";
+import { WindowPositioner as WindowPositionerPrimitive } from "../../primitives/Window/WindowPositioner.tsx";
 import classes from "./index.module.scss";
-import { useWindowRootContext } from "./WindowRootContext.tsx";
 
-export interface WindowPositionerProps extends JSX.HTMLAttributes<HTMLDivElement> {}
+export interface WindowPositionerProps extends WindowPositionerPrimitive.Props {}
 
-export function WindowPositioner(props: WindowPositionerProps) {
-	const windowRootContext = useWindowRootContext();
-
-	const [local, others] = splitProps(props, ["class", "style"]);
-
-	return (
-		<Show when={windowRootContext.open()}>
-			<div
-				class={clsx(classes.positioner, local.class)}
-				style={{
-					"inline-size": `${windowRootContext.size().inline}px`,
-					"block-size": `${windowRootContext.size().block}px`,
-					transform: `translate3d(${windowRootContext.position().x}px, ${windowRootContext.position().y}px, 0)`,
-					...(typeof local.style === "object" && local.style !== null
-						? (local.style as JSX.CSSProperties)
-						: {}),
-				}}
-				{...others}
-			/>
-		</Show>
-	);
+export function WindowPositioner(props: WindowPositionerProps): JSX.Element {
+	return <WindowPositionerPrimitive {...props} class={clsx(classes.positioner, props.class)} />;
 }
 
 export namespace WindowPositioner {

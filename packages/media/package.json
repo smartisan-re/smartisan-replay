@@ -1,0 +1,21 @@
+{
+	"name": "@sos/media",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": {
+			"import": "./src/index.ts"
+		}
+	},
+	"scripts": {
+		"transcode": "node --experimental-strip-types scripts/transcode.ts",
+		"typecheck": "tsc -b --noEmit"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

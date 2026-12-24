@@ -1,5 +1,6 @@
 export interface Metadata {
-	id: string;
+	id: `@sos/app-${string}`;
+	appKey: string;
 	name: string;
 	icon: string;
 

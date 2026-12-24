@@ -1,0 +1,110 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/anim/pop_up_in.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/anim/slide_down_out.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/interpolator/decelerate_cubic.xml
+ */
+
+$drawer-duration: 300ms;
+
+// Approximates Android DecelerateInterpolator(factor=1.5). Browser timing,
+// frame scheduling, and compositing differ from Android.
+$decelerate-cubic: cubic-bezier(0.333333, 1, 0.666667, 1);
+
+// TODO: 此参数来自 Base UI 示例，而非原版系统。
+$drawer-bleed: 3rem;
+
+.indent_background {
+	position: absolute;
+	inset: 0;
+	background: #000000;
+}
+
+.indent {
+	// TODO: 以下背景收缩参数基于 Base UI 示例，而非原版系统；垂直位移改为与
+	// 0.98 缩放产生的单侧横向缩进一致。
+	--indent-radius: calc(1rem * (1 - var(--drawer-swipe-progress, 0)));
+	--indent-transition: calc(1 - clamp(0, calc(var(--drawer-swipe-progress, 0) * 100000), 1));
+	--indent-offset: calc(1vi * (1 - var(--drawer-swipe-progress, 0)));
+	position: relative;
+	contain: layout;
+	overflow: hidden;
+	transform-origin: center top;
+	transition:
+		transform calc(400ms * var(--indent-transition)) cubic-bezier(0.32, 0.72, 0, 1),
+		border-radius calc(250ms * var(--indent-transition)) cubic-bezier(0.32, 0.72, 0, 1);
+	will-change: transform;
+
+	&[data-active] {
+		border-top-left-radius: var(--indent-radius);
+		border-top-right-radius: var(--indent-radius);
+		transform: translateY(var(--indent-offset))
+			scale(calc(0.98 + (0.02 * var(--drawer-swipe-progress, 0))));
+	}
+}
+
+.backdrop {
+	// TODO: 以下背景遮罩参数来自 Base UI 示例，而非原版系统。
+	--backdrop-opacity: 0.2;
+	position: fixed;
+	z-index: 1000;
+	inset: 0;
+	background-color: #000000;
+	opacity: calc(var(--backdrop-opacity) * (1 - var(--drawer-swipe-progress, 0)));
+	pointer-events: auto;
+	transition-duration: 450ms;
+	transition-property: opacity;
+	transition-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+
+	&[data-starting-style],
+	&[data-ending-style] {
+		opacity: 0;
+	}
+
+	&[data-swiping] {
+		transition-duration: 0ms;
+	}
+
+	&[data-ending-style] {
+		transition-duration: calc(var(--drawer-swipe-strength, 1) * 400ms);
+	}
+}
+
+.viewport {
+	position: fixed;
+	z-index: 1000;
+	inset: 0;
+	display: flex;
+	align-items: flex-end;
+	justify-content: center;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.popup {
+	--bleed: #{$drawer-bleed};
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: calc(100% + var(--bleed));
+	margin-block-end: calc(-1 * var(--bleed));
+	padding-block-end: var(--bleed);
+	pointer-events: auto;
+	transform: translate3d(0, var(--drawer-swipe-movement-y, 0), 0);
+	transition: transform calc($drawer-duration * var(--drawer-swipe-strength, 1)) $decelerate-cubic;
+
+	&[data-starting-style] {
+		transform: translate3d(0, calc(100% - var(--bleed) + 2px), 0);
+	}
+
+	&[data-ending-style] {
+		transform: translate3d(0, calc(100% - var(--bleed) + 2px), 0);
+	}
+
+	&[data-swiping] {
+		transition-duration: 0ms;
+		user-select: none;
+	}
+
+	&[data-closed] {
+		pointer-events: none;
+	}
+}

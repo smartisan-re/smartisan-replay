@@ -1,0 +1,31 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-phone/resources/roundphotobg";
+@use "@sos/app-phone/resources/Gotham-Ultra";
+@use "@sos/app-phone/resources/FZCCHK";
+
+@include Gotham-Ultra.styles;
+@include FZCCHK.styles;
+
+.root {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	overflow: hidden;
+	@include roundphotobg.styles;
+}
+
+.textAvatarContent {
+	@include withFontFallback using ($fallback) {
+		font-family: "Contacts Gotham", "Contacts FZCCHK", $fallback;
+	}
+	font-weight: 900;
+	color: white;
+	white-space: nowrap;
+	text-transform: uppercase;
+	font-size: dp(32);
+	line-height: 1;
+	position: relative;
+	top: 0.1em;
+}

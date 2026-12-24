@@ -51,7 +51,6 @@
 
 	.format_toggle {
 		position: relative;
-		@include extend_qucikbar_pressed.metaStyles;
 		@include extend_qucikbar_pressed.layoutStyles;
 
 		&:active,

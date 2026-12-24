@@ -1,3 +1,5 @@
+export const NORMAL_IMAGE_EXTENSIONS = [".png", ".webp", ".jpg"] as const;
+
 const DPI_ALIAS = {
 	xxxhdpi: 640,
 	xxhdpi: 480,
@@ -23,17 +25,12 @@ export function parseResourceFilename(filename: string): FileNameInfo {
 		case filename.endsWith(".9.png"):
 			suffix = ".9.png";
 			break;
-		case filename.endsWith(".png"):
-			suffix = ".png";
-			break;
-		case filename.endsWith(".webp"):
-			suffix = ".webp";
-			break;
 		case filename.indexOf(".") === -1:
 			suffix = null;
 			break;
 		default:
-			throw new Error(`Unsupported file type for ${filename}`);
+			suffix = NORMAL_IMAGE_EXTENSIONS.find((extension) => filename.endsWith(extension));
+			if (!suffix) throw new Error(`Unsupported file type for ${filename}`);
 	}
 
 	const fileNameWithoutSuffix = suffix ? filename.slice(0, suffix.length * -1) : filename;

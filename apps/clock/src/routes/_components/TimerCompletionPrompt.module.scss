@@ -1,0 +1,14 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/layout/alert_dialog_smartisanos.xml — message
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.content {
+	box-sizing: border-box;
+	min-block-size: dp(96);
+	padding-block: dp(18);
+	padding-inline: dp(20) dp(18);
+	display: grid;
+	align-content: center;
+	text-align: start;
+}

@@ -1,6 +1,7 @@
 import { combineProps as solidCombineProps } from "@solid-primitives/props";
-import type { Accessor, JSX, Ref } from "solid-js";
+import { type Accessor, type JSX, mergeProps, type Ref } from "solid-js";
 import { Dynamic } from "solid-js/web";
+import { callHandler } from "../utils/callHandler.ts";
 
 type MaybeAccessor<T> = T | Accessor<T>;
 
@@ -20,7 +21,31 @@ export type ElementOf<Tag extends IntrinsicTag> = Tag extends keyof HTMLElementT
 
 type AnyProps = Record<string, any>;
 
-const combineProps = solidCombineProps as (...sources: any[]) => any;
+type DataAttributes = {
+	[Name in `data-${string}`]?: string | number | boolean | null | undefined;
+};
+
+function combineProps(...sources: AnyProps[]): AnyProps {
+	const events: AnyProps = {};
+	const eventSources = [...sources].reverse();
+	const eventNames = new Set(
+		sources
+			.flatMap((source) => Object.keys(source))
+			.filter((name) => name.startsWith("on") && name.length > 2),
+	);
+
+	for (const name of eventNames) {
+		events[name] = (event: Event & { currentTarget: Element; target: Element }) => {
+			for (const source of eventSources) {
+				const handler = source[name];
+				if (handler && callHandler(event, handler)) return;
+			}
+		};
+	}
+
+	// Only events run right-to-left and stop after preventDefault(); refs and other props keep their existing rules.
+	return mergeProps(solidCombineProps(...sources), events);
+}
 
 export type RenderFunction<Tag extends IntrinsicTag> = (props: PropsOf<Tag>) => JSX.Element;
 
@@ -56,6 +81,9 @@ export function useRender<
 					get class() {
 						return params.class;
 					},
+					get children() {
+						return params.children;
+					},
 				},
 			].filter(Boolean),
 		) as PropsOf<Tag>;
@@ -64,11 +92,7 @@ export function useRender<
 			return render(mergedProps);
 		}
 
-		return (
-			<Dynamic component={tag} {...(mergedProps as AnyProps)}>
-				{params.children as JSX.Element}
-			</Dynamic>
-		);
+		return <Dynamic component={tag} {...(mergedProps as AnyProps)} />;
 	}) as useRender.ReturnValue<Tag, Enabled>;
 }
 
@@ -120,11 +144,12 @@ export namespace useRender {
 		children?: JSX.Element | ((...args: any[]) => JSX.Element);
 	}
 
-	export type ComponentProps<Tag extends IntrinsicTag> = Omit<PropsOf<Tag>, "ref" | "children"> & {
-		render?: RenderProp<Tag>;
-		ref?: Ref<ElementOf<Tag>>;
-		children?: JSX.Element | ((...args: any[]) => JSX.Element);
-	};
+	export type ComponentProps<Tag extends IntrinsicTag> = Omit<PropsOf<Tag>, "ref" | "children"> &
+		DataAttributes & {
+			render?: RenderProp<Tag>;
+			ref?: Ref<ElementOf<Tag>>;
+			children?: JSX.Element | ((...args: any[]) => JSX.Element);
+		};
 
 	export type ReturnValue<Tag extends IntrinsicTag, Enabled extends boolean | undefined> = (
 		props?: PropsOf<Tag>,

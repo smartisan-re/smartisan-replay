@@ -414,9 +414,7 @@
 			content: "";
 			display: block;
 			position: absolute;
-			@include dot_array_bg.metaStyles();
-			@include dot_array_bg.layoutStyles();
-			@include dot_array_bg.paintingStyles();
+			@include dot_array_bg.styles();
 		}
 
 		&::after {
@@ -493,27 +491,25 @@
 				// 退而求其次，把这个背景加在每个字符上作为每个字符的背景，见 `@mixin DotArrayChar`
 				--rsc-margin-inline: #{dp(19)};
 				--rsc-margin-block-end: #{dp(20)};
-				@include dot_array_bg.metaStyles();
 				@include dot_array_bg.layoutStyles();
 				inline-size: calc(100% - 2 * var(--rsc-margin-inline));
-
-				//@include dot_array_bg.paintingStyles();
-				//inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), var(--rsc-inline-size));
-				//background-position: 100% 0;
-				//background-size: calc(var(--rsc-inline-size) + #{dp(6)}) var(--rsc-block-size);
-				//background-repeat: repeat-x;
 			}
 
 			@include LandscapeMode {
 				--rsc-margin-inline: #{dp(12)};
 				--rsc-margin-block-end: #{dp(6)};
-				@include dot_array_bg_land.metaStyles();
-				@include dot_array_bg_land.layoutStyles();
 				@include dot_array_bg_land.paintingStyles();
 
-				inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), var(--rsc-inline-size));
+				@include dot_array_bg_land.withSize using ($width, $height) {
+					inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), dp($width));
+					block-size: dp($height);
+					background-size: dp($width) dp($height);
+
+					@supports not (width: round(down, 100%, 1px)) {
+						inline-size: calc(100% - 2 * var(--rsc-margin-inline));
+					}
+				}
 				background-position: 100% 0;
-				background-size: var(--rsc-inline-size) var(--rsc-block-size);
 				background-repeat: repeat-x;
 			}
 
@@ -524,19 +520,9 @@
 				display: inline-block;
 				vertical-align: top;
 
-				@mixin mixin__dot_array_bg {
-					@include dot_array_bg.metaStyles;
-					@include dot_array_bg.layoutStyles;
-				}
-
-				@mixin mixin__dot_array_bg_land {
-					@include dot_array_bg_land.metaStyles;
-					@include dot_array_bg_land.layoutStyles;
-				}
-
 				@include DotArrayChar(
-					meta.get-mixin("mixin__dot_array_bg"),
-					meta.get-mixin("mixin__dot_array_bg_land")
+					meta.get-mixin("layoutStyles", $module: "dot_array_bg"),
+					meta.get-mixin("layoutStyles", $module: "dot_array_bg_land")
 				);
 			}
 
@@ -928,41 +914,46 @@
 			@include PortraitMode {
 				--rsc-margin-inline: #{dp(16)};
 				--rsc-margin-block-end: #{dp(26)};
-				@include pic_bg.metaStyles();
-				@include pic_bg.layoutStyles();
 				@include pic_bg.paintingStyles();
+				@include pic_bg.withSize using ($width, $height) {
+					inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), dp($width));
+					block-size: dp($height);
+					background-size: dp($width) dp($height);
+
+					@supports not (width: round(down, 100%, 1px)) {
+						inline-size: calc(100% - 2 * var(--rsc-margin-inline));
+					}
+				}
 			}
 
 			@include LandscapeMode {
 				--rsc-margin-inline: #{dp(12)};
 				--rsc-margin-block-end: #{dp(14)};
-				@include pic_bg_land.metaStyles();
-				@include pic_bg_land.layoutStyles();
 				@include pic_bg_land.paintingStyles();
+				@include pic_bg_land.withSize using ($width, $height) {
+					inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), dp($width));
+					block-size: dp($height);
+					background-size: dp($width) dp($height);
+
+					@supports not (width: round(down, 100%, 1px)) {
+						inline-size: calc(100% - 2 * var(--rsc-margin-inline));
+					}
+				}
 			}
 
 			margin-inline: var(--rsc-margin-inline);
 			margin-block-end: var(--rsc-margin-block-end);
-			inline-size: round(down, calc(100% - 2 * var(--rsc-margin-inline)), var(--rsc-inline-size));
 			background-position: 100% 0;
-			background-size: var(--rsc-inline-size) var(--rsc-block-size);
 			background-repeat: repeat-x;
 
 			[data-char] {
 				display: inline-block;
 				vertical-align: baseline;
 
-				@mixin mixin__pic_bg {
-					@include pic_bg.metaStyles();
-					@include pic_bg.layoutStyles();
-				}
-
-				@mixin mixin__pic_bg_land {
-					@include pic_bg_land.metaStyles();
-					@include pic_bg_land.layoutStyles();
-				}
-
-				@include SegmentChar(meta.get-mixin("mixin__pic_bg"), meta.get-mixin("mixin__pic_bg_land"));
+				@include SegmentChar(
+					meta.get-mixin("layoutStyles", $module: "pic_bg"),
+					meta.get-mixin("layoutStyles", $module: "pic_bg_land")
+				);
 			}
 
 			[data-char="_unknown"] {
@@ -1093,7 +1084,16 @@
 					meta.get-mixin("styles", $module: "comma"),
 					meta.get-mixin("styles", $module: "comma_land")
 				);
-				margin-inline-end: calc(-1 * var(--rsc-inline-size));
+				@include PortraitMode {
+					@include comma.withSize using ($width, $height) {
+						margin-inline-end: dp(-$width);
+					}
+				}
+				@include LandscapeMode {
+					@include comma_land.withSize using ($width, $height) {
+						margin-inline-end: dp(-$width);
+					}
+				}
 			}
 
 			[data-char="point"] {
@@ -1102,7 +1102,16 @@
 					meta.get-mixin("styles", $module: "point"),
 					meta.get-mixin("styles", $module: "point_land")
 				);
-				margin-inline-start: calc(-1 * var(--rsc-inline-size));
+				@include PortraitMode {
+					@include point.withSize using ($width, $height) {
+						margin-inline-start: dp(-$width);
+					}
+				}
+				@include LandscapeMode {
+					@include point_land.withSize using ($width, $height) {
+						margin-inline-start: dp(-$width);
+					}
+				}
 			}
 
 			[data-char="error"] {

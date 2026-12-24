@@ -1,7 +1,7 @@
 import type { ParseNinePatchImageResult } from "../parser.ts";
 import { convertPhysicalPxToCssPx, getMergedDrawableArea } from "./utils.ts";
 
-export function generateDrawableMetaStyles({
+export function generateDrawableVariables({
 	width,
 	height,
 	stretchableX,
@@ -40,9 +40,9 @@ export function generateDrawableMetaStyles({
 		: physicalPaddingInlineEnd;
 
 	return [
-		`--rsc-padding-inline-start: #{dp(${cssPaddingInlineStart})};`,
-		`--rsc-padding-inline-end: #{dp(${cssPaddingInlineEnd})};`,
-		`--rsc-padding-block-start: #{dp(${cssPaddingBlockStart})};`,
-		`--rsc-padding-block-end: #{dp(${cssPaddingBlockEnd})};`,
+		`$padding-inline-start: ${cssPaddingInlineStart};`,
+		`$padding-inline-end: ${cssPaddingInlineEnd};`,
+		`$padding-block-start: ${cssPaddingBlockStart};`,
+		`$padding-block-end: ${cssPaddingBlockEnd};`,
 	];
 }

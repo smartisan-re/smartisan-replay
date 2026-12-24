@@ -1,0 +1,298 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/layout/detail_note_item_image.xml
+ */
+
+@use "sass:math";
+@use "sass:meta";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "../../resources/extend_mixed_view_item_bg";
+@use "../../resources/extend_mixed_view_footer_bg";
+
+@use "../../resources/note_quote_editing_sign";
+@use "../../resources/rtf_icon_gtasks";
+@use "../../resources/rtf_icon_gtasks_light";
+
+@use "../../resources/item_image_btn_unbrella_edit_detail";
+@use "../../resources/item_image_btn_unbrella_delete";
+
+@use "../../resources/detail_note_image_bg";
+@use "../../resources/detail_note_img_indicator";
+@use "../../resources/detail_note_item_image_move";
+
+/**
+ @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/app/NotesSmartisan/app/src/main/res/layout/mixed_view_rich_edit_view_item.xml
+ */
+
+$lineHeightDp: 42;
+$caret-color: #ab8a72;
+
+.notePaperLineProbe {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	inline-size: 0;
+	block-size: dp($lineHeightDp);
+	visibility: hidden;
+	pointer-events: none;
+}
+
+:where(.root) :global(.ProseMirror) {
+	$text-color: #6e482f;
+
+	color: $text-color;
+	caret-color: $caret-color;
+
+	outline: none;
+
+	--line-height: #{dp($lineHeightDp)};
+	line-height: var(--line-height);
+
+	@include extend_mixed_view_item_bg.styles;
+	@include extend_mixed_view_item_bg.withMinSize using ($width, $height) {
+		min-block-size: max(calc(dp($height) + var(--line-height)), var(--paper-min-height, 0px));
+	}
+	padding-block: 0 var(--line-height);
+	padding-inline: dp(39) dp(18);
+	// 右侧纹理与中间相同，合并平铺，避免 WebKit 分别取整导致横线错位。
+	border-image-repeat: stretch round;
+	border-image-slice: 0 0 0 222 fill;
+	border-image-width: 0 0 0 dp(74);
+
+	position: relative;
+
+	&::before {
+		content: "";
+		display: block;
+		position: absolute;
+		pointer-events: none;
+		inset-block-end: 0;
+		inset-inline: 0;
+		block-size: var(--line-height);
+		@include extend_mixed_view_footer_bg.styles;
+		border-image-repeat: stretch round;
+		border-image-slice: 0 0 0 222 fill;
+		border-image-width: 0 0 0 dp(74);
+	}
+
+	h1 {
+		font-size: sp(18);
+		font-weight: bold;
+	}
+
+	ol {
+		padding-inline-start: dp(22);
+		list-style: auto;
+	}
+
+	ul:not([data-type="taskList"]) {
+		padding-inline-start: dp(22);
+
+		li {
+			position: relative;
+
+			&::before {
+				$dotSizeDp: 4.6;
+				content: "";
+				display: block;
+				position: absolute;
+				inset-inline-start: dp(-16);
+				inset-block-start: dp(math.div($lineHeightDp - $dotSizeDp, 2));
+				inline-size: dp($dotSizeDp);
+				block-size: dp($dotSizeDp);
+				background: #ede3d5;
+				border-radius: dp(2.3299866);
+			}
+		}
+	}
+
+	ul[data-type="taskList"] {
+		padding-inline-start: dp(22);
+
+		li[data-checked] {
+			position: relative;
+
+			> label {
+				display: contents;
+			}
+
+			> label > input[type="checkbox"] {
+				$checkboxSizeDp: 28.669983;
+				appearance: none;
+				display: block;
+				position: absolute;
+				inset-inline-start: dp(-28);
+				inset-block-start: dp(math.div($lineHeightDp - $checkboxSizeDp, 2));
+				inline-size: dp($checkboxSizeDp);
+				block-size: dp($checkboxSizeDp);
+
+				@include rtf_icon_gtasks.styles;
+
+				&:active,
+				&:checked {
+					@include rtf_icon_gtasks_light.styles;
+				}
+			}
+
+			&[data-checked="true"] > div {
+				color: rgba($text-color, 0.3);
+			}
+		}
+	}
+
+	strong {
+		font-weight: bold;
+	}
+
+	a {
+		// framework-res.apk: values/colors.xml → smartisanos_blue_light
+		color: #5e80d0;
+	}
+
+	.detail_note_image_layout {
+		position: relative;
+		padding-block: dp(8);
+
+		// Caption is hidden when it has no content AND the selection is not
+		// inside this figure. The plugin in `figure.ts` toggles these classes.
+		&.isCaptionEmpty:not(.isCaptionActive) > figure > figcaption {
+			display: none;
+		}
+
+		// Hint that the image itself is clickable to start a caption.
+		> figure > img {
+			cursor: text;
+		}
+
+		figure {
+			margin: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			@include detail_note_image_bg.styles;
+
+			img {
+				max-inline-size: 100%;
+				block-size: auto;
+				user-select: none;
+				background: white;
+			}
+
+			figcaption {
+				margin-block: dp(6) 0;
+				margin-inline: dp(5);
+				font-size: sp(15);
+				line-height: 1.25;
+				color: #645647; // 非编辑模式下是 #cfc7bd
+				text-align: center;
+				min-inline-size: 1em;
+			}
+		}
+
+		.edit_des {
+			position: absolute;
+			inset-block-start: dp(8+6);
+			inset-inline-start: dp(40);
+			inline-size: dp(51);
+			block-size: dp(51);
+
+			@include item_image_btn_unbrella_edit_detail.styles;
+		}
+
+		.delete {
+			position: absolute;
+			inset-block-start: dp(8+6);
+			inset-inline-start: dp(40+51);
+			inline-size: dp(51);
+			block-size: dp(51);
+			@include item_image_btn_unbrella_delete.styles;
+		}
+
+		> .drag {
+			position: absolute;
+			inset-block-start: dp(4);
+			inset-inline-end: dp(4);
+			inline-size: dp(51);
+			block-size: dp(51);
+			@include detail_note_item_image_move.styles;
+			cursor: grabbing;
+		}
+	}
+
+	blockquote {
+		padding-inline-start: dp(23);
+		position: relative;
+		font-size: sp(14);
+
+		color: #9e836c;
+
+		&::before {
+			content: "";
+			display: block;
+			position: absolute;
+			inset-inline-start: dp(-1);
+			inset-block-start: dp($lineHeightDp * 0.32);
+			inline-size: dp(23);
+			@include note_quote_editing_sign.styles;
+		}
+	}
+}
+
+.inlineImage {
+	display: inline-block;
+	block-size: 1em;
+	inline-size: auto;
+	vertical-align: middle;
+}
+
+.textAutospace {
+	letter-spacing: 0.1875em;
+}
+
+:where(.root) :global(.ProseMirror-gapcursor) {
+	display: none;
+	pointer-events: none;
+	position: absolute;
+}
+
+:where(.root) :global(.ProseMirror-gapcursor)::after {
+	content: "";
+	display: block;
+	position: absolute;
+	inset-block-start: -2px;
+	inline-size: 20px;
+	border-block-start: 1px solid black;
+	animation: gapCursorBlink 1.1s steps(2, start) infinite;
+}
+
+@keyframes gapCursorBlink {
+	to {
+		visibility: hidden;
+	}
+}
+
+:where(.root) :global(.ProseMirror-focused) :global(.ProseMirror-gapcursor) {
+	display: block;
+}
+
+:where(.root) :global(.prosemirror-dropcursor-inline) {
+	background-color: $caret-color;
+}
+
+:where(.root) :global(.prosemirror-dropcursor-block) {
+	&::before {
+		content: "";
+		position: absolute;
+		display: block;
+		@include detail_note_img_indicator.withSize using ($width, $height) {
+			inset-block-start: dp(math.div(-$height, 2));
+		}
+		inset-inline-start: dp(-22.5);
+		@include detail_note_img_indicator.styles;
+	}
+}
+
+// Keep the upstream class names and cascade order within this editor.
+:where(.root) :global {
+	@include meta.load-css("prosemirror-view/style/prosemirror.css");
+}

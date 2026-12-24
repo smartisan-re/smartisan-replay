@@ -1,18 +1,25 @@
 /**
  * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/tablet_columns_layout.xml
- * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res//app/src/main/res/layout/nav_collapsible_header.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/tablet_searchbar.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable/selector_small_icon_btn_text_clear.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable-xxhdpi/tablet_search_bg.9.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/nav_collapsible_header.xml
  * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/nav_list_item_layout.xml
  */
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
+@use "../../components/SearchBar/resources-os-framework/text_clear_btn";
+@use "../../components/SearchBar/resources-os-framework/text_clear_btn_pressed";
+@use "../../components/SearchBar/resources-os-framework/text_clear_btn_disabled";
 
-@use "./resources/search_bar_background_no_bottom_line";
-@use "./resources/title_bar_shadow";
+@use "./resources-os-framework/search_bar_background_no_bottom_line";
+@use "./resources-os-framework/tablet_search_bg";
+@use "./resources-os-framework/title_bar_shadow";
 
-@use "./resources/nav_item_normal";
-@use "./resources/nav_item_pressed";
-@use "./resources/nav_item_activated";
-@use "./resources/nav_item_highlight";
+@use "./resources-os-framework/nav_item_normal";
+@use "./resources-os-framework/nav_item_pressed";
+@use "./resources-os-framework/nav_item_activated";
+@use "./resources-os-framework/nav_item_highlight";
 
 .root {
 	display: flex;
@@ -47,17 +54,73 @@
 
 .search_bar {
 	position: relative;
+	display: grid;
+	align-items: center;
+	block-size: dp(48);
 	@include search_bar_background_no_bottom_line.styles;
 	&::after {
 		content: "";
 		position: absolute;
 		inset-inline: 0;
 		inset-block-start: 100%;
-		@include title_bar_shadow.metaStyles;
-		block-size: var(--rsc-block-size);
+		@include title_bar_shadow.withSize using ($inline-size, $block-size) {
+			block-size: dp($block-size);
+		}
 		@include title_bar_shadow.paintingStyles;
 		pointer-events: none;
 	}
+}
+
+.search_field {
+	box-sizing: border-box;
+	inline-size: 100%;
+	margin: 0;
+	border: 0;
+	outline: 0;
+	appearance: none;
+	background: transparent;
+	color: #000000cc;
+	font-size: sp(15);
+	@include tablet_search_bg.layoutStyles;
+	@include tablet_search_bg.withMinSize using ($inline-size, $block-size) {
+		block-size: dp($block-size);
+	}
+	@include tablet_search_bg.paintingStyles;
+	// tablet_searchbar.xml overrides the drawable's trailing content padding.
+	padding-inline-end: dp(30);
+
+	&::placeholder {
+		color: #00000026;
+	}
+
+	&::-webkit-search-cancel-button {
+		display: none;
+	}
+}
+
+.search_clear {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: dp(6);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	appearance: none;
+	transform: translateY(-50%);
+	@include text_clear_btn.styles;
+
+	&:active {
+		@include text_clear_btn_pressed.paintingStyles;
+	}
+
+	&:disabled {
+		@include text_clear_btn_disabled.paintingStyles;
+	}
+}
+
+.search_field:placeholder-shown ~ .search_clear {
+	visibility: hidden;
+	pointer-events: none;
 }
 
 .navigation_list {
@@ -70,6 +133,13 @@
 	line-height: dp(18);
 	font-weight: bold;
 	color: #00000066;
+
+	&:first-child {
+		// nav_list_header_padding_top: simplify the leading list spacer into header padding.
+		box-sizing: border-box;
+		padding-block-start: dp(6);
+		block-size: dp(24);
+	}
 }
 
 .layout__nav_list_item_layout {

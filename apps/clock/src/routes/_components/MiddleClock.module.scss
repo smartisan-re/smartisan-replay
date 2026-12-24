@@ -1,0 +1,622 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/layout_for_middle_clock.xml
+ */
+
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-clock/resources/big_left";
+@use "@sos/app-clock/resources/big_right";
+
+@use "@sos/app-clock/resources/stopwatch_top_left_btn";
+@use "@sos/app-clock/resources/stopwatch_top_mid_btn";
+@use "@sos/app-clock/resources/stopwatch_top_right_btn";
+
+@use "@sos/app-clock/resources/blank_clock";
+@use "@sos/app-clock/resources/blank_circle";
+@use "@sos/app-clock/resources/degree";
+
+@use "@sos/app-clock/resources/d12";
+@use "@sos/app-clock/resources/d3";
+@use "@sos/app-clock/resources/d12_white";
+@use "@sos/app-clock/resources/d3_white";
+@use "@sos/app-clock/resources/d15";
+@use "@sos/app-clock/resources/d60";
+
+@use "@sos/app-clock/resources/hand_center";
+@use "@sos/app-clock/resources/hand_center_black";
+@use "@sos/app-clock/resources/hand_center_middle";
+@use "@sos/app-clock/resources/hour_hand";
+@use "@sos/app-clock/resources/hour_hand_black";
+@use "@sos/app-clock/resources/hour_hand_shadow";
+@use "@sos/app-clock/resources/minute_hand";
+@use "@sos/app-clock/resources/minute_hand_black";
+@use "@sos/app-clock/resources/minute_hand_shadow";
+@use "@sos/app-clock/resources/sec_hand";
+@use "@sos/app-clock/resources/sec_hand_shadow";
+@use "@sos/app-clock/resources/alarmpointer";
+@use "@sos/app-clock/resources/alarmpointer_shadow";
+
+.root {
+	--timer-cycle-seconds: 3600;
+	--timer-cycle-duration: calc(var(--timer-cycle-seconds) * 1s);
+	inline-size: dp(360);
+	block-size: dp(400);
+	margin-inline: auto;
+	position: relative;
+	pointer-events: none;
+}
+
+.left_ear,
+.right_ear {
+	// 原版 xxhdpi 的 anim_del 为 158 Android px，换算为设计 dp。
+	translate: var(--alarm-ear-hidden-x) dp(math.div(158, 3));
+	opacity: 0;
+	transition:
+		translate 300ms cubic-bezier(0.333333, 0.666667, 0.666667, 1),
+		opacity 300ms cubic-bezier(0.333333, 0.666667, 0.666667, 1);
+
+	.root[data-mode="alarm"]:not([data-hand-page-motion="prepare"], [data-hand-page-motion="leave"])
+		& {
+		translate: 0 0;
+		opacity: 1;
+	}
+}
+
+.alarm_ears_stub {
+	.root:not([data-mode="alarm"]) & {
+		visibility: hidden;
+	}
+
+	@at-root .left_ear {
+		@include big_left.styles;
+		--alarm-ear-hidden-x: #{dp(math.div(158, 3))};
+		position: absolute;
+		inset-inline-start: dp(61);
+		inset-block-start: dp(83);
+	}
+
+	@at-root .right_ear {
+		@include big_right.styles;
+		--alarm-ear-hidden-x: #{dp(math.div(-158, 3))};
+		position: absolute;
+		inset-inline-end: dp(61);
+		inset-block-start: dp(83);
+	}
+}
+
+@mixin stopwatch-button-motion($enter-duration, $enter-delay, $leave-duration) {
+	// transform 仅用于进出场，不覆盖正常位置与 :active 的 translate。
+	transform: var(--stopwatch-button-hidden-transform);
+	opacity: 0;
+	transition:
+		transform $leave-duration cubic-bezier(0.333333, 0.666667, 0.666667, 1),
+		opacity $leave-duration cubic-bezier(0.333333, 0.666667, 0.666667, 1);
+
+	.root[data-mode="stopwatch"]:not(
+			[data-hand-page-motion="prepare"],
+			[data-hand-page-motion="leave"]
+		)
+		& {
+		transform: translate(0, 0);
+		opacity: 1;
+		transition-duration: $enter-duration;
+		transition-delay: $enter-delay;
+		// 对应默认 OvershootInterpolator（tension = 2）。
+		transition-timing-function: cubic-bezier(0.333333, 1.666667, 0.666667, 1);
+	}
+}
+
+.stopwatch_btns_stub {
+	pointer-events: auto;
+
+	.root:not([data-mode="stopwatch"]) & {
+		visibility: hidden;
+	}
+
+	@at-root .button_stopwatch_top_mid {
+		@include stopwatch_top_mid_btn.styles;
+		@include stopwatch-button-motion(400ms, 130ms, 375ms);
+		--stopwatch-button-hidden-transform: translate(0, #{dp(10)});
+		position: absolute;
+		inset-block-start: dp(28);
+		max-inline-size: 0;
+		inset-inline: 0;
+		margin-inline: auto;
+		translate: 0 dp(-3);
+
+		&:active {
+			translate: 0 dp(3);
+		}
+	}
+
+	@at-root .button_stopwatch_top_left {
+		@include stopwatch_top_left_btn.styles;
+		@include stopwatch-button-motion(430ms, 250ms, 300ms);
+		--stopwatch-left-button-offset: #{dp(5)};
+		--stopwatch-button-hidden-transform: translate(
+			var(--stopwatch-left-button-offset),
+			var(--stopwatch-left-button-offset)
+		);
+		position: absolute;
+		inset-inline-start: dp(53 + 10);
+		inset-block-start: dp(81 + 10);
+		translate: dp(-5) dp(-5);
+
+		.root[data-stopwatch-status="running"] & {
+			--stopwatch-left-button-offset: #{dp(8)};
+			translate: dp(-8) dp(-8);
+		}
+
+		.root[data-stopwatch-status="running"] &:active {
+			translate: dp(-5) dp(-5);
+		}
+
+		.root:not([data-stopwatch-status="running"]) &:active {
+			// 原版不可用按钮仍压入 2 个 Canvas 像素，xxhdpi 下为 2/3 dp。
+			translate: dp(-5 + math.div(2, 3)) dp(-5 + math.div(2, 3));
+		}
+	}
+
+	@at-root .button_stopwatch_top_right {
+		@include stopwatch_top_right_btn.styles;
+		@include stopwatch-button-motion(450ms, 250ms, 450ms);
+		--stopwatch-right-button-offset: #{dp(5)};
+		--stopwatch-button-hidden-transform: translate(
+			calc(-1 * var(--stopwatch-right-button-offset)),
+			var(--stopwatch-right-button-offset)
+		);
+		position: absolute;
+		inset-inline-end: dp(53 + 10);
+		inset-block-start: dp(81 + 10);
+		translate: dp(5) dp(-5);
+
+		.root[data-stopwatch-status="paused"] & {
+			--stopwatch-right-button-offset: #{dp(8)};
+			translate: dp(8) dp(-8);
+		}
+
+		.root[data-stopwatch-status="paused"] &:active {
+			translate: dp(5) dp(-5);
+		}
+
+		.root:not([data-stopwatch-status="paused"]) &:active {
+			translate: dp(5 - math.div(2, 3)) dp(-5 + math.div(2, 3));
+		}
+	}
+}
+
+.clock_white_frame {
+	@include blank_clock.styles;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+}
+
+.clock_black_dial {
+	@include blank_circle.styles;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+
+	.root:not([data-variant="dark"]) & {
+		display: none;
+	}
+}
+
+.clock_pannel_degree {
+	@include degree.styles;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+
+	.root:not([data-mode="stopwatch"], [data-mode="timer"]) & {
+		visibility: hidden;
+	}
+}
+
+.digit_top {
+	@include d12.styles;
+	position: absolute;
+	inset-block-start: dp(108);
+	inset-inline: 0;
+	margin-inline: auto;
+
+	.root[data-mode="stopwatch"] &,
+	.root[data-mode="timer"] & {
+		@include d60.styles;
+		inset-block-start: dp(110);
+	}
+
+	.root[data-variant="dark"] & {
+		@include d12_white.paintingStyles;
+	}
+}
+
+.digit_right {
+	@include d3.styles;
+	position: absolute;
+	inset-inline-end: dp(84.599976);
+	inset-block: 0;
+	margin-block: auto;
+
+	.root[data-mode="stopwatch"] &,
+	.root[data-mode="timer"] & {
+		@include d15.styles;
+		inset-inline-end: dp(93);
+	}
+
+	.root[data-variant="dark"] & {
+		@include d3_white.paintingStyles;
+	}
+}
+
+.digit_top,
+.digit_right,
+.clock_pannel_degree {
+	opacity: 0;
+	transition: opacity 300ms cubic-bezier(0.333333, 0.666667, 0.666667, 1);
+
+	.root:not([data-hand-page-motion="prepare"], [data-hand-page-motion="leave"]) & {
+		opacity: 1;
+	}
+}
+
+.digit_top {
+	.root[data-mode="stopwatch"]:not(
+			[data-hand-page-motion="prepare"],
+			[data-hand-page-motion="leave"]
+		)
+		& {
+		transition-duration: 500ms;
+	}
+
+	.root[data-mode="stopwatch"]:is(
+			[data-hand-page-motion="prepare"],
+			[data-hand-page-motion="leave"]
+		)
+		& {
+		transition-duration: 200ms;
+		transition-delay: 100ms;
+	}
+}
+
+.digit_right {
+	.root[data-mode="stopwatch"]:not(
+			[data-hand-page-motion="prepare"],
+			[data-hand-page-motion="leave"]
+		)
+		& {
+		transition-duration: 500ms;
+		transition-delay: 130ms;
+	}
+
+	.root[data-mode="stopwatch"]:is(
+			[data-hand-page-motion="prepare"],
+			[data-hand-page-motion="leave"]
+		)
+		& {
+		transition-duration: 200ms;
+		transition-delay: 200ms;
+	}
+}
+
+@mixin clock-hand-transition($time-angle, $enter-offset, $enter-duration, $leave-offset) {
+	--clock-page-angle-offset: 0deg;
+	--clock-page-duration: 0ms;
+	--clock-time-duration: 0ms;
+	// 同一轴心的两次旋转相加；时间更新不会重设进出场过渡的终点。
+	rotate: var(#{$time-angle}, 0deg);
+	transform: rotate(var(--clock-page-angle-offset));
+	opacity: 1;
+	transition:
+		transform var(--clock-page-duration) cubic-bezier(0.333333, 0.666667, 0.666667, 1),
+		opacity var(--clock-page-duration) cubic-bezier(0.333333, 0.666667, 0.666667, 1),
+		rotate var(--clock-time-duration) cubic-bezier(0, 1.7214, 0.2, 1);
+
+	.root:is([data-mode="worldclock"], [data-mode="alarm"])[data-hand-page-motion="prepare"] & {
+		--clock-page-angle-offset: #{$enter-offset};
+		opacity: 0;
+	}
+
+	.root:is([data-mode="worldclock"], [data-mode="alarm"])[data-hand-page-motion="enter"] & {
+		--clock-page-duration: #{$enter-duration};
+	}
+
+	.root:is([data-mode="worldclock"], [data-mode="alarm"])[data-hand-page-motion="leave"] & {
+		--clock-page-angle-offset: #{$leave-offset};
+		--clock-page-duration: 300ms;
+		opacity: 0;
+	}
+}
+
+.drawable__alarmpointer {
+	@include alarmpointer.layoutStyles;
+	position: absolute;
+	inset: 50% auto auto 50%;
+	translate: -50% calc(-100% * 152 / 184);
+
+	.root:not([data-mode="alarm"]) & {
+		visibility: hidden;
+	}
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0 auto auto 0;
+		transform-origin: 50% calc(100% * 152 / 184);
+		@include clock-hand-transition("--alarm-hand-angle", -240deg, 1000ms, 40deg);
+	}
+
+	&::before {
+		@include alarmpointer_shadow.styles;
+		translate: 0 dp(6);
+	}
+
+	&::after {
+		@include alarmpointer.styles;
+	}
+}
+
+.drawable__hand_center {
+	@include hand_center.styles;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+
+	.root[data-variant="dark"] & {
+		@include hand_center_black.paintingStyles;
+	}
+}
+
+.drawable__hand_center_middle {
+	@include hand_center_middle.styles;
+	position: absolute;
+	inset: 0;
+	margin: auto;
+
+	.root:not([data-mode="worldclock"], [data-mode="alarm"], [data-mode="stopwatch"]) & {
+		display: none;
+	}
+}
+
+.drawable__hour_hand {
+	@include hour_hand.layoutStyles;
+	position: absolute;
+	inset: 50% auto auto 50%;
+	translate: -50% -86.25%;
+
+	.root:not([data-mode="worldclock"], [data-mode="alarm"]) & {
+		visibility: hidden;
+	}
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0 auto auto 0;
+		transform-origin: 50% 86.25%;
+		@include clock-hand-transition("--hour-hand-angle", -60deg, 700ms, 30deg);
+	}
+
+	&::before {
+		@include hour_hand_shadow.styles;
+		translate: 0 dp(6);
+	}
+
+	&::after {
+		@include hour_hand.styles;
+
+		.root[data-variant="dark"] & {
+			@include hour_hand_black.paintingStyles;
+		}
+	}
+}
+
+@keyframes timer-countdown {
+	from {
+		rotate: 360deg;
+	}
+	to {
+		rotate: 0deg;
+	}
+}
+
+.drawable__minute_hand {
+	@include minute_hand.layoutStyles;
+	position: absolute;
+	inset: 50% auto auto 50%;
+	translate: -50% -86.25%;
+
+	.root:not([data-mode="worldclock"], [data-mode="alarm"], [data-mode="timer"]) & {
+		visibility: hidden;
+	}
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0 auto auto 0;
+		@include minute_hand.withSize using ($width, $height) {
+			transform-origin: dp($width * 0.5) dp($height * 0.8625);
+		}
+		@include clock-hand-transition("--minute-hand-angle", -90deg, 900ms, 60deg);
+		animation: none;
+
+		.root[data-mode="timer"] & {
+			--timer-page-angle-offset: 0deg;
+			--timer-page-duration: 0ms;
+			--timer-opacity-duration: 0ms;
+			--timer-time-duration: 0ms;
+			// 倒计时与进出场共用轴心，但分别驱动，不冻结剩余时间。
+			transform: rotate(var(--timer-page-angle-offset));
+			transition:
+				transform var(--timer-page-duration) cubic-bezier(0.333333, 0.666667, 0.666667, 1),
+				opacity var(--timer-opacity-duration) cubic-bezier(0.333333, 0.666667, 0.666667, 1),
+				rotate var(--timer-time-duration) cubic-bezier(0.333333, 0.666667, 0.666667, 1);
+		}
+
+		.root[data-mode="timer"][data-timer-status="running"] &,
+		.root[data-mode="timer"][data-timer-status="paused"] & {
+			// 正延迟期间保持满刻度，负延迟按剩余时间定位；结束后停在零。
+			animation: timer-countdown var(--timer-cycle-duration) linear 1 both;
+			animation-delay: calc(var(--timer-remaining, 0ms) - var(--timer-cycle-duration));
+		}
+
+		.root[data-mode="timer"][data-timer-status="paused"] & {
+			animation-play-state: paused;
+		}
+
+		.root[data-mode="timer"][data-timer-status="idle"][data-timer-motion] & {
+			rotate: calc((1 - var(--timer-reset-progress)) * 1turn);
+		}
+
+		.root[data-mode="timer"][data-timer-status="idle"][data-timer-motion="reset"] & {
+			rotate: 0deg;
+			// 对应原版默认 DecelerateInterpolator，时长由当前角度分档决定。
+			--timer-time-duration: var(--timer-reset-duration, 0ms);
+		}
+
+		.root[data-mode="timer"][data-hand-page-motion="prepare"] & {
+			opacity: 0;
+		}
+
+		.root[data-mode="timer"][data-hand-page-motion="prepare"][data-timer-page-running="true"] & {
+			--timer-page-angle-offset: -30deg;
+		}
+
+		.root[data-mode="timer"][data-hand-page-motion="enter"] & {
+			--timer-page-duration: 400ms;
+			--timer-opacity-duration: 300ms;
+		}
+
+		.root[data-mode="timer"][data-hand-page-motion="leave"] & {
+			--timer-page-duration: 400ms;
+			--timer-opacity-duration: 300ms;
+			opacity: 0;
+		}
+
+		.root[data-mode="timer"][data-hand-page-motion="leave"][data-timer-page-running="true"] & {
+			--timer-page-angle-offset: 90deg;
+		}
+	}
+
+	&::before {
+		@include minute_hand_shadow.styles;
+		translate: 0 dp(6);
+	}
+
+	&::after {
+		@include minute_hand.styles;
+
+		.root[data-variant="dark"] & {
+			@include minute_hand_black.paintingStyles;
+		}
+	}
+}
+
+@keyframes stopwatch-sweep {
+	from {
+		rotate: 0deg;
+	}
+	to {
+		rotate: 360deg;
+	}
+}
+
+.drawable__sec_hand {
+	// 原版 StopwatchClockImageView 先画秒针、再画阴影（阴影在秒针之上）。
+	@include sec_hand.layoutStyles;
+	position: absolute;
+	inset: 50% auto auto 50%;
+	translate: -50% -81.25%;
+
+	.root:not([data-mode="worldclock"], [data-mode="alarm"], [data-mode="stopwatch"]) & {
+		visibility: hidden;
+	}
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0 auto auto 0;
+		transform-origin: 50% 81.25%;
+		animation: none;
+
+		.root[data-second-motion="step"] & {
+			// 近似原版走秒回弹：6° 步长过冲约 15%（0.9°），并非原版的离散跳动。
+			--clock-time-duration: 100ms;
+		}
+
+		@include clock-hand-transition("--sec-hand-angle", -120deg, 1000ms, 90deg);
+
+		.root[data-mode="stopwatch"] & {
+			--stopwatch-page-angle-offset: 0deg;
+			--stopwatch-page-duration: 0ms;
+			--stopwatch-opacity-duration: 0ms;
+			--stopwatch-reset-duration: 0ms;
+			// 计时与进出场共用轴心，但分别过渡，不冻结也不抓取离场角度。
+			rotate: 0deg;
+			transform: rotate(var(--stopwatch-page-angle-offset));
+			transition:
+				transform var(--stopwatch-page-duration) cubic-bezier(0.333333, 0.666667, 0.666667, 1),
+				opacity var(--stopwatch-opacity-duration) cubic-bezier(0.333333, 0.666667, 0.666667, 1),
+				rotate var(--stopwatch-reset-duration) cubic-bezier(0.333333, 0.666667, 0.666667, 1);
+		}
+
+		.root[data-mode="stopwatch"][data-stopwatch-status="running"] &,
+		.root[data-mode="stopwatch"][data-stopwatch-status="paused"] & {
+			// 进出场期间继续计时，暂停、继续只改变播放状态。
+			animation: stopwatch-sweep 60s linear infinite;
+			animation-delay: calc(-1 * var(--stopwatch-elapsed, 0ms));
+		}
+
+		.root[data-mode="stopwatch"][data-stopwatch-status="paused"] & {
+			animation-play-state: paused;
+		}
+
+		.root[data-mode="stopwatch"][data-stopwatch-status="idle"][data-stopwatch-motion] & {
+			rotate: calc(var(--stopwatch-reset-progress, 0) * 1turn);
+		}
+
+		.root[data-mode="stopwatch"][data-stopwatch-status="idle"][data-stopwatch-motion="reset"] & {
+			rotate: 0deg;
+			--stopwatch-reset-duration: 200ms;
+		}
+
+		.root[data-mode="stopwatch"][data-hand-page-motion="prepare"] & {
+			opacity: 0;
+		}
+
+		.root[data-mode="stopwatch"][data-hand-page-motion="prepare"][data-stopwatch-page-running="true"]
+			& {
+			--stopwatch-page-angle-offset: -30deg;
+		}
+
+		.root[data-mode="stopwatch"][data-hand-page-motion="enter"] & {
+			--stopwatch-page-duration: 400ms;
+			--stopwatch-opacity-duration: 300ms;
+		}
+
+		.root[data-mode="stopwatch"][data-hand-page-motion="leave"] & {
+			--stopwatch-page-duration: 300ms;
+			--stopwatch-opacity-duration: 300ms;
+			opacity: 0;
+		}
+
+		.root[data-mode="stopwatch"][data-hand-page-motion="leave"][data-stopwatch-page-running="true"]
+			& {
+			--stopwatch-page-angle-offset: 90deg;
+		}
+	}
+
+	&::before {
+		@include sec_hand_shadow.styles;
+		translate: 0 dp(6);
+	}
+
+	&::after {
+		@include sec_hand.styles;
+	}
+}

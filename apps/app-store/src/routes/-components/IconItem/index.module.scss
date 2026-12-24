@@ -1,42 +1,73 @@
 @use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/packages-icons/shadows.scss";
 
 @use "@sos/app-app-store/resources/game_gift_content";
 
-.root {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
+$iconSize: dp(48);
 
-	&:hover .icon {
-		transform: scale(1.04);
-		filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
+.root {
+	min-inline-size: 0;
+
+	&:not([data-icon-only]) {
+		content-visibility: auto;
+	}
+
+	// 纯图标按钮与图片等大，content-visibility 会裁掉外侧的阴影。
+	&[data-icon-only] {
+		inline-size: $iconSize;
 	}
 }
 
 .icon {
-	inline-size: dp(48);
-	aspect-ratio: 1;
-	filter: drop-shadow(0 4px 3px rgba(0, 0, 0, 0.07)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.06));
+	display: block;
+	position: relative;
+	inline-size: $iconSize;
+	margin-inline: auto;
+	transition: transform 0.2s ease;
+}
+
+.icon::before {
+	content: "";
+	position: absolute;
+	// 阴影比图标大，将定位区域扩至图标的两倍，再用自动外边距居中。
+	inset: -50%;
+	margin: auto;
+	pointer-events: none;
+	@include shadows.shadow($iconSize);
+	opacity: 0.13;
+	transform: translateY(dp(3));
 	transition:
 		transform 0.2s ease,
-		filter 0.2s ease;
+		opacity 0.2s ease;
+}
+
+.icon img {
+	position: relative;
+	inline-size: 100%;
+	aspect-ratio: 1;
+}
+
+.root:hover .icon {
+	transform: scale(1.04);
+
+	&::before {
+		opacity: 0.14;
+		transform: translateY(dp(6));
+	}
 }
 
 .name {
+	display: block;
 	margin-block-start: dp(8);
 	font-size: sp(12);
 	font-weight: 600;
 
 	overflow: hidden;
 	text-overflow: ellipsis;
-	word-break: break-all;
-	display: -webkit-box;
-	-webkit-line-clamp: 1;
-	-webkit-box-orient: vertical;
+	white-space: nowrap;
 }
 
-.root.withMultipleVariants .name::before {
+.name.withMultipleVariants::before {
 	content: "";
 	display: inline-block;
 	vertical-align: -0.09em;

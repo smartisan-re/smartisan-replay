@@ -1,0 +1,32 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_new.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/WeatherContentViewUtil.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.mainlayout {
+	:global([data-weather-scroll-fade]) {
+		$progress: max(var(--weather-scroll-progress), calc(-1 * var(--weather-scroll-progress)));
+
+		opacity: clamp(0, 1 - $progress * 100cqi / dp(120), 1);
+
+		@supports not (opacity: calc(1cqi / 1px)) {
+			opacity: clamp(0, 1 - $progress * 4, 1);
+		}
+	}
+}
+
+.textview_cityname {
+	display: grid;
+	grid-column: 1;
+	grid-row: title;
+	place-items: center;
+	inline-size: fit-content;
+	block-size: 100%;
+	color: #0000009a;
+	font-size: sp(18);
+	font-weight: bold;
+	white-space: nowrap;
+}

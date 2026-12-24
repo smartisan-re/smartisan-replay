@@ -1,0 +1,130 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/layout_popup_window_paint.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/layout/popup_item_color.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/res/drawable/dash_line.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/java/c/e/a/a0/j/b.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/java/c/e/a/a0/j/e.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/java/com/smartisanos/whiteboard/widgets/ColorItemView.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/WhiteBoardSmartisan/app/src/main/java/com/smartisanos/whiteboard/widgets/TintRadioButton.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-white-board/resources/dash_line.scss";
+@use "@sos/app-white-board/resources/icon_check_black.scss";
+@use "@sos/app-white-board/resources/icon_check_white.scss";
+@use "@sos/app-white-board/resources/mask_round_rect.scss";
+@use "@sos/app-white-board/resources/menu_bg.scss";
+
+.list_container {
+	@include menu_bg.styles;
+
+	box-sizing: content-box;
+	display: flex;
+	flex-direction: column;
+	inline-size: max-content;
+	padding: dp(24);
+}
+
+.popup_list,
+.stroke_container {
+	display: grid;
+	grid-template-columns: repeat(5, dp(36));
+	gap: dp(8);
+}
+
+.color_view {
+	position: relative;
+	display: block;
+	inline-size: dp(36);
+	block-size: dp(36);
+	border-radius: 50%;
+	outline: 0;
+	cursor: pointer;
+}
+
+.iv_check {
+	@include icon_check_white.styles;
+
+	position: absolute;
+	inset-inline-start: 50%;
+	inset-block-start: 50%;
+	display: block;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+
+	&[data-dark] {
+		@include icon_check_black.paintingStyles;
+	}
+}
+
+.dashLine {
+	@include dash_line.paintingStyles;
+
+	inline-size: 100%;
+	block-size: dp(1);
+	margin-block: dp(12);
+	background-size: dp(4) dp(1);
+	background-repeat: repeat-x;
+}
+
+.stroke_first,
+.stroke_second,
+.stroke_third,
+.stroke_fourth,
+.stroke_fifth {
+	@include mask_round_rect.layoutStyles;
+
+	position: relative;
+	display: block;
+	outline: 0;
+	background-color: #fff;
+	cursor: pointer;
+
+	&::before,
+	&::after {
+		position: absolute;
+		inset: 0;
+		display: block;
+		content: "";
+		pointer-events: none;
+	}
+
+	&::before {
+		@include mask_round_rect.styles;
+	}
+
+	&::after {
+		background-color: currentColor;
+		mask-position: center;
+		mask-size: 100% 100%;
+		mask-repeat: no-repeat;
+	}
+
+	&[data-checked] {
+		background-color: currentColor;
+
+		&::after {
+			background-color: #fff;
+		}
+	}
+}
+
+.stroke_first::after {
+	mask-image: url("../../resources/stroke_size_1_p@xxhdpi.png");
+}
+
+.stroke_second::after {
+	mask-image: url("../../resources/stroke_size_2_p@xxhdpi.png");
+}
+
+.stroke_third::after {
+	mask-image: url("../../resources/stroke_size_3_p@xxhdpi.png");
+}
+
+.stroke_fourth::after {
+	mask-image: url("../../resources/stroke_size_4_p@xxhdpi.png");
+}
+
+.stroke_fifth::after {
+	mask-image: url("../../resources/stroke_size_5_p@xxhdpi.png");
+}

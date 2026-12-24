@@ -40,15 +40,19 @@ export const GetSystemCommonIconGroups = {
 };
 
 export namespace FindIcon {
-	export type RequestType = { category: "system" | "thirdParty"; name: string };
+	export type RequestType = { category: "system" | "thirdParty" | "systemCommon"; id: string };
 	export type ResponseType = Icon | undefined;
 }
 
 export const FindIcon = {
-	Query: query(async ({ category, name }: FindIcon.RequestType): Promise<FindIcon.ResponseType> => {
+	Query: query(async ({ category, id }: FindIcon.RequestType): Promise<FindIcon.ResponseType> => {
+		if (category === "systemCommon") {
+			const groups = await GetSystemCommonIconGroups.Query();
+			return groups.flatMap((group) => group.icons).find((icon) => icon.id === id);
+		}
 		const list =
 			category === "system" ? await GetSystemIcons.Query() : await GetThirdPartyIcons.Query();
-		return list.find((icon) => icon.name === name);
+		return list.find((icon) => icon.id === id);
 	}, "icons:find"),
 };
 

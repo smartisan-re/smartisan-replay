@@ -13,7 +13,10 @@
 		"typecheck": "tsc -b --noEmit"
 	},
 	"dependencies": {
-		"@sos/ui": "workspace:*"
+		"@sos/router": "workspace:*",
+		"@sos/ui": "workspace:*",
+		"clsx": "catalog:",
+		"solid-js": "catalog:"
 	},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",
@@ -24,10 +27,5 @@
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
 		"vite": "catalog:"
-	},
-	"peerDependencies": {
-		"@solidjs/router": "catalog:",
-		"clsx": "catalog:",
-		"solid-js": "catalog:"
 	}
 }

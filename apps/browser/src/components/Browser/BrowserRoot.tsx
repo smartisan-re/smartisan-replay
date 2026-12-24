@@ -1,5 +1,5 @@
 import { createMemoryHistory } from "@solidjs/router";
-import { createSignal, onCleanup, type JSX } from "solid-js";
+import { createSignal, createUniqueId, onCleanup, type JSX } from "solid-js";
 import { createStore, produce } from "solid-js/store";
 import { createNewTabContent, getInitialRouterPath, getRouteDisplayUrl } from "./browser-routes";
 import { BrowserRootContext } from "./BrowserRootContext";
@@ -12,10 +12,6 @@ export interface BrowserRootProps {
 interface BrowserRootStore {
 	tabs: BrowserTab[];
 	activeTabId: string | undefined;
-}
-
-function generateTabId(): string {
-	return crypto.randomUUID();
 }
 
 const REFRESH_BLANK_DURATION_MS = 2000;
@@ -64,7 +60,7 @@ function createBrowserTab(
 	content: TabContentType,
 	setTabTitle: (tabId: string, title: string) => void,
 ): BrowserTab {
-	const tabId = generateTabId();
+	const tabId = createUniqueId();
 	return {
 		tabId,
 		content,

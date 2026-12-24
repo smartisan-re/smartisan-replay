@@ -1,1 +1,2 @@
-export * as Window from "./index.parts.ts";
+export { Window } from "./Window.tsx";
+export { WindowMountScope } from "./WindowMountScope.tsx";

@@ -1,0 +1,196 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/layout/alert_dialog_smartisanos.xml
+ */
+
+@use "sass:meta";
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "./resources/dialog_full_smartisanos_light.scss";
+@use "./resources/dialog_top_smartisanos_light.scss";
+@use "./resources/dialog_middle_smartisanos_light.scss";
+@use "./resources/dialog_bottom_smartisanos_light.scss";
+
+@use "./resources/dialog_bottom_pressed_single.scss";
+@use "./resources/dialog_bottom_pressed_left.scss";
+@use "./resources/dialog_bottom_pressed_middle.scss";
+@use "./resources/dialog_bottom_pressed_right.scss";
+
+@use "./resources/dialog_line_smartisanos.scss";
+
+@mixin withSosDialogResource($paintingStyles, $withPadding) {
+	position: relative;
+
+	&::before {
+		content: "";
+		z-index: -1;
+		pointer-events: none;
+		display: block;
+		box-sizing: border-box;
+		position: absolute;
+		@include meta.apply($withPadding) using
+			($padding-inline-start, $padding-inline-end, $padding-block-start, $padding-block-end) {
+			inset-inline: dp(-1 * $padding-inline-start) dp(-1 * $padding-inline-end);
+			inset-block: dp(-1 * $padding-block-start) dp(-1 * $padding-block-end);
+		}
+		@include meta.apply($paintingStyles);
+	}
+}
+
+$dialog-scale-duration: 220ms;
+$dialog-opacity-duration: 150ms;
+$decelerate-quint: cubic-bezier(0.22, 1, 0.36, 1);
+$decelerate-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+
+.backdrop {
+	position: fixed;
+	z-index: 1000;
+	inset: 0;
+	background: rgb(0 0 0 / 60%);
+	opacity: 1;
+	pointer-events: auto;
+	transition: opacity $dialog-scale-duration linear;
+
+	&[data-starting-style],
+	&[data-ending-style] {
+		opacity: 0;
+	}
+}
+
+.viewport {
+	position: fixed;
+	z-index: 1000;
+	padding-inline: dp(26.666666);
+	padding-block: dp(22);
+	inset: 0;
+	display: grid;
+	place-items: center;
+	overflow: auto;
+	pointer-events: none;
+}
+
+.popup {
+	inline-size: min(dp(300), 100%);
+	pointer-events: auto;
+	transform: scale(1);
+	transform-origin: 50% 50%;
+	transition:
+		transform $dialog-scale-duration $decelerate-quint,
+		opacity $dialog-opacity-duration $decelerate-cubic;
+
+	&[data-starting-style],
+	&[data-ending-style] {
+		opacity: 0;
+		transform: scale(0.9);
+	}
+
+	// This fixed composition re-enables pointer input inside the always
+	// click-through Viewport. Preserve the primitive's non-interactive closed
+	// state while its exit transition remains mounted.
+	&[data-closed] {
+		pointer-events: none;
+	}
+}
+
+.header {
+	display: grid;
+	place-content: center;
+	min-block-size: dp(48);
+	color: rgb(0 0 0 / 60%);
+	font-size: dp(18);
+	font-weight: 700;
+	line-height: 1.2;
+
+	@at-root .popup[data-dialog-with-chrome] & {
+		inline-size: 100%;
+		@include withSosDialogResource(
+			meta.get-mixin("paintingStyles", $module: dialog_top_smartisanos_light),
+			meta.get-mixin("withPadding", $module: dialog_top_smartisanos_light)
+		);
+	}
+}
+
+.body {
+	display: flow-root;
+	color: rgb(0 0 0 / 60%);
+	font-size: dp(15);
+
+	@at-root .popup:not([data-dialog-with-chrome]) & {
+		@include dialog_full_smartisanos_light.styles;
+	}
+
+	@at-root .popup[data-dialog-with-chrome] & {
+		inline-size: 100%;
+		@include withSosDialogResource(
+			meta.get-mixin("paintingStyles", $module: dialog_middle_smartisanos_light),
+			meta.get-mixin("withPadding", $module: dialog_middle_smartisanos_light)
+		);
+	}
+}
+
+.actions {
+	min-block-size: dp(48);
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+
+	@at-root .action {
+		font-size: dp(13.5);
+		font-weight: 700;
+		position: relative;
+
+		& + &::before {
+			content: "";
+			pointer-events: none;
+			display: block;
+			position: absolute;
+			inset: 0 auto 0;
+			inline-size: dp(0.67);
+			@include dialog_line_smartisanos.styles;
+		}
+
+		& {
+			color: #0000009a;
+			@include dialog_bottom_pressed_middle.layoutStyles;
+			&:where(:active, :focus-visible) {
+				@include dialog_bottom_pressed_middle.paintingStyles;
+			}
+			&:disabled {
+				color: #00000026;
+			}
+		}
+
+		&:first-child {
+			@include dialog_bottom_pressed_left.layoutStyles;
+			&:where(:active, :focus-visible) {
+				@include dialog_bottom_pressed_left.paintingStyles;
+			}
+		}
+
+		&:last-child {
+			@include dialog_bottom_pressed_right.layoutStyles;
+			&:where(:active, :focus-visible) {
+				@include dialog_bottom_pressed_right.paintingStyles;
+			}
+			color: #5e80d0;
+
+			&:disabled {
+				color: #5079d966;
+			}
+		}
+
+		&:first-child:last-child {
+			@include dialog_bottom_pressed_single.layoutStyles;
+			&:where(:active, :focus-visible) {
+				@include dialog_bottom_pressed_single.paintingStyles;
+			}
+		}
+	}
+
+	@at-root .popup[data-dialog-with-chrome] & {
+		inline-size: 100%;
+		@include withSosDialogResource(
+			meta.get-mixin("paintingStyles", $module: dialog_bottom_smartisanos_light),
+			meta.get-mixin("withPadding", $module: dialog_bottom_smartisanos_light)
+		);
+	}
+}

@@ -1,0 +1,109 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/activity_main.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_new.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/line.9.png
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-weather/resources/line";
+
+.root {
+	// 固定背景、滚动内容和裁切区域共用同一套页面尺寸。
+	--weather-title-height: #{dp(48)};
+	--weather-divider-height: #{dp(1)};
+	--weather-toolbar-height: #{dp(79.3333333333)};
+	--weather-summary-height: #{dp(206.6666666667)};
+	--weather-forecast-gap: #{dp(24)};
+	--weather-pagination-height: #{dp(48)};
+	--weather-content-width: calc(100% - #{dp(24)});
+	--weather-summary-top: calc(
+		var(--weather-title-height) + var(--weather-divider-height) + var(--weather-toolbar-height)
+	);
+	--weather-forecast-top: calc(
+		var(--weather-summary-top) + var(--weather-summary-height) + var(--weather-forecast-gap)
+	);
+	overflow: hidden;
+	isolation: isolate;
+}
+
+.root,
+.cityPage {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows:
+		[title] var(--weather-title-height)
+		[divider] var(--weather-divider-height)
+		[toolbar] var(--weather-toolbar-height)
+		[summary] var(--weather-summary-height)
+		[forecast] minmax(0, 1fr)
+		[pagination] var(--weather-pagination-height);
+	justify-items: center;
+	inline-size: 100%;
+	block-size: 100%;
+	min-inline-size: 0;
+	min-block-size: 0;
+}
+
+.pageBackground {
+	grid-area: 1 / 1 / -1 / -1;
+	z-index: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	min-inline-size: 0;
+}
+
+.summaryBackground,
+.summaryFrame {
+	grid-column: 1;
+	grid-row: summary;
+	inline-size: var(--weather-content-width);
+}
+
+.detailsBackground,
+.forecastFrame {
+	grid-column: 1;
+	grid-row: forecast;
+	inline-size: var(--weather-content-width);
+	min-inline-size: 0;
+	min-block-size: 0;
+	margin-block-start: var(--weather-forecast-gap);
+}
+
+.summaryBackground,
+.detailsBackground {
+	z-index: 1;
+}
+
+.group_container {
+	grid-area: 1 / 1 / -1 / -1;
+	z-index: 2;
+	mask:
+		linear-gradient(#000 0 0) center top / 100% var(--weather-title-height) no-repeat,
+		linear-gradient(#000 0 0) center var(--weather-summary-top) / var(--weather-content-width)
+			var(--weather-summary-height) no-repeat,
+		linear-gradient(#000 0 0) center var(--weather-forecast-top) / var(--weather-content-width)
+			calc(100% - var(--weather-forecast-top) - var(--weather-pagination-height)) no-repeat;
+}
+
+.cityname_line {
+	@include line.styles;
+	grid-column: 1;
+	grid-row: divider;
+	z-index: 3;
+	inline-size: var(--weather-content-width);
+	pointer-events: none;
+}
+
+.layout_info {
+	grid-column: 1;
+	grid-row: toolbar;
+	z-index: 3;
+}
+
+.indicate {
+	grid-column: 1;
+	grid-row: pagination;
+	z-index: 3;
+	inline-size: var(--weather-content-width);
+}

@@ -1,19 +1,8 @@
 .dragRegion {
-	cursor: grab;
 	user-select: none;
 	touch-action: none;
-
-	//background: rgba(255, 0, 0, 0.2); // debug
-
-	&:active {
-		cursor: grabbing;
-	}
 }
 
-:global(html[data-window-dragging]) {
-	user-select: none;
-	cursor: grabbing !important;
-}
 :global(html[data-window-dragging] iframe) {
 	pointer-events: none;
 }

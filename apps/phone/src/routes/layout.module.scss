@@ -1,0 +1,57 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/dialtacts_activity.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-phone/resources-os-framework/divider_bg";
+@use "@sos/app-phone/resources-os-framework/bottom_bar_shadow";
+
+@use "@sos/app-phone/resources/common_bg";
+
+.root {
+	inline-size: 100%;
+	block-size: 100%;
+	display: grid;
+	grid-template-rows: minmax(0, 1fr) auto;
+
+	@include common_bg.withBackgroundImage using ($background-image) {
+		background: center / dp(90) dp(90) repeat $background-image;
+	}
+}
+
+.bottom_bar {
+	order: 2;
+	position: relative;
+
+	&::before {
+		content: "";
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: 100%;
+
+		@include divider_bg.styles;
+		inline-size: 100%;
+		z-index: 1;
+		pointer-events: none;
+	}
+
+	&::after {
+		content: "";
+		display: block;
+		position: absolute;
+		inset-inline: 0;
+		inset-block-end: 100%;
+
+		@include bottom_bar_shadow.styles;
+		inline-size: 100%;
+		z-index: 1;
+		pointer-events: none;
+	}
+}
+
+.dialtact_frame {
+	order: 1;
+	position: relative;
+}

@@ -2,6 +2,7 @@ import type { MemoryHistory } from "@solidjs/router";
 import type { Accessor, Setter } from "solid-js";
 
 export const TabContentKindEnum = {
+	archive_web: "archive_web",
 	component: "component",
 	iframe: "iframe",
 } as const;
@@ -16,6 +17,7 @@ export type TabContentComponentEnumType =
 	(typeof TabContentComponentEnum)[keyof typeof TabContentComponentEnum];
 
 export type TabContentType =
+	| { kind: typeof TabContentKindEnum.archive_web; pageId: string }
 	| { kind: typeof TabContentKindEnum.component; component: TabContentComponentEnumType }
 	| { kind: typeof TabContentKindEnum.iframe; url: string };
 

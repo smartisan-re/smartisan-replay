@@ -1,0 +1,183 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/list_content_item_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/list_content_left_image_view.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/list_content_mid_primary_2line.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/list_content_right_subtitle_arrow.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "./resources-os-framework/list_arrow";
+@use "./resources-os-framework/list_arrow_highlight";
+
+@use "./resources-os-framework/group_list_single";
+@use "./resources-os-framework/group_list_single_pressed";
+@use "./resources-os-framework/group_list_top";
+@use "./resources-os-framework/group_list_top_pressed";
+@use "./resources-os-framework/group_list_mid";
+@use "./resources-os-framework/group_list_mid_pressed";
+@use "./resources-os-framework/group_list_bottom";
+@use "./resources-os-framework/group_list_bottom_pressed";
+
+@use "./resources-os-framework/list_content_item_single_shadow";
+@use "./resources-os-framework/list_content_item_top_shadow";
+@use "./resources-os-framework/list_content_item_middle_shadow";
+@use "./resources-os-framework/list_content_item_bottom_shadow";
+
+.layout__list_content_item_layout {
+	min-block-size: dp(60);
+	display: flex;
+	align-items: center;
+
+	.left_container {
+		flex-shrink: 0;
+		flex-grow: 0;
+		inline-size: dp(60);
+		block-size: dp(60);
+	}
+
+	.right_container {
+		flex-shrink: 0;
+		flex-grow: 0;
+	}
+
+	.mid_container {
+		flex-shrink: 0;
+		flex-grow: 1;
+		margin-inline-start: dp(18);
+	}
+
+	.left_container ~ .mid_container {
+		margin-inline-start: unset;
+	}
+
+	position: relative;
+	isolation: isolate;
+
+	&::before {
+		content: "";
+		display: block;
+		position: absolute;
+		z-index: -2;
+		pointer-events: none;
+		// 四种列表阴影的内边距相同。
+		@include list_content_item_middle_shadow.withPadding using ($start, $end, $top, $bottom) {
+			inset-block: dp(-$top) dp(-$bottom);
+			inset-inline: dp(-$start) dp(-$end);
+		}
+	}
+
+	&::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		pointer-events: none;
+		inset: 0;
+	}
+
+	& {
+		&::before {
+			@include list_content_item_middle_shadow.paintingStyles;
+		}
+		&::after {
+			@include group_list_mid.paintingStyles;
+		}
+		&:where(a, button):active:after {
+			@include group_list_mid_pressed.paintingStyles;
+		}
+	}
+
+	&:nth-child(1) {
+		&::before {
+			@include list_content_item_top_shadow.paintingStyles;
+		}
+		&::after {
+			@include group_list_top.paintingStyles;
+		}
+		&:where(a, button):active:after {
+			@include group_list_top_pressed.paintingStyles;
+		}
+	}
+
+	&:nth-last-child(1) {
+		&::before {
+			@include list_content_item_bottom_shadow.paintingStyles;
+		}
+		&::after {
+			@include group_list_bottom.paintingStyles;
+		}
+		&:where(a, button):active:after {
+			@include group_list_bottom_pressed.paintingStyles;
+		}
+	}
+
+	&:nth-child(1):nth-last-child(1) {
+		&::before {
+			@include list_content_item_single_shadow.paintingStyles;
+		}
+		&::after {
+			@include group_list_single.paintingStyles;
+		}
+		&:where(a, button):active:after {
+			@include group_list_single_pressed.paintingStyles;
+		}
+	}
+}
+
+.layout__list_content_left_image_view {
+	max-inline-size: dp(36);
+	max-block-size: dp(36);
+}
+
+.layout__list_content_mid_primary_2line {
+	padding-block: dp(6);
+
+	.item_title {
+		font-size: sp(17);
+		color: #000000cc;
+		//  max line 1
+	}
+
+	.layout__list_content_item_layout:where(a, button):active & .item_title {
+		color: #ffffff;
+	}
+
+	.item_summary {
+		margin-block-start: dp(2);
+		font-size: sp(13.5);
+		color: #00000080;
+		//  max line 1
+	}
+
+	.layout__list_content_item_layout:where(a, button):active & .item_summary {
+		color: #ffffff;
+	}
+}
+
+.layout__list_content_right_subtitle_arrow {
+	margin-inline: dp(18) dp(6);
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: auto;
+	align-items: center;
+
+	.subtitle {
+		font-size: sp(13.5);
+		color: #00000080;
+		// shadowColor="#33000000"
+		// shadowDy="-1.0"
+		//  max line 1
+	}
+
+	.layout__list_content_item_layout:where(a, button):active & .subtitle {
+		color: #ffffff;
+	}
+
+	.arrow {
+		@include list_arrow.styles;
+	}
+
+	.layout__list_content_item_layout:where(a, button):active & .arrow {
+		@include list_arrow_highlight.styles;
+	}
+}

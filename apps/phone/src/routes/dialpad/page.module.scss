@@ -1,0 +1,105 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/dialpad_fragment.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/java/com/android/contacts/dialpad/DialpadFragment.java
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-phone/resources/title_bar_bg";
+@use "@sos/app-phone/resources/emptyview_calllog_image";
+@use "@sos/app-phone/resources/keypad_shadow";
+
+.top {
+	display: flex;
+	flex-direction: column;
+	inline-size: 100%;
+	block-size: 100%;
+	min-block-size: 0;
+	overflow: hidden;
+}
+
+.digits_frame {
+	@include title_bar_bg.paintingStyles;
+
+	position: relative;
+	flex: none;
+	inline-size: 100%;
+	block-size: dp(48);
+	transition: block-size 0ms;
+
+	&[data-expanded] {
+		block-size: dp(120);
+	}
+}
+
+.digits {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: 100%;
+	padding-inline: dp(17.5);
+	border: 0;
+	outline: 0;
+	background: transparent;
+	overflow: hidden;
+	color: rgb(0 0 0 / 15%);
+	font-family: inherit;
+	font-size: sp(22);
+	line-height: 1;
+	text-align: center;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+
+	&::placeholder {
+		color: rgb(0 0 0 / 15%);
+		opacity: 1;
+	}
+
+	.digits_frame[data-expanded] & {
+		color: #57585b;
+		font-size: dp(40);
+	}
+
+	&[data-condensed="true"] {
+		font-size: dp(31);
+	}
+}
+
+.t9flipper {
+	position: relative;
+	flex: 1 1 auto;
+	min-block-size: 0;
+}
+
+.list {
+	position: absolute;
+	inset: 0;
+}
+
+.empty {
+	position: absolute;
+	inset: 0;
+}
+
+.black_view {
+	margin-block-start: dp(113);
+}
+
+.empty_image {
+	@include emptyview_calllog_image.styles;
+}
+
+.dialpad {
+	position: relative;
+
+	&::before {
+		content: "";
+		display: block;
+		position: absolute;
+		@include keypad_shadow.styles;
+		inset: auto 0 100%;
+		inline-size: 100%;
+		pointer-events: none;
+	}
+}

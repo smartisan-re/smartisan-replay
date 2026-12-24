@@ -1,0 +1,30 @@
+{
+	"name": "@sos/app-lock-screen",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./vite": {
+			"import": "./vite/index.ts"
+		}
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit"
+	},
+	"dependencies": {
+		"@sos/packages-icons": "workspace:*",
+		"@sos/ui": "workspace:*",
+		"@sos/wallpapers": "workspace:*",
+		"solid-js": "catalog:"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@sos/utils": "workspace:*",
+		"@sos/utils-resource": "workspace:*",
+		"@types/node": "catalog:",
+		"sass-embedded": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

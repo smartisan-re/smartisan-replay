@@ -1,0 +1,92 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework/app/src/main/java/com/android/internal/widget/TntDecorCaptionViewPopupMenu.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework/app/src/main/java/com/android/internal/widget/TntDecorCaptionViewMenuListAdapter.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/layout/revone_captionview_popup_window_content.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/layout/revone_captionview_popup_window_list_item.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/layout/revone_captionview_popup_menu_divider.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/drawable/revone_captionview_popup_menu_item_bg.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/values/dimens.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-res/app/src/main/res/values/colors.xml
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "../resources/revone_captionview_popup_menu_bg";
+@use "../resources/revone_captionview_popup_menu_item_bg_pressed";
+@use "../resources/revone_captionview_popup_menu_item_divider";
+
+.revone_captionview_place_holder {
+	position: relative;
+	isolation: isolate;
+	box-sizing: border-box;
+	outline: none;
+	color: #666;
+	font-size: dp(11.25);
+	font-weight: 400;
+	user-select: none;
+
+	// Android 的 235dp 包含 Nine-patch 阴影；Web 的定位盒只包含菜单内容。
+	@include revone_captionview_popup_menu_bg.withPadding using ($start, $end, $top, $bottom) {
+		inline-size: dp(235 - $start - $end);
+		@include revone_captionview_popup_menu_bg.withMinSize using ($minWidth, $minHeight) {
+			min-inline-size: dp($minWidth - $start - $end);
+			min-block-size: dp($minHeight - $top - $bottom);
+		}
+
+		&::before {
+			content: "";
+			position: absolute;
+			inset: dp(-$top) dp(-$end) dp(-$bottom) dp(-$start);
+			z-index: -1;
+			border: 0 solid transparent;
+			pointer-events: none;
+			@include revone_captionview_popup_menu_bg.paintingStyles;
+		}
+	}
+
+	@at-root {
+		.revone_captionview_popup_listview {
+			padding-block: dp(6);
+		}
+
+		.menuItem {
+			border: 0 solid transparent;
+			outline: none;
+			cursor: default;
+
+			&:not([aria-disabled="true"]) {
+				&[data-highlighted],
+				&:active {
+					@include revone_captionview_popup_menu_item_bg_pressed.paintingStyles;
+				}
+			}
+
+			.revone_captionview_list_item_entry {
+				display: grid;
+				grid-template-columns: dp(18) minmax(0, 1fr);
+				align-items: center;
+				column-gap: dp(8);
+				padding-inline: dp(10) dp(8);
+			}
+
+			.revone_captionview_list_item_img {
+				display: grid;
+				place-items: center;
+				inline-size: dp(18);
+				block-size: dp(18);
+				pointer-events: none;
+			}
+
+			.revone_captionview_list_item_text {
+				display: grid;
+				align-items: center;
+				block-size: dp(30);
+				white-space: nowrap;
+			}
+		}
+
+		.revone_captionview_list_item_divider {
+			@include revone_captionview_popup_menu_item_divider.paintingStyles;
+			block-size: dp(6);
+			pointer-events: none;
+		}
+	}
+}

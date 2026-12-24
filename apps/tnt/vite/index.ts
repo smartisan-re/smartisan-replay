@@ -12,13 +12,29 @@ import {
 	scssImportersPresets as appCalculatorImportersPresets,
 } from "@sos/app-calculator/vite";
 import {
+	vitePresets as appClockPresets,
+	scssImportersPresets as appClockImportersPresets,
+} from "@sos/app-clock/vite";
+import {
 	vitePresets as appCompassPresets,
 	scssImportersPresets as appCompassImportersPresets,
 } from "@sos/app-compass/vite";
 import {
+	vitePresets as appLauncherPresets,
+	scssImportersPresets as appLauncherScssImportersPresets,
+} from "@sos/app-launcher/vite";
+import {
+	vitePresets as appLockScreenPresets,
+	scssImportersPresets as appLockScreenImportersPresets,
+} from "@sos/app-lock-screen/vite";
+import {
 	vitePresets as appNotePresets,
 	scssImportersPresets as appNoteImportersPresets,
 } from "@sos/app-note/vite";
+import {
+	vitePresets as appPhonePresets,
+	scssImportersPresets as appPhoneImportersPresets,
+} from "@sos/app-phone/vite";
 import {
 	vitePresets as appSecurityPresets,
 	scssImportersPresets as appSecurityImportersPresets,
@@ -27,6 +43,14 @@ import {
 	vitePresets as appSettingsPresets,
 	scssImportersPresets as appSettingsImportersPresets,
 } from "@sos/app-settings/vite";
+import {
+	vitePresets as appWeatherPresets,
+	scssImportersPresets as appWeatherImportersPresets,
+} from "@sos/app-weather/vite";
+import {
+	vitePresets as appWhiteBoardPresets,
+	scssImportersPresets as appWhiteBoardImportersPresets,
+} from "@sos/app-white-board/vite";
 import androidResource from "@sos/utils-resource/vite";
 import {
 	packageSrcAliasPlugin,
@@ -43,9 +67,15 @@ export function vitePresets(): Plugin[] {
 		...appSettingsPresets(),
 		...appIconGalleryPresets(),
 		...appCompassPresets(),
+		...appPhonePresets(),
 		...appBrowserPresets(),
 		...appSecurityPresets(),
 		...appCalculatorPresets(),
+		...appWhiteBoardPresets(),
+		...appWeatherPresets(),
+		...appClockPresets(),
+		...appLauncherPresets(),
+		...appLockScreenPresets(),
 
 		packageSrcAliasPlugin({
 			name: "@sos/app-tnt:alias",
@@ -68,9 +98,15 @@ export function scssImportersPresets() {
 		...appSettingsImportersPresets(),
 		...appIconGalleryImportersPresets(),
 		...appCompassImportersPresets(),
+		...appPhoneImportersPresets(),
 		...appBrowserImportersPresets(),
 		...appSecurityImportersPresets(),
 		...appCalculatorImportersPresets(),
+		...appWhiteBoardImportersPresets(),
+		...appWeatherImportersPresets(),
+		...appClockImportersPresets(),
+		...appLauncherScssImportersPresets(),
+		...appLockScreenImportersPresets(),
 
 		packageSrcSassImporter({ packageName: "@sos/app-tnt", srcPath: SRC_PATH }),
 	];

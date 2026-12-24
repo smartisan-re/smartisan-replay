@@ -1,5 +1,4 @@
-import { type RouteSectionProps, useLocation } from "@solidjs/router";
-import { MemoryRouter } from "@sos/ui";
+import { MemoryRouter, type RouteSectionProps, useLocation } from "@solidjs/router";
 import { createEffect, type JSX, Show } from "solid-js";
 import { getRouteDisplayUrl, parseBrowserRoute } from "../browser-routes";
 import { useBrowserRootContext } from "../BrowserRootContext";
@@ -41,7 +40,11 @@ function TabContentRootForActiveTab(props: TabContentRootForActiveTabProps) {
 		createEffect(() => {
 			props.contentContext.setDisplayUrl(
 				getRouteDisplayUrl(
-					parseBrowserRoute(location.pathname, location.query.url as string | undefined),
+					parseBrowserRoute(
+						location.pathname,
+						location.query.url as string | undefined,
+						location.query.pageId as string | undefined,
+					),
 				),
 			);
 		});
@@ -53,7 +56,14 @@ function TabContentRootForActiveTab(props: TabContentRootForActiveTabProps) {
 		);
 	}
 
-	return <MemoryRouter history={props.contentContext.history} root={MemoryRouterRootLayout} />;
+	return (
+		<MemoryRouter
+			// Browser 路由是标签页内部状态，需要开启 explicitLinks 并配合修改后的 Link 使用。
+			explicitLinks
+			history={props.contentContext.history}
+			root={MemoryRouterRootLayout}
+		/>
+	);
 }
 
 export namespace TabContentRoot {

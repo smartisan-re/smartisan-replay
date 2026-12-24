@@ -1,0 +1,156 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/KeyguardSmartisan/app/src/main/res/layout/keyguard_host_view_delta.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/KeyguardSmartisan/app/src/main/res/layout/tpage_main_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/KeyguardSmartisan/app/src/main/res/layout-xxhdpi/tpage_time_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/KeyguardSmartisan/app/src/main/res/values/dimens.xml — delta_time_margin_bottom / delta_time_text_height
+ */
+
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-lock-screen/resources/icon_goto_widget";
+@use "@sos/app-lock-screen/resources/icon_goto_widget_dark";
+@use "@sos/app-lock-screen/resources/icon_goto_camera";
+@use "@sos/app-lock-screen/resources/icon_goto_camera_dark";
+
+// @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/KeyguardSmartisan/app/src/main/java/com/smartisanos/keyguard/widgets/tpager/MainPageAnimHelper.java — initZoomAnimator / zoomOut / updateTimeLayoutByAnimValue
+$duration: 4s;
+$samples: 160;
+
+@function accelerateDecelerate($progress) {
+	@return math.div(1 - math.cos($progress * math.$pi), 2);
+}
+
+@function breathingProgress($seconds) {
+	@if $seconds <= 1 {
+		@return 0;
+	}
+	@if $seconds <= 2.5 {
+		@return accelerateDecelerate(math.div($seconds - 1, 1.5));
+	}
+	@return 1 - accelerateDecelerate(math.div($seconds - 2.5, 1.5));
+}
+
+@keyframes mainPageBreathing {
+	@for $sample from 0 through $samples {
+		$progress: breathingProgress(math.div($sample * 4, $samples));
+		#{math.percentage(math.div($sample, $samples))} {
+			transform: scale(1 + 0.05 * $progress);
+		}
+	}
+}
+
+.keyguard_host_view {
+	position: relative;
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: hidden;
+	background: #000;
+	user-select: none;
+	// 原版系统 sans-serif 即此字体；复用应用容器已加载的同源 Regular / Bold。
+	@include withFontFallback using ($fallback) {
+		font-family: "Smartisan Compact CNS", $fallback;
+	}
+
+	@at-root {
+		.desk_kg {
+			position: absolute;
+			inset: 0;
+			background: center / cover no-repeat;
+			pointer-events: none;
+		}
+
+		.slide_content {
+			position: absolute;
+			inset: 0;
+		}
+
+		.tpage_time_container,
+		.btn_goto_widget,
+		.btn_goto_camera {
+			position: absolute;
+			transform-origin: center;
+			animation: mainPageBreathing $duration linear infinite;
+		}
+
+		.tpage_time_container {
+			inset-inline: 0;
+			inset-block-end: dp(math.div(39, 3));
+			inline-size: max-content;
+			margin-inline: auto;
+			text-align: center;
+			white-space: nowrap;
+
+			// @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/KeyguardSmartisan/app/src/main/java/com/smartisanos/keyguard/KeyguardHostView.java — updateTimeDate
+			.keyguard_host_view[data-theme="light"] & {
+				color: #454545;
+			}
+
+			.keyguard_host_view[data-theme="dark"] & {
+				color: #ffffffe6;
+			}
+
+			.dateRow {
+				display: grid;
+				grid-auto-flow: column;
+				grid-auto-columns: max-content;
+				justify-content: center;
+				column-gap: dp(math.div(18, 3));
+
+				.tv_am_pm,
+				.tv_week_day,
+				.tv_date {
+					font-size: dp(math.div(27, 3));
+					font-weight: 700;
+					line-height: normal;
+				}
+			}
+
+			.tv_time {
+				display: block;
+				font-size: dp(math.div(90, 3));
+				font-weight: 400;
+				line-height: normal;
+			}
+		}
+
+		.btn_goto_widget,
+		.btn_goto_camera {
+			inset-block-end: dp(math.div(30, 3));
+			pointer-events: none;
+		}
+
+		.btn_goto_widget {
+			@include icon_goto_widget.layoutStyles;
+			inset-inline-start: dp(math.div(30, 3));
+
+			.keyguard_host_view[data-theme="dark"] & {
+				@include icon_goto_widget.paintingStyles;
+			}
+
+			.keyguard_host_view[data-theme="light"] & {
+				@include icon_goto_widget_dark.paintingStyles;
+			}
+		}
+
+		.btn_goto_camera {
+			@include icon_goto_camera.layoutStyles;
+			inset-inline-end: dp(math.div(30, 3));
+
+			.keyguard_host_view[data-theme="dark"] & {
+				@include icon_goto_camera.paintingStyles;
+			}
+
+			.keyguard_host_view[data-theme="light"] & {
+				@include icon_goto_camera_dark.paintingStyles;
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tpage_time_container,
+	.btn_goto_widget,
+	.btn_goto_camera {
+		animation: none;
+	}
+}

@@ -1,0 +1,29 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-lock-screen/resources-framework/revone_global_context_menu_selected";
+
+.groupLabel {
+	display: grid;
+	align-items: center;
+	block-size: dp(27);
+	padding-inline: dp(10);
+	font-size: sp(11.25);
+	color: #0000004d;
+	white-space: nowrap;
+}
+
+.radioItem {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) dp(16.2);
+	align-items: center;
+	padding-inline-end: dp(8);
+
+	@at-root {
+		.radio {
+			@include revone_global_context_menu_selected.paintingStyles;
+			inline-size: dp(16.2);
+			block-size: dp(16.2);
+			grid-column: 2;
+			pointer-events: none;
+		}
+	}
+}

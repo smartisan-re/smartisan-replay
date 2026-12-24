@@ -1,0 +1,142 @@
+[
+	{
+		"id": "CD",
+		"sortKey": "wang jing dong lu yi hao",
+		"search": {
+			"city": {
+				"full": "望京东路一号 望京东路1号 no. 1 east wangjing road wangjingdongluyihao",
+				"abbreviation": "",
+				"partial": ""
+			},
+			"country": {
+				"full": "",
+				"abbreviation": "zg",
+				"partial": ""
+			}
+		},
+		"name": "望京东路1号",
+		"country": "中国",
+		"timeZone": "Asia/Shanghai",
+		"coordinates": [39.90403, 116.407526]
+	},
+	{
+		"id": "CL",
+		"sortKey": "bei jing lv di zhong xin",
+		"search": {
+			"city": {
+				"full": "北京绿地中心 beijing greenland center beijinglvdizhongxin",
+				"abbreviation": "",
+				"partial": ""
+			},
+			"country": {
+				"full": "",
+				"abbreviation": "",
+				"partial": ""
+			}
+		},
+		"name": "北京绿地中心",
+		"country": "中国",
+		"timeZone": "Asia/Shanghai",
+		"coordinates": [39.90403, 116.407526]
+	},
+	{
+		"id": "CMZW",
+		"sortKey": "meng zhui wan heng jie 99 hao",
+		"search": {
+			"city": {
+				"full": "猛追湾横街九十九号 猛追湾横街99号 no.99 mengzhuiwan bystreet mengzhuiwanhengjie99hao",
+				"abbreviation": "",
+				"partial": ""
+			},
+			"country": {
+				"full": "",
+				"abbreviation": "",
+				"partial": ""
+			}
+		},
+		"name": "猛追湾横街99号",
+		"country": "中国",
+		"timeZone": "Asia/Chongqing",
+		"coordinates": [30.572269, 104.066541]
+	},
+	{
+		"id": "CSM",
+		"sortKey": "cheng du shi mao da sha",
+		"search": {
+			"city": {
+				"full": "成都世茂大厦 shimao plaza, chengdu chengdushimaodasha",
+				"abbreviation": "",
+				"partial": ""
+			},
+			"country": {
+				"full": "",
+				"abbreviation": "",
+				"partial": ""
+			}
+		},
+		"name": "成都世茂大厦",
+		"country": "中国",
+		"timeZone": "Asia/Chongqing",
+		"coordinates": [30.572269, 104.066541]
+	},
+	{
+		"id": "CLT",
+		"sortKey": "cheng du long tan gong ye yuan",
+		"search": {
+			"city": {
+				"full": "成都龙潭工业园 longtan industrial park, chengdu chengdulongtangongyeyuan",
+				"abbreviation": "",
+				"partial": ""
+			},
+			"country": {
+				"full": "",
+				"abbreviation": "",
+				"partial": ""
+			}
+		},
+		"name": "成都龙潭工业园",
+		"country": "中国",
+		"timeZone": "Asia/Chongqing",
+		"coordinates": [30.572269, 104.066541]
+	},
+	{
+		"id": "CSMG",
+		"sortKey": "zhong guo shu ma gang da sha",
+		"search": {
+			"city": {
+				"full": "中国数码港大厦 china digital kingdom zhongguoshumagangdasha",
+				"abbreviation": "",
+				"partial": ""
+			},
+			"country": {
+				"full": "",
+				"abbreviation": "",
+				"partial": ""
+			}
+		},
+		"name": "中国数码港大厦",
+		"country": "中国",
+		"timeZone": "Asia/Shanghai",
+		"coordinates": [39.90403, 116.407526]
+	},
+	{
+		"id": "CWJB",
+		"sortKey": "wang jing bei lu yi hao",
+		"search": {
+			"city": {
+				"full": "望京北路一号 望京北路1号 no.1 north wangjing road wangjingbeiluyihao",
+				"abbreviation": "",
+				"partial": ""
+			},
+			"country": {
+				"full": "",
+				"abbreviation": "",
+				"partial": ""
+			}
+		},
+		"name": "望京北路1号",
+		"country": "中国",
+		"timeZone": "Asia/Shanghai",
+		"coordinates": [39.90403, 116.407526]
+	}
+]

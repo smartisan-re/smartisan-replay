@@ -4,18 +4,97 @@
 
 @use "./resource.module.scss" as Resource;
 
-:export {
-	darkVariantAttrName: variant;
-	darkVariantAttrValue: dark;
-}
-
 .positioner {
 	position: absolute;
+	// Opacity is CSS-owned, so it needs a stable transition before the same
+	// style update applies the minimized endpoint. Geometry properties are added
+	// only while a state axis is transitioning, keeping ordinary movement
+	// immediate.
+	transition-property: opacity;
+	transition-duration: 280ms;
+
+	&[data-transitioning] {
+		transition-property: transform, inline-size, block-size, opacity;
+	}
+
+	// Normal window -> maximized work area.
+	&[data-placement-transitioning][data-placement="maximized"] {
+		transition-duration: 240ms;
+		transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	// Maximized work area -> normal window.
+	&[data-placement-transitioning][data-placement="normal"] {
+		transition-duration: 200ms;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.6, 1);
+	}
+
+	// Visible window -> minimize anchor. Size stays fixed; only its visual
+	// transform and opacity move toward the anchor.
+	&[data-visibility-transitioning][data-visibility="minimized"] {
+		transition-property: transform, opacity;
+		transition-duration: 280ms;
+		transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+	}
+
+	// Minimize anchor -> visible window.
+	&[data-visibility-transitioning][data-visibility="visible"] {
+		transition-property: transform, opacity;
+		transition-duration: 320ms;
+		transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+	}
+
+	// Windowed content viewport -> fullscreen Stage.
+	&[data-presentation-transitioning][data-presentation="fullscreen"] {
+		transition-duration: 360ms;
+		transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+
+	// Fullscreen Stage -> windowed content viewport.
+	&[data-presentation-transitioning][data-presentation="windowed"] {
+		transition-duration: 300ms;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	}
+
+	&[data-visibility="minimized"] {
+		opacity: 0;
+		pointer-events: none;
+	}
+}
+
+// Direct manipulation must follow the pointer without passing through the
+// decorative window transition.
+:global(html[data-window-dragging]) .positioner,
+:global(html[data-window-resizing]) .positioner {
+	transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.positioner[data-transitioning][data-placement-transitioning],
+	.positioner[data-transitioning][data-visibility-transitioning],
+	.positioner[data-transitioning][data-presentation-transitioning] {
+		transition-duration: 0ms;
+	}
 }
 
 .popup {
 	inline-size: 100%;
 	block-size: 100%;
+
+	&[data-presentation="fullscreen"] {
+		border-radius: 0;
+		box-shadow: none;
+
+		.barRoot,
+		[data-window-resizer] {
+			visibility: hidden;
+		}
+
+		.content {
+			border-image: none;
+			border-radius: 0;
+		}
+	}
 }
 
 .barRoot {
@@ -27,7 +106,16 @@
 
 .content {
 	position: relative;
+	min-inline-size: 0;
+	min-block-size: 0;
+	contain: layout; // Establish the containing block for fixed elements inside the window.
+}
+
+.viewport {
+	position: absolute;
+	inset: 0;
 	container-type: size;
+	isolation: isolate;
 }
 
 .dragRegion {

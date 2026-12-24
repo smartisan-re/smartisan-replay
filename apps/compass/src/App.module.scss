@@ -15,6 +15,9 @@
 @use "./resources/compass_dial_highlight.scss";
 @use "./resources/_line.scss";
 
+@use "./resources/box_bj.scss";
+@use "./resources/mobile_phone_calibration.scss";
+
 .root {
 	inline-size: 100%;
 	block-size: 100%;
@@ -23,7 +26,7 @@
 
 .activity_compass {
 	position: relative;
-	@include compass_bj.style;
+	@include compass_bj.paintingStyles;
 
 	.calibration {
 		position: absolute;
@@ -33,10 +36,10 @@
 		inline-size: dp(45);
 		block-size: dp(45);
 
-		@include calibration_btns_normal.style;
+		@include calibration_btns_normal.paintingStyles;
 
 		&:active {
-			@include calibration_btns_pressed.style;
+			@include calibration_btns_pressed.paintingStyles;
 		}
 	}
 
@@ -47,7 +50,7 @@
 		inline-size: dp(36);
 		block-size: dp(36);
 
-		@include compass_pointer.style;
+		@include compass_pointer.paintingStyles;
 	}
 
 	.compass_container {
@@ -67,23 +70,23 @@
 		}
 
 		.drawable__compass_dial {
-			@include compass_dial.style;
+			@include compass_dial.paintingStyles;
 		}
 
 		.drawable__center {
-			@include center.style;
+			@include center.paintingStyles;
 		}
 
 		.drawable__clockx {
-			@include clockx.style;
+			@include clockx.paintingStyles;
 		}
 
 		.drawable__compass_arabic_rotation {
-			@include compass_arabic_rotation.style;
+			@include compass_arabic_rotation.paintingStyles;
 		}
 
 		.drawable__compass_dial_highlight {
-			@include compass_dial_highlight.style;
+			@include compass_dial_highlight.paintingStyles;
 		}
 	}
 
@@ -118,7 +121,35 @@
 			inline-size: dp(14);
 			block-size: dp(14);
 			vertical-align: middle;
-			@include line.style;
+			@include line.paintingStyles;
 		}
+	}
+}
+
+.calibration_layout {
+	.mipmap__box_bj {
+		@include box_bj.layoutStyles;
+		@include box_bj.paintingStyles;
+
+		position: relative;
+		margin-inline: dp(18);
+		margin-block-start: dp(18);
+		block-size: dp(177);
+
+		.mipmap__mobile_phone_calibration {
+			position: absolute;
+			inset-inline: 0;
+			inset-block: 0;
+			margin: auto;
+			max-width: 100%;
+
+			@include mobile_phone_calibration.styles;
+		}
+	}
+
+	.style__CalibrationTips {
+		margin-inline: dp(18);
+		margin-block: dp(12);
+		color: #0000009a;
 	}
 }

@@ -1,0 +1,152 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/NotesSmartisan/app/src/main/res/layout/share_picture_preview_layout.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/NotesSmartisan/app/src/main/res/layout/rtftext_view_item.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/NotesSmartisan/app/src/main/res/layout/convert_to_picture_preview_weibo_image_item.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-note/resources/weibo_background";
+@use "@sos/app-note/resources/longlength_weibo_image_bg";
+
+@use "@sos/app-note/resources/note_quote_preview_sign";
+@use "@sos/app-note/resources/preview_rtf_icon_gtasks";
+@use "@sos/app-note/resources/preview_rtf_icon_gtasks_light";
+
+.weibo_body_view {
+	// At 480dpi, Android rounds 5.5dp to 17px. The preview adds 17px × 1.2, or 6.8dp.
+	$line-height: calc(1.3em + #{dp(6.8)});
+
+	@include weibo_background.styles;
+	inline-size: dp(360);
+	background-color: #fffdf7;
+	color: #66523d;
+	font-size: dp(12);
+	line-height: $line-height;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	text-autospace: no-autospace;
+
+	> :where(p, h1, h2, h3, h4, h5, h6) {
+		margin-inline: dp(7);
+	}
+
+	:where(h1, h2, h3, h4, h5, h6) {
+		font-size: dp(13.33);
+		line-height: $line-height;
+		font-weight: bold;
+	}
+
+	:where(p, h1, h2, h3, h4, h5, h6, li):empty {
+		min-block-size: $line-height;
+	}
+
+	// A blank paragraph supplies its own space between text blocks.
+	:where(p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, li):not(:empty) + :not(:empty, figure) {
+		margin-block-start: calc($line-height * 0.6);
+	}
+
+	blockquote {
+		position: relative;
+		padding-inline: dp(23.7) dp(7);
+		color: #9e866ccd;
+
+		&::before {
+			@include note_quote_preview_sign.styles;
+			content: "";
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: dp(7);
+			inline-size: dp(17.33);
+		}
+	}
+
+	ul,
+	ol {
+		padding-inline: dp(23.71) dp(7);
+	}
+
+	li {
+		position: relative;
+	}
+
+	ul:not(.taskList) > li::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: dp(-13.07);
+		inset-block-start: dp(7.6);
+		inline-size: dp(5);
+		block-size: dp(5);
+		background: #e5ddca;
+		border-radius: 50%;
+	}
+
+	ol {
+		list-style: decimal;
+	}
+
+	ol > li::marker {
+		color: #e5ddca;
+	}
+
+	.taskList > li {
+		&::before {
+			@include preview_rtf_icon_gtasks.styles;
+			content: "";
+			position: absolute;
+			inset-inline-start: dp(-24.71);
+			inset-block-start: dp(-4.72);
+		}
+
+		&[data-checked="true"] {
+			color: rgb(102 82 61 / 30%);
+
+			&::before {
+				@include preview_rtf_icon_gtasks_light.paintingStyles;
+			}
+		}
+	}
+
+	figure {
+		@include longlength_weibo_image_bg.styles;
+	}
+
+	.weibo_note_image {
+		inline-size: 100%;
+	}
+
+	.weibo_image_describe {
+		inline-size: fit-content;
+		max-inline-size: 100%;
+		min-block-size: dp(38);
+		margin-inline: auto;
+		padding-inline: dp(5);
+		align-content: center;
+		color: #cfc7bd;
+		font-size: dp(11);
+	}
+}
+
+.centered {
+	text-align: center;
+}
+
+.link {
+	color: #5e80d0;
+	text-decoration: underline;
+}
+
+.textAutospace {
+	letter-spacing: 0.1875em;
+}
+
+// The original share bitmap uses 480dpi, or three output pixels per dp.
+.exportHost {
+	--dp: 3px;
+	position: fixed;
+	// Keep the canvas in the viewport for paint, behind the desktop.
+	inset: 0 auto auto 0;
+	z-index: -1;
+	inline-size: dp(360);
+	pointer-events: none;
+}

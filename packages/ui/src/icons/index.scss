@@ -1,0 +1,6 @@
+@forward "./standard-back" as standard-back-*;
+@forward "./standard-cancel" as standard-cancel-*;
+@forward "./standard-common-add" as standard-common-add-*;
+@forward "./standard-complete" as standard-complete-*;
+@forward "./standard-highlight-confirm" as standard-highlight-confirm-*;
+@forward "./standard-multi-select" as standard-multi-select-*;

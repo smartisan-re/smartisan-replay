@@ -1,111 +1,130 @@
 import clsx from "clsx";
-import { mergeProps, splitProps } from "solid-js";
+import { type JSX, mergeProps, Show, splitProps } from "solid-js";
+import { WindowClose } from "../../primitives/Window/WindowClose.tsx";
+import { WindowFullscreen } from "../../primitives/Window/WindowFullscreen.tsx";
+import { WindowMaximize } from "../../primitives/Window/WindowMaximize.tsx";
+import { WindowMinimize } from "../../primitives/Window/WindowMinimize.tsx";
 import classes from "../Window/index.module.scss";
-import { WindowBarClose } from "../Window/WindowBar/WindowBarClose.tsx";
-import { WindowBarContent } from "../Window/WindowBar/WindowBarContent.tsx";
-import { WindowBarMaximize } from "../Window/WindowBar/WindowBarMaximize.tsx";
-import { WindowBarMinimize } from "../Window/WindowBar/WindowBarMinimize.tsx";
-import { WindowBarMore } from "../Window/WindowBar/WindowBarMore.tsx";
-import { WindowBarReturn } from "../Window/WindowBar/WindowBarReturn.tsx";
-import { WindowBarRoot } from "../Window/WindowBar/WindowBarRoot.tsx";
-import { WindowBarTitle } from "../Window/WindowBar/WindowBarTitle.tsx";
 import { WindowDragRegion } from "../Window/WindowDragRegion.tsx";
-import { useWindowRootContext } from "../Window/WindowRootContext.tsx";
 import resourceClasses from "./resource.module.scss";
+import * as WindowMenu from "./WindowMenu/index.parts.ts";
 
 export interface WindowBarProps {
-	rootProps?: WindowBarRoot.Props;
-	contentProps?: WindowBarContent.Props;
-	fullscreenProps?: WindowBarReturn.Props;
+	barProps?: JSX.HTMLAttributes<HTMLDivElement>;
+	barContentProps?: JSX.HTMLAttributes<HTMLDivElement>;
 	dragRegionProps?: WindowDragRegion.Props;
-	titleProps?: WindowBarTitle.Props;
+	title?: JSX.Element;
+	titleProps?: JSX.HTMLAttributes<HTMLDivElement>;
 
-	moreProps?: WindowBarMore.Props;
-
-	minimizeProps?: WindowBarMinimize.Props;
-	maximizeProps?: WindowBarMaximize.Props;
-	closeProps?: WindowBarClose.Props;
+	withFullscreenButton?: boolean;
+	fullscreenButtonProps?: WindowFullscreen.Props;
+	withMoreButton?: boolean;
+	moreButtonProps?: WindowMenu.Trigger.Props;
+	withMinimizeButton?: boolean;
+	minimizeButtonProps?: WindowMinimize.Props;
+	withMaximizeButton?: boolean;
+	maximizeButtonProps?: WindowMaximize.Props;
+	withCloseButton?: boolean;
+	closeButtonProps?: WindowClose.Props;
 }
 
 export function WindowBar(props: WindowBarProps) {
 	const merged = mergeProps(
 		{
-			rootProps: {} as NonNullable<WindowBarProps["rootProps"]>,
+			barProps: {} as NonNullable<WindowBarProps["barProps"]>,
+			barContentProps: {} as NonNullable<WindowBarProps["barContentProps"]>,
 			dragRegionProps: {} as NonNullable<WindowBarProps["dragRegionProps"]>,
-			contentProps: {} as NonNullable<WindowBarProps["contentProps"]>,
-			fullscreenProps: {} as NonNullable<WindowBarProps["fullscreenProps"]>,
 			titleProps: {} as NonNullable<WindowBarProps["titleProps"]>,
-
-			moreProps: {} as NonNullable<WindowBarProps["moreProps"]>,
-
-			minimizeProps: {} as NonNullable<WindowBarProps["minimizeProps"]>,
-			maximizeProps: {} as NonNullable<WindowBarProps["maximizeProps"]>,
-			closeProps: {} as NonNullable<WindowBarProps["closeProps"]>,
+			fullscreenButtonProps: {} as NonNullable<WindowBarProps["fullscreenButtonProps"]>,
+			moreButtonProps: {} as NonNullable<WindowBarProps["moreButtonProps"]>,
+			minimizeButtonProps: {} as NonNullable<WindowBarProps["minimizeButtonProps"]>,
+			maximizeButtonProps: {} as NonNullable<WindowBarProps["maximizeButtonProps"]>,
+			closeButtonProps: {} as NonNullable<WindowBarProps["closeButtonProps"]>,
+			withFullscreenButton: true,
+			withMoreButton: true,
+			withMinimizeButton: true,
+			withMaximizeButton: true,
+			withCloseButton: true,
 		},
 		props,
 	);
 
-	const [local] = splitProps(merged, [
-		"rootProps",
-		"dragRegionProps",
-		"contentProps",
-		"fullscreenProps",
-		"titleProps",
-
-		"moreProps",
-
-		"minimizeProps",
-		"maximizeProps",
-		"closeProps",
+	const [barLocal, barOthers] = splitProps(merged.barProps, ["class", "children"]);
+	const [barContentLocal, barContentOthers] = splitProps(merged.barContentProps, [
+		"class",
+		"children",
+	]);
+	const [dragRegionLocal, dragRegionOthers] = splitProps(merged.dragRegionProps, [
+		"class",
+		"children",
+	]);
+	const [titleLocal, titleOthers] = splitProps(merged.titleProps, ["class", "children"]);
+	const [closeButtonLocal, closeButtonOthers] = splitProps(merged.closeButtonProps, [
+		"class",
+		"children",
 	]);
 
-	const [dragRegionLocal, dragRegionOthers] = splitProps(local.dragRegionProps, ["class"]);
-	const [contentLocal, contentOthers] = splitProps(local.contentProps, ["class"]);
-	const [fullscreenLocal, fullscreenOthers] = splitProps(local.fullscreenProps, ["class"]);
-	const [titleLocal, titleOthers] = splitProps(local.titleProps, ["class"]);
-	const [moreLocal, moreOthers] = splitProps(local.moreProps, ["class"]);
-	const [minimizeLocal, minimizeOthers] = splitProps(local.minimizeProps, ["class"]);
-	const [maximizeLocal, maximizeOthers] = splitProps(local.maximizeProps, ["class"]);
-	const [closeLocal, closeOthers] = splitProps(local.closeProps, ["class"]);
-
-	const windowRootContext = useWindowRootContext();
-
 	return (
-		<div {...local.rootProps}>
-			<WindowDragRegion class={clsx(dragRegionLocal.class)} {...dragRegionOthers} />
+		<div {...barOthers} class={clsx(classes.barRoot, barLocal.class)}>
+			<WindowDragRegion {...dragRegionOthers} class={clsx(dragRegionLocal.class)}>
+				{dragRegionLocal.children}
+			</WindowDragRegion>
 			<div
+				{...barContentOthers}
 				class={clsx(
 					resourceClasses.revone_captionbar_mouse_layout,
 					classes.barContent,
-					contentLocal.class,
+					barContentLocal.class,
 				)}
-				{...contentOthers}
 			>
-				<button
-					class={clsx(resourceClasses.revone_captionbar_mouse_fullscreen, fullscreenLocal.class)}
-					{...fullscreenOthers}
-				/>
+				<Show when={merged.withFullscreenButton}>
+					<WindowFullscreen
+						aria-label="全屏"
+						{...merged.fullscreenButtonProps}
+						class={clsx(
+							resourceClasses.revone_captionbar_mouse_fullscreen,
+							merged.fullscreenButtonProps.class,
+						)}
+					/>
+				</Show>
 				<div
-					class={clsx(resourceClasses.revone_captionbar_mouse_title, titleLocal.class)}
 					{...titleOthers}
-				/>
-				<button
-					class={clsx(resourceClasses.revone_captionbar_mouse_more, moreLocal.class)}
-					{...moreOthers}
-				/>
-				<button
-					class={clsx(resourceClasses.revone_captionbar_mouse_minimize, minimizeLocal.class)}
-					{...minimizeOthers}
-				/>
-				<button
-					class={clsx(resourceClasses.revone_captionbar_mouse_maximize, maximizeLocal.class)}
-					{...maximizeOthers}
-				/>
-				<button
-					class={clsx(resourceClasses.revone_captionbar_mouse_close, closeLocal.class)}
-					on:click={() => windowRootContext.onOpenChange(false)}
-					{...closeOthers}
-				/>
+					class={clsx(resourceClasses.revone_captionbar_mouse_title, titleLocal.class)}
+				>
+					{titleLocal.children ?? merged.title}
+				</div>
+				<Show when={merged.withMoreButton}>
+					<WindowMenu.Trigger aria-label="更多" {...merged.moreButtonProps} />
+				</Show>
+				<Show when={merged.withMinimizeButton}>
+					<WindowMinimize
+						aria-label="最小化"
+						{...merged.minimizeButtonProps}
+						class={clsx(
+							resourceClasses.revone_captionbar_mouse_minimize,
+							merged.minimizeButtonProps.class,
+						)}
+					/>
+				</Show>
+				<Show when={merged.withMaximizeButton}>
+					<WindowMaximize
+						aria-label="最大化"
+						{...merged.maximizeButtonProps}
+						class={clsx(
+							resourceClasses.revone_captionbar_mouse_maximize,
+							merged.maximizeButtonProps.class,
+						)}
+					/>
+				</Show>
+				<Show when={merged.withCloseButton}>
+					<WindowClose
+						aria-label="关闭"
+						{...closeButtonOthers}
+						class={clsx(resourceClasses.revone_captionbar_mouse_close, closeButtonLocal.class)}
+					>
+						{closeButtonLocal.children}
+					</WindowClose>
+				</Show>
 			</div>
 		</div>
 	);

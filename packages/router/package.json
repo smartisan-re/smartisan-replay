@@ -1,0 +1,25 @@
+{
+	"name": "@sos/router",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": {
+			"import": "./src/index.ts"
+		}
+	},
+	"scripts": {
+		"typecheck": "tsc -b --noEmit",
+		"test": "node --experimental-strip-types --test 'src/**/*.test.ts'"
+	},
+	"dependencies": {
+		"@solidjs/router": "catalog:",
+		"solid-js": "catalog:"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:",
+		"vite": "catalog:"
+	}
+}

@@ -6,3 +6,4 @@ export { SecondDivider } from "./SecondDivider.tsx";
 export { ThirdColumn } from "./ThirdColumn.tsx";
 export { SearchBar } from "./Searchbar";
 export { Nav } from "./Nav";
+export { TitleBar } from "./TitleBar";

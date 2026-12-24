@@ -1,104 +1,32 @@
 # Smartisan Replay
 
-锤子科技归档网站。
+[English](.readme/README.en.md) | 简体中文
 
-会在浏览器复刻锤子科技的 Smartisan OS 系统及其 TNT OS，归档内容将呈现于复刻的操作系统内。
+这是锤子手机 TNT 操作系统的网页版复刻，也是一系列锤子科技归档计划的入口。
 
-## 进度
+![Smartisan Replay](./apps/app/public/social-preview.jpg)
 
-<table>
-	<thead>
-		<tr>
-			<th>app</th>
-			<th>进度 / 计划</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<th align="left" scope="row">
-				<img width="40" height="40" src="./readme/assets/com.android.settings.png" title="设置" />
-				TNT
-			</th>
-			<td>语音交互等等正在计划中。</td>
-		</tr>
-		<tr>
-			<th align="left" scope="row">
-				<img
-					width="40"
-					height="40"
-					src="./readme/assets/com.smartisanos.appstore.png"
-					title="应用商店"
-				/>
-				应用商店
-			</th>
-			<td>这里展示了我收集的几乎所有锤子重绘图标，还汇总了其他网友为锤子制作的复刻作品。</td>
-		</tr>
-		<tr>
-			<th align="left" scope="row">
-				<img width="40" height="40" src="./readme/assets/com.smartisanos.notes.png" title="笔记" />
-				笔记
-			</th>
-			<td>开发中，目前并不计划能保存文件。</td>
-		</tr>
-		<tr>
-			<th align="left" scope="row">
-				<img
-					width="40"
-					height="40"
-					src="./readme/assets/com.smartisanos.browser.png"
-					title="浏览器"
-				/>
-				浏览器
-			</th>
-			<td>开发中，计划在这里放锤子科技官网的网页归档。</td>
-		</tr>
-		<tr>
-			<th align="left" scope="row">
-				<img
-					width="40"
-					height="40"
-					src="./readme/assets/com.smartisanos.compass.png"
-					title="指南针"
-				/>
-				指南针
-			</th>
-			<td>可以使用鼠标位置模拟方位</td>
-		</tr>
-		<tr>
-			<th align="left" scope="row">
-				<img
-					width="40"
-					height="40"
-					src="./readme/assets/com.smartisanos.security.png"
-					title="手机管理"
-				/>
-				手机管理
-			</th>
-			<td>只还原了清理垃圾时候的漂亮动画</td>
-		</tr>
-		<tr>
-			<th align="left" scope="row">
-				<img
-					width="40"
-					height="40"
-					src="./readme/assets/com.smartisanos.calculator.png"
-					title="计算器"
-				/>
-				计算器
-			</th>
-			<td>科学计算器，当前完全按照原版实现，但感觉某些地方不是很好用，可能会进行调整。</td>
-		</tr>
-		<tr>
-			<th align="left" scope="row">其他 app</th>
-			<td>计划中</td>
-		</tr>
-		<tr>
-			<th align="left" scope="row"></th>
-			<td></td>
-		</tr>
-		<tr>
-			<th align="left" scope="row">Smartisan 手机系统复刻</th>
-			<td>未开始</td>
-		</tr>
-	</tbody>
-</table>
+- [x] 还原了原版 TNT 界面，[在线体验↗](https://www.tntos.com)；
+- [x] 还原了优雅的锤子桌面，包括材质主题、感知光影，甚至是昙花一现的应用翻转启动动画，[在线体验↗](https://www.tntos.com/launcher)；
+- [x] 还原了广受好评的锤子便签，你可以编辑便签，也可以将便签导出为图片，[在线体验↗](https://www.tntos.com/note)；
+- [x] 几乎完整收集了所有锤子图标，你可以在“[应用商店↗](https://www.tntos.com/app-store/icons/system)”欣赏这些图标；
+- [x] 收集了网友发起的锤子科技复刻、归档项目，你可以在「[应用商店 > 社区项目↗](https://www.tntos.com/app-store/community)」浏览这些作品。如果你也在做类似的事情，欢迎[来这里](https://github.com/smartisan-re/smartisan-replay/discussions/categories/社区项目投稿)投稿；
+- [x] 归档了锤子科技和畅呼吸官网的部分产品介绍页面，[在线体验↗](https://www.tntos.com/browser)；
+- [ ] 更多部分仍在低调开发中，比如语音交互、大爆炸、一步……；
+
+## 反馈和交流
+
+本项目通过 GitHub Discussions 收集大家的意见和反馈。
+
+- [开放讨论区↗](https://github.com/smartisan-re/smartisan-replay/discussions/categories/开放讨论区)：反馈问题、提出建议、交流体验，所有话题都可以发在这里。
+- [社区项目投稿↗](https://github.com/smartisan-re/smartisan-replay/discussions/categories/社区项目投稿)：你也在做类似的事情吗？无论是复刻还是归档，都欢迎投稿，我会在网页里为你的项目留下位置。
+
+## 其他项目
+
+Smartisan Replay 包含一系列锤子科技复刻、归档计划。除了本项目，还有：
+
+- [Smartisan Icons ↗](https://github.com/smartisan-re/smartisan-icons)，**锤子图标全收集，[在线浏览↗](https://www.tntos.com/app-store/icons/system)**
+  ![应用商店中的系统图标](./.readme/assets/app-store-system-icons.png)
+
+- [iOS 越狱主题 ↗](https://github.com/smartisan-re/smartisan-replay-ios-jailbreak)，包含图标主题和锁屏样式
+  ![Smartisan Replay iOS 越狱主题](./.readme/assets/smartisan-replay-for-jailbreak-cn.webp)

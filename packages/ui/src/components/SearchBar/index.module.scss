@@ -1,50 +1,87 @@
 /**
  * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/search_bar.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable/selector_small_icon_btn_text_clear.xml
  */
 
 @use "@sos/utils-resource/styles/utils.scss" as *;
+@use "./resources-os-framework/search_field";
+@use "./resources-os-framework/search_field_disabled";
+@use "./resources-os-framework/search_bar_left_icon";
+@use "./resources-os-framework/search_bar_left_icon_disabled";
+@use "./resources-os-framework/text_clear_btn";
+@use "./resources-os-framework/text_clear_btn_pressed";
+@use "./resources-os-framework/text_clear_btn_disabled";
 
-@use "./resources/search_field";
-@use "./resources/search_field_disabled";
+.search_bar_edit_layout {
+	position: relative;
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: dp(30);
+	cursor: text;
+	@include search_field.styles;
 
-@use "./resources/search_bar_left_icon";
-@use "./resources/search_bar_left_icon_disabled";
+	&::before {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: dp(6);
+		content: "";
+		pointer-events: none;
+		transform: translateY(-50%);
+		@include search_bar_left_icon.styles;
+	}
 
-@use "./resources/text_clear_btn";
-@use "./resources/text_clear_btn_pressed";
-@use "./resources/text_clear_btn_disabled";
+	&[data-disabled] {
+		@include search_field_disabled.styles;
 
-.root {
-	block-size: dp(48);
+		&::before {
+			@include search_bar_left_icon_disabled.styles;
+		}
+	}
 }
 
-.input {
-	margin-inline-start: dp(6);
-	font-size: sp(15);
+.search_bar_edit_text {
+	position: absolute;
+	inset: 0;
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: 100%;
+	padding: 0 dp(36);
+	border: 0;
+	outline: 0;
 	color: #000000cc;
+	font-size: sp(15);
+	background: transparent;
 
 	&::placeholder {
 		color: #00000026;
 	}
-}
 
-.search_bar_edit_layout {
-	margin-inline-start: dp(6);
-	@include search_field.styles;
-}
-
-.input:disabled ~ .search_bar_edit_layout {
-	@include search_field_disabled.styles;
-}
-
-.search_bar_clear_text {
-	@include text_clear_btn.styles;
-
-	&:active {
-		@include text_clear_btn_pressed.styles;
+	&::-webkit-search-cancel-button {
+		display: none;
 	}
 }
 
-.input:placeholder-shown ~ .search_bar_clear_text {
-	@include text_clear_btn_disabled.styles;
+.search_bar_clear_text {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-end: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	appearance: none;
+	transform: translateY(-50%);
+	@include text_clear_btn.styles;
+
+	&:active {
+		@include text_clear_btn_pressed.paintingStyles;
+	}
+
+	&:disabled {
+		@include text_clear_btn_disabled.paintingStyles;
+	}
+}
+
+.search_bar_edit_text:placeholder-shown ~ .search_bar_clear_text {
+	visibility: hidden;
+	pointer-events: none;
 }

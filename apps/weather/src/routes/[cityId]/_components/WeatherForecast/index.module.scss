@@ -1,0 +1,120 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/layout/item_viewpager_content.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/weather_today_line.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/colors.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/values/dimens.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-weather/resources/weather_today_line";
+
+.forecastContentFrame {
+	display: grid;
+}
+
+.forecast_content {
+	--forecast-fading-edge-top: 0px;
+	--forecast-fading-edge-bottom: 0px;
+
+	inline-size: 100%;
+	min-inline-size: 0;
+	block-size: 100%;
+	overflow-y: auto;
+	scrollbar-width: none;
+	mask-image: linear-gradient(
+		to bottom,
+		transparent 0,
+		#000 var(--forecast-fading-edge-top),
+		#000 calc(100% - var(--forecast-fading-edge-bottom)),
+		transparent 100%
+	);
+
+	&[data-can-scroll-up] {
+		--forecast-fading-edge-top: #{dp(18)};
+	}
+
+	&[data-can-scroll-down] {
+		--forecast-fading-edge-bottom: #{dp(18)};
+	}
+}
+
+.contentHeader {
+	display: grid;
+	grid-template-columns: 3fr 1fr 1fr 1fr;
+	align-items: center;
+	margin-block-start: dp(27);
+	margin-inline: dp(24);
+}
+
+.contentDay {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	align-items: center;
+}
+
+.content_week,
+.content_today {
+	color: #0000009a;
+	font-size: sp(13.5);
+	font-weight: bold;
+}
+
+.content_today {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	align-items: center;
+
+	&::before {
+		content: "";
+		@include weather_today_line.styles;
+	}
+}
+
+.content_tmp_lowc,
+.content_tmp_highc {
+	justify-self: end;
+	color: #0000004c;
+	font-size: sp(13.5);
+	font-weight: bold;
+}
+
+.content_tmp_lowc {
+	grid-column: 3;
+}
+
+.content_tmp_highc {
+	grid-column: 4;
+}
+
+.dataSourceDivider {
+	block-size: dp(0.6700001);
+	margin-block-start: dp(12);
+	margin-inline: dp(24);
+	background: #0000000f;
+}
+
+.weatherDataSource {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	align-items: center;
+	justify-content: center;
+	padding-block: dp(21);
+	color: #0000004c;
+	font-size: dp(10);
+}
+
+.content_lable {
+	font-size: sp(12);
+	font-weight: bold;
+
+	&:first-of-type {
+		margin-inline-start: dp(6);
+	}
+}
+
+.dataSourceSeparator {
+	margin-inline: dp(6);
+}

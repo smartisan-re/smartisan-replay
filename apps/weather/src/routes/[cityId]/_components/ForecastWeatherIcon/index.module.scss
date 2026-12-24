@@ -1,0 +1,128 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-400dpi/little_icon_*_shadow.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/res/drawable-xxhdpi/little_icon_*_shadow.png
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/system/app/WeatherSmartisan/WeatherSmartisan-jadx/app/src/main/java/com/smartisanos/weather/util/ResMappingUtil.java
+ */
+
+@use "@sos/app-weather/resources/little_icon_sunny_shadow";
+@use "@sos/app-weather/resources/little_icon_sunny_night_shadow";
+@use "@sos/app-weather/resources/little_icon_sunrise_shadow";
+@use "@sos/app-weather/resources/little_icon_sunset_shadow";
+@use "@sos/app-weather/resources/little_icon_cloudy_shadow";
+@use "@sos/app-weather/resources/little_icon_cloudy_night_shadow";
+@use "@sos/app-weather/resources/little_icon_overcast_shadow";
+@use "@sos/app-weather/resources/little_icon_foggy_shadow";
+@use "@sos/app-weather/resources/little_icon_lightrain_shadow";
+@use "@sos/app-weather/resources/little_icon_moderaterain_shadow";
+@use "@sos/app-weather/resources/little_icon_heavyrain_shadow";
+@use "@sos/app-weather/resources/little_icon_icerain_shadow";
+@use "@sos/app-weather/resources/little_icon_shower_shadow";
+@use "@sos/app-weather/resources/little_icon_lightsnow_shadow";
+@use "@sos/app-weather/resources/little_icon_moderatesnow_shadow";
+@use "@sos/app-weather/resources/little_icon_heavysnow_shadow";
+@use "@sos/app-weather/resources/little_icon_snow_shadow";
+@use "@sos/app-weather/resources/little_icon_snow_night_shadow";
+@use "@sos/app-weather/resources/little_icon_thundershower_shadow";
+@use "@sos/app-weather/resources/little_icon_thundershower_night_shadow";
+@use "@sos/app-weather/resources/little_icon_thundershowerhail_shadow";
+@use "@sos/app-weather/resources/little_icon_thundershowerhail_night_shadow";
+@use "@sos/app-weather/resources/little_icon_unknown_shadow";
+
+.weatherIcon {
+	&[data-condition="clear"] {
+		@include little_icon_sunny_shadow.paintingStyles;
+
+		&[data-period="night"] {
+			@include little_icon_sunny_night_shadow.paintingStyles;
+		}
+	}
+
+	&[data-condition="sunrise"] {
+		@include little_icon_sunrise_shadow.paintingStyles;
+	}
+
+	&[data-condition="sunset"] {
+		@include little_icon_sunset_shadow.paintingStyles;
+	}
+
+	&[data-condition="partly-cloudy"] {
+		@include little_icon_cloudy_shadow.paintingStyles;
+
+		&[data-period="night"] {
+			@include little_icon_cloudy_night_shadow.paintingStyles;
+		}
+	}
+
+	&[data-condition="overcast"] {
+		@include little_icon_overcast_shadow.paintingStyles;
+	}
+
+	&[data-condition="fog"] {
+		@include little_icon_foggy_shadow.paintingStyles;
+	}
+
+	&[data-condition="light-drizzle"],
+	&[data-condition="light-rain"] {
+		@include little_icon_lightrain_shadow.paintingStyles;
+	}
+
+	&[data-condition="moderate-drizzle"],
+	&[data-condition="moderate-rain"] {
+		@include little_icon_moderaterain_shadow.paintingStyles;
+	}
+
+	&[data-condition="heavy-drizzle"],
+	&[data-condition="heavy-rain"] {
+		@include little_icon_heavyrain_shadow.paintingStyles;
+	}
+
+	&[data-condition="freezing-drizzle"],
+	&[data-condition="freezing-rain"] {
+		@include little_icon_icerain_shadow.paintingStyles;
+	}
+
+	&[data-condition="rain-showers"] {
+		@include little_icon_shower_shadow.paintingStyles;
+	}
+
+	&[data-condition="light-snow"] {
+		@include little_icon_lightsnow_shadow.paintingStyles;
+	}
+
+	&[data-condition="moderate-snow"] {
+		@include little_icon_moderatesnow_shadow.paintingStyles;
+	}
+
+	&[data-condition="heavy-snow"] {
+		@include little_icon_heavysnow_shadow.paintingStyles;
+	}
+
+	&[data-condition="snow-grains"],
+	&[data-condition="snow-showers"] {
+		@include little_icon_snow_shadow.paintingStyles;
+
+		&[data-period="night"] {
+			@include little_icon_snow_night_shadow.paintingStyles;
+		}
+	}
+
+	&[data-condition="thunderstorm"] {
+		@include little_icon_thundershower_shadow.paintingStyles;
+
+		&[data-period="night"] {
+			@include little_icon_thundershower_night_shadow.paintingStyles;
+		}
+	}
+
+	&[data-condition="thunderstorm-hail"] {
+		@include little_icon_thundershowerhail_shadow.paintingStyles;
+
+		&[data-period="night"] {
+			@include little_icon_thundershowerhail_night_shadow.paintingStyles;
+		}
+	}
+
+	&[data-condition="unknown"] {
+		@include little_icon_unknown_shadow.paintingStyles;
+	}
+}

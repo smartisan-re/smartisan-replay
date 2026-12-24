@@ -1,0 +1,21 @@
+{
+	"name": "@sos/china-regions",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": {
+			"import": "./src/index.ts"
+		}
+	},
+	"scripts": {
+		"generate": "node --experimental-strip-types scripts/generate.ts",
+		"test": "node --experimental-strip-types --test test/search.test.ts",
+		"typecheck": "tsc -b --noEmit"
+	},
+	"devDependencies": {
+		"@sos/packages-typescript-config": "workspace:*",
+		"@types/node": "catalog:",
+		"typescript": "catalog:"
+	}
+}

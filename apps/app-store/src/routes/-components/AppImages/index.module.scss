@@ -8,27 +8,32 @@
 
 .root {
 	inline-size: 100%;
-	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: dp(160);
 	overflow-x: auto;
 	scroll-snap-type: x mandatory;
 	scrollbar-width: none;
 
-	.recycler_view_image {
-		scroll-snap-align: start;
-		padding-inline-start: dp(24);
-
-		.iv_image {
-			padding-inline: dp(10);
-			block-size: dp(298);
-			border-radius: dp(10);
-
-			@include screenshot_default.paintingStyles;
-		}
+	@at-root .scrollAreaViewport {
+		box-sizing: content-box;
+		inline-size: max-content;
+		padding-inline-end: dp(24);
+		display: grid;
+		grid-auto-flow: column;
+		grid-auto-columns: max-content;
 	}
 
-	.recycler_view_image:last-child {
-		padding-inline-end: dp(24);
+	@at-root .recycler_view_image {
+		scroll-snap-align: start;
+		box-sizing: content-box;
+		padding-inline-start: dp(24);
+
+		@at-root .iv_image {
+			// padding-inline: dp(10);
+			inline-size: auto;
+			block-size: dp(298);
+			border-radius: dp(16);
+			border: dp(1) solid #00000014;
+
+			// @include screenshot_default.paintingStyles;
+		}
 	}
 }

@@ -1,0 +1,5 @@
+@use "./Smartisan_Compact_CNT-Bold";
+
+@mixin styles {
+	@include Smartisan_Compact_CNT-Bold.styles;
+}

@@ -1,0 +1,52 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-settings/resources/common_bg";
+
+.root {
+	block-size: 100%;
+	overflow: auto;
+
+	@include common_bg.withBackgroundImage using ($image) {
+		background: 0 0 / dp(90) dp(90) repeat $image;
+	}
+}
+
+.view_title {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 9;
+	display: grid;
+	place-items: center;
+	block-size: dp(48);
+	color: #00000099;
+	font-weight: 500;
+	font-size: sp(18);
+	background-color: white;
+}
+
+.about_root {
+	max-inline-size: dp(480);
+	margin-inline: auto;
+	padding: dp(20);
+}
+
+.about {
+	inline-size: 100%;
+	padding-block: dp(30);
+
+	.about_logo {
+		inline-size: 100%;
+		block-size: dp(120);
+		background: center / contain no-repeat url("@sos/app-settings/assets/smartisan_os_logo.png");
+	}
+
+	.about_logo_os_vertion {
+		margin-block-start: dp(16);
+		text-align: center;
+		font-size: sp(13.5);
+		color: #a4a4a4;
+	}
+}
+.list {
+	margin-block-start: dp(14);
+}

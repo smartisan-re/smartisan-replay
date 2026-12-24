@@ -13,7 +13,7 @@
 	display: block;
 	inline-size: 100%;
 
-	@include tablet_search_bg.style;
+	@include tablet_search_bg.styles;
 
 	&::-webkit-search-cancel-button {
 		appearance: none;
@@ -21,14 +21,14 @@
 		inline-size: dp(30);
 		block-size: dp(30);
 
-		@include text_clear_btn.style;
+		@include text_clear_btn.paintingStyles;
 
 		&:active {
-			@include text_clear_btn_pressed.style;
+			@include text_clear_btn_pressed.paintingStyles;
 		}
 
 		&:disabled {
-			@include text_clear_btn_disabled.style;
+			@include text_clear_btn_disabled.paintingStyles;
 		}
 	}
 }

@@ -1,0 +1,84 @@
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.root {
+	inline-size: 100%;
+	min-block-size: 100%;
+}
+
+.first_column {
+	background-color: #f5f5f5;
+}
+
+.third_column {
+	min-inline-size: 0;
+	// ClockSmartisan/res/drawable/clock_background.xml
+	--clock-background: linear-gradient(to bottom, #fff, #f5f5f5);
+	// WindowViewport 已有 container-type: size；渐变按窗口高度绘制，
+	// 不随城市列表长度拉伸。
+	background: #f5f5f5 var(--clock-background) 0 0 / 100% 100cqh no-repeat;
+}
+
+.third_column_inner {
+	// 统一沿用 xxhdpi 的 top_clock_holder_height，扣除外部标题栏。
+	// 大钟的定位高度不随路由切换，各页仅决定说明区域的位置。
+	--clock-holder-block-size: #{dp(484 - 48)};
+	--clock-description-offset: var(--clock-holder-block-size);
+	margin-inline: auto;
+	max-inline-size: dp(720);
+
+	&[data-mode="worldclock"] {
+		--clock-description-offset: #{dp(351)};
+	}
+
+	&[data-mode="alarm"] {
+		--clock-description-offset: #{dp(376)};
+	}
+
+	&[data-mode="stopwatch"],
+	&[data-mode="timer"] {
+		// xxhdpi 未覆盖 time_show_text_margin_top，沿用 values 的 420dp。
+		// 这是窗口内坐标，扣除外部 48dp 标题栏。
+		--clock-description-offset: #{dp(420 - 48)};
+	}
+}
+
+.clock_header {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 3;
+	background: #fff;
+}
+
+.clock_stage {
+	display: grid;
+	grid-template-rows: var(--clock-description-offset) auto;
+	position: relative;
+	z-index: 1;
+	// 整个固定区域统一遮挡，背景到说明下方的分隔线为止。
+	background: #f5f5f5 var(--clock-background) 0 dp(-48) / 100% 100cqh no-repeat;
+
+	@container (height >= 560px) {
+		position: sticky;
+		inset-block-start: dp(48);
+	}
+}
+
+.clock_holder {
+	// 保留原版钟体的居中高度；它不决定背景和列表的边界。
+	display: grid;
+	place-items: center;
+	block-size: var(--clock-holder-block-size);
+	margin-block-start: dp(-64);
+	pointer-events: none;
+}
+
+.clock_description {
+	position: relative;
+
+	.third_column_inner[data-mode="worldclock"] &,
+	.third_column_inner[data-mode="alarm"] & {
+		// 原版 list_view_divider_height 为 2 Android px，按 xxhdpi 换算。
+		border-block-end: dp(math.div(2, 3)) solid #e6e6e6;
+	}
+}

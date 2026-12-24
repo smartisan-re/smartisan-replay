@@ -1,0 +1,9 @@
+export { DialogBackdrop as Backdrop } from "./DialogBackdrop.tsx";
+export { DialogClose as Close } from "./DialogClose.tsx";
+export { DialogDescription as Description } from "./DialogDescription.tsx";
+export { DialogPopup as Popup } from "./DialogPopup.tsx";
+export { DialogPortal as Portal } from "./DialogPortal.tsx";
+export { DialogRoot as Root } from "./DialogRoot.tsx";
+export { DialogTitle as Title } from "./DialogTitle.tsx";
+export { DialogTrigger as Trigger } from "./DialogTrigger.tsx";
+export { DialogViewport as Viewport } from "./DialogViewport.tsx";

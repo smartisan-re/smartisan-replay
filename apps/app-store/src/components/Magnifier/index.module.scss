@@ -1,0 +1,113 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+.trigger {
+	touch-action: none;
+}
+
+.controls {
+	position: absolute;
+	inset-inline-start: dp(12);
+	inset-block-start: dp(12);
+	z-index: 3;
+	inline-size: 256px; // Tweakpane's default panel width.
+	max-inline-size: calc(100% - #{dp(24)});
+	max-block-size: calc(100% - #{dp(24)});
+	overflow: auto;
+}
+
+.magnifier {
+	position: absolute;
+	inset: 0 auto auto 0;
+	pointer-events: none;
+	z-index: 2;
+	inline-size: dp(var(--magnifier-size));
+	aspect-ratio: 1;
+	transform: var(--magnifier-position);
+	visibility: hidden;
+
+	&[data-ready] {
+		visibility: visible;
+
+		&[data-entering] {
+			animation: magnifierEnter 200ms ease-out;
+		}
+	}
+
+	touch-action: none;
+	user-select: none;
+	cursor: grab;
+
+	&:active {
+		cursor: grabbing;
+	}
+}
+
+@keyframes magnifierEnter {
+	from {
+		transform: var(--magnifier-position) scale(var(--entry-scale));
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.magnifier[data-ready][data-entering] {
+		animation: none;
+	}
+}
+
+.webGpuLens {
+	position: absolute;
+	block-size: auto;
+	aspect-ratio: 1;
+	pointer-events: none;
+	clip-path: circle(calc(50% + 1px));
+}
+
+.frameButton {
+	position: relative;
+	display: block;
+	inline-size: 100%;
+	block-size: 100%;
+	pointer-events: none;
+	cursor: inherit;
+}
+
+.frameImage {
+	inline-size: 100%;
+	block-size: 100%;
+	pointer-events: auto;
+	// Follow the frame and handle with a small outer margin for pointer hit testing.
+	clip-path: polygon(
+		41.5% 0%,
+		63% 5%,
+		79% 21%,
+		84% 41.5%,
+		79% 63%,
+		76% 67%,
+		100% 90%,
+		100% 97%,
+		97% 100%,
+		90% 100%,
+		67% 76%,
+		63% 79%,
+		41.5% 84%,
+		21% 79%,
+		5% 63%,
+		0% 41.5%,
+		5% 21%,
+		21% 5%
+	);
+}
+
+.filterDefinition {
+	display: none;
+}
+
+.aperture {
+	position: absolute;
+	inset: 0 auto auto 0;
+	aspect-ratio: 1;
+	// Keep the padded input for refraction; the circular clip applies to the filtered output.
+	overflow: hidden;
+	background-color: #000;
+	pointer-events: none;
+}

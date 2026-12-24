@@ -1,6 +1,7 @@
 @use "../../base";
 
 .root {
+	position: relative;
 	overflow: auto;
 
 	.actionBar {

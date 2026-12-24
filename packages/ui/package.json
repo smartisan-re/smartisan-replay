@@ -7,29 +7,36 @@
 		".": {
 			"import": "./src/index.ts"
 		},
+		"./primitive": {
+			"import": "./src/primitives/index.ts"
+		},
+		"./icons": "./src/icons/index.scss",
 		"./vite": {
 			"import": "./vite/index.ts"
 		}
 	},
 	"scripts": {
+		"test": "vitest run",
 		"typecheck": "tsc -b --noEmit"
 	},
 	"dependencies": {
+		"@floating-ui/dom": "^1.7.6",
 		"@solid-primitives/props": "catalog:",
 		"@solid-primitives/refs": "catalog:",
 		"clsx": "catalog:",
-		"solid-js": "catalog:"
+		"solid-js": "catalog:",
+		"tabbable": "^6.4.0"
 	},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",
 		"@sos/utils": "workspace:*",
 		"@sos/utils-resource": "workspace:*",
 		"@types/node": "catalog:",
+		"happy-dom": "catalog:",
 		"sass-embedded": "catalog:",
 		"typescript": "catalog:",
-		"vite": "catalog:"
-	},
-	"optionalDependencies": {
-		"@solidjs/router": "catalog:"
+		"vite": "catalog:",
+		"vite-plugin-solid": "catalog:",
+		"vitest": "catalog:"
 	}
 }

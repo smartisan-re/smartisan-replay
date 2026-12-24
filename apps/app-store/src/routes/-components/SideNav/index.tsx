@@ -1,14 +1,13 @@
-import { useMatch } from "@solidjs/router";
-import { Link } from "@sos/ui";
+import { Link, useCurrentMatches } from "@sos/app-app-store/router.api.ts";
 import clsx from "clsx";
 import classes from "./index.module.scss";
 
 export default function SideNav() {
-	const communityMatch = useMatch(() => "/community/*");
+	const currentMatches = useCurrentMatches();
 
-	const systemMatch = useMatch(() => "/icons/system/*");
-	const systemCommonMatch = useMatch(() => "/icons/system-common/*");
-	const thirdPartyMatch = useMatch(() => "/icons/third-party/*");
+	type RoutePattern = ReturnType<typeof currentMatches>[number]["pattern"];
+	const routeMatched = (pattern: RoutePattern) =>
+		currentMatches().some((match) => match.pattern === pattern);
 
 	return (
 		<nav>
@@ -18,9 +17,9 @@ export default function SideNav() {
 			<ul>
 				<li>
 					<Link
-						href="/community"
+						href={{ to: "/community" }}
 						class={classes.tv_item_nav_title}
-						{...(communityMatch() ? { "aria-current": "page" } : {})}
+						aria-current={routeMatched("/community") ? "page" : undefined}
 					>
 						<div class={clsx(classes.iv_nav_dot, classes.gameGiftIcon)} />
 						<span class={classes.tv_nav_title}>社区项目</span>
@@ -34,9 +33,9 @@ export default function SideNav() {
 			<ul>
 				<li>
 					<Link
-						href="/icons/system"
+						href={{ to: "/icons/system" }}
 						class={classes.tv_item_nav_title}
-						{...(systemMatch() ? { "aria-current": "page" } : {})}
+						aria-current={routeMatched("/icons/system") ? "page" : undefined}
 					>
 						<div class={clsx(classes.iv_nav_dot, classes.systemAppIcon)} />
 						<span class={classes.tv_nav_title}>系统图标</span>
@@ -44,9 +43,9 @@ export default function SideNav() {
 				</li>
 				<li>
 					<Link
-						href="/icons/system-common"
+						href={{ to: "/icons/system-common" }}
 						class={classes.tv_item_nav_title}
-						{...(systemCommonMatch() ? { "aria-current": "page" } : {})}
+						aria-current={routeMatched("/icons/system-common") ? "page" : undefined}
 					>
 						<div class={clsx(classes.iv_nav_dot, classes.systemCommonIcon)} />
 						<span class={classes.tv_nav_title}>系统通用图标</span>
@@ -54,9 +53,9 @@ export default function SideNav() {
 				</li>
 				<li>
 					<Link
-						href="/icons/third-party"
+						href={{ to: "/icons/third-party" }}
 						class={classes.tv_item_nav_title}
-						{...(thirdPartyMatch() ? { "aria-current": "page" } : {})}
+						aria-current={routeMatched("/icons/third-party") ? "page" : undefined}
 					>
 						<div class={clsx(classes.iv_nav_dot, classes.thirdPartAppIcon)} />
 						<span class={classes.tv_nav_title}>三方软件图标</span>

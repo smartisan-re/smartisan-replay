@@ -1,12 +1,14 @@
 import { useEditorHandle } from "@sos/app-note/components/Editor/EditorContext.ts";
 import clsx from "clsx";
-import { type JSX, splitProps } from "solid-js";
+import { type ComponentProps, type JSX, splitProps } from "solid-js";
 import classes from "./index.module.scss";
 
-interface HeaderProps extends JSX.HTMLAttributes<HTMLDivElement> {}
+interface HeaderProps extends JSX.HTMLAttributes<HTMLDivElement> {
+	shareButtonProps?: ComponentProps<"button">;
+}
 
 export function Header(props: HeaderProps) {
-	const [local, others] = splitProps(props, ["class"]);
+	const [local, others] = splitProps(props, ["class", "shareButtonProps"]);
 
 	const editor = useEditorHandle();
 
@@ -25,7 +27,7 @@ export function Header(props: HeaderProps) {
 			// the same URL may still be referenced by the document — undo
 			// history, copy/paste, etc.).
 			const url = URL.createObjectURL(file);
-			editor.insertImage(url);
+			editor()?.insertImage(url);
 		});
 		document.body.appendChild(input);
 		input.click();
@@ -43,7 +45,16 @@ export function Header(props: HeaderProps) {
 					class={clsx(classes.title_bar_button, classes.insert_image_button)}
 					onClick={pickImage}
 				></button>
-				<button class={clsx(classes.title_bar_button, classes.share_button)}></button>
+				<button
+					type="button"
+					aria-label="以图片形式分享"
+					{...local.shareButtonProps}
+					class={clsx(
+						classes.title_bar_button,
+						classes.share_button,
+						local.shareButtonProps?.class,
+					)}
+				/>
 			</div>
 		</div>
 	);

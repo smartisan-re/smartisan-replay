@@ -8,7 +8,10 @@
 		"jsxImportSource": "solid-js",
 		"paths": {
 			"@sos/app/types": ["../../apps/app/src/types/index.ts"],
+			"@sos/app/system": ["../../apps/app/src/system/index.ts"],
 			"@sos/app-tnt/*": ["./src/*"],
+			"@sos/router": ["../../packages/router/src/index.ts"],
+			"@sos/router/*": ["../../packages/router/src/*"],
 			"@sos/ui": ["../../packages/ui/src/index.ts"],
 			"@sos/ui/*": ["../../packages/ui/src/*"],
 			"@sos/app-note": ["../../apps/note/src/index.ts"],
@@ -22,7 +25,20 @@
 			"@sos/app-security": ["../../apps/security/src/index.ts"],
 			"@sos/app-security/*": ["../../apps/security/src/*"],
 			"@sos/app-calculator": ["../../apps/calculator/src/index.ts"],
-			"@sos/app-calculator/*": ["../../apps/calculator/src/*"]
+			"@sos/app-calculator/*": ["../../apps/calculator/src/*"],
+			"@sos/app-phone": ["../../apps/phone/src/index.ts"],
+			"@sos/app-phone/*": ["../../apps/phone/src/*"],
+			"@sos/app-white-board": ["../../apps/white-board/src/index.ts"],
+			"@sos/app-white-board/*": ["../../apps/white-board/src/*"],
+			"@sos/app-weather": ["../../apps/weather/src/index.ts"],
+			"@sos/app-weather/*": ["../../apps/weather/src/*"],
+			"@sos/app-clock": ["../../apps/clock/src/index.ts"],
+			"@sos/app-clock/*": ["../../apps/clock/src/*"],
+			"@sos/app-launcher": ["../../apps/launcher/src/index.ts"],
+			"@sos/app-launcher/*": ["../../apps/launcher/src/*"],
+			"@sos/app-lock-screen": ["../../apps/lock-screen/src/index.ts"],
+			"@sos/app-lock-screen/*": ["../../apps/lock-screen/src/*"],
+			"@sos/screen-capture": ["../../packages/screen-capture/src/index.ts"]
 		}
 	},
 	"include": ["src"]

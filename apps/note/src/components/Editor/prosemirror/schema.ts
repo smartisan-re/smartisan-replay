@@ -1,4 +1,5 @@
 import { figureNodeSpec } from "@sos/app-note/components/Editor/prosemirror/figure.ts";
+import { inlineImageNodeSpec } from "@sos/app-note/components/Editor/prosemirror/inline-image.ts";
 import { Schema, type NodeSpec, type MarkSpec } from "prosemirror-model";
 
 /// [Specs](#model.NodeSpec) for the nodes defined in this schema.
@@ -71,35 +72,7 @@ export const nodes = {
 		group: "inline",
 	} as NodeSpec,
 
-	/// An inline image (`<img>`) node. Supports `src`,
-	/// `alt`, and `href` attributes. The latter two default to the empty
-	/// string.
-	image: {
-		inline: true,
-		attrs: {
-			src: { validate: "string" },
-			alt: { default: null, validate: "string|null" },
-			title: { default: null, validate: "string|null" },
-		},
-		group: "inline",
-		draggable: true,
-		parseDOM: [
-			{
-				tag: "img[src]",
-				getAttrs(dom: HTMLElement) {
-					return {
-						src: dom.getAttribute("src"),
-						title: dom.getAttribute("title"),
-						alt: dom.getAttribute("alt"),
-					};
-				},
-			},
-		],
-		toDOM(node) {
-			let { src, alt, title } = node.attrs;
-			return ["img", { src, alt, title }];
-		},
-	} as NodeSpec,
+	image: inlineImageNodeSpec,
 
 	/// A hard line break, represented in the DOM as `<br>`.
 	hard_break: {
@@ -169,26 +142,29 @@ export const nodes = {
 
 /// [Specs](#model.MarkSpec) for the marks in the schema.
 export const marks: Record<string, MarkSpec> = {
-	/// A link. Has `href` and `title` attributes. `title`
-	/// defaults to the empty string. Rendered and parsed as an `<a>`
-	/// element.
+	/// A link. Set `nativeLink` to leave activation to the host or browser.
 	link: {
 		attrs: {
 			href: { validate: "string" },
 			title: { default: null, validate: "string|null" },
+			nativeLink: { default: false, validate: "boolean" },
 		},
 		inclusive: false,
 		parseDOM: [
 			{
 				tag: "a[href]",
 				getAttrs(dom: HTMLElement) {
-					return { href: dom.getAttribute("href"), title: dom.getAttribute("title") };
+					return {
+						href: dom.getAttribute("href"),
+						title: dom.getAttribute("title"),
+						nativeLink: dom.dataset.nativeLink === "true",
+					};
 				},
 			},
 		],
 		toDOM(node) {
-			let { href, title } = node.attrs;
-			return ["a", { href, title }, 0];
+			const { href, title, nativeLink } = node.attrs;
+			return ["a", { href, title, "data-native-link": nativeLink ? "true" : null }, 0];
 		},
 	} as MarkSpec,
 

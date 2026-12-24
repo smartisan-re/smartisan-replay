@@ -1,0 +1,161 @@
+/**
+ * @source 6.8.0/system/priv-app/KeyguardSmartisan/app/src/main/res/layout-xxhdpi-v4/new_time_layout.xml
+ * @source 6.8.0/system/priv-app/KeyguardSmartisan/app/src/main/res/values-xxhdpi-v4/dimens.xml
+ * @source 6.8.0/system/priv-app/KeyguardSmartisan/app/src/main/res/layout/msim_signal_cluster_view.xml
+ */
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-lock-screen/resources/Smartisan_Latin-Regular";
+@use "@sos/app-lock-screen/resources/Smartisan_Latin-Bold";
+@use "@sos/app-lock-screen/resources/Smartisan_Compact-Regular";
+@use "@sos/app-lock-screen/resources/stat_sys_signal_5_fully";
+@use "@sos/app-lock-screen/resources/battery_frame";
+@use "@sos/app-lock-screen/resources/battery_10";
+
+@include Smartisan_Latin-Regular.styles;
+@include Smartisan_Latin-Bold.styles;
+@include Smartisan_Compact-Regular.styles;
+
+// 原版字体的 em=1000，ascent=928、descent=244，字体边界 top=1056、bottom=271。
+// Android 的 0.75 乘的是字体行间距；CSS 另补首尾留白，近似 includeFontPadding。
+// 保留分数 dp，不模拟 Android 在具体屏幕像素下的取整。
+// @source 6.8.0/system/fonts/Smartisan_Latin-Bold.otf — hhea / OS/2 / head
+@mixin androidTextMetrics($fontSize, $spacing: 1, $paddingTop: 0) {
+	$naturalHeight: math.div(928 + 244, 1000) * $fontSize;
+	$lineHeight: $naturalHeight * $spacing;
+	$halfLeading: math.div($lineHeight - $naturalHeight, 2);
+	font-size: dp($fontSize);
+	line-height: dp($lineHeight);
+	padding-block-start: dp($paddingTop + math.div(1056 - 928, 1000) * $fontSize - $halfLeading);
+	padding-block-end: dp(math.div(271 - 244, 1000) * $fontSize - $halfLeading);
+}
+
+$signalHeight: math.div(32, 3);
+$signalTop: 46;
+
+.keyguard_host_view {
+	position: relative;
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: hidden;
+	background: #000;
+	user-select: none;
+	@include withFontFallback using ($fallback) {
+		font-family: "Smartisan Latin 680", "Smartisan Compact 680", $fallback;
+	}
+	font-weight: 400;
+
+	// @source 6.8.0/system/priv-app/KeyguardSmartisan/app/src/main/java/com/smartisanos/keyguard/KeyguardHostView.java — updateTimeDate
+	&[data-theme="dark"] {
+		color: #ffffffda;
+	}
+
+	&[data-theme="light"] {
+		color: #00000066;
+	}
+
+	@at-root {
+		.desk_kg {
+			position: absolute;
+			inset: 0;
+			background: center / cover no-repeat;
+			pointer-events: none;
+		}
+
+		.new_layout {
+			position: relative;
+			display: grid;
+			grid-template-columns: max-content max-content;
+			grid-template-rows: dp($signalTop + $signalHeight) auto;
+			align-items: start;
+		}
+
+		.tv_time {
+			@include androidTextMetrics(120, 0.75, 2);
+			grid-column: 1;
+			grid-row: 1 / 3;
+			padding-inline-start: dp(30);
+			font-weight: 700;
+			white-space: pre;
+		}
+
+		.signal_info_container {
+			grid-column: 2;
+			grid-row: 1;
+			margin-inline-start: dp(13);
+			margin-block-start: dp($signalTop);
+			block-size: dp($signalHeight);
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: max-content;
+			justify-content: start;
+			pointer-events: none;
+
+			// 原版给信号和电池外框着色，电池内部保留素材自带的绿色。
+			.keyguard_host_view[data-theme="dark"] & {
+				color: #ffffffda;
+			}
+
+			.keyguard_host_view[data-theme="light"] & {
+				color: #0000004c;
+			}
+
+			.multi_card_signal_cluster {
+				block-size: 100%;
+
+				.mobile_combo {
+					block-size: 100%;
+					margin-inline-end: dp(0.8000001);
+
+					.mobile_signal {
+						@include stat_sys_signal_5_fully.layoutStyles;
+						block-size: 100%;
+						@include stat_sys_signal_5_fully.withBackgroundImage using ($image) {
+							mask: center / contain no-repeat $image;
+						}
+						background: currentColor;
+					}
+				}
+			}
+
+			.battery_view {
+				@include battery_frame.layoutStyles;
+				@include battery_10.paintingStyles;
+				position: relative;
+
+				&::before {
+					content: "";
+					position: absolute;
+					inset: 0;
+					@include battery_frame.withBackgroundImage using ($image) {
+						mask: 0 0 / 100% 100% no-repeat $image;
+					}
+					background: currentColor;
+				}
+			}
+		}
+
+		.dateRow {
+			grid-column: 2;
+			grid-row: 2;
+			margin-inline-start: dp(15);
+			margin-block-start: dp(7);
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: max-content;
+			justify-content: start;
+			align-items: baseline;
+			column-gap: dp(8);
+			white-space: nowrap;
+
+			.tv_am_pm,
+			.tv_week_day {
+				@include androidTextMetrics(15);
+			}
+
+			.tv_date {
+				@include androidTextMetrics(16);
+			}
+		}
+	}
+}

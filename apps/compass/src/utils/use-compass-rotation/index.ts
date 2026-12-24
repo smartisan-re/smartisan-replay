@@ -51,8 +51,6 @@ export function createCompassRotation(): CompassRotationApi {
 	// 最近一次鼠标相对中心点的角度（-180..180，顶部 0，逆时针为正；
 	// 与 Android `SensorManager.getOrientation` 输出的 azimuth 同语义）。
 	let latestRawAngle = 0;
-	// 鼠标是否在 root 内：决定每帧喂入 latestRawAngle 还是 0。
-	let mouseInside = false;
 	let rafId = 0;
 
 	const updateRawAngleFromMouse = (event: MouseEvent): void => {
@@ -69,23 +67,21 @@ export function createCompassRotation(): CompassRotationApi {
 	};
 
 	const handleMove = (event: MouseEvent): void => {
-		mouseInside = true;
 		updateRawAngleFromMouse(event);
 	};
 
 	const handleEnter = (event: MouseEvent): void => {
-		mouseInside = true;
 		updateRawAngleFromMouse(event);
 	};
 
-	const handleLeave = (): void => {
-		mouseInside = false;
+	const handleLeave = (event: MouseEvent): void => {
+		updateRawAngleFromMouse(event);
 	};
 
 	const tick = (now: number): void => {
 		// 原 Sensor 以 ~50Hz 恒定推送；这里每帧喂数据保持同样节奏：
-		// 鼠标在区域内 → 喂最新角度；鼠标离开 → 喂 0，让弹簧自然回到北。
-		const rawAngle = mouseInside ? latestRawAngle : 0;
+		// 始终喂入最近一次鼠标角度；鼠标离开后继续保持离开时的位置。
+		const rawAngle = latestRawAngle;
 		const sample = new Degree(rawAngle, now);
 		// 与原 Sensor 一致：raw azimuth 同时作为 targetDegree，便于下游展示/调试。
 		sample.targetDegree = rawAngle;

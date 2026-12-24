@@ -1,0 +1,343 @@
+/**
+ * @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/layout-xxhdpi-v4/keyguard_host_view.xml
+ * @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/values-xxhdpi-v4/dimens.xml — 底栏内部尺寸
+ * @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/res/values-xxhdpi-2098x1080-v4/dimens.xml — 经用户确认保留现有 R1 外层尺寸
+ * @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/java/com/smartisanos/keyguard/SlideBar.java — initSlideBarAnimation / updateSlidebarByAnimValue
+ * @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/priv-app/KeyguardSmartisan/app/src/main/java/com/smartisanos/keyguard/SlideBar.java — setDarkThemeRes
+ */
+
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-lock-screen/resources-os-framework/SmartisanClock-Light";
+@use "@sos/app-lock-screen/resources/slidebar_bg_light";
+@use "@sos/app-lock-screen/resources/slidebar_bg";
+
+@use "@sos/app-lock-screen/resources/status_bar_blur_light";
+@use "@sos/app-lock-screen/resources/status_bar_blur";
+@use "@sos/app-lock-screen/resources/slidebar_bg_shadow";
+
+@use "@sos/app-lock-screen/resources/slide_sep";
+@use "@sos/app-lock-screen/resources/slide_sep_light";
+@use "@sos/app-lock-screen/resources/phone_icon";
+@use "@sos/app-lock-screen/resources/phone_icon_light";
+@use "@sos/app-lock-screen/resources/message_icon";
+@use "@sos/app-lock-screen/resources/message_icon_light";
+@use "@sos/app-lock-screen/resources/camera_icon";
+@use "@sos/app-lock-screen/resources/camera_icon_light";
+
+@include SmartisanClock-Light.styles;
+
+// 原版 10px 位移按选定的 480dpi 转成设计 dp；缩放幅度仍为 2.5%。
+$lift: math.div(10, 3);
+$duration: 4s;
+$samples: 160;
+
+@function accelerateDecelerate($progress) {
+	@return math.div(1 - math.cos($progress * math.$pi), 2);
+}
+
+@function clockProgress($seconds) {
+	@if $seconds <= 1 {
+		@return 0;
+	}
+	@if $seconds <= 2.5 {
+		@return accelerateDecelerate(math.div($seconds - 1, 1.5));
+	}
+	@return 1 - accelerateDecelerate(math.div($seconds - 2.5, 1.5));
+}
+
+@keyframes slideBarBreathing {
+	@for $sample from 0 through $samples {
+		$progress: clockProgress(math.div($sample * 4, $samples));
+		#{math.percentage(math.div($sample, $samples))} {
+			transform: translateY(dp(-$lift * $progress));
+		}
+	}
+}
+
+@keyframes clockBreathing {
+	@for $sample from 0 through $samples {
+		$progress: clockProgress(math.div($sample * 4, $samples));
+		#{math.percentage(math.div($sample, $samples))} {
+			transform: translateY(dp(math.div($lift * $progress, 2))) scale(1 + 0.025 * $progress);
+		}
+	}
+}
+
+// DockItem.setScale：图标放大幅度为 10%，并抵消底栏一半的上移。
+@keyframes iconBreathing {
+	@for $sample from 0 through $samples {
+		$progress: clockProgress(math.div($sample * 4, $samples));
+		#{math.percentage(math.div($sample, $samples))} {
+			transform: translateY(dp(math.div($lift * $progress, 2))) scale(1 + 0.1 * $progress);
+		}
+	}
+}
+
+.keyguard_host_view {
+	inline-size: 100%;
+	block-size: 100%;
+	min-block-size: 0;
+	display: grid;
+	grid-template-rows: dp(math.div(82, 3)) minmax(0, 1fr);
+	overflow: hidden;
+	background: #000;
+	user-select: none;
+
+	@at-root {
+		.statusbar_bg {
+			position: relative;
+			isolation: isolate;
+			overflow: hidden;
+			background-position: center top;
+			background-size: 100% auto;
+			background-repeat: no-repeat;
+
+			&::before,
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+			}
+
+			&::before {
+				// 原版 native 参数 25 对应 σ≈7.81；显示后横向 σ≈31.24dp、纵向 σ≈15.25dp。
+				// CSS blur 仅支持一个标准差，取几何平均值，近似保留模糊核面积。
+				// @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/lib64/libjni_smartiperformance.so — GaussianBlurUtils.gaussianBlur
+				backdrop-filter: blur(#{dp(math.sqrt(31.24 * 15.25))}) saturate(1.25);
+			}
+
+			&::after {
+				.keyguard_host_view[data-theme="light"] & {
+					@include status_bar_blur_light.paintingStyles;
+					background-size: 100% 100%;
+				}
+
+				.keyguard_host_view[data-theme="dark"] & {
+					@include status_bar_blur.paintingStyles;
+					background-size: 100% 100%;
+				}
+			}
+		}
+
+		.keyguard_content {
+			position: relative;
+			min-block-size: 0;
+		}
+
+		.desk_kg {
+			position: absolute;
+			inset: 0 0 auto;
+			inline-size: 100%;
+			// 2242px 屏幕减去 82px 顶部和 2039px 壁纸，底部余下 121px。
+			block-size: calc(100% - #{dp(math.div(2242 - 82 - 2039, 3))});
+			background-size: cover;
+			background-position: center;
+			background-repeat: no-repeat;
+			pointer-events: none;
+		}
+
+		.desk_kg_shadow {
+			@include slidebar_bg_shadow.paintingStyles;
+			position: absolute;
+			inset-inline: 0;
+			inset-block-end: dp(math.div(2242 - 82 - 2150 - 27, 3));
+			block-size: dp(math.div(27, 3));
+			background-repeat: repeat-x;
+			pointer-events: none;
+		}
+
+		.base_bar {
+			position: absolute;
+			inset-inline: 0;
+			// 原版底栏起点 82 + 2010px，高 159px；底部超出屏幕 9px。
+			inset-block-end: dp(math.div(2242 - 82 - 2010 - 159, 3));
+			block-size: dp(math.div(159, 3));
+			animation: slideBarBreathing $duration linear infinite;
+		}
+
+		.basebar_bg {
+			position: absolute;
+			inset: auto 0 0;
+			block-size: dp(math.div(153, 3));
+			overflow: hidden;
+			isolation: isolate;
+			background-position: center bottom;
+			background-size: 100% auto;
+			background-repeat: no-repeat;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				// 原版 native 参数 25 对应 σ≈7.81；显示后横向 σ≈31.24dp、纵向 σ≈28.45dp。
+				// CSS blur 仅支持一个标准差，取几何平均值，近似保留模糊核面积。
+				// @source 7.2.0.3-202103112009-user-trd-29c5ec9f56/system/lib64/libjni_smartiperformance.so — GaussianBlurUtils.gaussianBlur
+				backdrop-filter: blur(#{dp(math.sqrt(31.24 * 28.45))}) saturate(1.25);
+			}
+		}
+
+		.base_bar_bg {
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+
+			.keyguard_host_view[data-theme="light"] & {
+				@include slidebar_bg_light.paintingStyles;
+			}
+
+			.keyguard_host_view[data-theme="dark"] & {
+				@include slidebar_bg.paintingStyles;
+			}
+		}
+
+		.base_bar_left_lay {
+			position: relative;
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: max-content;
+			justify-content: center;
+			inline-size: dp(math.div(468, 3));
+			block-size: 100%;
+			white-space: nowrap;
+			transform-origin: center;
+			animation: clockBreathing $duration linear infinite;
+
+			.keyguard_host_view[data-theme="light"] & {
+				color: #0000009e;
+			}
+
+			.keyguard_host_view[data-theme="dark"] & {
+				color: #ffffff9e;
+			}
+
+			.tv_time {
+				padding-block-start: dp(math.div(39, 3));
+				padding-inline-end: dp(math.div(9, 3));
+				@include withFontFallback using ($fallback) {
+					font-family: "Smartisan Clock 720", $fallback;
+				}
+				font-size: dp(math.div(96, 3));
+				font-weight: 300;
+				line-height: normal;
+
+				position: relative;
+				inset-block-start: dp(-8);
+			}
+
+			.base_bar_date_lay {
+				display: grid;
+				// 原版两个 match_parent 子项以 5:4 分摊负剩余高度，近似为 4:5 两行。
+				grid-template-rows: minmax(0, 4fr) minmax(0, 5fr);
+				row-gap: dp(math.div(4, 3));
+				padding-block-start: dp(math.div(10, 3));
+				padding-inline-start: dp(math.div(12, 3));
+				font-size: dp(9);
+				font-weight: 400;
+				line-height: normal;
+
+				.tv_am_pm {
+					align-self: end;
+					visibility: hidden;
+
+					&[data-hour12] {
+						visibility: visible;
+					}
+				}
+
+				.calendar {
+					display: grid;
+					grid-auto-flow: column;
+					grid-auto-columns: max-content;
+					align-content: start;
+					column-gap: dp(math.div(19, 3));
+
+					.tv_week_day,
+					.tv_date {
+						font: inherit;
+					}
+				}
+			}
+		}
+
+		.separator_v {
+			position: absolute;
+			inset-inline-start: dp(math.div(464, 3));
+			inset-block-start: dp(math.div(20, 3));
+			inline-size: dp(math.div(9, 3));
+			block-size: dp(math.div(120, 3));
+			pointer-events: none;
+
+			.keyguard_host_view[data-theme="dark"] & {
+				@include slide_sep.paintingStyles;
+			}
+
+			.keyguard_host_view[data-theme="light"] & {
+				@include slide_sep_light.paintingStyles;
+			}
+		}
+
+		.showedIcons {
+			position: absolute;
+			inset: 0 0 auto;
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			block-size: dp(math.div(175, 3));
+			padding-inline: dp(math.div(485, 3)) dp(math.div(15, 3));
+			pointer-events: none;
+
+			.btn_showed1,
+			.btn_showed2,
+			.btn_showed3 {
+				block-size: dp(math.div(153, 3));
+				transform-origin: center;
+				animation: iconBreathing $duration linear infinite;
+			}
+
+			.btn_showed1 {
+				.keyguard_host_view[data-theme="dark"] & {
+					@include phone_icon.paintingStyles;
+				}
+				.keyguard_host_view[data-theme="light"] & {
+					@include phone_icon_light.paintingStyles;
+				}
+			}
+			.btn_showed2 {
+				.keyguard_host_view[data-theme="dark"] & {
+					@include message_icon.paintingStyles;
+				}
+				.keyguard_host_view[data-theme="light"] & {
+					@include message_icon_light.paintingStyles;
+				}
+			}
+			.btn_showed3 {
+				.keyguard_host_view[data-theme="dark"] & {
+					@include camera_icon.paintingStyles;
+				}
+				.keyguard_host_view[data-theme="light"] & {
+					@include camera_icon_light.paintingStyles;
+				}
+			}
+
+			.btn_showed1,
+			.btn_showed2,
+			.btn_showed3 {
+				// ImageView 的 FIT_CENTER：等分按钮区域，图像保留 153px 正方形。
+				.keyguard_host_view[data-theme] & {
+					background-size: dp(math.div(153, 3)) dp(math.div(153, 3));
+					background-position: center;
+				}
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.base_bar,
+	.base_bar_left_lay,
+	.btn_showed1,
+	.btn_showed2,
+	.btn_showed3 {
+		animation: none;
+	}
+}

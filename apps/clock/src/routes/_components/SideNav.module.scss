@@ -1,0 +1,27 @@
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-clock/resources-land/selector_tab_worldclock";
+@use "@sos/app-clock/resources-land/selector_tab_alarm";
+@use "@sos/app-clock/resources-land/selector_tab_stopwatch";
+@use "@sos/app-clock/resources-land/selector_tab_timer";
+
+.root {
+	position: sticky;
+	inset-block-start: 0;
+
+	.drawable__selector_tab_worldclock {
+		@include selector_tab_worldclock.styles;
+	}
+
+	.drawable__selector_tab_alarm {
+		@include selector_tab_alarm.styles;
+	}
+
+	.drawable__selector_tab_stopwatch {
+		@include selector_tab_stopwatch.styles;
+	}
+
+	.drawable__selector_tab_timer {
+		@include selector_tab_timer.styles;
+	}
+}

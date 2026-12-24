@@ -1,0 +1,89 @@
+/** @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/layout_for_small_world_clock.xml */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/app-clock/resources/list_devider_bg";
+
+.list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) dp(60) minmax(0, 1fr);
+	align-items: center;
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: dp(60);
+	border: 0 solid transparent;
+	@include list_devider_bg.paintingStyles;
+}
+
+.city {
+	min-inline-size: 0;
+	margin-inline-start: dp(24);
+	max-inline-size: 6em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	// AutofitTextView 对东京、伦敦、纽约这些两个汉字的城市使用 17sp。
+	font-size: sp(17);
+	font-weight: bold;
+	color: #000000b3;
+}
+
+.details {
+	justify-self: end;
+	min-inline-size: 0;
+	max-inline-size: calc(100% - #{dp(19)});
+	margin-inline-end: dp(19);
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.timeRow,
+.relativeRow {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max-content;
+	justify-content: end;
+}
+
+.timeRow {
+	align-items: start;
+}
+
+.time {
+	font-size: sp(20);
+	font-weight: bold;
+	color: #d5544b;
+}
+
+.amPm {
+	padding-inline-start: dp(4);
+	margin-block-start: dp(3);
+	font-size: sp(12);
+	font-weight: bold;
+	color: #d44d44;
+}
+
+.relativeRow {
+	align-items: center;
+	margin-block-start: dp(1);
+	color: #00000066;
+}
+
+.day {
+	font-size: dp(12);
+}
+
+.divider {
+	inline-size: dp(0.6700001);
+	block-size: dp(10);
+	margin-inline: dp(5);
+	background: #0000001a;
+}
+
+.relativeTime {
+	font-size: dp(12);
+}

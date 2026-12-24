@@ -1,9 +1,14 @@
-import { demo1NoteDocument } from "./demo-1.ts";
-import { demo2NoteDocument } from "./demo-2.ts";
+import { aboutProjectNoteDocument } from "./about-project.tsx";
+import type { BuiltinNoteDocument } from "./types.ts";
 
-export type { BuiltinNoteDocument, BuiltinNoteFolder, ProseMirrorDocJSON } from "./types.ts";
+export type {
+	BuiltinNoteDocument,
+	BuiltinNoteFolder,
+	InlineImageRenderers,
+	ProseMirrorDocJSON,
+} from "./types.ts";
 
-export const builtinNoteDocuments = [demo1NoteDocument, demo2NoteDocument];
+export const builtinNoteDocuments: BuiltinNoteDocument[] = [aboutProjectNoteDocument];
 
 export function getBuiltinNoteDocument(noteId: string | undefined) {
 	if (!noteId) return undefined;

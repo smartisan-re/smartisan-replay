@@ -1,6 +1,15 @@
-import type { Node as PMNode, NodeSpec } from "prosemirror-model";
-import { NodeSelection, Plugin, TextSelection } from "prosemirror-state";
+import { closeHistory } from "prosemirror-history";
+import { Fragment, type Node as PMNode, type NodeSpec, Slice } from "prosemirror-model";
+import {
+	NodeSelection,
+	Plugin,
+	PluginKey,
+	TextSelection,
+	type Transaction,
+} from "prosemirror-state";
+import { dropPoint } from "prosemirror-transform";
 import { Decoration, DecorationSet, type EditorView, type NodeView } from "prosemirror-view";
+import classes from "../prosemirror.module.scss";
 
 /**
  * A block-level figure with an image and an editable caption.
@@ -11,9 +20,9 @@ import { Decoration, DecorationSet, type EditorView, type NodeView } from "prose
  *     <figcaption>…inline content…</figcaption>
  *   </figure>
  *
- * The `alt` attribute mirrors the caption text. We store it on the node only
- * so that copy / paste / serialization round-trips carry it; at runtime the
- * NodeView keeps `img.alt` in sync with the live figcaption text.
+ * The NodeView keeps `img.alt` in sync with the live figcaption text.
+ * Don't parse external <figure> HTML: dropped images must go through the
+ * drop plugin so the document never links directly to a remote image.
  */
 export const figureNodeSpec: NodeSpec = {
 	attrs: {
@@ -25,20 +34,6 @@ export const figureNodeSpec: NodeSpec = {
 	defining: true,
 	isolating: true,
 	draggable: true,
-	parseDOM: [
-		{
-			tag: "figure",
-			getAttrs(dom: HTMLElement) {
-				const img = dom.querySelector("img");
-				if (!img) return false;
-				const src = img.getAttribute("src") ?? "";
-				if (!src) return false;
-				return { src, alt: img.getAttribute("alt") ?? "" };
-			},
-			contentElement: (dom) =>
-				(dom as HTMLElement).querySelector("figcaption") ?? (dom as HTMLElement),
-		},
-	],
 	toDOM(node) {
 		return [
 			"figure",
@@ -69,7 +64,7 @@ export function figureNodeView(
 	// clicks / text selection in the caption are not hijacked; only the
 	// dedicated handle below is `draggable="true"`.
 	const dom = document.createElement("div");
-	dom.className = "figure-container";
+	dom.className = classes.detail_note_image_layout!;
 	dom.setAttribute("draggable", "false");
 
 	const figure = document.createElement("figure");
@@ -107,7 +102,7 @@ export function figureNodeView(
 	// so the (otherwise hidden) figcaption becomes visible for editing.
 	const editButton = document.createElement("button");
 	editButton.type = "button";
-	editButton.className = "edit_des";
+	editButton.className = classes.edit_des!;
 	editButton.setAttribute("contenteditable", "false");
 	editButton.setAttribute("aria-label", "Edit caption");
 	editButton.addEventListener("mousedown", (event) => {
@@ -128,7 +123,7 @@ export function figureNodeView(
 	// "Delete" button — removes the whole figure node.
 	const deleteButton = document.createElement("button");
 	deleteButton.type = "button";
-	deleteButton.className = "delete";
+	deleteButton.className = classes.delete!;
 	deleteButton.setAttribute("contenteditable", "false");
 	deleteButton.setAttribute("aria-label", "Delete image");
 	deleteButton.addEventListener("mousedown", (event) => {
@@ -147,7 +142,7 @@ export function figureNodeView(
 	// turns it into the drag source while keeping it keyboard-focusable.
 	const handle = document.createElement("button");
 	handle.type = "button";
-	handle.className = "figure-drag-handle";
+	handle.className = classes.drag!;
 	handle.setAttribute("draggable", "true");
 	handle.setAttribute("contenteditable", "false");
 	handle.setAttribute("aria-label", "Drag image");
@@ -228,11 +223,114 @@ export function insertFigureAfterCurrentBlock(view: EditorView, src: string): vo
 	view.focus();
 }
 
+function figureDropSlice(view: EditorView) {
+	const figure = view.state.schema.nodes.figure!.create();
+	return new Slice(Fragment.from(figure), 0, 0);
+}
+
+export function getExternalFigureSlice(view: EditorView, event: DragEvent) {
+	// During dragover only the item types are readable, not the HTML or URLs.
+	for (const item of event.dataTransfer!.items) {
+		if (item.kind === "file" && item.type.startsWith("image/")) return figureDropSlice(view);
+	}
+}
+
+function droppedImageSource(data: DataTransfer) {
+	const html = data.getData("text/html");
+	if (html) {
+		const template = document.createElement("template");
+		template.innerHTML = html;
+		const image = template.content.querySelector("img[src]");
+		if (!image || template.content.textContent?.trim()) return;
+		const src = image.getAttribute("src")!;
+		if (/^(https?:|data:image\/|blob:)/i.test(src)) return src;
+	}
+
+	const url = data
+		.getData("text/uri-list")
+		.split(/\r?\n/)
+		.find((line) => !line.startsWith("#"));
+	if (!url) return;
+	if (url.startsWith("data:image/")) return url;
+	if (!/^https?:/i.test(url)) return;
+	// Without an <img>, leave ordinary link drops to ProseMirror.
+	if (html || /\.(avif|gif|jpe?g|png|svg|webp)$/i.test(new URL(url).pathname)) return url;
+}
+
+async function downloadImage(src: string) {
+	try {
+		const response = await fetch(src, { credentials: "omit" });
+		if (!response.ok) return;
+		const image = await response.blob();
+		if (image.type.startsWith("image/")) return image;
+	} catch {
+		// A cross-origin image may be visible on the source page but not readable here.
+	}
+}
+
+function insertDroppedImages(tr: Transaction, pos: number, images: Blob[]) {
+	const figure = tr.doc.type.schema.nodes.figure!;
+	const nodes = images.map((image) => figure.create({ src: URL.createObjectURL(image) }));
+	return closeHistory(tr.insert(pos, nodes)).setMeta("uiEvent", "drop");
+}
+
+export function createFigureDropPlugin() {
+	const key = new PluginKey<DecorationSet>("figureDrop");
+
+	async function insertWebImage(view: EditorView, pos: number, src: string) {
+		const id = Symbol();
+		const marker = Decoration.widget(pos, () => document.createElement("span"), { id });
+		view.dispatch(view.state.tr.setMeta(key, { add: marker }));
+
+		const image = await downloadImage(src);
+		if (view.isDestroyed) return;
+		const pending = key.getState(view.state);
+		const target = pending?.find(undefined, undefined, (spec) => spec.id === id)[0];
+		if (!target) return;
+		const tr = view.state.tr.setMeta(key, { remove: target });
+		if (image) insertDroppedImages(tr, target.from, [image]);
+		view.dispatch(tr);
+	}
+
+	return new Plugin<DecorationSet>({
+		key,
+		// Map pending downloads through edits without putting placeholders in the document.
+		state: {
+			init: () => DecorationSet.empty,
+			apply(tr, pending) {
+				const change = tr.getMeta(key) as { add: Decoration } | { remove: Decoration } | undefined;
+				if (change && "add" in change) return pending.add(tr.doc, [change.add]);
+				if (change) pending = pending.remove([change.remove]);
+				return pending.map(tr.mapping, tr.doc);
+			},
+		},
+		props: {
+			handleDrop(view, event) {
+				if (view.dragging) return false;
+				const data = event.dataTransfer!;
+				const files = Array.from(data.files).filter((file) => file.type.startsWith("image/"));
+				const src = files.length ? undefined : droppedImageSource(data);
+				if (!files.length && !src) return false;
+
+				const { state } = view;
+				const point = view.posAtCoords({ left: event.clientX, top: event.clientY })!;
+				const pos = dropPoint(state.doc, point.pos, figureDropSlice(view));
+				if (pos === null) return true;
+
+				if (src) void insertWebImage(view, pos, src);
+				else view.dispatch(insertDroppedImages(state.tr, pos, files));
+				view.focus();
+				return true;
+			},
+		},
+	});
+}
+
 /**
  * Toggles caption visibility on each figure via node decorations:
  *
- *  - `is-caption-empty`  — the figure's figcaption inline content is empty.
- *  - `is-caption-active` — the current selection is anywhere inside the figure.
+ *  - `isCaptionEmpty`  — the figure's figcaption inline content is empty.
+ *  - `isCaptionActive` — the current selection is anywhere inside the figure.
  *
  * The CSS hides the figcaption when it is empty AND not active, which gives
  * the desired "no caption by default, click the image to start a caption,
@@ -250,11 +348,11 @@ export function createFigureCaptionPlugin(): Plugin {
 					const end = pos + node.nodeSize;
 					const empty = node.content.size === 0;
 					const active = from >= pos && to <= end;
-					const classes: string[] = [];
-					if (empty) classes.push("is-caption-empty");
-					if (active) classes.push("is-caption-active");
-					if (classes.length > 0) {
-						decos.push(Decoration.node(pos, end, { class: classes.join(" ") }));
+					const captionClasses: string[] = [];
+					if (empty) captionClasses.push(classes.isCaptionEmpty!);
+					if (active) captionClasses.push(classes.isCaptionActive!);
+					if (captionClasses.length > 0) {
+						decos.push(Decoration.node(pos, end, { class: captionClasses.join(" ") }));
 					}
 					// Don't descend — figcaption inline content can't contain figures.
 					return false;
@@ -284,7 +382,7 @@ export function createTrailingParagraphPlugin(): Plugin {
 			const last = doc.lastChild;
 			if (!last) return null;
 			if (last.type.name !== "figure") return null;
-			return tr.insert(doc.content.size, paragraph.create()).setMeta("addToHistory", false);
+			return tr.insert(doc.content.size, paragraph.create());
 		},
 	});
 }

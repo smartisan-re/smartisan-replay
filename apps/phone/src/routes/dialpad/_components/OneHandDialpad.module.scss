@@ -1,0 +1,223 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/dialpad_panel.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/dialpad_usual.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/dialpad_unusual_left.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/dialpad_unusual_right.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-phone/resources/dial_btn_0_normal";
+@use "@sos/app-phone/resources/dial_btn_1_normal";
+@use "@sos/app-phone/resources/dial_btn_2_normal";
+@use "@sos/app-phone/resources/dial_btn_3_normal";
+@use "@sos/app-phone/resources/dial_btn_4_normal";
+@use "@sos/app-phone/resources/dial_btn_5_normal";
+@use "@sos/app-phone/resources/dial_btn_6_normal";
+@use "@sos/app-phone/resources/dial_btn_7_normal";
+@use "@sos/app-phone/resources/dial_btn_8_normal";
+@use "@sos/app-phone/resources/dial_btn_9_normal";
+@use "@sos/app-phone/resources/dial_btn_asterisk_normal";
+@use "@sos/app-phone/resources/dial_btn_poundsign_normal";
+@use "@sos/app-phone/resources/dial_btn_call_normal";
+@use "@sos/app-phone/resources/dial_btn_call_pressed";
+@use "@sos/app-phone/resources/dial_btn_delete_normal";
+@use "@sos/app-phone/resources/dial_btn_publicnumber_normal";
+@use "@sos/app-phone/resources/dial_btn_move_normal_l";
+@use "@sos/app-phone/resources/dial_btn_move_normal_r";
+@use "@sos/app-phone/resources/dial_btn_pressed";
+
+$keypad-height: dp(288);
+$key-height: dp(72);
+$move-duration: 400ms;
+$move-timing: cubic-bezier(0.645, 0.045, 0.355, 1);
+
+.dialpadRoot {
+	.dialpadViewport {
+		overflow: hidden;
+	}
+
+	.dialpad_unusual_left,
+	.dialpad_unusual_right {
+		position: relative;
+
+		&::after {
+			content: "";
+			display: block;
+			position: absolute;
+			inset: 0;
+			background-color: rgba(0, 0, 0, 0.5);
+			opacity: 0;
+			pointer-events: none;
+
+			transition-property: opacity;
+			transition-duration: $move-duration;
+			transition-timing-function: $move-timing;
+		}
+	}
+
+	&[data-mode="left"] {
+		.dialpad_unusual_left::after {
+			opacity: 1;
+		}
+
+		.dialpadContent {
+			transform: translateX(-20%);
+		}
+	}
+
+	&[data-mode="right"] {
+		.dialpad_unusual_right::after {
+			opacity: 1;
+		}
+
+		.dialpadContent {
+			transform: translateX(0);
+		}
+	}
+}
+
+.dialpad {
+	position: relative;
+	inline-size: 125%;
+	block-size: $keypad-height;
+
+	display: grid;
+	grid-template-columns: 1fr 3fr 1fr;
+	align-items: stretch;
+	transition-property: transform;
+	transition-duration: $move-duration;
+	transition-timing-function: $move-timing;
+
+	.dialpad_usual {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.dialpad_unusual_left,
+	.dialpad_unusual_right {
+		display: grid;
+		grid-template-rows: repeat(4, $key-height);
+	}
+}
+
+.dialpad button {
+	position: relative;
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: $key-height;
+	min-inline-size: 0;
+	min-block-size: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: none;
+	appearance: none;
+	cursor: default;
+	-webkit-tap-highlight-color: transparent;
+
+	&::after {
+		@include dial_btn_pressed.paintingStyles;
+
+		position: absolute;
+		inset: 0;
+		border-style: solid;
+		border-image-slice: 0 fill;
+		border-image-width: 0;
+		content: "";
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	&:active:not(:disabled)::after {
+		opacity: 1;
+	}
+
+	&:disabled {
+		pointer-events: none;
+	}
+
+	& > div {
+		pointer-events: none;
+	}
+}
+
+.one {
+	@include dial_btn_1_normal.paintingStyles;
+}
+
+.two {
+	@include dial_btn_2_normal.paintingStyles;
+}
+
+.three {
+	@include dial_btn_3_normal.paintingStyles;
+}
+
+.four {
+	@include dial_btn_4_normal.paintingStyles;
+}
+
+.five {
+	@include dial_btn_5_normal.paintingStyles;
+}
+
+.six {
+	@include dial_btn_6_normal.paintingStyles;
+}
+
+.seven {
+	@include dial_btn_7_normal.paintingStyles;
+}
+
+.eight {
+	@include dial_btn_8_normal.paintingStyles;
+}
+
+.nine {
+	@include dial_btn_9_normal.paintingStyles;
+}
+
+.zero {
+	@include dial_btn_0_normal.paintingStyles;
+}
+
+.star_left,
+.star_right {
+	@include dial_btn_asterisk_normal.paintingStyles;
+}
+
+.pound_left,
+.pound_right {
+	@include dial_btn_poundsign_normal.paintingStyles;
+}
+
+.add_left,
+.add_right {
+	@include dial_btn_publicnumber_normal.paintingStyles;
+}
+
+.change_mode_left {
+	@include dial_btn_move_normal_l.paintingStyles;
+}
+
+.change_mode_right {
+	@include dial_btn_move_normal_r.paintingStyles;
+}
+
+.delete {
+	@include dial_btn_delete_normal.paintingStyles;
+}
+
+.call {
+	@include dial_btn_call_normal.paintingStyles;
+
+	&:active {
+		@include dial_btn_call_pressed.paintingStyles;
+	}
+
+	&::after {
+		display: none;
+	}
+}

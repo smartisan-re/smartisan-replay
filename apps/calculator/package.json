@@ -15,7 +15,9 @@
 	},
 	"dependencies": {
 		"@sos/ui": "workspace:*",
-		"decimal.js": "^10.6.0"
+		"clsx": "catalog:",
+		"decimal.js": "^10.6.0",
+		"solid-js": "catalog:"
 	},
 	"devDependencies": {
 		"@sos/packages-typescript-config": "workspace:*",
@@ -27,10 +29,5 @@
 		"typescript": "catalog:",
 		"vite": "catalog:",
 		"vitest": "catalog:"
-	},
-	"peerDependencies": {
-		"@solidjs/router": "catalog:",
-		"clsx": "catalog:",
-		"solid-js": "catalog:"
 	}
 }

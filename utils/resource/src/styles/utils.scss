@@ -1,5 +1,17 @@
 @use "sass:math";
 
+@mixin withFontFallback {
+	@content ((
+		ui-sans-serif,
+		system-ui,
+		sans-serif,
+		"Apple Color Emoji",
+		"Segoe UI Emoji",
+		"Segoe UI Symbol",
+		"Noto Color Emoji"
+	));
+}
+
 @function dp($dp) {
 	@return calc(#{$dp} * var(--dp));
 }

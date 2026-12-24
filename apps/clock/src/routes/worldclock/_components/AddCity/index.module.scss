@@ -1,0 +1,204 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/pick_city.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/section_list_item.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/list_section.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/layout/search_bar.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/layout/layout_convert_dialog_fragment.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/java/com/smartisanos/clock/view/util/DialogUtils.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ClockSmartisan/app/src/main/res/anim/dialog_exit.xml
+ */
+@use "sass:meta";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "@sos/ui/icons" as icons;
+@use "@sos/app-clock/resources-os-framework/common_bg";
+@use "@sos/app-clock/resources/list_item_bg_normal";
+@use "@sos/app-clock/resources/list_item_bg_down";
+@use "@sos/app-clock/resources/list_header";
+@use "@sos/app-clock/resources/dialog_fragment_bg";
+
+// Sheet's Drawer Popup carries data-swipe-direction; only the Dialog gets
+// ClockSmartisan's PC-mode window overrides.
+.popup:not([data-swipe-direction]) {
+	display: grid;
+	grid-template-rows: minmax(0, 1fr);
+	inline-size: min(dp(536), 100%);
+	block-size: 100%;
+	padding-block: dp(60);
+	overflow: visible;
+	transition-property: transform, opacity;
+	transition-duration: 0ms;
+	transition-timing-function: cubic-bezier(0.333333, 0.666667, 0.666667, 1);
+
+	&[data-starting-style] {
+		transform: scale(1);
+		opacity: 1;
+	}
+
+	&[data-ending-style] {
+		transform: scale(0.9);
+		opacity: 0;
+		transition-duration: 300ms;
+	}
+}
+
+.dialogFrame {
+	box-sizing: border-box;
+	min-inline-size: 0;
+	min-block-size: 0;
+	block-size: 100%;
+
+	.popup:not([data-swipe-direction]) > & {
+		position: relative;
+		padding: dp(2);
+
+		&::after {
+			position: absolute;
+			inset: 0;
+			content: "";
+			pointer-events: none;
+			@include dialog_fragment_bg.paintingStyles;
+		}
+	}
+}
+
+.root {
+	display: grid;
+	grid-template-rows: dp(48) minmax(0, 1fr);
+	inline-size: 100%;
+	block-size: 100%;
+	color: #000000cc;
+	@include common_bg.withBackgroundImage using ($image) {
+		background: 0 0 / dp(90) dp(90) repeat $image;
+	}
+}
+
+.searchBar {
+	position: relative;
+	display: grid;
+	align-items: center;
+	background: #fff;
+}
+
+.searchField {
+	inline-size: auto;
+	min-inline-size: 0;
+	margin-inline: dp(6) dp(48);
+}
+
+.cancelButton {
+	position: absolute;
+	inset-block-start: dp(6);
+	inset-inline-end: dp(6);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	appearance: none;
+	@include icons.standard-cancel-styles using ($layout, $normal, $pressed, $disabled) {
+		@include meta.apply($layout);
+		@include meta.apply($normal);
+		&:active {
+			@include meta.apply($pressed);
+		}
+		&:disabled {
+			@include meta.apply($disabled);
+		}
+	}
+}
+
+.listArea {
+	position: relative;
+	min-block-size: 0;
+	overflow: hidden;
+}
+
+.cityList {
+	block-size: 100%;
+	overflow: auto;
+	overscroll-behavior: contain;
+}
+
+.items {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sectionHeader {
+	position: sticky;
+	z-index: 1;
+	inset-block-start: 0;
+	box-sizing: border-box;
+	block-size: dp(30);
+	margin: 0;
+	padding-inline-start: dp(13.599976);
+	color: #0000004c;
+	font-size: dp(13.5);
+	font-weight: 700;
+	line-height: dp(30);
+	background: #f5f5f5;
+	@include list_header.paintingStyles;
+}
+
+.cityItem {
+	display: grid;
+	grid-template-columns: minmax(0, max-content) max-content;
+	align-items: center;
+	box-sizing: border-box;
+	inline-size: 100%;
+	block-size: dp(60);
+	margin: 0;
+	padding: 0 dp(36) 0 dp(17.599976);
+	border: 0;
+	appearance: none;
+	color: #000000cc;
+	font-size: dp(18);
+	text-align: start;
+	@include list_item_bg_normal.paintingStyles;
+	&:enabled:active {
+		color: #fff;
+		@include list_item_bg_down.paintingStyles;
+	}
+	&:disabled {
+		color: #9f9f9f;
+	}
+}
+
+.cityName {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.addedText {
+	// Source uses 2 physical pixels at xxhdpi.
+	padding-inline-start: dp(0.666667);
+	color: #00000066;
+	font-size: dp(12.599976);
+}
+
+.emptyMessage {
+	margin: 0;
+	padding-block-start: dp(115);
+	color: #cacaca;
+	font-size: dp(18);
+	text-align: center;
+}
+
+.alphabetIndex {
+	position: absolute;
+	z-index: 2;
+	inset-block: dp(3);
+	inset-inline-end: 0;
+}
+
+.limitMessage {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline: 0;
+	margin: 0;
+	padding: dp(6);
+	color: #9f9f9f;
+	font-size: sp(12);
+	text-align: center;
+	background: #f5f5f5;
+}

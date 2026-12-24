@@ -1,0 +1,101 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/SwitchEx.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/drawable-xxhdpi/switch_ex_*.png
+ */
+@use "sass:math";
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "./resources-os-framework/switch_ex_bottom";
+@use "./resources-os-framework/switch_ex_mask";
+@use "./resources-os-framework/switch_ex_frame";
+@use "./resources-os-framework/switch_ex_frame_pressed";
+@use "./resources-os-framework/switch_ex_unpressed";
+@use "./resources-os-framework/switch_ex_pressed";
+
+.root {
+	--switch-offset: #{dp(switch_ex_mask.$inline-size - switch_ex_unpressed.$inline-size)};
+	position: relative;
+	box-sizing: border-box;
+	inline-size: dp(switch_ex_mask.$inline-size);
+	// 原版 mExtendOffsetY 在绘制区域上下各留 2dp。
+	block-size: dp(switch_ex_mask.$block-size + 4);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	appearance: none;
+	background: transparent;
+	overflow: hidden;
+	vertical-align: middle;
+
+	&[data-checked] {
+		--switch-offset: #{dp(0)};
+	}
+
+	&[data-disabled] {
+		opacity: math.div(191, 255);
+	}
+}
+
+.frame {
+	position: absolute;
+	inset: dp(2) auto auto 0;
+	pointer-events: none;
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0 auto auto 0;
+	}
+
+	&::before {
+		@include switch_ex_frame.styles;
+	}
+
+	&::after {
+		@include switch_ex_frame_pressed.styles;
+		opacity: 0;
+		transition: opacity 200ms linear;
+	}
+
+	.root:active:not([data-disabled]) &::after {
+		opacity: 1;
+	}
+}
+
+.track {
+	@include switch_ex_mask.layoutStyles;
+	position: absolute;
+	inset: dp(2) auto auto 0;
+	pointer-events: none;
+	@include switch_ex_mask.withBackgroundImage using ($image) {
+		mask-image: $image;
+	}
+	mask-mode: alpha;
+	mask-size: 100% 100%;
+	mask-repeat: no-repeat;
+
+	&::before {
+		content: "";
+		@include switch_ex_bottom.styles;
+		@include switch_ex_bottom.withBackgroundImage using ($image) {
+			background-image: var(--switch-bottom-image, #{$image});
+		}
+		position: absolute;
+		inset: 0 auto auto 0;
+		translate: var(--switch-offset) 0;
+		transition: translate 100ms linear;
+	}
+}
+
+.thumb {
+	@include switch_ex_unpressed.styles;
+	position: absolute;
+	inset: dp(2) auto auto 0;
+	translate: var(--switch-offset) 0;
+	transition: translate 100ms linear;
+	pointer-events: none;
+
+	.root:active:not([data-disabled]) & {
+		@include switch_ex_pressed.paintingStyles;
+	}
+}

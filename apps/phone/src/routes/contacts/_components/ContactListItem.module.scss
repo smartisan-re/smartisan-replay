@@ -1,0 +1,155 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/contact_list_item.xml
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/priv-app/ContactsSmartisan/app/src/main/res/layout/contact_item_horizontal_background_items.xml
+ */
+
+@use "@sos/utils-resource/styles/utils.scss" as *;
+
+@use "@sos/app-phone/resources/horizontal_scroll_item_shadow_fg";
+@use "@sos/app-phone/resources/horizontal_scroll_item_shadow_bg";
+@use "@sos/app-phone/resources/call_icon";
+@use "@sos/app-phone/resources/call_press_icon";
+@use "@sos/app-phone/resources/favorite_icon";
+@use "@sos/app-phone/resources/favorite_press_icon";
+@use "@sos/app-phone/resources/message_icon";
+@use "@sos/app-phone/resources/message_press_icon";
+
+@use "@sos/app-phone/resources/ic_guardrail_bg";
+
+$swipeActionLeadingContentWidthDp: 150;
+
+.swipeActionRoot {
+	position: relative;
+
+	.swipeActionLeading {
+		position: absolute;
+		inset-inline-start: 0;
+		inline-size: dp($swipeActionLeadingContentWidthDp);
+		block-size: 100%;
+	}
+
+	.swipeActionViewport {
+		display: grid;
+		grid-template-columns: auto 100%;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		pointer-events: none;
+
+		&::before {
+			content: "";
+			display: block;
+			inline-size: dp($swipeActionLeadingContentWidthDp);
+			pointer-events: none;
+
+			@include horizontal_scroll_item_shadow_fg.withBackgroundImage using ($background-image) {
+				background: 100% calc(100% - #{dp(-0.299988)}) / dp(4) 100% no-repeat $background-image;
+			}
+		}
+
+		.swipeActionContent {
+			position: relative;
+			scroll-snap-align: start;
+			pointer-events: auto;
+		}
+	}
+
+	&[data-swipe-ready="true"] .swipeActionViewport::before {
+		scroll-snap-align: start;
+	}
+}
+
+.root {
+	position: relative;
+
+	&::before {
+		content: "";
+		display: block;
+		position: absolute;
+		inset: 0;
+		@include horizontal_scroll_item_shadow_bg.paintingStyles;
+	}
+
+	.contact_list_item {
+		position: relative;
+		inline-size: 100%;
+		block-size: dp(60);
+
+		.item_background_stub {
+			padding-inline: dp(7);
+
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: auto;
+			align-items: center;
+
+			.umb_phone {
+				@include call_icon.styles;
+
+				&:active {
+					@include call_press_icon.styles;
+				}
+			}
+
+			.umb_message {
+				@include message_icon.styles;
+
+				&:active {
+					@include message_press_icon.styles;
+				}
+			}
+
+			.umb_star {
+				@include favorite_icon.styles;
+
+				&:active {
+					@include favorite_press_icon.styles;
+				}
+			}
+		}
+
+		.item_foreground {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			align-items: center;
+			background-color: #fff;
+
+			.left {
+				position: relative;
+				inline-size: dp(60);
+
+				.photo_frame {
+					position: relative;
+					margin-inline: auto;
+					inline-size: dp(38);
+					block-size: dp(38);
+
+					.photo {
+						inline-size: 100%;
+						block-size: 100%;
+					}
+
+					.blacklist_photo {
+						position: absolute;
+						inset: dp(-1);
+						inline-size: dp(40);
+						block-size: dp(40);
+
+						@include ic_guardrail_bg.paintingStyles;
+					}
+				}
+			}
+
+			.name {
+				max-width: dp(250);
+				font-size: sp(18);
+				color: #000000cc;
+
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+			}
+		}
+	}
+}

@@ -9,7 +9,8 @@
 		"paths": {
 			"@sos/app/types": ["../../apps/app/src/types/index.ts"],
 
-			"@sos/app-calculator/*": ["./src/*"]
+			"@sos/app-calculator/*": ["./src/*"],
+			"@sos/ui/*": ["../../packages/ui/src/*"]
 		}
 	},
 	"include": ["src", "test"]

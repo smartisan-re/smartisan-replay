@@ -1,0 +1,20 @@
+/**
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/smartisanos/app/src/main/java/smartisanos/widget/BarsHelper.java
+ * @source 8.5.3-202207181710-user-drw-afb56dfbfc/system/framework/framework-smartisanos-res/app/src/main/res/values/dimens.xml — title_bar_shadow_height
+ */
+@use "@sos/utils-resource/styles/utils.scss" as *;
+@use "../resources-os-framework/title_bar_shadow";
+
+.root {
+	position: relative;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 100%;
+		block-size: dp(14);
+		@include title_bar_shadow.paintingStyles;
+		pointer-events: none;
+	}
+}

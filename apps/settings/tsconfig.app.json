@@ -9,6 +9,7 @@
 		"paths": {
 			"@sos/app/types": ["../../apps/app/src/types/index.ts"],
 			"@sos/app-settings/*": ["./src/*"],
+			"@sos/router": ["../../packages/router/src/index.ts"],
 			"@sos/ui": ["../../packages/ui/src/index.ts"],
 			"@sos/ui/*": ["../../packages/ui/src/*"]
 		}
