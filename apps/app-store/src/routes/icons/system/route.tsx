@@ -31,7 +31,7 @@ export default function SystemPage() {
 							navigate(
 								{
 									to: "/icons/system",
-									search: { ...searchParams, iconUri: `system:${icon.name}` },
+									search: { ...searchParams, iconUri: `system:${icon.id}` },
 								},
 								{ scroll: false },
 							)

@@ -14,6 +14,7 @@ export interface AppIconInfo {
 }
 
 export interface Icon {
+	id: string;
 	name: string;
 	path: string;
 	src: string;

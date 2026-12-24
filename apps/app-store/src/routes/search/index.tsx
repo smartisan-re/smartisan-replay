@@ -66,7 +66,7 @@ export default function SearchRoute() {
 														navigate(
 															{
 																to: "/search",
-																search: { ...searchParams, iconUri: `system:${icon.name}` },
+																search: { ...searchParams, iconUri: `system:${icon.id}` },
 															},
 															{ scroll: false },
 														)
@@ -92,7 +92,7 @@ export default function SearchRoute() {
 																to: "/search",
 																search: {
 																	...searchParams,
-																	iconUri: `thirdParty:${icon.name}`,
+																	iconUri: `thirdParty:${icon.id}`,
 																},
 															},
 															{ scroll: false },

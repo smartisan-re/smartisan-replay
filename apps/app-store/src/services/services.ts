@@ -52,7 +52,7 @@ export const FindIcon = {
 		}
 		const list =
 			category === "system" ? await GetSystemIcons.Query() : await GetThirdPartyIcons.Query();
-		return list.find((icon) => icon.name === id);
+		return list.find((icon) => icon.id === id);
 	}, "icons:find"),
 };
 

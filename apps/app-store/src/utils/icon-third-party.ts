@@ -20,6 +20,7 @@ export function getThirdPartyIconItems(): Icon[] {
 		}
 
 		return {
+			id: app.id,
 			name: app.name,
 			path,
 			src: resolveIconUrl(path)!,

@@ -3,7 +3,7 @@ import { resolveIconUrl } from "./icon-assets";
 import { type AppIconInfo, basename, type Icon } from "./icon-shared";
 
 export function getSystemIconItems(): Icon[] {
-	return Object.values(systemIconList as Record<string, AppIconInfo>).map((info) => {
+	return Object.entries(systemIconList as Record<string, AppIconInfo>).map(([id, info]) => {
 		const [primary, ...otherIcons] = info.icons;
 		const path = `os_icons/${basename(primary!.filename)}`;
 		const variants: Icon["variants"] = [];
@@ -22,6 +22,7 @@ export function getSystemIconItems(): Icon[] {
 		}
 
 		return {
+			id,
 			name: info.name,
 			path,
 			src: resolveIconUrl(path)!,

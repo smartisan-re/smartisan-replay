@@ -12,7 +12,7 @@ export function getSystemCommonIconItems() {
 		([id, group]) => {
 			const name = group.name?.zh_CN ?? group.name?.en_US ?? id;
 
-			const icons = group.logo.map((url): Icon & { id: string } => {
+			const icons = group.logo.map((url): Icon => {
 				const filename = basename(url);
 				const path = `os_common_icon/${filename}`;
 				return {

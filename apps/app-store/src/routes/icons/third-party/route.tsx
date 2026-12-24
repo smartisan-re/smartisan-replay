@@ -31,7 +31,7 @@ export default function ThirdPartyPage() {
 							navigate(
 								{
 									to: "/icons/third-party",
-									search: { ...searchParams, iconUri: `thirdParty:${icon.name}` },
+									search: { ...searchParams, iconUri: `thirdParty:${icon.id}` },
 								},
 								{ scroll: false },
 							)
