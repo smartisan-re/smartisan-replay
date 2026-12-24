@@ -1,5 +1,19 @@
 export const archiveManifests = [
 	{
+		fileName: "smartisan-may.wacz",
+		version: "4fe331964b026ef5572a9ef7e53cfd4b",
+		injectScripts: ["/replay/patches/smartisan-may.js"],
+		pages: [
+			{
+				id: "smartisan-may",
+				category: "campaign",
+				title: "科技爱你的方式",
+				url: "https://www.smartisan.com/special/may.html",
+				ts: "20261223140026971",
+			},
+		],
+	},
+	{
 		fileName: "smartisan_com.wacz",
 		version: "f37ef7054577724944abbde293420699",
 		injectScripts: ["/replay/patches/smartisan.js"],

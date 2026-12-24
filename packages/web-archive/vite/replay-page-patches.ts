@@ -5,6 +5,7 @@ export const archivePatchesDirectory = path.resolve(import.meta.dirname, "../arc
 export const replayPagePatches = new Map([
 	["patches/changhuxi.js", "changhuxi/index.js"],
 	["patches/smartisan.js", "smartisan/index.js"],
+	["patches/smartisan-may.js", "smartisan/may.js"],
 	["patches/smartisan-os-1x.js", "smartisan/os-1x.js"],
 	["patches/smartisan-piaoliang.js", "smartisan/piaoliang.js"],
 ]);

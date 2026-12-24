@@ -8,6 +8,7 @@
 
 | 文件                              | 内容                                                        |
 | --------------------------------- | ----------------------------------------------------------- |
+| `smartisan-may.wacz`              | 「科技爱你的方式」活动页和测评结果页                        |
 | `smartisan_com.wacz`              | 锤子科技主站，包含手机、TNT、Smartisan OS、旅行箱及其他页面 |
 | `smartisan-piaoliang.wacz`        | 「漂亮得不像实力派」桌面版、手机版海报制作页和微信说明页    |
 | `changhuxi_com.wacz`              | 畅呼吸，两款空气净化器和智能落地式加湿器共用一个首页入口    |
@@ -24,7 +25,13 @@ VITE_APP_BROWSER_ARCHIVE_SOURCE=local
 
 ## 归档制作
 
-以下是现有归档的处理记录。录制使用 ArchiveWeb.page，补录、打包和验证使用针对各站点编写的一次性脚本，不随包分发，也不在 Vite 构建时执行。
+以下是现有归档的处理记录。各站点使用的一次性脚本不随包分发，也不在 Vite 构建时执行。
+
+### 科技爱你的方式
+
+用 Playwright 驱动移动端模拟环境下的 Chromium，从 `/special/may.html` 翻页并提交测评，录制原站页面、脚本和无参数的 `may-share.html`。按样式表补录各结果的图片，并单独获取完整背景音乐。使用 Python 打包为独立 WACZ，不包含浏览器本地 Override、Cookie 或统计请求。
+
+[回放补丁](archive-patches/smartisan/may.js) 跳过桌面端引导页，将滚轮和键盘操作转成原站的滑动事件。回放库会在导航时重建虚拟 `sessionStorage`，因此补丁用 `#type=8` 这样的片段传递原站计算的结果编号，在结果页脚本运行前写回 `evaluate_type`。8 种结果共用同一份 HTML。
 
 ### 主站与畅呼吸
 
