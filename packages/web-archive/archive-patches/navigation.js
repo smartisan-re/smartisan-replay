@@ -27,7 +27,13 @@
 		const link = event
 			.composedPath()
 			.find((node) => node instanceof Element && node.matches("a[href], area[href]"));
-		if (link && !allowsNavigation(link.href)) blockNavigation(event);
+		if (!link) return;
+		// Wombat reports a null link.origin for local blob downloads.
+		if (event.type === "click" && link.hasAttribute("download")) {
+			const url = new URL(link.href);
+			if (url.protocol === "blob:" && url.origin === location.origin) return;
+		}
+		if (!allowsNavigation(link.href)) blockNavigation(event);
 	}
 
 	window.addEventListener("click", onLinkClick, true);

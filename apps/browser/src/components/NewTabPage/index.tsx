@@ -7,6 +7,7 @@ import { useTabContentRootContext } from "../Browser/TabContent/TabContentRootCo
 import classes from "./index.module.scss";
 
 const navigationGroups = [
+	archivePages.filter((page) => page.category === "campaign"),
 	archivePages.filter((page) => page.category === "hardware"),
 	archivePages
 		.filter((page) => page.category === "os")

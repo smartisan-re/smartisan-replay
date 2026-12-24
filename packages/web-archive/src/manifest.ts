@@ -161,6 +161,20 @@ export const archiveManifests = [
 		],
 	},
 	{
+		fileName: "smartisan-piaoliang.wacz",
+		version: "33494063e3a75a931755ac7a3051e574",
+		injectScripts: ["/replay/patches/smartisan-piaoliang.js"],
+		pages: [
+			{
+				id: "smartisan-piaoliang",
+				category: "campaign",
+				title: "漂亮得不像实力派",
+				url: "http://piaoliang.smartisan.com/proudm/",
+				ts: "20150828224702000",
+			},
+		],
+	},
+	{
 		fileName: "changhuxi_com.wacz",
 		version: "2ea9b07fede1ead9a8bc54e62230c98d",
 		injectScripts: ["/replay/patches/changhuxi.js"],

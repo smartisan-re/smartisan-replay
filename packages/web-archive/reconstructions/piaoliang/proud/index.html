@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<title>漂亮得不像实力派</title>
+		<!-- Reconstructed markup, not a capture of the original desktop HTML.
+	     Sources: proud/asset1440599057840 CSS and JS, and the 2015-09-01 tutorial
+	     https://jingyan.baidu.com/article/49ad8bce4898575834d8faad.html -->
+		<link
+			rel="stylesheet"
+			href="http://static.smartisanos.cn/marketing/piaoliang/proud/asset1440599057840/css/style.css"
+		/>
+	</head>
+	<body>
+		<div class="top_nav">
+			<div class="username hidden"><i></i></div>
+			<div class="account"></div>
+			<a class="btn download disabled">下载为图片</a>
+			<a class="btn weibo disabled">发送到新浪微博</a>
+			<a class="btn share disabled">分享到朋友圈</a>
+			<div class="weixin_share">
+				<i><b></b></i>
+				<div id="qrcode"></div>
+			</div>
+		</div>
+		<div class="wrapper">
+			<div class="preview_area">
+				<div class="preview_area_w">
+					<div class="img_bg"></div>
+					<a class="btn first_btn disabled">生成海报</a>
+					<div class="loading-bar hidden">
+						<span class="loading-icon"></span><span class="loading-text">海报生成中…</span>
+					</div>
+					<div class="post_img_outer hidden"><img id="post_img" alt="漂亮得不像实力派" /></div>
+					<i></i>
+					<div class="update_tip"><a class="close"></a><a class="btn update_btn">更新图片</a></div>
+				</div>
+			</div>
+			<div class="edit_area">
+				<div class="arrow"></div>
+				<div class="edit_area_w">
+					<h3><i class="number number1"></i> <span>请上传人物照片</span></h3>
+					<form class="app_img" id="upload_form">
+						<input id="app_upload" type="file" accept="image/*" />
+						<label for="app_upload" id="upload_bg"></label>
+						<span class="edit"
+							><label
+								><img
+									src="http://static.smartisanos.cn/marketing/piaoliang/proud/asset1440599057840/img/edit.png"
+									alt=""
+								/>调整图片</label
+							></span
+						>
+						<span class="reload"
+							><label for="app_upload"
+								><img
+									src="http://static.smartisanos.cn/marketing/piaoliang/proud/asset1440599057840/img/reload.png"
+									alt=""
+								/>换一张</label
+							></span
+						>
+					</form>
+					<h3><i class="number number2"></i> <span>请输入人物描述</span></h3>
+					<form id="main_form" class="app_dec" autocomplete="off">
+						<i>每行最多18个字</i>
+						<div class="dec_type">
+							<span
+								><input type="radio" name="style" id="type_a" value="1" checked /><b
+									>能…还能…</b
+								></span
+							>
+							<span><input type="radio" name="style" id="type_b" value="2" /><b>会…还会…</b></span>
+						</div>
+						<div class="story">
+							<div class="dec_input">
+								<input class="dec_text default" name="word[]" type="text" value="能" />
+							</div>
+							<div class="dec_input">
+								<input class="dec_text default" name="word[]" type="text" value="能" />
+							</div>
+							<div class="dec_input">
+								<input class="dec_text default" name="word[]" type="text" value="能" />
+							</div>
+							<div class="dec_input">
+								<input class="dec_text default" name="word[]" type="text" value="能" />
+							</div>
+							<div class="dec_input">
+								<input class="dec_text default" name="word[]" type="text" value="能" />
+							</div>
+							<div class="dec_input">
+								<input class="dec_text default" name="word[]" type="text" value="能" />
+							</div>
+							<div class="dec_input">
+								<input class="dec_text default" name="word[]" type="text" value="能" />
+							</div>
+							<div class="dec_input">
+								<input class="dec_text default" name="word[]" type="text" value="能" />
+							</div>
+							<div class="dec_input">
+								<input class="dec_text default" name="word[]" type="text" value="还能" />
+							</div>
+							<div class="dec_input name">
+								<input type="text" name="identity" class="dec_text" />
+								<div class="gender">他</div>
+								<div class="gender_list">
+									<div>
+										<input type="radio" name="gender" id="boy" value="1" checked /><b>他</b>
+									</div>
+									<div><input type="radio" name="gender" id="girl" value="2" /><b>她</b></div>
+									<div><input type="radio" name="gender" id="obj" value="3" /><b>它</b></div>
+								</div>
+							</div>
+						</div>
+						<input type="hidden" id="image_field" name="image" />
+					</form>
+				</div>
+			</div>
+			<div class="gray_layer hidden"></div>
+			<div class="crop_window hidden">
+				<div class="crop_tit">照片裁剪</div>
+				<div class="crop_main">
+					<div class="loading">
+						<img
+							id="loading_icon"
+							src="http://static.smartisanos.cn/marketing/piaoliang/proud/asset1440599057840/img/loading.png"
+							alt=""
+						/>
+					</div>
+					<canvas id="crop_workplace" width="534" height="489"></canvas>
+					<div class="zoom" id="zoom">
+						<img
+							id="zoom_out"
+							src="http://static.smartisanos.cn/marketing/piaoliang/proud/asset1440599057840/img/zoom_out.png"
+							alt="缩小"
+						/>
+						<div class="zoom_bar">
+							<div class="zoom_bar_blue"></div>
+							<div id="zoom_handle"></div>
+						</div>
+						<img
+							id="zoom_in"
+							src="http://static.smartisanos.cn/marketing/piaoliang/proud/asset1440599057840/img/zoom_in.png"
+							alt="放大"
+						/>
+					</div>
+					<div class="colors">
+						<span
+							><input type="radio" name="color" class="color" value="1" checked /><b class="red"></b
+						></span>
+						<span
+							><input type="radio" name="color" class="color" value="2" /><b class="orange"></b
+						></span>
+						<span
+							><input type="radio" name="color" class="color" value="3" /><b class="yellow"></b
+						></span>
+						<span
+							><input type="radio" name="color" class="color" value="4" /><b class="green"></b
+						></span>
+						<span
+							><input type="radio" name="color" class="color" value="5" /><b class="cyan"></b
+						></span>
+						<span
+							><input type="radio" name="color" class="color" value="6" /><b class="blue"></b
+						></span>
+						<span
+							><input type="radio" name="color" class="color" value="7" /><b class="purple"></b
+						></span>
+					</div>
+				</div>
+				<div class="crop_btn">
+					<button id="crop_cancel">取消</button><button id="crop_confirm">确认</button
+					><button id="crop_reload"><label for="app_upload">换一张</label></button>
+				</div>
+			</div>
+		</div>
+		<canvas class="hidden" id="hidden_workplace"></canvas>
+		<canvas class="hidden" id="gray_workplace"></canvas>
+		<script src="http://static.smartisanos.cn/marketing/piaoliang/proud/asset1440599057840/js/main.js"></script>
+	</body>
+</html>

@@ -6,6 +6,7 @@ export const replayPagePatches = new Map([
 	["patches/changhuxi.js", "changhuxi/index.js"],
 	["patches/smartisan.js", "smartisan/index.js"],
 	["patches/smartisan-os-1x.js", "smartisan/os-1x.js"],
+	["patches/smartisan-piaoliang.js", "smartisan/piaoliang.js"],
 ]);
 
 export async function bundleReplayPagePatch(entry: string): Promise<string> {

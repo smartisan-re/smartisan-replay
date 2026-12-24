@@ -9,6 +9,7 @@
 | 文件                              | 内容                                                        |
 | --------------------------------- | ----------------------------------------------------------- |
 | `smartisan_com.wacz`              | 锤子科技主站，包含手机、TNT、Smartisan OS、旅行箱及其他页面 |
+| `smartisan-piaoliang.wacz`        | 「漂亮得不像实力派」桌面版、手机版海报制作页和微信说明页    |
 | `changhuxi_com.wacz`              | 畅呼吸，两款空气净化器和智能落地式加湿器共用一个首页入口    |
 | `smartisan-os-1x-standalone.wacz` | Smartisan OS 1.x 历史页面，部分恢复                         |
 | `smartisan-os-4x-standalone.wacz` | Smartisan OS 4.x 历史页面，部分恢复                         |
@@ -41,6 +42,24 @@ OS 1.x 和 4.x 是从 Internet Archive 的 Wayback Machine 等来源恢复的独
 
 - **OS 1.x**：首页入口 `http://www.smartisan.com/#/os` 使用 2014 年 10 月的站点框架和 2015 年 1 月的正文模板。另有一份 2015 年 7 月的页面，不单列入口。首屏背景、标题和介绍图缺失，原站又将文字移出屏幕，因此首屏留白。正文找回了 15 张配图中的 14 张，缺少便签；回放补丁让高清屏也使用现存的 1x 图。
 - **OS 4.x**：除历史页面和资源外，还从主站归档的坚果 Pro 2 目录复制了 46 个文件名和内容摘要均匹配的图片、视频，按 OS 页面的原始 URL 收录。回放不依赖主站归档。
+
+### 漂亮得不像实力派
+
+从 Wayback Machine 恢复 2015 年 8 月 28 日的[手机版制作页](https://web.archive.org/web/20150828224702id_/http://piaoliang.smartisan.com:80/proudm/)和[微信 SDK](https://web.archive.org/web/20150828094016id_/http://res.wx.qq.com/open/js/jweixin-1.0.0.js)，以及 8 月 29 日的[微信说明页](https://web.archive.org/web/20150829194254id_/http://piaoliang.smartisan.com/proudm/static/weixin.html)。手机版其余脚本、样式和图片来自原站 CDN 的 `proudm/asset1440644876678/` 目录。
+
+桌面版 `/proud/` 的原始 HTML 未能找回。[页面结构](reconstructions/piaoliang/proud/index.html) 依据原站脚本、样式和[当年的图文教程](https://jingyan.baidu.com/article/49ad8bce4898575834d8faad.html) 重建。脚本、样式和 25 张图片原样取自 `proud/asset1440599057840/`。用 Python 重建 HTTP 响应和 WACZ 索引，来源记录在 `WARC-Source-URI` 中，只有桌面版 HTML 标为 `urn:smartisan-replay:reconstruction:piaoliang:proud`。
+
+首页只列一个入口。[回放补丁](archive-patches/smartisan/piaoliang.js) 按回放视口宽度选择制作页：不超过 736px 使用手机版，超过则使用桌面版。跨过断点时，通过当前回放实例临时传递两套文案、称谓、颜色、原图、裁剪状态和正在展示的成品，不持久化草稿。裁剪区域按原图像素记录，手机版在窗口尺寸变化时重新布局。补丁依赖上述两个版本的 `main.js` 闭包变量，更换归档脚本后需重新核对。
+
+[手机版](archive-patches/smartisan/piaoliang-mobile.js) 跳过设备跳转和微信 SDK 初始化，用本地文件选择器和本地响应替代微信选图、上传及签名接口。[桌面版](archive-patches/smartisan/piaoliang-desktop.js) 跳过微博登录，保留原版选图、裁剪和更新图片流程，支持下载 PNG，不提供微博和微信分享。
+
+原站的 `getMask.php` 未归档。[本地预览图层](archive-patches/smartisan/piaoliang-mask.js) 参考[当年的桌面版裁剪截图](https://exp-picture.cdn.bcebos.com/fb738d9c2cf7dfb25456359fd01b1edef5dc13e7.jpg) 还原，[标题](archive-patches/smartisan/piaoliang-title.svg) 由造字工房朗宋体常规体转为路径。裁剪和缩略图始终显示六条占位线，与成品共用配色。
+
+海报配色为取样近似值。红、橙、绿分别参考[陈道明](https://exp-picture.cdn.bcebos.com/acfda02f477046187c951f88b08602214e5776e7.jpg)、[梁欢](https://weibo.com/1788441355/CBTOotq0T)、[李宗盛](https://n.sinaimg.cn/transform/20150901/3KhT-fxhkpcu4927282.jpg)海报。蓝、紫取自[同一条微博中的两张海报](https://weibo.com/3718339540/DsIoVFHxD)，分别用[锤子科技发布会海报](https://weibo.com/2968634427/CxuOc7YOW)和[另一位用户的海报](https://weibo.com/2879028740/CxWRDf6a2)核对。黄、青沿用表单色块。
+
+原版脚本校验通过后，补丁读取发往 `getInfo.php` 的表单参数，在[本地合成海报](archive-patches/smartisan/piaoliang-poster.js)，照片和表单均不上传。原版服务端和手机版结果页未能恢复。成品文字位置按教程相框内的画面校准，姓名留空时省略整行是本地约定。
+
+根据[微博分享原图](https://weibo.com/2879028740/CxWRDf6a2)测量，990 × 1620 的成品四边各占 29px，从外到内为 2px 浅灰线、25px 米白边、2px 深灰线，内部画面为 932 × 1562。[桌面版原始样式](https://static.smartisanos.cn/marketing/piaoliang/proud/asset1440599057840/css/style.css) 通过负偏移裁掉图片自带的边框，另用网页相框展示。[手机版结果页](archive-patches/smartisan/piaoliang-result.css) 沿用原脚本的 `#no_bottom_btn` 片段，直接展示带边框的成品。阴影不写入图片。
 
 ## 更新与发布
 

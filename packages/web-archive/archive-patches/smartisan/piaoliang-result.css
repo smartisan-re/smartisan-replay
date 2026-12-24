@@ -1,0 +1,29 @@
+#no_bottom_btn:not(:target),
+#no_bottom_btn:target ~ .edit_area,
+#no_bottom_btn:target ~ .generate_btn {
+	display: none;
+}
+
+#no_bottom_btn:target {
+	position: fixed;
+	inset: 0;
+	display: grid;
+	overflow: auto;
+	/* Reuse the form's gutters and clearance for the fixed bottom bar. */
+	padding: inherit;
+}
+
+#no_bottom_btn .generate_btn {
+	left: 0;
+	margin: 0;
+}
+
+/* The image already contains the paper frame. Keep the editor's radius and shadow. */
+#no_bottom_btn img {
+	width: 100%;
+	max-width: 531px;
+	margin: auto;
+	padding: 0;
+	border: 0;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
