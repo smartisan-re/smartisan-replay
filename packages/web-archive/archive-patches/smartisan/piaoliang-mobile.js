@@ -102,7 +102,7 @@ export function installMobile(track) {
 		async ready(editor) {
 			await initialized;
 			delete navigator.userAgent;
-			installCropControls(document.getElementById("crop_workplace"));
+			installCropControls(document.getElementById("crop_workplace"), editor.confirm);
 			// Mobile has no Cancel button, but an edit can continue on desktop.
 			// Capture the last confirmation before either Adjust or Replace runs.
 			const upload = document.querySelector(".upload");
@@ -259,7 +259,7 @@ async function showPoster(result, blob) {
 	location.hash = result.id;
 }
 
-function installCropControls(crop) {
+function installCropControls(crop, confirm) {
 	const start = crop.ontouchstart;
 	const move = crop.ontouchmove;
 	const end = crop.ontouchend;
@@ -281,21 +281,28 @@ function installCropControls(crop) {
 		};
 	}
 
+	// The original canvas reserves the bottom-right 83 × 71 for confirmation.
+	function hitTest({ clientX, clientY }) {
+		const height = crop.height / devicePixelRatio;
+		if (clientX < 0 || clientX >= innerWidth || clientY < 0 || clientY >= height) return;
+		return clientX >= innerWidth - 83 && clientY >= height - 71 ? "confirm" : "edit";
+	}
+
 	let activePointer;
+	let pressed;
 	crop.onpointerdown = (event) => {
 		if (!event.isPrimary || event.button !== 0) return;
 		const point = touch(event);
-		if (
-			point.clientX < 0 ||
-			point.clientX >= innerWidth ||
-			point.clientY < 0 ||
-			point.clientY >= crop.height / devicePixelRatio
-		)
-			return;
+		pressed = hitTest(point);
+		// Hiding the canvas on pointerdown sends the tap's click to Generate underneath.
+		if (pressed !== "edit") return;
 		activePointer = event.pointerId;
 		event.touches = [point];
 		crop.setPointerCapture(event.pointerId);
 		start(event);
+	};
+	crop.onclick = (event) => {
+		if (pressed === "confirm" && hitTest(touch(event)) === "confirm") confirm();
 	};
 	crop.onpointermove = (event) => {
 		if (event.pointerId !== activePointer) return;
