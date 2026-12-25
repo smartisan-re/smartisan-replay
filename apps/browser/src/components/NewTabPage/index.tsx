@@ -1,3 +1,4 @@
+import iconLiaotianbao from "@sos/app-browser/assets/20190115_t_tt.png?url";
 import iconChanghuxiCom from "@sos/app-browser/assets/changhuxi_com.png?url";
 import iconSmartisanCom from "@sos/app-browser/assets/smartisan_com.png?url";
 import { archivePages } from "@sos/app-browser/utils/archive";
@@ -6,6 +7,11 @@ import { createEffect, For } from "solid-js";
 import { createArchiveWebTabContent } from "../Browser/browser-routes";
 import { useTabContentRootContext } from "../Browser/TabContent/TabContentRootContext";
 import classes from "./index.module.scss";
+
+const archiveIcons: Partial<Record<ArchivePageId, string>> = {
+	"20190115": iconLiaotianbao,
+	changhuxi: iconChanghuxiCom,
+};
 
 // 按活动发布时间从新到旧排列，归档的 ts 是录制时间。
 const campaignReleaseOrder: ArchivePageId[] = [
@@ -62,7 +68,7 @@ export function NewTabPage() {
 										<div
 											class={classes.ic_container}
 											style={{
-												background: `center / cover no-repeat url(${page.id === "changhuxi" ? iconChanghuxiCom : iconSmartisanCom})`,
+												background: `center / cover no-repeat url(${archiveIcons[page.id] ?? iconSmartisanCom})`,
 											}}
 										/>
 										<div class={classes.title}>{page.title}</div>
